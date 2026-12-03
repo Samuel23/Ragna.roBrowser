@@ -56,6 +56,7 @@ import WarlockSphere from 'Renderer/Effects/WarlockSphere.js';
 import Altitude from 'Renderer/Map/Altitude.js';
 import Renderer from 'Renderer/Renderer.js';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
+import Ez2EffectTableGenerated from 'DB/Effects/Ez2EffectTableGenerated.js';
 
 const ServiceEffects = SongEffects.ServiceEffects;
 const getBragiSpellNote = SongEffects.getBragiSpellNote;
@@ -80,7 +81,7 @@ const FogEffects = SongEffects.FogEffects;
 const GravityEffects = SongEffects.GravityEffects;
 const EvillandEffects = SongEffects.EvillandEffects;
 
-export default {
+const EffectTable = {
 	/// Common parameters
 	///
 	/// - duration:
@@ -107,6 +108,9 @@ export default {
 	///   minify str file stored in data/texture/effect/(.*).str
 	///   used when /mineffect is enabled
 	///
+	/// - minTexturePath:
+	///   texturePath for the min file, when it sits in another folder than file
+	///
 	/// - rand
 	///   replace the %d in the file name with a rand(val1, val2).
 	///
@@ -132,6 +136,10 @@ export default {
 	///
 	/// - func:
 	///   callback to use
+
+	/// type = SOUND
+	///
+	///   draws nothing: plays its wav (after delayWav), for effects with more than one sound
 
 	/// type = CYLINDER
 	///
@@ -24623,3 +24631,13 @@ export default {
 		}
 	]
 };
+
+// Numeric ids the client draws as a single EZ2 STR file, generated from its source.
+// A row written above takes precedence over the generated one.
+for (const id in Ez2EffectTableGenerated) {
+	if (!(id in EffectTable)) {
+		EffectTable[id] = Ez2EffectTableGenerated[id];
+	}
+}
+
+export default EffectTable;

@@ -93,12 +93,17 @@ function PrepareInit(callParams) {
  */
 function spamSTR(Params) {
 	let filename;
-	const texturePath = Params.effect.texturePath || '';
+	const fullTexturePath = Params.effect.texturePath || '';
 
-	// Get STR file
+	// Get STR file. A minimal file kept in another folder (mineffect/...)
+	// has its textures there: minTexturePath.
 	const minimal = !!(Preferences.mineffect && Params.effect.min);
+	let texturePath = fullTexturePath;
 	if (minimal) {
 		filename = Params.effect.min;
+		if (Params.effect.minTexturePath !== undefined) {
+			texturePath = Params.effect.minTexturePath;
+		}
 	} else {
 		filename = Params.effect.file;
 	}
@@ -119,7 +124,10 @@ function spamSTR(Params) {
 	}));
 	if (minimal) {
 		// No minimal version: the full one is better than nothing.
-		fallbacks.unshift({ filename: 'data/texture/effect/' + pick(Params.effect.file) + '.str', texturePath });
+		fallbacks.unshift({
+			filename: 'data/texture/effect/' + pick(Params.effect.file) + '.str',
+			texturePath: fullTexturePath
+		});
 	}
 
 	// Thrown from the owner onto the position (Thundering Orb's orb)
