@@ -657,7 +657,7 @@ function onItemReformResult(pkt) {
 				const item = Inventory.getItemByIndex(pkt.index);
 
 				const EF_Init_Par = {
-					effectId: EffectConst.EF_NEW_SUCCESS,
+					effectId: EffectConst.EF_GRADE_ENCHANT_SUCCESS,
 					ownerAID: Session.AID
 				};
 

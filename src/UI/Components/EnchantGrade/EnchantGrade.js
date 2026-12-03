@@ -891,17 +891,17 @@ function onEnchantGradeResult(pkt) {
 
 		controlPhase('process', true, 200, '.grade-wheel');
 
-		playEffect(EffectConst.EF_NEW_INTRO, 2000, () => {
+		playEffect(EffectConst.EF_GRADE_ENCHANT_INTRO, 2000, () => {
 			stopPhase('process');
 
 			switch (EnchantGrade_result) {
 				case 0:
-					playEffect(EffectConst.EF_NEW_SUCCESS, 2000, () => {
+					playEffect(EffectConst.EF_GRADE_ENCHANT_SUCCESS, 2000, () => {
 						onRemoveItem();
 					});
 					break;
 				case 1:
-					playEffect(EffectConst.EF_NEW_FAILURE, 2000, () => {
+					playEffect(EffectConst.EF_GRADE_ENCHANT_FAILED, 2000, () => {
 						onRemoveItem();
 					});
 					break;

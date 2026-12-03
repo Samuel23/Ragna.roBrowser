@@ -95,13 +95,13 @@ const EnchantEffectGroups = {
 	},
 	upgrade: {
 		intro: EffectConst.EF_UI_ENCHANT_INTRO_BLUE,
-		success: EffectConst.EF_UI_ENCHANT_UP_SUCCESS,
-		fail: EffectConst.EF_UI_ENCHANT_UP_FAIL
+		success: EffectConst.EF_UI_LEVELUP_SUCCESS,
+		fail: EffectConst.EF_UI_LEVELUP_FAIL
 	},
 	reset: {
 		intro: EffectConst.EF_UI_ENCHANT_INTRO_GREEN,
-		success: EffectConst.EF_UI_ENCHANT_RESET_SUCCESS,
-		fail: EffectConst.EF_UI_ENCHANT_RESET_FAIL
+		success: EffectConst.EF_UI_RESET_SUCCESS,
+		fail: EffectConst.EF_UI_RESET_FAIL
 	}
 };
 

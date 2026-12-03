@@ -17503,6 +17503,31 @@ export default {
 		}
 	],
 
+	1607: [
+		{
+			// EF_GRADE_ENCHANT_INTRO
+			type: 'STR',
+			file: 'grade_enchant/new_intro/new_intro',
+			texturePath: 'grade_enchant/new_intro/'
+		}
+	],
+	1608: [
+		{
+			// EF_GRADE_ENCHANT_SUCCESS
+			type: 'STR',
+			file: 'grade_enchant/new_success/new_success',
+			texturePath: 'grade_enchant/new_success/'
+		}
+	],
+	1609: [
+		{
+			// EF_GRADE_ENCHANT_FAILED
+			type: 'STR',
+			file: 'grade_enchant/new_failed/new_failed',
+			texturePath: 'grade_enchant/new_failed/'
+		}
+	],
+
 	1709: [
 		{
 			// Hell's Drive cast aura: the client's untinted cast circle in
@@ -17583,103 +17608,6 @@ export default {
 			wav: 'effect/drop_red'
 		}
 	],
-	1872: [
-		{
-			// EF_NEW_SUCCESS
-			type: 'STR',
-			file: 'grade_enchant/new_success/new_success',
-			texturePath: 'grade_enchant/new_success/'
-		}
-	],
-	1873: [
-		{
-			// EF_NEW_FAILURE
-			type: 'STR',
-			file: 'grade_enchant/new_failed/new_failed',
-			texturePath: 'grade_enchant/new_failed/'
-		}
-	],
-	1874: [
-		{
-			// EF_NEW_INTRO
-			type: 'STR',
-			file: 'grade_enchant/new_intro/new_intro',
-			texturePath: 'grade_enchant/new_intro/'
-		}
-	],
-	1875: [
-		{
-			// EF_UI_ENCHANT_INTRO_YELLOW
-			type: 'STR',
-			file: 'ui_enchant/ui_intro_yellow/ui_intro_yellow',
-			texturePath: 'ui_enchant/ui_intro_yellow/'
-		}
-	],
-	1876: [
-		{
-			// EF_UI_ENCHANT_SUCCESS
-			type: 'STR',
-			file: 'ui_enchant/ui_enchant_success/ui_enchant_success',
-			texturePath: 'ui_enchant/ui_enchant_success/'
-		}
-	],
-	1877: [
-		{
-			// EF_UI_ENCHANT_FAIL
-			type: 'STR',
-			file: 'ui_enchant/ui_fail/ui_enchant_fail',
-			texturePath: 'ui_enchant/ui_fail/'
-		}
-	],
-	1878: [
-		{
-			// EF_UI_ENCHANT_INTRO_BLUE
-			type: 'STR',
-			file: 'ui_enchant/ui_intro_blue/ui_intro_blue',
-			texturePath: 'ui_enchant/ui_intro_blue/'
-		}
-	],
-	1879: [
-		{
-			// EF_UI_ENCHANT_UP_SUCCESS
-			type: 'STR',
-			file: 'ui_enchant/ui_levelup_success/ui_levelup_success',
-			texturePath: 'ui_enchant/ui_levelup_success/'
-		}
-	],
-	1880: [
-		{
-			// EF_UI_ENCHANT_UP_FAIL
-			type: 'STR',
-			file: 'ui_enchant/ui_fail/ui_levelup_fail',
-			texturePath: 'ui_enchant/ui_fail/'
-		}
-	],
-	1881: [
-		{
-			// EF_UI_ENCHANT_INTRO_GREEN
-			type: 'STR',
-			file: 'ui_enchant/ui_intro_green/ui_intro_green',
-			texturePath: 'ui_enchant/ui_intro_green/'
-		}
-	],
-	1882: [
-		{
-			// EF_UI_ENCHANT_RESET_SUCCESS
-			type: 'STR',
-			file: 'ui_enchant/ui_reset_success/ui_reset_success',
-			texturePath: 'ui_enchant/ui_reset_success/'
-		}
-	],
-	1883: [
-		{
-			// EF_UI_ENCHANT_RESET_FAIL
-			type: 'STR',
-			file: 'ui_enchant/ui_fail/ui_reset_fail',
-			texturePath: 'ui_enchant/ui_fail/'
-		}
-	],
-
 	1938: [
 		{
 			// Spark Blaster / Triple Laser cast: the cast-aura ring in
@@ -17726,6 +17654,79 @@ export default {
 			renderBeforeEntities: true,
 			castLoop: true,
 			attachedEntity: true
+		}
+	],
+
+	2311: [
+		{
+			// EF_UI_ENCHANT_INTRO_YELLOW
+			type: 'STR',
+			file: 'ui_enchant/ui_intro_yellow/ui_intro_yellow',
+			texturePath: 'ui_enchant/ui_intro_yellow/'
+		}
+	],
+	2312: [
+		{
+			// EF_UI_ENCHANT_SUCCESS
+			type: 'STR',
+			file: 'ui_enchant/ui_enchant_success/ui_enchant_success',
+			texturePath: 'ui_enchant/ui_enchant_success/'
+		}
+	],
+	2313: [
+		{
+			// EF_UI_ENCHANT_FAIL
+			type: 'STR',
+			file: 'ui_enchant/ui_fail/ui_enchant_fail',
+			texturePath: 'ui_enchant/ui_fail/'
+		}
+	],
+	2314: [
+		{
+			// EF_UI_ENCHANT_INTRO_BLUE
+			type: 'STR',
+			file: 'ui_enchant/ui_intro_blue/ui_intro_blue',
+			texturePath: 'ui_enchant/ui_intro_blue/'
+		}
+	],
+	2315: [
+		{
+			// EF_UI_LEVELUP_SUCCESS
+			type: 'STR',
+			file: 'ui_enchant/ui_levelup_success/ui_levelup_success',
+			texturePath: 'ui_enchant/ui_levelup_success/'
+		}
+	],
+	2316: [
+		{
+			// EF_UI_LEVELUP_FAIL
+			type: 'STR',
+			file: 'ui_enchant/ui_fail/ui_levelup_fail',
+			texturePath: 'ui_enchant/ui_fail/'
+		}
+	],
+	2317: [
+		{
+			// EF_UI_ENCHANT_INTRO_GREEN
+			type: 'STR',
+			file: 'ui_enchant/ui_intro_green/ui_intro_green',
+			texturePath: 'ui_enchant/ui_intro_green/'
+		}
+	],
+	2318: [
+		{
+			// EF_UI_RESET_SUCCESS
+			type: 'STR',
+			file: 'ui_enchant/ui_reset_success/ui_reset_success',
+			texturePath: 'ui_enchant/ui_reset_success/'
+		}
+	],
+	2319: [
+		{
+			// EF_UI_RESET_FAIL
+			type: 'STR',
+			file: 'ui_enchant/ui_fail/ui_reset_fail',
+			texturePath: 'ui_enchant/ui_fail/'
 		}
 	],
 
