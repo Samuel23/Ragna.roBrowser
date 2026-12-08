@@ -168,6 +168,7 @@ class ACT {
 	 */
 	compile() {
 		return {
+			version: this.version,
 			actions: this.actions,
 			sounds: this.sounds
 		};
