@@ -14,7 +14,6 @@ import Client from 'Core/Client.js';
 import glMatrix from 'Utils/gl-matrix.js';
 
 import DB from 'DB/DBManager.js';
-import StatusState from 'DB/Status/StatusState.js';
 
 // Example mixins (these would be imported from other files)
 import entityControl from 'Controls/EntityControl.js';
@@ -301,6 +300,8 @@ class Entity {
 
 				case 'PosDir':
 					this.direction = [4, 3, 2, 1, 0, 7, 6, 5][(unit.PosDir[2] + 8) % 8];
+					// the client's render.angle, 45 * (dir + 4), not wrapped (Damage.numberDrift)
+					this._facingFromPacket = true;
 					this.position[0] = unit.PosDir[0];
 					this.position[1] = unit.PosDir[1];
 					this.position[2] =
@@ -502,6 +503,7 @@ class Entity {
 
 			case Entity.VT.DEAD: {
 				if (!is_falcon && !is_cart) {
+					this.breakIceIfFrozen();
 					this.setAction({
 						action: this.ACTION.DIE,
 						repeat: is_pc,
@@ -544,7 +546,8 @@ class Entity {
 
 		if (this.hasCart) {
 			const realCartNum = DB.isSuperNovice(this._job) ? 0 : this.CartNum || 1;
-			const cartJob = 'CART_' + realCartNum;
+			// Client AM_MAKE_CART: a baby job takes the baby column of the cart table
+			const cartJob = 'CART_' + realCartNum + (DB.isBaby(this._job) ? '_BABY' : '');
 
 			if (!this.cart) {
 				const cart = new Entity();
@@ -558,17 +561,7 @@ class Entity {
 					maxhp: -1
 				});
 
-				const RIDING_MASK =
-					StatusState.EffectState.RIDING |
-					StatusState.EffectState.DRAGON1 |
-					StatusState.EffectState.DRAGON2 |
-					StatusState.EffectState.DRAGON3 |
-					StatusState.EffectState.DRAGON4 |
-					StatusState.EffectState.DRAGON5 |
-					StatusState.EffectState.WUGRIDER |
-					StatusState.EffectState.MADOGEAR;
-				const isMounted = this.costume !== 0 || !!(this._allRidingState & RIDING_MASK);
-				const retDist = isMounted ? 1.6 : 1.0;
+				const retDist = 1.0; // AM_SET_MASTER_POINTER: one cell (5 world units) behind, mounted or not
 				const angle = (6 - this.direction) * (Math.PI / 4);
 				const behindDx = -Math.cos(angle);
 				const behindDy = -Math.sin(angle);
@@ -593,17 +586,7 @@ class Entity {
 				if (this.cart.job !== cartJob) {
 					this.cart.job = cartJob;
 				}
-				const RIDING_MASK =
-					StatusState.EffectState.RIDING |
-					StatusState.EffectState.DRAGON1 |
-					StatusState.EffectState.DRAGON2 |
-					StatusState.EffectState.DRAGON3 |
-					StatusState.EffectState.DRAGON4 |
-					StatusState.EffectState.DRAGON5 |
-					StatusState.EffectState.WUGRIDER |
-					StatusState.EffectState.MADOGEAR;
-				const isMounted = this.costume !== 0 || !!(this._allRidingState & RIDING_MASK);
-				const retDist = isMounted ? 1.6 : 1.0;
+				const retDist = 1.0; // AM_SET_MASTER_POINTER: one cell (5 world units) behind, mounted or not
 				const cdist = Math.hypot(
 					this.cart.position[0] - this.position[0],
 					this.cart.position[1] - this.position[1]
@@ -632,6 +615,8 @@ class Entity {
 	 * @param {number} to_y
 	 */
 	lookTo(to_x, to_y) {
+		// CRenderObject::Face: the angle wrapped to [0, 360)
+		this._facingFromPacket = false;
 		const x = Math.round(to_x - this.position[0]);
 		const y = Math.round(to_y - this.position[1]);
 		let dir;
