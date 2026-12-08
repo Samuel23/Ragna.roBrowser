@@ -12,7 +12,7 @@
 import EffectDB from 'DB/Effects/EffectTable.js';
 import SkillEffect from 'DB/Skills/SkillEffect.js';
 import { motionEffectForPacket } from 'DB/Skills/SkillMotionEffect.js';
-import SkillUnit, { SkillUnitEnd, SkillUnitFallback } from 'DB/Skills/SkillUnit.js';
+import SkillUnit, { SkillUnitEnd, SkillUnitFallback, SkillUnitModel } from 'DB/Skills/SkillUnit.js';
 import SU from 'DB/Skills/SkillUnitConst.js';
 import ItemEffect from 'DB/Items/ItemEffect.js';
 import Commands from 'Controls/ProcessCommand.js';
@@ -24,6 +24,10 @@ import EffectPrim from 'Renderer/Effects/EffectPrim.js';
 import RagEffectRenderer from 'Renderer/Effects/RagEffect/RagEffectRenderer.js';
 import ClientEffectRenderer from 'Renderer/Effects/RagEffect/ClientEffectRenderer.js';
 import { bindRagEffects } from 'Renderer/Effects/RagEffect/RagEffectEngine.js';
+import { actorFor, releaseActor } from 'Renderer/Effects/RagEffect/RagEffectRenderer.js';
+import { drawsSkillObject, onSkillStandEntry, onSkillObjectRemove } from 'Renderer/Effects/RagEffect/SkillObjects.js';
+import { processesSkillObject, SkillObjectProcess } from 'Renderer/Effects/RagEffect/SkillObjects.js';
+import { replacesField, drawsCastEffects } from 'Renderer/Effects/RagEffect/SkillActions.js';
 import AreaSpawner from 'Renderer/Effects/AreaSpawner.js';
 import groundScatter from 'Renderer/Effects/GroundScatter.js';
 import StrEffect from 'Renderer/Effects/StrEffect.js';
@@ -1012,21 +1016,29 @@ class EffectManager {
 			return;
 		}
 
-		if (!(unit_id in SkillUnit)) {
+		// a trap that went off (clif_changetraplook: the client's AM_SETJOB) keeps its model, which plays once
+		// (CSkill::GetTrapModelName has no model for UNT_USED_TRAPS, so ShowModel leaves the old one)
+		if (unit_id === SU.UNT_USED_TRAPS) {
+			EffectManager.playUnitModel(uid, Renderer.tick);
+		}
+
+		// the client's own code starts this unit's effects (CSkill AM_SKILLSTANDENTRY, SkillObjects.js)
+		const clientDraws = drawsSkillObject(unit_id);
+		if (!clientDraws && !(unit_id in SkillUnit)) {
 			return;
 		}
 
 		// A unit can play several effects (an official unit's start and loop rows)
-		let effectIds = [SkillUnit[unit_id]].flat().filter(effectId => effectId in EffectDB);
+		let effectIds = clientDraws ? [] : [SkillUnit[unit_id]].flat().filter(effectId => effectId in EffectDB);
 
 		// Without the client's EZ2 table, the unit's older effect, played once
 		let persistent = true;
-		if (!effectIds.length && unit_id in SkillUnitFallback) {
+		if (!clientDraws && !effectIds.length && unit_id in SkillUnitFallback) {
 			effectIds = SkillUnitFallback[unit_id].filter(effectId => effectId in EffectDB);
 			persistent = false;
 		}
 
-		if (!effectIds.length) {
+		if (!clientDraws && !effectIds.length) {
 			return;
 		}
 
@@ -1045,8 +1057,38 @@ class EffectManager {
 				: entity.constructor.TYPE_EFFECT;
 		entity.creatorGID = creatorUid;
 		entity.skillUnitId = unit_id;
+		// CSkill::range, from the packet (CSkill::LaunchGroundEffects covers it)
+		if (range !== undefined) {
+			entity.range = range;
+		}
 
 		EntityManager.add(entity);
+
+		if (clientDraws) {
+			bindRagEffects(EffectManager);
+			const creator = creatorUid ? EntityManager.get(creatorUid) : null;
+			onSkillStandEntry(unit_id, level, actorFor(entity), creator ? actorFor(creator) : null);
+			// CSkill::OnProcess: the effects the unit plays again on its own timer (Fire Rain, Severe Rainstorm...)
+			if (processesSkillObject(unit_id)) {
+				EffectManager.add(new SkillObjectProcess(unit_id, entity, actorFor, Renderer.tick), {
+					Init: { ownerAID: uid },
+					Inst: { position: entity.position }
+				});
+			}
+			// the unit's model (CSkill::GetModelName), which that code does not draw
+			if (unit_id in SkillUnitModel && SkillUnitModel[unit_id] in EffectDB) {
+				EffectManager.spam({
+					effectId: SkillUnitModel[unit_id],
+					ownerAID: uid,
+					position: entity.position,
+					startTick: Renderer.tick,
+					persistent: true,
+					duration: -1,
+					otherAID: creatorUid
+				});
+			}
+			return;
+		}
 
 		// Effects
 		effectIds.forEach(effectId => {
@@ -1073,12 +1115,57 @@ class EffectManager {
 	 *
 	 * @param {number} uid skill unique id
 	 */
+	/**
+	 * CSkill::SendMsg AM_SKILL, and AM_SETJOB to UNT_USED_TRAPS: the unit's trap model plays once (MODEL_PLAYBACK_ONCE)
+	 *
+	 * @param {number} uid the unit's id
+	 * @param {number} tick
+	 */
+	static playUnitModel(uid, tick) {
+		Object.keys(_list).forEach(name => {
+			for (const effect of _list[name]) {
+				if (effect.playOnce && effect._Params && effect._Params.Init.ownerAID === uid) {
+					effect.playOnce(tick);
+				}
+			}
+		});
+	}
+
+	/**
+	 * CWorld::RemoveSkill only sends the unit AM_DISAPPEAR: the effects EffectLists::Spawn put on the unit's id
+	 * (CSkillObjectAction::OnSkillObjectCreate: Grenades Dropping's grenades) play on until they end or the
+	 * unit's OnSkillObjectRemove retires them. Takes them out of the unit's ownership so remove(null, uid) keeps them.
+	 *
+	 * @param {number} uid the unit's id
+	 */
+	static releaseClientEffects(uid) {
+		Object.keys(_list).forEach(name => {
+			for (const renderer of _list[name]) {
+				const params = renderer._Params;
+				if (params && params.effect && params.effect.type === 'CEFFECT' && params.Init.ownerAID === uid) {
+					params.Init.ownerAID = null;
+				}
+			}
+		});
+	}
+
 	static spamSkillZoneEnd(uid) {
 		if (!Preferences.effect) {
 			return;
 		}
 
 		const entity = EntityManager.get(uid);
+		if (entity && drawsSkillObject(entity.skillUnitId)) {
+			// CSkill AM_DISAPPEAR: the unit's CSkillObjectAction ends its own effects
+			onSkillObjectRemove(entity.skillUnitId, actorFor(entity));
+			// the CSkill actor goes, and its OnProcess loop with it (Magma Eruption's eruptions)
+			if (_list.SkillObjectProcess) {
+				clean('SkillObjectProcess', uid);
+			}
+			// ~EffectActor: the effects the unit launched on itself lose their master and end
+			releaseActor(entity);
+			return;
+		}
 		if (!entity || !(entity.skillUnitId in SkillUnitEnd)) {
 			return;
 		}
@@ -1103,7 +1190,8 @@ class EffectManager {
 			return;
 		}
 
-		if (SkillEffect[skillId].effectId) {
+		// the client's CSkillActionMgr handler (SkillActions.js) draws it turned toward the target
+		if (SkillEffect[skillId].effectId && !replacesField(skillId, 'effectId')) {
 			if (typeof SkillEffect[skillId].effectId === 'function') effects = SkillEffect[skillId].effectId(srcAID);
 			else effects = SkillEffect[skillId].effectId;
 			effects = Array.isArray(effects) ? effects : [effects];
@@ -1139,10 +1227,14 @@ class EffectManager {
 			}
 		}
 
-		if (SkillEffect[skillId].effectIdOnCaster && srcAID) {
+		if (SkillEffect[skillId].effectIdOnCaster && srcAID && !replacesField(skillId, 'effectIdOnCaster')) {
 			effects = Array.isArray(SkillEffect[skillId].effectIdOnCaster)
 				? SkillEffect[skillId].effectIdOnCaster
 				: [SkillEffect[skillId].effectIdOnCaster];
+			// the client draws a skill's cast effects during its cast (SkillActions.onSkillCast), not on use
+			if (drawsCastEffects(skillId)) {
+				effects = effects.filter(effectId => !(typeof effectId === 'string' && /_cast$/.test(effectId)));
+			}
 
 			effects.forEach(effectId => {
 				EF_Init_Par = {
@@ -1454,8 +1546,9 @@ class EffectManager {
 			return;
 		}
 
-		// 0 is an effect too: the hit flash (EF_HIT1)
-		if (SkillEffect[skillId].hitEffectId != null) {
+		// 0 is an effect too: the hit flash (EF_HIT1). A CSkillActionMgr handler (SkillActions.js)
+		// draws some turned toward the target instead.
+		if (SkillEffect[skillId].hitEffectId != null && !replacesField(skillId, 'hitEffectId')) {
 			effects = Array.isArray(SkillEffect[skillId].hitEffectId)
 				? SkillEffect[skillId].hitEffectId
 				: [SkillEffect[skillId].hitEffectId];
@@ -1547,7 +1640,7 @@ class EffectManager {
 			return;
 		}
 
-		if (SkillEffect[skillId].beforeHitEffectId) {
+		if (SkillEffect[skillId].beforeHitEffectId && !replacesField(skillId, 'beforeHitEffectId')) {
 			effects = Array.isArray(SkillEffect[skillId].beforeHitEffectId)
 				? SkillEffect[skillId].beforeHitEffectId
 				: [SkillEffect[skillId].beforeHitEffectId];
@@ -1607,7 +1700,7 @@ class EffectManager {
 		const startTick = tick || Renderer.tick;
 		const castEndTick = castTime > 0 ? startTick + castTime : 0;
 
-		if (SkillEffect[skillId].beginCastEffectId) {
+		if (SkillEffect[skillId].beginCastEffectId && !drawsCastEffects(skillId)) {
 			effects = Array.isArray(SkillEffect[skillId].beginCastEffectId)
 				? SkillEffect[skillId].beginCastEffectId
 				: [SkillEffect[skillId].beginCastEffectId];
