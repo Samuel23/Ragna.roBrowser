@@ -22,7 +22,8 @@ import PartyFriends from 'UI/Components/PartyFriends/PartyFriends.js';
 import StatusTable from 'DB/Status/StatusInfo.js';
 import DB from 'DB/DBManager.js';
 import SkillInfo from 'DB/Skills/SkillInfo.js';
-import { bindEngine, imageTexture } from './CppRuntime.js';
+import { bindEngine, imageTexture, setHotkeyScript } from './CppRuntime.js';
+import { callHatScript, isHatEffect } from 'DB/Effects/HatEffectLoader.js';
 import { bindSpriteLoader } from './SpriteResource.js';
 import { STATUS_ICON_ROWS } from './StatusIconRows.js';
 import RagEffectRenderer, { actorFor, releaseActor, setTintHook } from './RagEffectRenderer.js';
@@ -48,6 +49,8 @@ export function bindRagEffects(EffectManager) {
 	EntityManager.setEffectRelease(releaseActor);
 	// CPc::Render's UpdateFootprints: Chase Walk's and Running's footprints
 	setFootprintHook(stepFootprints);
+	// g_session.m_hotkeyScript: HatEffect_F's hat effects and costume footprints, hatEffectTable's ids
+	setHotkeyScript(callHatScript, isHatEffect);
 	bindSpriteLoader(
 		(path, onload, onerror) => Client.loadFile(path, onload, onerror),
 		imageTexture,
