@@ -21,6 +21,9 @@ import Configs from 'Core/Configs.js';
 import EffectTextureCache from 'Renderer/Effects/EffectTextureCache.js';
 import Cylinder from 'Renderer/Effects/Cylinder.js';
 import EffectPrim from 'Renderer/Effects/EffectPrim.js';
+import RagEffectRenderer from 'Renderer/Effects/RagEffect/RagEffectRenderer.js';
+import ClientEffectRenderer from 'Renderer/Effects/RagEffect/ClientEffectRenderer.js';
+import { bindRagEffects } from 'Renderer/Effects/RagEffect/RagEffectEngine.js';
 import AreaSpawner from 'Renderer/Effects/AreaSpawner.js';
 import groundScatter from 'Renderer/Effects/GroundScatter.js';
 import StrEffect from 'Renderer/Effects/StrEffect.js';
@@ -584,8 +587,12 @@ class EffectManager {
 	 * @param {boolean} render before entities ?
 	 */
 	static render(gl, modelView, projection, fog, tick, renderBeforeEntities) {
+		// the classes in their renderOrder (RagEffectRenderer's before the client's other effects), else as first
+		// added; sorted again only when a class comes or goes
 		if (_keysDirty) {
-			_keys = Object.keys(_list);
+			_keys = Object.keys(_list).sort(
+				(a, b) => (_list[a][0]?.constructor.renderOrder || 0) - (_list[b][0]?.constructor.renderOrder || 0)
+			);
 			_keysDirty = false;
 		}
 		const keys = _keys;
@@ -913,6 +920,21 @@ class EffectManager {
 
 			case 'PRIM':
 				EffectManager.add(new EffectPrim(Params.effect, Params.Inst, Params.Init), Params);
+				break;
+
+			// An effect id ported from the client's CRagEffect / CEffectPrim
+			case 'RAG':
+				// the converted client effects read the map, actors and camera through these
+				bindRagEffects(EffectManager);
+				EffectManager.add(new RagEffectRenderer(Params), Params);
+				break;
+
+			// An effect id of the client's CEffect family (EffectLists) ported from it: the max level auras
+			case 'CEFFECT':
+				bindRagEffects(EffectManager);
+				Params.Init.ownerAID =
+					Params.Init.ownerAID || (Params.Init.ownerEntity ? Params.Init.ownerEntity.GID : 0);
+				EffectManager.add(new ClientEffectRenderer(Params), Params);
 				break;
 
 			case 'AREA_SPAWN':
@@ -1864,4 +1886,5 @@ class EffectManager {
 /**
  * Export
  */
+
 export default EffectManager;

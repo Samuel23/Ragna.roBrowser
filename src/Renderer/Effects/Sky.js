@@ -11,9 +11,16 @@
 
 import WebGL from 'Utils/WebGL.js';
 import WeatherTable from 'DB/Effects/WeatherEffect.js';
+import MapSkyData from 'DB/Effects/MapSkyData.js';
 import Client from 'Core/Client.js';
 import Session from 'Engine/SessionStorage.js';
 import SpriteRenderer from 'Renderer/SpriteRenderer.js';
+import EffectManager from 'Renderer/EffectManager.js';
+import Altitude from 'Renderer/Map/Altitude.js';
+import Renderer from 'Renderer/Renderer.js';
+import { createClouds } from 'Renderer/Effects/RagEffect/ClientEffect.js';
+import { ClientEffectGroupRenderer } from 'Renderer/Effects/RagEffect/ClientEffectRenderer.js';
+import { bindRagEffects } from 'Renderer/Effects/RagEffect/RagEffectEngine.js';
 
 import { vec3 } from 'Utils/gl-matrix.js';
 
@@ -43,13 +50,77 @@ let _color = null;
 let _display = true;
 
 /**
+ * @var {number} weather effect the map starts (CWeatherEffect::Play), 0 for none
+ */
+let _weatherEffect = 0;
+
+/**
+ * @var {Array<object>} the map's new cloud types (MapSkyData GetCloudInfo), spawned as CCloud
+ */
+let _cloudTypes = [];
+
+/**
+ * Weather kinds of CWeatherEffect::Play and the effect each launches on the player
+ */
+export const WEATHER_EFFECTS = {
+	0: 229, // EF_CLOUD
+	1: 230, // EF_CLOUD2
+	2: 233, // EF_CLOUD3
+	3: 515, // EF_CLOUD4
+	4: 516, // EF_CLOUD5
+	5: 592, // EF_CLOUD6
+	7: 697, // EF_CLOUD7
+	8: 698, // EF_CLOUD8
+	9: 945, // EF_CLOUD9, the stars
+	10: 1045, // EF_CLOUD10
+	11: 1115, // EF_SU_CN_METEOR
+	15: 1145 // EF_RL_HAMMER_OF_GOD
+};
+
+/**
+ * The weather effect a map starts: the stars first, then its old cloud effects (CMapSkyMgr::Apply).
+ * CWeatherEffect::Play does nothing while an effect it started still plays, so only the first one counts.
+ *
+ * @param {object} sky - MapSkyData entry
+ * @returns {number} effect id, 0 for none
+ */
+export function weatherEffect(sky) {
+	if (!sky.exists) {
+		return 0;
+	}
+	const kinds = (sky.stars ? [9] : []).concat(sky.oldClouds);
+	for (const kind of kinds) {
+		if (WEATHER_EFFECTS[kind]) {
+			return WEATHER_EFFECTS[kind];
+		}
+	}
+	return 0;
+}
+
+/**
  * Prepare cloud data
  *
  * @param {object} gl context
  * @param {string} mapname
  */
-function init(gl, mapname) {
+function init(gl, mapname, fog) {
 	let i;
+
+	// The client's sky data, when its lua is loaded (CMapSkyMgr::Apply)
+	const sky = MapSkyData.get(mapname);
+	if (sky) {
+		const color = backgroundColor(sky, fog);
+		gl.clearColor(color[0], color[1], color[2], 1.0);
+
+		// The stars and old clouds are the client's effects, launched once the player is on the map
+		_weatherEffect = weatherEffect(sky);
+		_cloudTypes = sky.exists ? sky.clouds : [];
+		_display = false;
+		return;
+	}
+
+	_weatherEffect = 0;
+	_cloudTypes = [];
 
 	// Not found on weather, black sky, no cloud.
 	if (!WeatherTable.sky[mapname]) {
@@ -80,6 +151,28 @@ function init(gl, mapname) {
 }
 
 /**
+ * Background colour of a map: black without sky data, else its colour, blended with the fog
+ * colour by the fog's alpha when the map asks for background fog and has fog
+ * (CMapSkyMgr::ApplyBackgroundColor, CRendererDX9::ClearWorld, CRenderer::BlendColor)
+ *
+ * @param {object} sky - MapSkyData entry
+ * @param {object} [fog] - MapRenderer.fog
+ * @returns {Array<number>} red, green, blue in 0..1
+ */
+export function backgroundColor(sky, fog) {
+	if (!sky.exists) {
+		return [0, 0, 0];
+	}
+
+	let color = sky.backgroundColor.map(value => value & 255);
+	if (sky.backgroundFog && fog && fog.exist && fog.use !== false) {
+		const alpha = fog.alpha || 0;
+		color = color.map((value, i) => Math.trunc(value * (1 - alpha) + Math.trunc(fog.color[i] * 255 + 0.5) * alpha) & 255);
+	}
+	return color.map(value => value / 255);
+}
+
+/**
  * Loading cloud texture index
  *
  * @param {object} gl context
@@ -98,6 +191,27 @@ function loadCloudTexture(gl, i) {
  */
 function setUpCloudData() {
 	let i;
+
+	if (_weatherEffect && Session.Entity) {
+		EffectManager.spam({
+			effectId: _weatherEffect,
+			ownerAID: Session.Entity.GID || Session.GID || Session.AID
+		});
+	}
+	if (_cloudTypes.length && Altitude.width) {
+		// CMapSkyMgr::CreateClouds
+		bindRagEffects(EffectManager);
+		const effects = createClouds(_cloudTypes, Altitude.width, Altitude.height);
+		const Params = {
+			effect: { type: 'CEFFECT' },
+			Inst: { effectID: 1146, effects, position: null, startTick: Renderer.tick },
+			Init: { ownerAID: 0 }
+		};
+		EffectManager.add(new ClientEffectGroupRenderer(Params), Params);
+	}
+	if (!_display) {
+		return;
+	}
 
 	// Add sprites to scene
 	for (i = 0; i < MAX_CLOUDS; i++) {

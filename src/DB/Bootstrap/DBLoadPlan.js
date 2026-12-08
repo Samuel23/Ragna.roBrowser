@@ -1,5 +1,6 @@
 import RobeLayer from 'DB/Items/RobeLayer.js';
 import DoramItemOffset from 'DB/Items/DoramItemOffset.js';
+import MapSkyData from 'DB/Effects/MapSkyData.js';
 import ShadowFactor from 'DB/Monsters/ShadowFactor.js';
 import ViewPointTable from 'DB/Map/ViewPointTable.js';
 
@@ -180,6 +181,12 @@ export function createDBLoadPlan(DB, context) {
 				.catch(error => console.warn('[DoramItemOffset] ', error))
 				.finally(() => onDoramOffset());
 
+			// Sky of each map (CMapSkyMgr: MapSkyData)
+			const onMapSky = onLoad();
+			MapSkyData.load(DB.LUA_PATH)
+				.catch(error => console.warn('[MapSkyData] ', error))
+				.finally(() => onMapSky());
+
 			// Shadow size of each job (CSession::InitNpcLocationRadius: ShadowTable, NpcLocationRadius)
 			const onShadow = onLoad();
 			ShadowFactor.load(DB.LUA_PATH)
@@ -260,6 +267,14 @@ export function createDBLoadPlan(DB, context) {
 										])
 											.then(([EffectTable, SkillEffect]) => {
 												mergeEz2Effects(EffectTable.default, SkillEffect.default, Ez2streffect);
+												// EffectLists::RegisterAllocators: CEZ2STREffectEx for each named effect (10000 + index)
+												return import('Renderer/Effects/RagEffect/CppRuntime.js').then(({ g_ez2strEffectMgr }) => {
+													for (const id of g_ez2strEffectMgr.EffectIds()) {
+														if (!(id in EffectTable.default)) {
+															EffectTable.default[id] = [{ type: 'CEFFECT', attachedEntity: true }];
+														}
+													}
+												});
 											})
 											.catch(error => console.error('[DB] Failed to merge effects:', error))
 											.finally(onSkillEnd);
