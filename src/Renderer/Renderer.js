@@ -133,6 +133,11 @@ class Renderer {
 	static renderCallbacks = [];
 
 	/**
+	 * Called once with the canvas after the next rendered frame
+	 */
+	static frameReaders = [];
+
+	/**
 	 * Initialize renderer
 	 */
 	static init(param) {
@@ -442,6 +447,15 @@ class Renderer {
 		}
 
 		Cursor.render(this.tick);
+
+		// One-shot readers of the finished frame (ScreenShot): the drawing buffer is only whole until this task ends
+		if (this.frameReaders.length) {
+			const readers = this.frameReaders;
+			this.frameReaders = [];
+			for (i = 0, count = readers.length; i < count; ++i) {
+				readers[i](this.canvas);
+			}
+		}
 
 		if (PerfProbe.enabled) {
 			PerfProbe.frameEnd();

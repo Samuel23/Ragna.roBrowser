@@ -9,9 +9,11 @@
  */
 
 import Client from 'Core/Client.js';
-import html2canvas from 'Vendors/html2canvas.js';
+import { drawPage } from 'Utils/DomRaster.js';
 import KEYS from 'Controls/KeyEventHandler.js';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
+import Session from 'Engine/SessionStorage.js';
+import Renderer from 'Renderer/Renderer.js';
 
 /**
  * Initiate methods
@@ -25,9 +27,41 @@ class ScreenShot {
 			return; //UI not loaded yet, cant display screenshot
 		}
 
-		html2canvas([document.body], {
-			onrendered: this.process
-		});
+		if (ScreenShot.busy) {
+			return;
+		}
+		ScreenShot.busy = true;
+
+		// The client saves its back buffer after Present (CMode::TakeScreenshot): the scene, then the windows
+		// (g_windowMgr.DrawWindows) and the cursor. Here: the scene canvas, read right after a frame while its drawing
+		// buffer is still whole, then the page's visible interface and cursor over it (DomRaster). Login screens have
+		// no scene: the page alone, on black.
+		const scene = Renderer.rendering && Renderer.canvas && Renderer.canvas.parentNode ? Renderer.canvas : null;
+		const compose = source => {
+			const dpr = window.devicePixelRatio || 1;
+			const canvas = document.createElement('canvas');
+			canvas.width = source ? source.width : Math.round(window.innerWidth * dpr);
+			canvas.height = source ? source.height : Math.round(window.innerHeight * dpr);
+			const context = canvas.getContext('2d');
+			if (source) {
+				context.drawImage(source, 0, 0);
+			} else {
+				context.fillStyle = 'black';
+				context.fillRect(0, 0, canvas.width, canvas.height);
+			}
+			drawPage(context, new Set(source ? [source] : []))
+				.catch(error => console.warn('[ScreenShot] the interface could not be drawn:', error))
+				.then(() => ScreenShot.process(canvas))
+				.finally(() => {
+					ScreenShot.busy = false;
+				});
+		};
+
+		if (scene) {
+			Renderer.frameReaders.push(compose);
+		} else {
+			compose(null);
+		}
 	}
 
 	/**
@@ -36,29 +70,23 @@ class ScreenShot {
 	 * @param {canvasElement} canvas
 	 */
 	static process(canvas) {
-		let x, y;
-
-		// Create a date to add to canvas
-		const tzoffset = new Date().getTimezoneOffset() * 60000; //offset in milliseconds
-		let localISOTime = new Date(Date.now() - tzoffset).toISOString().slice(0, -1);
-		localISOTime = localISOTime.replace('T', ' ');
-		const timezone = new Date().getTimezoneOffset() / 60;
-		const date = `${localISOTime} (GMT ${timezone > 0 ? '-' : '+'}${Math.abs(timezone).toString()})`; //GMT
-
 		const context = canvas.getContext('2d');
+		const date = ScreenShot.stamp(new Date());
 
-		// Input the timestamp on screenshot
+		// CMode::TakeScreenshot draws the stamp at (4, height - 16) in the client's 12 px font, black at the four
+		// neighbouring pixels, then white over them (DrawBackBufferText)
+		context.font = '12px Gulim, Dotum, Arial, sans-serif';
+		context.textBaseline = 'top';
+		const y = canvas.height - 16;
+		context.fillStyle = 'black';
+		context.fillText(date, 5, y);
+		context.fillText(date, 3, y);
+		context.fillText(date, 4, y + 1);
+		context.fillText(date, 4, y - 1);
 		context.fillStyle = 'white';
-		context.strokeStyle = 'black';
+		context.fillText(date, 4, y);
 
-		x = 20;
-		y = canvas.height - 5;
-
-		context.font = 'bold 16px Arial';
-		context.fillText(date, x, y);
-		context.strokeText(date, x, y);
-
-		// Get and draw src_logo to canvas
+		// CRendererDX9::SaveLogo: scr_logo.bmp flush with the bottom right corner
 		Client.loadFile(
 			'data/texture/scr_logo.bmp',
 			url => {
@@ -66,9 +94,7 @@ class ScreenShot {
 				img.decoding = 'async';
 				img.src = url;
 				img.onload = () => {
-					x = canvas.width - img.width - 20;
-					y = canvas.height - img.height - 5;
-					context.drawImage(img, x, y);
+					context.drawImage(img, canvas.width - img.width, canvas.height - img.height);
 					ScreenShot.display(canvas, date);
 				};
 			},
@@ -79,42 +105,75 @@ class ScreenShot {
 	}
 
 	/**
+	 * The client's stamp: "%d/%02d/%02d/%s  %02d: %02d: %02d" with the English day name (CMode::TakeScreenshot)
+	 *
+	 * @param {Date} time local time
+	 * @returns {string}
+	 */
+	static stamp(time) {
+		const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+		const two = n => String(n).padStart(2, '0');
+		return (
+			`${time.getFullYear()}/${two(time.getMonth() + 1)}/${two(time.getDate())}/${days[time.getDay()]}  ` +
+			`${two(time.getHours())}: ${two(time.getMinutes())}: ${two(time.getSeconds())}`
+		);
+	}
+
+	/**
+	 * The client's file name: "screen" + the server name (\ / : * ? " < > | made _) + a three-digit counter + ".jpg"
+	 *
+	 * @returns {string}
+	 */
+	static fileName() {
+		const server = String(Session.ServerName || '').replace(/[\\/:*?"<>|]/g, '_');
+		return `screen${server}${String(ScreenShot.index++).padStart(3, '0')}.jpg`;
+	}
+
+	/**
 	 * Display the ScreenShot, this method is ment to be replaced by plugins if wanted.
 	 *
 	 * @param {canvasElement} canvas
-	 * @param {string} date
 	 */
-	static display(canvas, date) {
-		let i;
-
-		// We decode the base64 to get the binary of the png
-		const binary = atob(canvas.toDataURL('image/png').replace(/^data[^,]+,/, ''));
-		const count = binary.length;
-		const data = new Uint8Array(count);
-
-		// We store the content in a buffer
-		for (i = 0; i < count; ++i) {
-			data[i] = binary.charCodeAt(i);
-		}
-
-		// We create a local image with the buffer
-		const url = window.URL.createObjectURL(new Blob([data], { type: 'image/png' }));
-
-		ChatBox.addText(
-			`Screenshot ${date} can be saved by <a style="color:#F88" download="ScreenShot (${date.replace('/', '-')}).png" href="${url}" target="_blank">clicking here</a>.`,
-			ChatBox.TYPE.PUBLIC,
-			ChatBox.FILTER.PUBLIC_LOG,
-			null,
-			true
+	static display(canvas) {
+		const name = ScreenShot.fileName();
+		canvas.toBlob(
+			blob => {
+				const url = window.URL.createObjectURL(blob);
+				// "<path> is Saved." in green (UIM_PUSHINTOCHATHISTORY, 0xFF00); here a link to save it
+				ChatBox.addText(
+					`<a style="color:#00FF00" download="${name}" href="${url}" target="_blank">${name}</a><span style="color:#00FF00"> is Saved.</span>`,
+					ChatBox.TYPE.PUBLIC,
+					ChatBox.FILTER.PUBLIC_LOG,
+					null,
+					true
+				);
+			},
+			'image/jpeg',
+			0.9
 		);
 	}
 }
 
+/** g_screenshotIndex */
+ScreenShot.index = 0;
+
+/** a screenshot is being made: the key again does nothing until it is saved */
+ScreenShot.busy = false;
+
 /**
- * Key Listener
+ * Key Listener: Print Screen and Scroll Lock as in the client (UIWindowMgr::ProcessKeyDown), Alt+P kept for
+ * browsers that keep Print Screen to themselves
  */
 window.addEventListener('keydown', event => {
-	if (KEYS.ALT && event.which === KEYS.P) {
+	if (event.which === KEYS.SCROLL || (KEYS.ALT && event.which === KEYS.P)) {
+		ScreenShot.take();
+		event.stopImmediatePropagation();
+		event.preventDefault();
+	}
+});
+// Print Screen reaches the page only as a key up in most browsers
+window.addEventListener('keyup', event => {
+	if (event.which === KEYS.SNAPSHOT) {
 		ScreenShot.take();
 		event.stopImmediatePropagation();
 		event.preventDefault();
