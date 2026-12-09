@@ -84999,10 +84999,10 @@ function get$1(mapname) {
 * @returns {Promise<boolean>}
 */
 function load$1() {
+	table.clear();
 	return new Promise((resolve) => {
 		Client.loadFile("data/viewpointtable.txt", (data) => {
 			const text = typeof data === "string" ? data : new TextDecoder("euc-kr").decode(data instanceof ArrayBuffer ? new Uint8Array(data) : data);
-			table.clear();
 			for (const [name, values] of parse$1(text)) table.set(name, values);
 			resolve(true);
 		}, () => resolve(false));
@@ -87935,12 +87935,12 @@ var init_Water = __esmMin((() => {
 // src/Renderer/Effects/Shaders/GLSL/Models.vs?raw
 var Models_default$2;
 var init_Models$2 = __esmMin((() => {
-	Models_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal; // the face colour MapLoader baked (ModelLighting.js), not a normal\r\nin vec2 aTextureCoord;\r\nin float aAlpha;\r\n\r\nout vec2 vTextureCoord;\r\nout vec3 vColor;\r\nout float vAlpha;\r\nout vec3 vWorldPos;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\n\r\nvoid main(void) {\r\n	gl_Position     = uProjectionMat * uModelViewMat * vec4( aPosition, 1.0);\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vAlpha          = aAlpha;\r\n	vWorldPos       = aPosition;\r\n	// C3dActor::Prepare lights each face corner once, when the map loads\r\n	vColor          = aVertexNormal;\r\n}";
+	Models_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal; // the face colour MapLoader baked (ModelLighting.js), not a normal\r\nin vec2 aTextureCoord;\r\n\r\nout vec2 vTextureCoord;\r\nout vec3 vColor;\r\nout vec3 vWorldPos;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\n\r\nvoid main(void) {\r\n	gl_Position     = uProjectionMat * uModelViewMat * vec4( aPosition, 1.0);\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vWorldPos       = aPosition;\r\n	// C3dActor::Prepare lights each face corner once, when the map loads\r\n	vColor          = aVertexNormal;\r\n}";
 }));
 // src/Renderer/Effects/Shaders/GLSL/Models.fs?raw
 var Models_default$1;
 var init_Models$1 = __esmMin((() => {
-	Models_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec3 vColor;\r\nin float vAlpha;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3 uLightEnv;\r\n\r\n// The client's alpha test (CRendererDX9::DrawQueues / DrawAlphaQueues), on the texture's 8-bit alpha:\r\n// fragments under uAlphaRef go, or with uAlphaBelow only those under it stay (the two-pass queue's second pass).\r\n// uAlphaOpaque: the opaque queue, drawn without blending.\r\nuniform float uAlphaRef;\r\nuniform bool  uAlphaBelow;\r\nuniform bool  uAlphaOpaque;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	float alpha8 = floor(textureSample.a * 255.0 + 0.5);\r\n	if (alpha8 == 0.0 || (uAlphaBelow ? alpha8 >= uAlphaRef : alpha8 < uAlphaRef)) {\r\n		discard;\r\n	}\r\n	if (uAlphaOpaque) {\r\n		textureSample.a = 1.0;\r\n	}\r\n\r\n	if (!occluderFade(vWorldPos, textureSample.a)) {\r\n		discard;\r\n	}\r\n\r\n	textureSample.rgb *= vColor;\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	// no RSM alpha: the client colours a model with its actor's alpha (C3dNode::Draw), 255 unless faded\r\n	fragColor = textureSample;\r\n	\r\n	if (uFogUse) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n\r\n}";
+	Models_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec3 vColor;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3 uLightEnv;\r\n\r\n// The client's alpha test (CRendererDX9::DrawQueues / DrawAlphaQueues), on the texture's 8-bit alpha:\r\n// fragments under uAlphaRef go, or with uAlphaBelow only those under it stay (the two-pass queue's second pass).\r\n// uAlphaOpaque: the opaque queue, drawn without blending.\r\nuniform float uAlphaRef;\r\nuniform bool  uAlphaBelow;\r\nuniform bool  uAlphaOpaque;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	float alpha8 = floor(textureSample.a * 255.0 + 0.5);\r\n	if (alpha8 == 0.0 || (uAlphaBelow ? alpha8 >= uAlphaRef : alpha8 < uAlphaRef)) {\r\n		discard;\r\n	}\r\n	if (uAlphaOpaque) {\r\n		textureSample.a = 1.0;\r\n	}\r\n\r\n	if (!occluderFade(vWorldPos, textureSample.a)) {\r\n		discard;\r\n	}\r\n\r\n	textureSample.rgb *= vColor;\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	// no RSM alpha: the client colours a model with its actor's alpha (C3dNode::Draw), 255 unless faded\r\n	fragColor = textureSample;\r\n	\r\n	if (uFogUse) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n\r\n}";
 }));
 // src/Renderer/Effects/Shaders/GLSL/OccluderFade.glsl?raw
 var OccluderFade_default;
@@ -88305,10 +88305,13 @@ function init$11(gl, data) {
 	if (!_program$35) _program$35 = WebGL_default.createShaderProgram(gl, Models_default$2, OccluderFade.injectShader(Models_default$1));
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$19);
 	gl.bufferData(gl.ARRAY_BUFFER, data.buffer, gl.STATIC_DRAW);
-	function onTextureLoaded(texture, index) {
-		_objects[index].texture = texture;
-		_objects[index].complete = true;
-		_pendingTextures$1--;
+	const users = /* @__PURE__ */ new Map();
+	function onTextureLoaded(texture, key) {
+		for (const index of users.get(key)) {
+			_objects[index].texture = texture;
+			_objects[index].complete = true;
+			_pendingTextures$1--;
+		}
 		if (_pendingTextures$1 <= 0) buildBatches();
 	}
 	for (let i = 0; i < count; ++i) {
@@ -88320,7 +88323,13 @@ function init$11(gl, data) {
 		_objects[i].sortPos = data.infos[i].sortPos || null;
 		_objects[i].alphaEntry = null;
 		_objects[i].complete = false;
-		WebGL_default.worldTexture(gl, data.infos[i].texture, _objects[i].alphaTexture, onTextureLoaded, i);
+		const key = data.infos[i].filename ?? i;
+		if (users.has(key)) {
+			users.get(key).push(i);
+			continue;
+		}
+		users.set(key, [i]);
+		WebGL_default.worldTexture(gl, data.infos[i].texture, _objects[i].alphaTexture, onTextureLoaded, key);
 	}
 }
 /**
@@ -88369,12 +88378,10 @@ function bind$1(gl, modelView, projection, fog, light) {
 	gl.enableVertexAttribArray(attribute.aPosition);
 	gl.enableVertexAttribArray(attribute.aVertexNormal);
 	gl.enableVertexAttribArray(attribute.aTextureCoord);
-	gl.enableVertexAttribArray(attribute.aAlpha);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$19);
 	gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 36, 0);
 	gl.vertexAttribPointer(attribute.aVertexNormal, 3, gl.FLOAT, false, 36, 12);
 	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 36, 24);
-	gl.vertexAttribPointer(attribute.aAlpha, 1, gl.FLOAT, false, 36, 32);
 	gl.activeTexture(gl.TEXTURE0);
 	gl.uniform1i(uniform.uDiffuse, 0);
 }
@@ -88388,7 +88395,6 @@ function unbind(gl) {
 	gl.disableVertexAttribArray(attribute.aPosition);
 	gl.disableVertexAttribArray(attribute.aVertexNormal);
 	gl.disableVertexAttribArray(attribute.aTextureCoord);
-	gl.disableVertexAttribArray(attribute.aAlpha);
 }
 /**
 * Render models (opaque pass)
@@ -91228,6 +91234,22 @@ function computeNodeFinals(model, frame, finals) {
 	}
 }
 /**
+* The time the model has played: its clock starts on the first render (the renderer's tick), not on the set-up
+* call that samples frame 0 when the model is added
+*
+* @param {object} model
+* @param {number} tick - game tick (ms)
+* @param {boolean} setup - the set-up call
+* @returns {number} elapsed ms
+*/
+function animationElapsed(model, tick, setup) {
+	if (model.startTick < 0) {
+		if (setup) return 0;
+		model.startTick = tick;
+	}
+	return tick - model.startTick;
+}
+/**
 * Update the model's matrices (and moving texture coordinates) for each placement's frame
 *
 * @param {object} gl
@@ -91236,8 +91258,7 @@ function computeNodeFinals(model, frame, finals) {
 * @param {boolean} force
 */
 function updateModelBuffer(gl, model, tick, force) {
-	if (model.startTick < 0) model.startTick = tick;
-	let elapsed = tick - model.startTick;
+	let elapsed = animationElapsed(model, tick, force);
 	if (GraphicsSettings.performanceMode) elapsed = Math.floor(elapsed / 66) * 66;
 	let changed = force || model.lastAnimFrame === -1;
 	const numInstances = model.instances.length;
@@ -91489,6 +91510,7 @@ var init_AnimatedModels = __esmMin((() => {
 	};
 	AnimatedModels_default = {
 		playbackFrame,
+		animationElapsed,
 		sampleTextureChannels,
 		rsm2NodeTransform,
 		transformUV,
