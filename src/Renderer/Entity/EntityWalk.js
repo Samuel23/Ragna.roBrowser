@@ -11,7 +11,6 @@
 import PathFinding from 'Utils/PathFinding.js';
 import Altitude from 'Renderer/Map/Altitude.js';
 import Session from 'Engine/SessionStorage.js';
-import StatusState from 'DB/Status/StatusState.js';
 
 /**
  * Direction look up table
@@ -24,16 +23,6 @@ const DIRECTION = [
 
 // Server C++ uses a fixed 1.414 approximation for diagonals in path duration
 const DIAGONAL_FACTOR = 1.414;
-
-const RIDING_MASK =
-	StatusState.EffectState.RIDING |
-	StatusState.EffectState.DRAGON1 |
-	StatusState.EffectState.DRAGON2 |
-	StatusState.EffectState.DRAGON3 |
-	StatusState.EffectState.DRAGON4 |
-	StatusState.EffectState.DRAGON5 |
-	StatusState.EffectState.WUGRIDER |
-	StatusState.EffectState.MADOGEAR;
 
 // Facing behavior (official-like):
 // - First segment: continuous heading toward next tile center.
@@ -260,6 +249,7 @@ function walkToNonWalkableGround(
 				const firstY0 = this.walk.path[3];
 				const initDir0 = offsetToFloatDir(firstX0 - this.position[0], firstY0 - this.position[1]);
 				this.direction = quantizeDir(initDir0);
+				this._facingFromPacket = false;
 			}
 		}
 	}
@@ -333,6 +323,12 @@ function walkTo(from_x, from_y, to_x, to_y, range, moveStartTime, moveEndTime, i
 	if (from_x === to_x && from_y === to_y) {
 		return;
 	}
+
+	// the client's actor stands when the walk ends (CPc::SetState(ST_STAND) → SetAction: attackMotion -1),
+	// which the next frame-sequence skill state keeps (SkillDamage.playerSkillMotion)
+	this.attackMotionState = -1;
+	this.attackMotionSpeed = undefined;
+	this.attackMotionUntil = undefined;
 
 	const curX = this.position[0];
 	const curY = this.position[1];
@@ -472,6 +468,7 @@ function walkTo(from_x, from_y, to_x, to_y, range, moveStartTime, moveEndTime, i
 			const firstY1 = this.walk.path[3];
 			const initDir1 = offsetToFloatDir(firstX1 - this.position[0], firstY1 - this.position[1]);
 			this.direction = quantizeDir(initDir1);
+			this._facingFromPacket = false;
 		}
 		this.headDir = 0;
 
@@ -562,6 +559,7 @@ function fastMoveTo(to_x, to_y, speed = 15, onEnd, keepDirection = false) {
 	if (!this._preserveDirection) {
 		const initDir = offsetToFloatDir(firstDx, firstDy);
 		this.direction = quantizeDir(initDir);
+		this._facingFromPacket = false;
 		this.headDir = 0;
 	}
 
@@ -845,62 +843,115 @@ function scheduleCompanionReturn(entity, delay) {
 	}, delay);
 }
 
+/** the client's game tick (CMsgEffect::OnProcess runs once per tick) */
+const BIRD_TICK_MS = 1000 / 60;
+
+/**
+ * The falcon's dive at a skill's target: CMsgEffect::SendMsg(AM_REQ_ATTACK) for MET_BIRD (MsgEffect.cpp), sent by
+ * CRenderObject::ProcessSkillMessage to the actor's falcon (GetEffectCounter, IsFalconAttackSkill)
+ *
+ * @param {Array} target - the target's position
+ */
+function birdAttack(target) {
+	if (this._returnTimer) {
+		clearTimeout(this._returnTimer);
+		this._returnTimer = null;
+	}
+	this.resetRoute();
+	this.isAttacking = true;
+	const pos = this.position;
+	// a tenth of the way per tick
+	this._birdAttack = {
+		start: Date.now(),
+		tick: 0,
+		velocity: [(target[0] - pos[0]) / 10, (target[1] - pos[1]) / 10, (target[2] - pos[2]) / 10],
+		approach: false
+	};
+	this.setAction({ action: this.ACTION.WALK, frame: 0, repeat: true, play: true, next: false });
+}
+
+/**
+ * Runs the falcon's ticks since the last frame: CMsgEffect::OnProcess's MET_BIRD case while activeMotion is on, then
+ * FollowOwner's approach (a 25th of the way to the owner per tick, 25 units over the ground) until it is within 25
+ * units (5 cells), where roBrowser's own following takes over
+ */
+function birdAttackProcess(falcon, owner) {
+	const bird = falcon._birdAttack;
+	const pos = falcon.position;
+	const due = Math.floor((Date.now() - bird.start) / BIRD_TICK_MS);
+	while (bird.tick < due) {
+		if (!bird.approach) {
+			const v = bird.velocity;
+			// facing away from the owner (Face, then -180)
+			falcon.direction = quantizeDir(offsetToFloatDir(pos[0] - owner.position[0], pos[1] - owner.position[1]));
+			pos[0] += v[0];
+			pos[1] += v[1];
+			// the height stays from tick 11 to 24, then swings by -1.9 a tick
+			if (bird.tick <= 10 || bird.tick >= 25) {
+				pos[2] += v[2];
+			}
+			if (bird.tick >= 25) {
+				v[2] *= -1.9;
+			}
+			bird.tick++;
+			// m_finished with processTick > 35: activeMotion off
+			if (bird.tick > 35) {
+				bird.approach = true;
+			}
+			continue;
+		}
+		const dx = owner.position[0] - pos[0];
+		const dy = owner.position[1] - pos[1];
+		if (Math.hypot(dx, dy) <= 5) {
+			falcon._birdAttack = null;
+			falcon.isAttacking = false;
+			falcon._followTargetX = undefined;
+			falcon._followTargetY = undefined;
+			falcon.setAction({ action: falcon.ACTION.IDLE, frame: 0, repeat: true, play: true, next: false });
+			return;
+		}
+		pos[0] += dx / 25;
+		pos[1] += dy / 25;
+		pos[2] = Altitude.getCellHeight(pos[0], pos[1]) + 5;
+		falcon.direction = quantizeDir(offsetToFloatDir(dx, dy));
+		bird.tick++;
+	}
+}
+
 // Companions walk is passively, don't need complexity or lower walk delay
 function entitiesWalkProcess() {
 	// Use owner's actual current position
 	const ownerCellX = this.position[0];
 	const ownerCellY = this.position[1];
 
+	if (this.falcon && this.falcon._birdAttack) {
+		birdAttackProcess(this.falcon, this);
+	}
+
 	if (this.cart) {
 		const cart = this.cart;
-		const isMounted = this.costume !== 0 || !!(this._allRidingState & RIDING_MASK);
-		const retDist = isMounted ? 1.6 : 1.0;
-
+		// CMsgEffect::OnProcess, MET_CART: the cart is held 5 world units (one cell) from its owner, dragged along the
+		// line between them, never put back behind; its frame runs with the distance it is dragged, and stays put
+		// when it stops (travelDistance x 0.23 x 4 / render.speed, see calcAnimation)
 		const dx = cart.position[0] - ownerCellX;
 		const dy = cart.position[1] - ownerCellY;
 		const dist = Math.hypot(dx, dy);
 
-		if (dist > 5.0) {
-			// Teleport / snap behind the player
-			const angle = (6 - this.direction) * (Math.PI / 4);
-			const behindDx = -Math.cos(angle);
-			const behindDy = -Math.sin(angle);
-			cart.position[0] = ownerCellX + behindDx * retDist;
-			cart.position[1] = ownerCellY + behindDy * retDist;
-			cart.position[2] = Altitude.getCellHeight(cart.position[0], cart.position[1]);
-			cart.direction = this.direction;
-			cart.setAction({
-				action: cart.ACTION.IDLE,
-				frame: 0,
-				play: false,
-				repeat: true
-			});
-		} else if (dist > retDist) {
-			const factor = retDist / dist;
-			const newX = ownerCellX + dx * factor;
-			const newY = ownerCellY + dy * factor;
-			const deltaMove = Math.hypot(newX - cart.position[0], newY - cart.position[1]);
+		if (dist > 1.0) {
+			const newX = ownerCellX + dx / dist;
+			const newY = ownerCellY + dy / dist;
+			cart._travel = (cart._travel || 0) + Math.hypot(newX - cart.position[0], newY - cart.position[1]);
 
 			cart.position[0] = newX;
 			cart.position[1] = newY;
 			cart.position[2] = Altitude.getCellHeight(newX, newY);
-			if (cart.walk) {
-				cart.walk.dist += deltaMove;
-			}
-
-			const floatDir = offsetToFloatDir(ownerCellX - newX, ownerCellY - newY);
-			cart.direction = quantizeDir(floatDir);
+		}
+		// it faces its owner (CMsgEffect::Face)
+		if (dist > 0) {
+			cart.direction = quantizeDir(offsetToFloatDir(ownerCellX - cart.position[0], ownerCellY - cart.position[1]));
 		}
 
-		if (this.action === this.ACTION.WALK && dist > retDist) {
-			if (cart.action !== cart.ACTION.WALK) {
-				cart.setAction({
-					action: cart.ACTION.WALK,
-					play: true,
-					repeat: true
-				});
-			}
-		} else if (cart.action !== cart.ACTION.IDLE) {
+		if (cart.action !== cart.ACTION.IDLE || cart.animation.play !== false) {
 			cart.setAction({
 				action: cart.ACTION.IDLE,
 				frame: 0,
@@ -1079,6 +1130,7 @@ export default function Init() {
 	this.walkTo = walkTo;
 	this.fastMoveTo = fastMoveTo;
 	this.walkToNonWalkableGround = walkToNonWalkableGround;
+	this.birdAttack = birdAttack;
 	this.walkProcess = walkProcess;
 	this.entitiesWalkProcess = entitiesWalkProcess;
 	this.resetRoute = resetRoute;
