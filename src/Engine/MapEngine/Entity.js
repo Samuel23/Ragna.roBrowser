@@ -55,11 +55,15 @@ import Equipment from 'UI/Components/Equipment/Equipment.js';
 import CartItems from 'UI/Components/CartItems/CartItems.js';
 import ScreenEffectManager from 'Renderer/ScreenEffectManager.js';
 import { updateStatusEffects } from 'Engine/MapEngine/StatusEffects.js';
+import StatusEffectTable from 'DB/Status/StatusEffectTable.js';
+import { clientStatusChange, setRoBrowserStatusIds } from 'Renderer/Effects/RagEffect/StatusChange.js';
+import { hasEfstAction } from 'Renderer/Effects/RagEffect/EfstActions.js';
 import { bowAttackTiming } from 'Renderer/Effects/ArrowFlight.js';
 import { bindRagEffects } from 'Renderer/Effects/RagEffect/RagEffectEngine.js';
 import * as SkillActions from 'Renderer/Effects/RagEffect/SkillActions.js';
 import * as SkillDamage from 'Renderer/Effects/RagEffect/SkillDamage.js';
 import { statePose } from 'DB/Skills/StatePose.js';
+import { showPartyMemberEffect } from 'Engine/MapEngine/PartyMemberEffect.js';
 
 // Excludes for skill name display
 const SkillNameDisplayExclude = [
@@ -288,6 +292,11 @@ function onEntitySpam(pkt) {
 
 	// load others aura
 	entity.aura.load(EffectManager);
+
+	// CGameActor::ShowPartyMemberEffect: a party member coming into view on a PK map gets its ring
+	if (entity.objecttype === Entity.TYPE_PC) {
+		showPartyMemberEffect(entity.GID);
+	}
 }
 
 /**
@@ -2233,6 +2242,91 @@ function onEntityCastCancel(pkt) {
  *
  * @param {object} pkt - PACKET.ZC.MSG_STATE_CHANGE
  */
+/**
+ * the statuses onEntityStatusChange draws itself: its cases, and the rows of StatusEffectTable whose status has no
+ * CEfstAction (a status with one is the client's: EfstActions.js)
+ */
+setRoBrowserStatusIds([
+	StatusConst.CLAIRVOYANCE,
+	StatusConst.ON_PUSH_CART,
+	StatusConst.HIDING,
+	StatusConst.FALCON,
+	StatusConst.EXPLOSIONSPIRITS,
+	StatusConst.MARIONETTE_MASTER,
+	StatusConst.MARIONETTE,
+	StatusConst.TWOHANDQUICKEN,
+	StatusConst.ONEHANDQUICKEN,
+	StatusConst.SPEARQUICKEN,
+	StatusConst.LKCONCENTRATION,
+	StatusConst.BERSERK,
+	StatusConst.ENERGYCOAT,
+	StatusConst.OVERTHRUST,
+	StatusConst.OVERTHRUSTMAX,
+	StatusConst.SWOO,
+	StatusConst.SKE,
+	StatusConst.NJ_BUNSINJYUTSU,
+	StatusConst.STEELBODY,
+	StatusConst.AURABLADE,
+	StatusConst.ASSUMPTIO,
+	StatusConst.ASSUMPTIO2,
+	StatusConst.SG_WARM,
+	StatusConst.SG_SUN_WARM,
+	StatusConst.SG_MOON_WARM,
+	StatusConst.SG_STAR_WARM,
+	StatusConst.KAITE,
+	StatusConst.SOULLINK,
+	StatusConst.PROPERTYUNDEAD,
+	StatusConst.DA_CONTRACT,
+	StatusConst.SOULSHADOW,
+	StatusConst.SOULFAIRY,
+	StatusConst.SOULFALCON,
+	StatusConst.SOULGOLEM,
+	StatusConst.RUN,
+	StatusConst.TING,
+	StatusConst.STORMKICK_ON,
+	StatusConst.STORMKICK_READY,
+	StatusConst.DOWNKICK_ON,
+	StatusConst.DOWNKICK_READY,
+	StatusConst.TURNKICK_ON,
+	StatusConst.TURNKICK_READY,
+	StatusConst.TRUESIGHT,
+	StatusConst.COUNTER_ON,
+	StatusConst.COUNTER_READY,
+	StatusConst.DODGE_ON,
+	StatusConst.DODGE_READY,
+	StatusConst.ROLLINGCUTTER,
+	StatusConst.CAMOUFLAGE,
+	StatusConst.SUMMON1,
+	StatusConst.SUMMON2,
+	StatusConst.SUMMON3,
+	StatusConst.SUMMON4,
+	StatusConst.SUMMON5,
+	StatusConst.STEALTHFIELD,
+	StatusConst.SHADOWFORM,
+	StatusConst.TRICKDEAD,
+	StatusConst.MONSTER_TRANSFORM,
+	StatusConst.ACTIVE_MONSTER_TRANSFORM,
+	StatusConst.WEREWOLF,
+	StatusConst.WERERAPTOR,
+	StatusConst.ILLUSION,
+	StatusConst.STOP,
+	StatusConst.C_MARKER,
+	StatusConst.SUHIDE,
+	StatusConst.SU_STOOP,
+	StatusConst.GROUNDMAGIC,
+	StatusConst.POSTDELAY,
+	StatusConst.ALL_RIDING,
+	StatusConst.WEIGHTOVER90,
+	StatusConst.SWORDCLAN,
+	StatusConst.ARCWANDCLAN,
+	StatusConst.GOLDENMACECLAN,
+	StatusConst.CROSSBOWCLAN,
+	StatusConst.CLAN_INFO,
+	...Object.keys(StatusEffectTable)
+		.map(Number)
+		.filter(id => !hasEfstAction(id))
+]);
+
 function onEntityStatusChange(pkt) {
 	const entity = EntityManager.get(pkt.AID);
 
@@ -2319,16 +2413,17 @@ function onEntityStatusChange(pkt) {
 			break;
 
 		case StatusConst.HIDING: {
-			const EF_Init_Par = {
-				effectId: EffectConst.EF_SUMMONSLAVE,
-				ownerAID: pkt.AID
-			};
-
-			if (pkt.state == 1) {
-				EF_Init_Par.effectId = EffectConst.EF_BASH;
+			// CGameActor::SetStatusStates (RenderObject.cpp): a puff of smoke on hiding and unhiding
+			// (AM_MAKE_SMOKE_FFECT), and EF_BASH on hiding for any job but the Ninja's
+			EffectManager.spam({
+				effectId: 'msg_smoke',
+				ownerAID: pkt.AID,
+				position: [entity.position[0], entity.position[1], entity.position[2]]
+			});
+			const ninja = [JobId.NINJA, JobId.NINJA_B].includes(entity._job);
+			if (pkt.state == 1 && !ninja) {
+				EffectManager.spam({ effectId: EffectConst.EF_BASH, ownerAID: pkt.AID });
 			}
-
-			EffectManager.spam(EF_Init_Par);
 			break;
 		}
 
@@ -2382,15 +2477,24 @@ function onEntityStatusChange(pkt) {
 		case StatusConst.SOULLINK:
 		case StatusConst.PROPERTYUNDEAD:
 		case StatusConst.DA_CONTRACT:
-		case StatusConst.HALLUCINATIONWALK:
 			//CG_MOONLIT Moonlit Water Mill
 			//SC_MERC_QUICKEN
 			//SC_SKA
 			//SC_INCATKRATE
 			entity.toggleOpt3(pkt.index, pkt.state);
-			if (entity === Session.Entity && [StatusConst.SOULLINK, StatusConst.SKE].includes(pkt.index)) {
+			if (pkt.index === StatusConst.SOULLINK) {
+				setSoulLink(entity, pkt.state === 1);
+			} else if (entity === Session.Entity && pkt.index === StatusConst.SKE) {
 				ScreenEffectManager.setNight(pkt.state === 1);
 			}
+			break;
+
+		// Soul Reaper's souls: as soul link (CGameActor::SendMsg, the cast in GameModePackets)
+		case StatusConst.SOULSHADOW:
+		case StatusConst.SOULFAIRY:
+		case StatusConst.SOULFALCON:
+		case StatusConst.SOULGOLEM:
+			setSoulLink(entity, pkt.state === 1);
 			break;
 
 		case StatusConst.RUN: {
@@ -2743,12 +2847,22 @@ function onEntityStatusChange(pkt) {
 
 	// MSG_STATE_CHANGE3 and MSG_STATE_CHANGE5 (0x8ff, 0x984) carry no state: the
 	// server sends them for statuses already on when an actor comes into view.
-	updateStatusEffects(pkt.AID, pkt.index, Object.prototype.hasOwnProperty.call(pkt, 'state') ? pkt.state : 1);
+	const statusOn = Object.prototype.hasOwnProperty.call(pkt, 'state') ? pkt.state : 1;
+	// the client effect runtime's session and actors: the player's statuses at login can come before
+	// anything else has bound it, and the converted code would take the player for another actor
+	bindRagEffects(EffectManager);
+	updateStatusEffects(pkt.AID, pkt.index, statusOn);
+	// the client's AM_STATUS_CHANGE for the statuses the cases above do not draw
+	// the client's flag is 1 for those (ZC_EFST_SET_ENTER, CGameMode::ReceiveStatusChangeEntry); ZC_MSG_STATE_CHANGE
+	// (0x196, no values) goes through its own handler (ReceiveStatusChangeNotice), as a status's end does
+	const entering = !Object.prototype.hasOwnProperty.call(pkt, 'state');
+	const notice = !entering && !Object.prototype.hasOwnProperty.call(pkt, 'val');
+	clientStatusChange(entity, pkt.index, statusOn, pkt.val || [], entering ? 1 : 0, notice);
 	processBlockStatus(entity, pkt);
 
 	// Modify icon
 	if (entity === Session.Entity) {
-		StatusIcons.update(pkt.index, pkt.state, pkt.RemainMS);
+		StatusIcons.update(pkt.index, pkt.state, pkt.RemainMS, pkt.TotalMS);
 	}
 }
 
@@ -3237,6 +3351,21 @@ function processBlockStatus(entity, pkt) {
 /**
  * Initialize
  */
+/**
+ * Soul link and the soul statuses (CGameActor::SendMsg EFST_SOULLINK..EFST_SOULGOLEM): on the player, the world
+ * darkens (CWeatherEffect::StartDarken) and stops darkening when it ends. Every actor linked glows (EF_ASURABODY,
+ * launched when the link lands) until it ends.
+ *
+ * @param {Entity} entity
+ * @param {boolean} on
+ */
+function setSoulLink(entity, on) {
+	if (entity === Session.Entity) {
+		ScreenEffectManager.setNight(on);
+	}
+	entity._asuraStart = on ? Date.now() : null;
+}
+
 export default function EntityEngine() {
 	Network.hookPacket(PACKET.ZC.NOTIFY_STANDENTRY, onEntitySpam);
 	Network.hookPacket(PACKET.ZC.NOTIFY_NEWENTRY, onEntitySpam);

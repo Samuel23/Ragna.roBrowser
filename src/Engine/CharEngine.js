@@ -28,6 +28,7 @@ import JoystickUI from 'UI/Components/JoystickUI/JoystickUI.js';
 import CharSelect from 'UI/Components/CharSelect/CharSelect.js';
 import CharCreate from 'UI/Components/CharCreate/CharCreate.js';
 import Player from 'Renderer/Entity/Player.js';
+import { clearPlayerStatuses } from 'Renderer/Effects/RagEffect/StatusChange.js';
 
 // Load modules
 // Version Dependent UIs
@@ -817,6 +818,8 @@ function onReceiveMapInfo(pkt) {
 	// Once, from the packet: a retry may run after the game moved on to another socket
 	Network.expectClose();
 	Session.GID = pkt.GID;
+	// CSession::Init: a new character keeps none of the last one's statuses (g_activeSkillEffects)
+	clearPlayerStatuses();
 	MapEngine.init(pkt.addr.ip, pkt.addr.port, pkt.mapName);
 }
 

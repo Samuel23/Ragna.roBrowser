@@ -118,6 +118,7 @@ import ClanEngine from './MapEngine/Clan.js';
 import CashShopEngine from './MapEngine/CashShop.js';
 import BankEngine from './MapEngine/Bank.js';
 import AchievementEngine from './MapEngine/Achievement.js';
+import { reapplyPlayerStatuses } from 'Renderer/Effects/RagEffect/StatusChange.js';
 
 /**
  * @type {string} mapname
@@ -623,6 +624,8 @@ function onConnectionRefused(pkt) {
  * @param {object} pkt - PACKET.ZC.NPCACK_MAPMOVE
  */
 function onMapChange(pkt) {
+	// a new world: not party-restricted until ZC_NOTIFY_MAPPROPERTY2 says so (CWorld's constructor)
+	Session.mapState.partyRestricted = false;
 	MapRenderer.onLoad = () => {
 		Session.Entity.set({
 			PosDir: [pkt.xPos, pkt.yPos, 0],
@@ -679,6 +682,8 @@ function onMapChange(pkt) {
 		// free and load aura so it loads in new map
 		Session.Entity.aura.free();
 		Session.Entity.aura.load(EffectManager);
+		// CPlayer::Initialize: the effects of the player's statuses, once on each map (ReapplySkillEffects)
+		reapplyPlayerStatuses(Session.Entity);
 
 		// Spawn all signboards for the current map
 		const mapName = MapRenderer.currentMap.replace('.gat', '').toLowerCase();
