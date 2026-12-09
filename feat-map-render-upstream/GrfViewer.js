@@ -88346,12 +88346,12 @@ function init$11(gl, data) {
 		_objects[i].alphaEntry = null;
 		_objects[i].complete = false;
 		const key = data.infos[i].filename ?? i;
-		if (users.has(key)) {
-			users.get(key).push(i);
-			continue;
-		}
-		users.set(key, [i]);
-		WebGL_default.worldTexture(gl, data.infos[i].texture, _objects[i].alphaTexture, onTextureLoaded, key);
+		if (users.has(key)) users.get(key).push(i);
+		else users.set(key, [i]);
+	}
+	for (const [key, indices] of users) {
+		const first = indices[0];
+		WebGL_default.worldTexture(gl, data.infos[first].texture, _objects[first].alphaTexture, onTextureLoaded, key);
 	}
 }
 /**
