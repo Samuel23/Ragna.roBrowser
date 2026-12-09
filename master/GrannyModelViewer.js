@@ -79041,7 +79041,7 @@ var init_Controls = __esmMin((() => {
 	}, 1);
 }));
 // src/Vendors/gl-matrix.js
-var exports$3, GLMAT_EPSILON, GLMAT_ARRAY_TYPE, GLMAT_RANDOM, glMatrix, vec2$4, vec3$9, vec4$10, mat2$1, mat2d, mat3$6, mat4$27, quat$2;
+var exports$3, GLMAT_EPSILON, GLMAT_ARRAY_TYPE, GLMAT_RANDOM, glMatrix, vec2$4, vec3$9, vec4$10, mat2$1, mat2d, mat3$6, mat4$28, quat$2;
 var init_gl_matrix$1 = __esmMin((() => {
 	exports$3 = {};
 	if (!GLMAT_EPSILON) GLMAT_EPSILON = 1e-6;
@@ -81040,13 +81040,13 @@ var init_gl_matrix$1 = __esmMin((() => {
 		return "mat3(" + a[0] + ", " + a[1] + ", " + a[2] + ", " + a[3] + ", " + a[4] + ", " + a[5] + ", " + a[6] + ", " + a[7] + ", " + a[8] + ")";
 	};
 	if (typeof exports$3 !== "undefined") exports$3.mat3 = mat3$6;
-	mat4$27 = {};
+	mat4$28 = {};
 	/**
 	* Creates a new identity mat4
 	*
 	* @returns {mat4} a new 4x4 matrix
 	*/
-	mat4$27.create = function() {
+	mat4$28.create = function() {
 		var out = new GLMAT_ARRAY_TYPE(16);
 		out[0] = 1;
 		out[1] = 0;
@@ -81072,7 +81072,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a matrix to clone
 	* @returns {mat4} a new 4x4 matrix
 	*/
-	mat4$27.clone = function(a) {
+	mat4$28.clone = function(a) {
 		var out = new GLMAT_ARRAY_TYPE(16);
 		out[0] = a[0];
 		out[1] = a[1];
@@ -81099,7 +81099,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a the source matrix
 	* @returns {mat4} out
 	*/
-	mat4$27.copy = function(out, a) {
+	mat4$28.copy = function(out, a) {
 		out[0] = a[0];
 		out[1] = a[1];
 		out[2] = a[2];
@@ -81124,7 +81124,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} out the receiving matrix
 	* @returns {mat4} out
 	*/
-	mat4$27.identity = function(out) {
+	mat4$28.identity = function(out) {
 		out[0] = 1;
 		out[1] = 0;
 		out[2] = 0;
@@ -81150,7 +81150,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a the source matrix
 	* @returns {mat4} out
 	*/
-	mat4$27.transpose = function(out, a) {
+	mat4$28.transpose = function(out, a) {
 		if (out === a) {
 			var a01 = a[1], a02 = a[2], a03 = a[3], a12 = a[6], a13 = a[7], a23 = a[11];
 			out[1] = a[4];
@@ -81192,7 +81192,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a the source matrix
 	* @returns {mat4} out
 	*/
-	mat4$27.invert = function(out, a) {
+	mat4$28.invert = function(out, a) {
 		var a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11], a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32, det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
 		if (!det) return null;
 		det = 1 / det;
@@ -81221,7 +81221,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a the source matrix
 	* @returns {mat4} out
 	*/
-	mat4$27.adjoint = function(out, a) {
+	mat4$28.adjoint = function(out, a) {
 		var a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11], a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15];
 		out[0] = a11 * (a22 * a33 - a23 * a32) - a21 * (a12 * a33 - a13 * a32) + a31 * (a12 * a23 - a13 * a22);
 		out[1] = -(a01 * (a22 * a33 - a23 * a32) - a21 * (a02 * a33 - a03 * a32) + a31 * (a02 * a23 - a03 * a22));
@@ -81247,7 +81247,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} a the source matrix
 	* @returns {Number} determinant of a
 	*/
-	mat4$27.determinant = function(a) {
+	mat4$28.determinant = function(a) {
 		var a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11], a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31;
 		return b00 * (a22 * a33 - a23 * a32) - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
 	};
@@ -81259,7 +81259,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} b the second operand
 	* @returns {mat4} out
 	*/
-	mat4$27.multiply = function(out, a, b) {
+	mat4$28.multiply = function(out, a, b) {
 		var a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11], a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15];
 		var b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
 		out[0] = b0 * a00 + b1 * a10 + b2 * a20 + b3 * a30;
@@ -81296,7 +81296,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* Alias for {@link mat4.multiply}
 	* @function
 	*/
-	mat4$27.mul = mat4$27.multiply;
+	mat4$28.mul = mat4$28.multiply;
 	/**
 	* Translate a mat4 by the given vector
 	*
@@ -81305,7 +81305,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {vec3} v vector to translate by
 	* @returns {mat4} out
 	*/
-	mat4$27.translate = function(out, a, v) {
+	mat4$28.translate = function(out, a, v) {
 		var x = v[0], y = v[1], z = v[2], a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23;
 		if (a === out) {
 			out[12] = a[0] * x + a[4] * y + a[8] * z + a[12];
@@ -81352,7 +81352,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {vec3} v the vec3 to scale the matrix by
 	* @returns {mat4} out
 	**/
-	mat4$27.scale = function(out, a, v) {
+	mat4$28.scale = function(out, a, v) {
 		var x = v[0], y = v[1], z = v[2];
 		out[0] = a[0] * x;
 		out[1] = a[1] * x;
@@ -81381,7 +81381,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {vec3} axis the axis to rotate around
 	* @returns {mat4} out
 	*/
-	mat4$27.rotate = function(out, a, rad, axis) {
+	mat4$28.rotate = function(out, a, rad, axis) {
 		var x = axis[0], y = axis[1], z = axis[2], len = Math.sqrt(x * x + y * y + z * z), s, c, t, a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, b00, b01, b02, b10, b11, b12, b20, b21, b22;
 		if (Math.abs(len) < GLMAT_EPSILON) return null;
 		len = 1 / len;
@@ -81440,7 +81440,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {Number} rad the angle to rotate the matrix by
 	* @returns {mat4} out
 	*/
-	mat4$27.rotateX = function(out, a, rad) {
+	mat4$28.rotateX = function(out, a, rad) {
 		var s = Math.sin(rad), c = Math.cos(rad), a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11];
 		if (a !== out) {
 			out[0] = a[0];
@@ -81470,7 +81470,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {Number} rad the angle to rotate the matrix by
 	* @returns {mat4} out
 	*/
-	mat4$27.rotateY = function(out, a, rad) {
+	mat4$28.rotateY = function(out, a, rad) {
 		var s = Math.sin(rad), c = Math.cos(rad), a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11];
 		if (a !== out) {
 			out[4] = a[4];
@@ -81500,7 +81500,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {Number} rad the angle to rotate the matrix by
 	* @returns {mat4} out
 	*/
-	mat4$27.rotateZ = function(out, a, rad) {
+	mat4$28.rotateZ = function(out, a, rad) {
 		var s = Math.sin(rad), c = Math.cos(rad), a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3], a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7];
 		if (a !== out) {
 			out[8] = a[8];
@@ -81537,7 +81537,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {vec3} v Translation vector
 	* @returns {mat4} out
 	*/
-	mat4$27.fromRotationTranslation = function(out, q, v) {
+	mat4$28.fromRotationTranslation = function(out, q, v) {
 		var x = q[0], y = q[1], z = q[2], w = q[3], x2 = x + x, y2 = y + y, z2 = z + z, xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
 		out[0] = 1 - (yy + zz);
 		out[1] = xy + wz;
@@ -81565,7 +81565,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	*
 	* @returns {mat4} out
 	*/
-	mat4$27.fromQuat = function(out, q) {
+	mat4$28.fromQuat = function(out, q) {
 		var x = q[0], y = q[1], z = q[2], w = q[3], x2 = x + x, y2 = y + y, z2 = z + z, xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
 		out[0] = 1 - (yy + zz);
 		out[1] = xy + wz;
@@ -81597,7 +81597,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {Number} far Far bound of the frustum
 	* @returns {mat4} out
 	*/
-	mat4$27.frustum = function(out, left, right, bottom, top, near, far) {
+	mat4$28.frustum = function(out, left, right, bottom, top, near, far) {
 		var rl = 1 / (right - left), tb = 1 / (top - bottom), nf = 1 / (near - far);
 		out[0] = near * 2 * rl;
 		out[1] = 0;
@@ -81627,7 +81627,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {number} far Far bound of the frustum
 	* @returns {mat4} out
 	*/
-	mat4$27.perspective = function(out, fovy, aspect, near, far) {
+	mat4$28.perspective = function(out, fovy, aspect, near, far) {
 		var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
 		out[0] = f / aspect;
 		out[1] = 0;
@@ -81659,7 +81659,7 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {number} far Far bound of the frustum
 	* @returns {mat4} out
 	*/
-	mat4$27.ortho = function(out, left, right, bottom, top, near, far) {
+	mat4$28.ortho = function(out, left, right, bottom, top, near, far) {
 		var lr = 1 / (left - right), bt = 1 / (bottom - top), nf = 1 / (near - far);
 		out[0] = -2 * lr;
 		out[1] = 0;
@@ -81688,9 +81688,9 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {vec3} up vec3 pointing up
 	* @returns {mat4} out
 	*/
-	mat4$27.lookAt = function(out, eye, center, up) {
+	mat4$28.lookAt = function(out, eye, center, up) {
 		var x0, x1, x2, y0, y1, y2, z0, z1, z2, len, eyex = eye[0], eyey = eye[1], eyez = eye[2], upx = up[0], upy = up[1], upz = up[2], centerx = center[0], centery = center[1], centerz = center[2];
-		if (Math.abs(eyex - centerx) < GLMAT_EPSILON && Math.abs(eyey - centery) < GLMAT_EPSILON && Math.abs(eyez - centerz) < GLMAT_EPSILON) return mat4$27.identity(out);
+		if (Math.abs(eyex - centerx) < GLMAT_EPSILON && Math.abs(eyey - centery) < GLMAT_EPSILON && Math.abs(eyez - centerz) < GLMAT_EPSILON) return mat4$28.identity(out);
 		z0 = eyex - centerx;
 		z1 = eyey - centery;
 		z2 = eyez - centerz;
@@ -81750,10 +81750,10 @@ var init_gl_matrix$1 = __esmMin((() => {
 	* @param {mat4} mat matrix to represent as a string
 	* @returns {String} string representation of the matrix
 	*/
-	mat4$27.str = function(a) {
+	mat4$28.str = function(a) {
 		return "mat4(" + a[0] + ", " + a[1] + ", " + a[2] + ", " + a[3] + ", " + a[4] + ", " + a[5] + ", " + a[6] + ", " + a[7] + ", " + a[8] + ", " + a[9] + ", " + a[10] + ", " + a[11] + ", " + a[12] + ", " + a[13] + ", " + a[14] + ", " + a[15] + ")";
 	};
-	if (typeof exports$3 !== "undefined") exports$3.mat4 = mat4$27;
+	if (typeof exports$3 !== "undefined") exports$3.mat4 = mat4$28;
 	quat$2 = {};
 	/**
 	* Creates a new identity quat
@@ -83625,8 +83625,61 @@ var init_Texture = __esmMin((() => {
 		procCtx$3.drawImage(canvas, 0, 0);
 		const imageData = procCtx$3.getImageData(0, 0, w, h);
 		const data = imageData.data;
-		for (let i = 0; i < data.length; i += 4) if (data[i] > 230 && data[i + 1] < 20 && data[i + 2] > 230) data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0;
+		for (let i = 0; i < data.length; i += 4) if (data[i] >= 248 && data[i + 1] < 8 && data[i + 2] >= 248) data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0;
 		canvas.getContext("2d").putImageData(imageData, 0, 0);
+	};
+	/**
+	* A world texture's pixels as the client keeps them (TextureCache::Create, CTextureDX12::UploadCopy): a texture
+	* with an alpha channel (TGA, PNG) in A4R4G4B4, any other in A1R5G5B5. Each channel loses its low bits and the
+	* shader reads it back with the bits repeated (5 bits: v << 3 | v >> 2; 4 bits: v * 17). The pixels whose packed
+	* colour is magenta (0x7C1F, 0xF0F) are cleared.
+	*
+	* @param {Uint8ClampedArray|Uint8Array} data RGBA pixels, changed in place
+	* @param {boolean} alpha A4R4G4B4
+	*/
+	Texture.quantize16 = function quantize16(data, alpha) {
+		const n = data.length;
+		if (alpha) {
+			for (let i = 0; i < n; i += 4) {
+				const r = data[i] >> 4;
+				const g = data[i + 1] >> 4;
+				const b = data[i + 2] >> 4;
+				if (r === 15 && g === 0 && b === 15) {
+					data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0;
+					continue;
+				}
+				data[i] = r * 17;
+				data[i + 1] = g * 17;
+				data[i + 2] = b * 17;
+				data[i + 3] = (data[i + 3] >> 4) * 17;
+			}
+			return;
+		}
+		for (let i = 0; i < n; i += 4) {
+			const r = data[i] >> 3;
+			const g = data[i + 1] >> 3;
+			const b = data[i + 2] >> 3;
+			if (r === 31 && g === 0 && b === 31) {
+				data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0;
+				continue;
+			}
+			data[i] = r << 3 | r >> 2;
+			data[i + 1] = g << 3 | g >> 2;
+			data[i + 2] = b << 3 | b >> 2;
+			data[i + 3] = data[i + 3] & 128 ? 255 : 0;
+		}
+	};
+	/**
+	* Texture.quantize16 on a canvas
+	*
+	* @param {HTMLCanvasElement} canvas
+	* @param {boolean} alpha A4R4G4B4
+	*/
+	Texture.toClientFormat = function toClientFormat(canvas, alpha) {
+		const ctx = canvas.getContext("2d", { willReadFrequently: true });
+		const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+		Texture.quantize16(imageData.data, alpha);
+		ctx.putImageData(imageData, 0, 0);
 	};
 }));
 // src/Utils/WebGL.js
@@ -83745,11 +83798,22 @@ function toPowerOfTwo(num) {
 * @param {function} [onerror] called when loading or GPU upload fails
 */
 function loadTexture$8(gl, url, onload, onerror) {
+	uploadTexture(gl, url, null, onload && ((_texture) => onload(_texture)), onerror);
+}
+/**
+* @param {object} gl
+* @param {string|ArrayBuffer} url
+* @param {boolean|null} alpha the client's 16-bit format to convert to, null to keep the pixels
+* @param {function} onload called with the WebGLTexture, the image's width and height
+* @param {function} [onerror]
+*/
+function uploadTexture(gl, url, alpha, onload, onerror) {
 	Texture.load(url, function(success) {
 		if (!success) {
 			if (typeof onerror === "function") onerror();
 			return;
 		}
+		if (alpha !== null) Texture.toClientFormat(this, alpha);
 		if (gl.isContextLost()) {
 			console.warn("WebGL::texture - context lost, skipping texture creation");
 			if (typeof onerror === "function") onerror();
@@ -83771,7 +83835,7 @@ function loadTexture$8(gl, url, onload, onerror) {
 				gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
 				gl.generateMipmap(gl.TEXTURE_2D);
 			} else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-			if (typeof onload === "function") onload(_texture);
+			if (typeof onload === "function") onload(_texture, this.width, this.height);
 		} catch (e) {
 			console.error("WebGL::texture creation error:", e);
 			if (typeof onerror === "function") onerror();
@@ -83787,10 +83851,20 @@ function loadTexture$8(gl, url, onload, onerror) {
 */
 function texture(gl, url, callback) {
 	const args = Array.prototype.slice.call(arguments, 3);
-	loadTexture$8(gl, url, (_texture) => {
-		args.unshift(_texture);
-		callback.apply(null, args);
-	});
+	uploadTexture(gl, url, null, (_texture, width, height) => callback(_texture, ...args, width, height));
+}
+/**
+* Load a world texture (ground, model, water) and push it to GPU, in the client's 16-bit format
+* (Texture.quantize16)
+*
+* @param {object} gl context
+* @param {string|ArrayBuffer} url
+* @param {boolean} alpha the file has an alpha channel (TGA, PNG): A4R4G4B4, else A1R5G5B5
+* @param {function} callback once the image is on gpu
+*/
+function worldTexture(gl, url, alpha, callback) {
+	const args = Array.prototype.slice.call(arguments, 4);
+	uploadTexture(gl, url, !!alpha, (_texture, width, height) => callback(_texture, ...args, width, height));
 }
 /**
 * Detect Post-Processing can be Enabled (Bad Combination of Chrome+SoftwareOnly+IntelXE(block-listed by WebGL- crbug.com/41479539))
@@ -83833,6 +83907,7 @@ var init_WebGL = __esmMin((() => {
 		toPowerOfTwo,
 		loadTexture: loadTexture$8,
 		texture,
+		worldTexture,
 		isWebGL2
 	};
 }));
@@ -84056,7 +84131,7 @@ var init_PostProcess = __esmMin((() => {
 	};
 }));
 // src/Renderer/Effects/Shaders/VerticalFlip.js
-var _program$41, _buffer$24, _active$4, VerticalFlip;
+var _program$42, _buffer$24, _active$4, VerticalFlip;
 var init_VerticalFlip = __esmMin((() => {
 	init_VerticalFlip$2();
 	init_VerticalFlip$1();
@@ -84065,9 +84140,9 @@ var init_VerticalFlip = __esmMin((() => {
 	_active$4 = false;
 	VerticalFlip = class {
 		static init(gl) {
-			if (_program$41) return;
+			if (_program$42) return;
 			try {
-				_program$41 = WebGL_default.createShaderProgram(gl, VerticalFlip_default$1, VerticalFlip_default);
+				_program$42 = WebGL_default.createShaderProgram(gl, VerticalFlip_default$1, VerticalFlip_default);
 			} catch (e) {
 				console.error("Error when compiling shader VerticalFlip.", e);
 				return;
@@ -84100,19 +84175,19 @@ var init_VerticalFlip = __esmMin((() => {
 		* @param {WebGLFramebuffer} outputFbo - Target
 		*/
 		static render(gl, inputTexture, outputFbo) {
-			if (!_buffer$24 || !_program$41 || !_active$4) return;
+			if (!_buffer$24 || !_program$42 || !_active$4) return;
 			PostProcess.beforeRenderPass(gl, outputFbo);
-			gl.useProgram(_program$41);
+			gl.useProgram(_program$42);
 			gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$24);
-			let posLoc = _program$41.attribute.aPosition;
+			let posLoc = _program$42.attribute.aPosition;
 			gl.enableVertexAttribArray(posLoc);
 			gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 16, 0);
-			posLoc = _program$41.attribute.aTextureCoord;
+			posLoc = _program$42.attribute.aTextureCoord;
 			gl.enableVertexAttribArray(posLoc);
 			gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 16, 8);
 			gl.activeTexture(gl.TEXTURE0);
 			gl.bindTexture(gl.TEXTURE_2D, inputTexture);
-			gl.uniform1i(_program$41.uniform.uTexture, 0);
+			gl.uniform1i(_program$42.uniform.uTexture, 0);
 			gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 			PostProcess.afterRenderPass(gl);
 		}
@@ -84120,13 +84195,13 @@ var init_VerticalFlip = __esmMin((() => {
 		* @returns {WebGLProgram} Shader program
 		*/
 		static program() {
-			return _program$41;
+			return _program$42;
 		}
 		/** Resets effect state */
 		static clean(gl) {
 			_active$4 = false;
 			if (_buffer$24) gl.deleteBuffer(_buffer$24);
-			_program$41 = _buffer$24 = null;
+			_program$42 = _buffer$24 = null;
 		}
 		/** @returns {boolean} Whether the effect is active */
 		static isActive() {
@@ -84139,7 +84214,52 @@ var init_VerticalFlip = __esmMin((() => {
 	};
 }));
 // src/Renderer/Map/Altitude.js
-var _cells, _types$1, mat4$26, vec3$8, vec4$9, _from, _to, _unit, _matrix$7, buffer1x1, buffer5x5, buffer7x7, buffer13x13, tmp$1, Altitude, TYPE_TABLE;
+/**
+* Möller-Trumbore, both sides (IntersectRayTriangle); only hits in front of the origin count
+*
+* @return {boolean}
+*/
+function rayHitsTriangle(o, d, a, b, c) {
+	const e1x = b[0] - a[0], e1y = b[1] - a[1], e1z = b[2] - a[2];
+	const e2x = c[0] - a[0], e2y = c[1] - a[1], e2z = c[2] - a[2];
+	const px = d[1] * e2z - d[2] * e2y;
+	const py = d[2] * e2x - d[0] * e2z;
+	const pz = d[0] * e2y - d[1] * e2x;
+	const det = px * e1x + py * e1y + pz * e1z;
+	if (det > -1e-5 && det < 1e-5) return false;
+	const inv = 1 / det;
+	const tx = o[0] - a[0], ty = o[1] - a[1], tz = o[2] - a[2];
+	const u = (tx * px + ty * py + tz * pz) * inv;
+	if (u < 0 || u > 1) return false;
+	const qx = ty * e1z - tz * e1y;
+	const qy = tz * e1x - tx * e1z;
+	const qz = tx * e1y - ty * e1x;
+	const v = (qx * d[0] + qy * d[1] + qz * d[2]) * inv;
+	if (v < 0 || u + v > 1) return false;
+	return (qx * e2x + qy * e2y + qz * e2z) * inv >= 0;
+}
+/**
+* Whether the ray hits the cell's two triangles (C3dAttr::RayDistance's corners: 0 top left, 1 top right,
+* 2 bottom left, 3 bottom right; triangles 0-1-2 and 1-3-2)
+*/
+function rayHitsCell(o, d, x, y) {
+	const index = (x + y * Altitude.width) * 5;
+	const c = _corners$1;
+	c[0][0] = x;
+	c[0][1] = _cells[index + 0];
+	c[0][2] = y;
+	c[1][0] = x + 1;
+	c[1][1] = _cells[index + 1];
+	c[1][2] = y;
+	c[2][0] = x;
+	c[2][1] = _cells[index + 2];
+	c[2][2] = y + 1;
+	c[3][0] = x + 1;
+	c[3][1] = _cells[index + 3];
+	c[3][2] = y + 1;
+	return rayHitsTriangle(o, d, c[0], c[1], c[2]) || rayHitsTriangle(o, d, c[1], c[3], c[2]);
+}
+var _cells, _types$1, mat4$27, vec3$8, vec4$9, _from, _to, _unit, _matrix$8, buffer1x1, buffer5x5, buffer7x7, buffer13x13, tmp$1, _cell, _corners$1, Altitude, TYPE_TABLE;
 var init_Altitude$1 = __esmMin((() => {
 	init_gl_matrix$1();
 	init_PathFinding();
@@ -84147,16 +84267,23 @@ var init_Altitude$1 = __esmMin((() => {
 	init_VerticalFlip();
 	_cells = null;
 	_types$1 = null;
-	({mat4: mat4$26, vec3: vec3$8, vec4: vec4$9} = exports$3);
+	({mat4: mat4$27, vec3: vec3$8, vec4: vec4$9} = exports$3);
 	_from = vec3$8.create();
 	_to = vec4$9.create();
 	_unit = vec3$8.create();
-	_matrix$7 = mat4$26.create();
+	_matrix$8 = mat4$27.create();
 	buffer1x1 = /* @__PURE__ */ new Float32Array(30);
 	buffer5x5 = /* @__PURE__ */ new Float32Array(750);
 	buffer7x7 = /* @__PURE__ */ new Float32Array(1470);
 	buffer13x13 = /* @__PURE__ */ new Float32Array(5070);
 	tmp$1 = /* @__PURE__ */ new Float32Array(5);
+	_cell = [0, 0];
+	_corners$1 = [
+		/* @__PURE__ */ new Float32Array(3),
+		/* @__PURE__ */ new Float32Array(3),
+		/* @__PURE__ */ new Float32Array(3),
+		/* @__PURE__ */ new Float32Array(3)
+	];
 	Altitude = class Altitude {
 		/**
 		* Initialize Altitude mesh
@@ -84246,37 +84373,96 @@ var init_Altitude$1 = __esmMin((() => {
 		* @return {bool} success
 		*/
 		static intersect(modelView, projection, out) {
-			let i;
-			const count = Altitude.MAX_INTERSECT_COUNT;
-			mat4$26.invert(_matrix$7, modelView);
-			_from[0] = _matrix$7[12];
-			_from[1] = _matrix$7[13];
-			_from[2] = _matrix$7[14];
+			mat4$27.invert(_matrix$8, modelView);
+			_from[0] = _matrix$8[12];
+			_from[1] = _matrix$8[13];
+			_from[2] = _matrix$8[14];
 			_to[0] = Mouse.screen.x / Mouse.screen.width * 2 - 1;
 			_to[1] = -(Mouse.screen.y / Mouse.screen.height) * 2 + 1;
 			if (VerticalFlip.isActive()) _to[1] = -_to[1];
 			_to[2] = 1;
 			_to[3] = 1;
-			mat4$26.multiply(_matrix$7, projection, modelView);
-			mat4$26.invert(_matrix$7, _matrix$7);
-			vec4$9.transformMat4(_to, _to, _matrix$7);
+			mat4$27.multiply(_matrix$8, projection, modelView);
+			mat4$27.invert(_matrix$8, _matrix$8);
+			vec4$9.transformMat4(_to, _to, _matrix$8);
 			_to[0] /= _to[3];
 			_to[1] /= _to[3];
 			_to[2] /= _to[3];
 			vec3$8.sub(_unit, _to, _from);
-			vec3$8.normalize(_unit, _unit);
-			for (i = 0; i < count; ++i) {
-				_from[0] += _unit[0];
-				_from[1] += _unit[1];
-				_from[2] += _unit[2];
-				if (_from[0] < 0 || _from[2] < 0 || _from[0] >= Altitude.width || _from[2] >= Altitude.height) continue;
-				if (Math.abs(Altitude.getCellHeight(_from[0], _from[2]) + _from[1]) < .5) {
-					out[0] = _from[0];
-					out[1] = _from[2];
-					return true;
+			const cell = Altitude.pickCell(_from, _unit);
+			if (!cell) return false;
+			out[0] = cell[0];
+			out[1] = cell[1];
+			return true;
+		}
+		/**
+		* The cell the ray hits first, as the client picks it (CGameMode::PickScreenTerrain, C3dAttr::RayDistance):
+		* each cell is two triangles over its corner heights, split from its top right to its bottom left corner,
+		* tested both sides (IntersectRayTriangle). The cells are walked along the ray, so the first hit is the
+		* nearest.
+		*
+		* @param {vec3} origin ray origin, world units
+		* @param {vec3} direction ray direction
+		* @return {Array<number>|null} [x, y] of the cell, or null when the ray hits none
+		*/
+		static pickCell(origin, direction) {
+			if (!_cells) return null;
+			const width = Altitude.width;
+			const height = Altitude.height;
+			const ox = origin[0];
+			const oz = origin[2];
+			const dx = direction[0];
+			const dz = direction[2];
+			let t0 = 0;
+			let t1 = 1e400;
+			const clip = (o, d, max) => {
+				if (Math.abs(d) < 1e-12) return o >= 0 && o <= max;
+				let a = (0 - o) / d;
+				let b = (max - o) / d;
+				if (a > b) {
+					const c = a;
+					a = b;
+					b = c;
 				}
+				t0 = Math.max(t0, a);
+				t1 = Math.min(t1, b);
+				return t0 <= t1;
+			};
+			if (!clip(ox, dx, width) || !clip(oz, dz, height)) return null;
+			if (!Number.isFinite(t1)) {
+				const x = Math.min(width - 1, Math.floor(ox));
+				const z = Math.min(height - 1, Math.floor(oz));
+				if (!rayHitsCell(origin, direction, x, z)) return null;
+				_cell[0] = x;
+				_cell[1] = z;
+				return _cell;
 			}
-			return false;
+			let cx = Math.min(width - 1, Math.max(0, Math.floor(ox + dx * t0)));
+			let cz = Math.min(height - 1, Math.max(0, Math.floor(oz + dz * t0)));
+			const stepX = dx > 0 ? 1 : -1;
+			const stepZ = dz > 0 ? 1 : -1;
+			const deltaX = Math.abs(dx) < 1e-12 ? 1e400 : Math.abs(1 / dx);
+			const deltaZ = Math.abs(dz) < 1e-12 ? 1e400 : Math.abs(1 / dz);
+			let nextX = Math.abs(dx) < 1e-12 ? 1e400 : ((dx > 0 ? cx + 1 : cx) - ox) / dx;
+			let nextZ = Math.abs(dz) < 1e-12 ? 1e400 : ((dz > 0 ? cz + 1 : cz) - oz) / dz;
+			for (let guard = width + height + 2; guard > 0; --guard) {
+				if (rayHitsCell(origin, direction, cx, cz)) {
+					_cell[0] = cx;
+					_cell[1] = cz;
+					return _cell;
+				}
+				if (nextX < nextZ) {
+					if (nextX > t1) break;
+					cx += stepX;
+					nextX += deltaX;
+				} else {
+					if (nextZ > t1) break;
+					cz += stepZ;
+					nextZ += deltaZ;
+				}
+				if (cx < 0 || cz < 0 || cx >= width || cz >= height) break;
+			}
+			return null;
 		}
 		/**
 		* Generate a plane stick to the ground
@@ -84732,6 +84918,106 @@ var init_gl_matrix = __esmMin((() => {
 		return dest;
 	};
 	gl_matrix_default = exports$3;
+}));
+// src/DB/Map/ViewPointTable.js
+/**
+* Read the table as the client does: a line's text up to its first '#' is the name, and each later '#' closes
+* one value; the ninth commits the record. Values go through atof and a 16-bit integer.
+*
+* @param {string} text
+* @returns {Map<string, number[]>}
+*/
+function parse$1(text) {
+	const out = /* @__PURE__ */ new Map();
+	let name = "";
+	let values = [];
+	let start = 0;
+	for (let cursor = 0; cursor < text.length; ++cursor) {
+		const c = text[cursor];
+		if (c === "\n" || c === "\r") {
+			start = cursor + 1;
+			continue;
+		}
+		if (c !== "#") continue;
+		const piece = text.slice(start, cursor);
+		if (!name) name = piece;
+		else {
+			values.push(toInt16(atof(piece)));
+			if (values.length === 9) {
+				out.set(name, values);
+				name = "";
+				values = [];
+			}
+		}
+		start = cursor + 1;
+	}
+	return out;
+}
+function atof(text) {
+	const match = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(text);
+	return match ? parseFloat(match[0]) : 0;
+}
+function toInt16(value) {
+	return (Math.trunc(value) + 32768 & 65535) - 32768;
+}
+/**
+* The key the client looks a map up by (CSession::GetMapViewParameters): an instance copy `xxxx1@name` loses the
+* three characters four before its '@'
+*
+* @param {string} mapname `prontera.rsw` or `prontera.gat`
+* @returns {string}
+*/
+function key(mapname) {
+	let name = String(mapname).replace(/\.gat$/i, ".rsw");
+	const at = name.lastIndexOf("@");
+	if (at >= 4) name = name.slice(0, at - 4) + name.slice(at - 1);
+	return name;
+}
+/**
+* @param {string} mapname
+* @returns {{minDistance: number, maxDistance: number, distance: number, minYaw: number, maxYaw: number,
+*   yaw: number, maxPitch: number, minPitch: number, pitch: number}|null} the map's camera, in the client's units
+*/
+function get$1(mapname) {
+	const v = table.get(key(mapname));
+	if (!v) return null;
+	return {
+		minDistance: v[0],
+		maxDistance: v[0] + v[1],
+		distance: v[2],
+		minYaw: v[3],
+		maxYaw: v[4],
+		yaw: v[5],
+		maxPitch: v[6],
+		minPitch: v[7],
+		pitch: v[8]
+	};
+}
+/**
+* Load the table
+*
+* @returns {Promise<boolean>}
+*/
+function load$1() {
+	table.clear();
+	return new Promise((resolve) => {
+		Client.loadFile("data/viewpointtable.txt", (data) => {
+			const text = typeof data === "string" ? data : new TextDecoder("euc-kr").decode(data instanceof ArrayBuffer ? new Uint8Array(data) : data);
+			for (const [name, values] of parse$1(text)) table.set(name, values);
+			resolve(true);
+		}, () => resolve(false));
+	});
+}
+var table, ViewPointTable_default;
+var init_ViewPointTable = __esmMin((() => {
+	init_Client();
+	table = /* @__PURE__ */ new Map();
+	ViewPointTable_default = {
+		parse: parse$1,
+		key,
+		get: get$1,
+		load: load$1
+	};
 }));
 // src/Core/Events.js
 var _events$1, _tick$1, _uid, Events;
@@ -85331,7 +85617,8 @@ var init_Camera$1 = __esmMin((() => {
 	init_Preferences$1();
 	Camera_default = Preferences.get("Camera", {
 		smooth: true,
-		zoom: 125
+		zoom: 125,
+		quake: true
 	}, 1.1);
 }));
 // src/Preferences/Audio.js
@@ -85652,9 +85939,22 @@ var init_GridSelector$2 = __esmMin((() => {
 // src/Renderer/Map/GridSelector.fs?raw
 var GridSelector_default$1;
 var init_GridSelector$1 = __esmMin((() => {
-	GridSelector_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    \r\n    vec4 textureSample = texture( uDiffuse, vTextureCoord.st);\r\n    \r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n    \r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	GridSelector_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    \r\n    vec4 textureSample = texture( uDiffuse, vTextureCoord.st);\r\n    \r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n    \r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Map/GridSelector.js
+/**
+* grid.tga's pixels times the client's cursor colour 0x6600FFAA: no red, full green, 170 / 255 blue, alpha
+* 0x66 / 255
+*
+* @param {Uint8ClampedArray|Uint8Array} data RGBA
+*/
+function modulateGridCursor(data) {
+	for (let i = 0; i < data.length; i += 4) {
+		data[i] = 0;
+		data[i + 2] = Math.round(data[i + 2] * 170 / 255);
+		data[i + 3] = Math.round(data[i + 3] * 102 / 255);
+	}
+}
 /**
 * Initialize Grid
 *
@@ -85669,11 +85969,10 @@ function init$15(gl) {
 			const enableMipmap = Configs.get("enableMipmap");
 			canvas.width = WebGL_default.toPowerOfTwo(this.width);
 			canvas.height = WebGL_default.toPowerOfTwo(this.height);
-			ctx.globalAlpha = .6;
 			ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
-			ctx.fillStyle = "rgb( 50, 240, 160)";
-			ctx.globalCompositeOperation = "source-atop";
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			modulateGridCursor(image.data);
+			ctx.putImageData(image, 0, 0);
 			_texture$8 = gl.createTexture();
 			gl.bindTexture(gl.TEXTURE_2D, _texture$8);
 			gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
@@ -85683,7 +85982,7 @@ function init$15(gl) {
 		});
 	});
 	_buffer$23 = gl.createBuffer();
-	_program$40 = WebGL_default.createShaderProgram(gl, GridSelector_default$2, GridSelector_default$1);
+	_program$41 = WebGL_default.createShaderProgram(gl, GridSelector_default$2, GridSelector_default$1);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$23);
 	gl.bufferData(gl.ARRAY_BUFFER, _buffer_data.byteLength, gl.DYNAMIC_DRAW);
 }
@@ -85699,10 +85998,10 @@ function init$15(gl) {
 */
 function render$15(gl, modelView, projection, fog, x, y) {
 	if (!_texture$8) return;
-	const uniform = _program$40.uniform;
-	const attribute = _program$40.attribute;
+	const uniform = _program$41.uniform;
+	const attribute = _program$41.attribute;
 	let z;
-	gl.useProgram(_program$40);
+	gl.useProgram(_program$41);
 	gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 	gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
@@ -85739,7 +86038,7 @@ function render$15(gl, modelView, projection, fog, x, y) {
 *
 * @param {object} gl context
 */
-function free$9(gl) {
+function free$10(gl) {
 	if (_buffer$23) {
 		gl.deleteBuffer(_buffer$23);
 		_buffer$23 = null;
@@ -85748,12 +86047,12 @@ function free$9(gl) {
 		gl.deleteTexture(_texture$8);
 		_texture$8 = null;
 	}
-	if (_program$40) {
-		gl.deleteProgram(_program$40);
-		_program$40 = null;
+	if (_program$41) {
+		gl.deleteProgram(_program$41);
+		_program$41 = null;
 	}
 }
-var _program$40, _buffer$23, _texture$8, _xy, _buffer_data, GridSelector_default;
+var _program$41, _buffer$23, _texture$8, _xy, _buffer_data, GridSelector_default;
 var init_GridSelector = __esmMin((() => {
 	init_Altitude$1();
 	init_Client();
@@ -85762,7 +86061,7 @@ var init_GridSelector = __esmMin((() => {
 	init_Configs();
 	init_GridSelector$2();
 	init_GridSelector$1();
-	_program$40 = null;
+	_program$41 = null;
 	_buffer$23 = null;
 	_texture$8 = null;
 	_xy = null;
@@ -85790,7 +86089,7 @@ var init_GridSelector = __esmMin((() => {
 	]);
 	GridSelector_default = {
 		init: init$15,
-		free: free$9,
+		free: free$10,
 		render: render$15
 	};
 }));
@@ -85857,7 +86156,7 @@ var init_Ground$3 = __esmMin((() => {
 // src/Renderer/Map/Ground.fs?raw
 var Ground_default$1;
 var init_Ground$2 = __esmMin((() => {
-	Ground_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec2 vLightmapCoord;\r\nin vec2 vTileColorCoord;\r\nin float vLightWeighting;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform sampler2D uLightmap;\r\nuniform sampler2D uTileColor;\r\nuniform bool uLightMapUse;\r\nuniform bool uPosterize;\r\nuniform bool uGammaCorrection;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\nuniform vec3  uLightDirection;\r\nuniform vec3 uLightEnv;\r\n\r\nvec3 posterize(vec3 c) {\r\n    c *= 255.0;\r\n    c = floor(c / 16.0) * 16.0;\r\n    c /= 255.0;\r\n    return c;\r\n}\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n    if (textureSample.a < 0.1)\r\n        discard;\r\n\r\n    if (vTileColorCoord.st != vec2(0.0,0.0)) {\r\n        textureSample    *= texture( uTileColor, vTileColorCoord.st);\r\n    }\r\n\r\n    vec3 color = (vLightWeighting * uLightDiffuse + uLightAmbient);\r\n    textureSample.rgb *= clamp(color, 0.0, 1.0);\r\n    textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n\r\n    if (uLightMapUse) {\r\n        vec4 lightmap = texture( uLightmap, vLightmapCoord.st);\r\n        if(uPosterize) {\r\n            lightmap.rgb = posterize(lightmap.rgb);\r\n        } else if(uGammaCorrection){\r\n            lightmap.rgb = pow(lightmap.rgb, vec3(1.1));\r\n        }\r\n        textureSample.rgb *= lightmap.a;\r\n        textureSample.rgb += clamp(lightmap.rgb, 0.0, 1.0);\r\n    }\r\n\r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4(uFogColor, fragColor.w), fogFactor );\r\n    }\r\n\r\n}";
+	Ground_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec2 vLightmapCoord;\r\nin vec2 vTileColorCoord;\r\nin float vLightWeighting;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform sampler2D uLightmap;\r\nuniform sampler2D uTileColor;\r\nuniform bool uLightMapUse;\r\nuniform bool uPosterize;\r\nuniform bool uGammaCorrection;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\nuniform vec3  uLightDirection;\r\nuniform vec3 uLightEnv;\r\n\r\nvec3 posterize(vec3 c) {\r\n    c *= 255.0;\r\n    c = floor(c / 16.0) * 16.0;\r\n    c /= 255.0;\r\n    return c;\r\n}\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n    // CRendererDX9::DrawQueues: the ground is alpha tested at 207 on its texture's alpha (stage 0 selects it), not\r\n    // blended\r\n    if (floor(textureSample.a * 255.0 + 0.5) < 207.0)\r\n        discard;\r\n    textureSample.a = 1.0;\r\n\r\n    // the tile colour is the vertex colour: it tints, its alpha is not used\r\n    if (vTileColorCoord.st != vec2(0.0,0.0)) {\r\n        textureSample.rgb *= texture( uTileColor, vTileColorCoord.st).rgb;\r\n    }\r\n\r\n    vec3 color = (vLightWeighting * uLightDiffuse + uLightAmbient);\r\n    textureSample.rgb *= clamp(color, 0.0, 1.0);\r\n    textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n\r\n    if (uLightMapUse) {\r\n        vec4 lightmap = texture( uLightmap, vLightmapCoord.st);\r\n        if(uPosterize) {\r\n            lightmap.rgb = posterize(lightmap.rgb);\r\n        } else if(uGammaCorrection){\r\n            lightmap.rgb = pow(lightmap.rgb, vec3(1.1));\r\n        }\r\n        textureSample.rgb *= lightmap.a;\r\n        textureSample.rgb += clamp(lightmap.rgb, 0.0, 1.0);\r\n    }\r\n\r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4(uFogColor, fragColor.w), fogFactor );\r\n    }\r\n\r\n}";
 }));
 // src/Renderer/Map/Ground.js
 /**
@@ -85871,9 +86170,9 @@ var init_Ground$2 = __esmMin((() => {
 * @param {object} light structure
 */
 function render$14(gl, modelView, projection, normalMat, fog, light) {
-	const uniform = _program$39.uniform;
-	const attribute = _program$39.attribute;
-	gl.useProgram(_program$39);
+	const uniform = _program$40.uniform;
+	const attribute = _program$40.attribute;
+	gl.useProgram(_program$40);
 	gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 	gl.uniform3fv(uniform.uLightDirection, light.direction);
@@ -86009,6 +86308,7 @@ function initTextures(gl, textures) {
 	let loaded = 0;
 	function onTextureCompleteBuildAtlas(success, index) {
 		if (success) {
+			Texture.toClientFormat(this, textures[index] instanceof ArrayBuffer);
 			const x = index % textureCols * 258;
 			const y = Math.floor(index / textureCols) * 258;
 			procCtx$2.drawImage(this, x + 0, y + 0, 258, 258);
@@ -86041,10 +86341,11 @@ function onTextureAtlasComplete(gl, atlas) {
 function init$14(gl, data) {
 	_vertCount$1 = data.meshVertCount;
 	_width = data.width;
-	data.height;
+	_height = data.height;
 	_shadowMap = data.shadowMap;
+	_lighting = data.lighting || null;
 	if (!_buffer$22) _buffer$22 = gl.createBuffer();
-	if (!_program$39) _program$39 = WebGL_default.createShaderProgram(gl, Ground_default$2, Ground_default$1);
+	if (!_program$40) _program$40 = WebGL_default.createShaderProgram(gl, Ground_default$2, Ground_default$1);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$22);
 	gl.bufferData(gl.ARRAY_BUFFER, data.mesh, gl.STATIC_DRAW);
 	initLightmap(gl, data.lightmap, data.lightmapSize);
@@ -86056,7 +86357,7 @@ function init$14(gl, data) {
 *
 * @param {object} gl context
 */
-function free$8(gl) {
+function free$9(gl) {
 	if (_lightmap) {
 		gl.deleteTexture(_lightmap);
 		_lightmap = null;
@@ -86074,6 +86375,7 @@ function free$8(gl) {
 		_buffer$22 = null;
 	}
 	_shadowMap = null;
+	_lighting = null;
 	_vertCount$1 = 0;
 }
 /**
@@ -86083,6 +86385,28 @@ function free$8(gl) {
 * @param {number} y
 * @return {number} shadow factor
 */
+/**
+* RGB light of the walkable cell at a position, white with the lightmap off
+* (CRenderObject::PrepareSprite with GroundGeometry::Lighting)
+*
+* @param {number} x - GAT position, cell centres on whole numbers
+* @param {number} y
+* @param {Float32Array|Array} out - receives red, green, blue
+* @returns {Float32Array|Array} out
+*/
+function getLighting(x, y, out) {
+	out[0] = out[1] = out[2] = 1;
+	if (!_lighting || !Map_default.lightmap) return out;
+	const columns = _width * 2;
+	const column = Math.floor(x + .5);
+	const row = Math.floor(y + .5);
+	if (column < 0 || column >= columns || row < 0 || row >= _height * 2) return out;
+	const o = (column + row * columns) * 3;
+	out[0] = _lighting[o];
+	out[1] = _lighting[o + 1];
+	out[2] = _lighting[o + 2];
+	return out;
+}
 function getShadowFactor(x, y) {
 	if (!_shadowMap) return 1;
 	let _x, _y, factor = 0;
@@ -86095,7 +86419,7 @@ function getShadowFactor(x, y) {
 	for (y = -3; y < 3; ++y) for (x = -3; x < 3; ++x) factor += _shadowMap[_x + x + (_y + y) * _width * 8];
 	return factor / 36 / 255;
 }
-var procCanvas$2, procCtx$2, _program$39, _buffer$22, _lightmap, _tileColor, _textureAtlas, _shadowMap, _vertCount$1, _width, Ground_default;
+var procCanvas$2, procCtx$2, _program$40, _buffer$22, _lightmap, _tileColor, _textureAtlas, _shadowMap, _lighting, _vertCount$1, _width, _height, Ground_default;
 var init_Ground$1 = __esmMin((() => {
 	init_WebGL();
 	init_Texture();
@@ -86105,19 +86429,22 @@ var init_Ground$1 = __esmMin((() => {
 	init_Ground$2();
 	procCanvas$2 = document.createElement("canvas");
 	procCtx$2 = procCanvas$2.getContext("2d", { willReadFrequently: true });
-	_program$39 = null;
+	_program$40 = null;
 	_buffer$22 = null;
 	_lightmap = null;
 	_tileColor = null;
 	_textureAtlas = null;
 	_shadowMap = null;
+	_lighting = null;
 	_vertCount$1 = 0;
 	_width = 0;
+	_height = 0;
 	Ground_default = {
 		init: init$14,
-		free: free$8,
+		free: free$9,
 		render: render$14,
-		getShadowFactor
+		getShadowFactor,
+		getLighting
 	};
 }));
 // src/Renderer/SpriteAtlas.js
@@ -86175,7 +86502,7 @@ function pack(spr) {
 		for (const spot of placed) spot.frame._atlas = null;
 	};
 }
-var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$6, _generation$2, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
+var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$7, _generation$2, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
 var init_SpriteAtlas = __esmMin((() => {
 	init_Graphics();
 	PALETTE_ROWS = 1024;
@@ -86369,7 +86696,7 @@ var init_SpriteAtlas = __esmMin((() => {
 			}
 		}
 	};
-	_gl$6 = null;
+	_gl$7 = null;
 	_generation$2 = 0;
 	_index$1 = null;
 	_rgba = null;
@@ -86393,13 +86720,13 @@ var init_SpriteAtlas = __esmMin((() => {
 		* @param {WebGL2RenderingContext} gl
 		*/
 		static init(gl) {
-			if (_gl$6 === gl) return;
+			if (_gl$7 === gl) return;
 			if (_index$1) {
 				_index$1.destroy();
 				_rgba.destroy();
 			}
-			if (_palettes) _gl$6.deleteTexture(_palettes);
-			_gl$6 = gl;
+			if (_palettes) _gl$7.deleteTexture(_palettes);
+			_gl$7 = gl;
 			_generation$2++;
 			_index$1 = new ArrayAtlas(gl, false, 2048, 8, 32);
 			_rgba = new ArrayAtlas(gl, true, 1024, 4, 32);
@@ -86421,7 +86748,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		* new generation makes every sprite file pack itself again.
 		*/
 		static contextRestored() {
-			_gl$6 = null;
+			_gl$7 = null;
 			_index$1 = null;
 			_rgba = null;
 			_palettes = null;
@@ -86460,7 +86787,7 @@ var init_SpriteAtlas = __esmMin((() => {
 			const known = _paletteRows.get(texture);
 			if (known !== void 0) return known;
 			if (_paletteNext >= PALETTE_ROWS || !data || data.length < 1024) return -1;
-			const gl = _gl$6;
+			const gl = _gl$7;
 			const row = _paletteNext++;
 			gl.activeTexture(gl.TEXTURE0 + UNIT_PALETTES);
 			gl.bindTexture(gl.TEXTURE_2D, _palettes);
@@ -86500,8 +86827,8 @@ var init_SpriteBatch$1 = __esmMin((() => {
 * @param {WebGL2RenderingContext} gl
 */
 function init$13(gl) {
-	_gl$5 = gl;
-	_program$38 = WebGL_default.createShaderProgram(gl, SpriteBatch_default$1, SpriteBatch_default);
+	_gl$6 = gl;
+	_program$39 = WebGL_default.createShaderProgram(gl, SpriteBatch_default$1, SpriteBatch_default);
 	_quad = gl.createBuffer();
 	gl.bindBuffer(gl.ARRAY_BUFFER, _quad);
 	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
@@ -86524,7 +86851,7 @@ function init$13(gl) {
 	]), gl.STATIC_DRAW);
 	_instanceBuffer$3 = gl.createBuffer();
 	_vao = gl.createVertexArray();
-	const attribute = _program$38.attribute;
+	const attribute = _program$39.attribute;
 	gl.bindVertexArray(_vao);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _quad);
 	gl.enableVertexAttribArray(attribute.aPosition);
@@ -86553,8 +86880,8 @@ function init$13(gl) {
 * @param {number} first - index of the run's first sprite in the buffer
 */
 function pointInstances(first) {
-	const gl = _gl$5;
-	const attribute = _program$38.attribute;
+	const gl = _gl$6;
+	const attribute = _program$39.attribute;
 	const base = first * STRIDE;
 	gl.vertexAttribPointer(attribute.aPositionZIndex, 4, gl.FLOAT, false, STRIDE, base);
 	gl.vertexAttribPointer(attribute.aOffsetSize, 4, gl.FLOAT, false, STRIDE, base + 16);
@@ -86563,14 +86890,14 @@ function pointInstances(first) {
 	gl.vertexAttribPointer(attribute.aAngleDepthShadowCap, 4, gl.FLOAT, false, STRIDE, base + 64);
 	gl.vertexAttribPointer(attribute.aSource, 3, gl.FLOAT, false, STRIDE, base + 80);
 }
-var mat4$25, FLOATS, STRIDE, SOURCE_OWN, SOURCE_INDEX, SOURCE_RGBA, PALETTE_NONE, PALETTE_OWN, QUEUE_SHADOW, QUEUE_MAIN, Queue$1, Run, _gl$5, _program$38, _vao, _quad, _instanceBuffer$3, _upload, _active$3, _queues, _modelView$2, _viewModel, _projection, _fogColor, _frame, _glState, SpriteBatch;
+var mat4$26, FLOATS, STRIDE, SOURCE_OWN, SOURCE_INDEX, SOURCE_RGBA, PALETTE_NONE, PALETTE_OWN, QUEUE_SHADOW, QUEUE_MAIN, Queue$1, Run, _gl$6, _program$39, _vao, _quad, _instanceBuffer$3, _upload, _active$3, _queues, _modelView$2, _viewModel, _projection, _fogColor, _frame, _glState, SpriteBatch;
 var init_SpriteBatch = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
 	init_SpriteAtlas();
 	init_SpriteBatch$2();
 	init_SpriteBatch$1();
-	mat4$25 = gl_matrix_default.mat4;
+	mat4$26 = gl_matrix_default.mat4;
 	FLOATS = 24;
 	STRIDE = 96;
 	SOURCE_OWN = 0;
@@ -86614,8 +86941,8 @@ var init_SpriteBatch = __esmMin((() => {
 			this.noCorrection = false;
 		}
 	};
-	_gl$5 = null;
-	_program$38 = null;
+	_gl$6 = null;
+	_program$39 = null;
 	_vao = null;
 	_quad = null;
 	_instanceBuffer$3 = null;
@@ -86668,7 +86995,7 @@ var init_SpriteBatch = __esmMin((() => {
 		static setFrame(modelView, projection, fog, zoom) {
 			_modelView$2.set(modelView);
 			_projection.set(projection);
-			mat4$25.invert(_viewModel, _modelView$2);
+			mat4$26.invert(_viewModel, _modelView$2);
 			_frame.fogUse = !!(fog.use && fog.exist);
 			_frame.fogNear = fog.near;
 			_frame.fogFar = fog.far;
@@ -86684,7 +87011,7 @@ var init_SpriteBatch = __esmMin((() => {
 		*/
 		static open(gl, state) {
 			if (!SpriteBatch.enabled || _active$3 || typeof gl.drawArraysInstanced !== "function") return false;
-			if (!_program$38 || _gl$5 !== gl) init$13(gl);
+			if (!_program$39 || _gl$6 !== gl) init$13(gl);
 			SpriteAtlas.init(gl);
 			SpriteAtlas.recyclePalettes();
 			_glState.depthTest = state.depthTest;
@@ -86737,8 +87064,8 @@ var init_SpriteBatch = __esmMin((() => {
 		* keep using them. Call from Renderer.onContextRestored.
 		*/
 		static contextRestored() {
-			_gl$5 = null;
-			_program$38 = null;
+			_gl$6 = null;
+			_program$39 = null;
 			_vao = null;
 			_quad = null;
 			_instanceBuffer$3 = null;
@@ -86798,14 +87125,14 @@ var init_SpriteBatch = __esmMin((() => {
 			const main = _queues[QUEUE_MAIN];
 			const total = shadow.count + main.count;
 			if (!_active$3 || !total) return 0;
-			const gl = _gl$5;
-			const uniform = _program$38.uniform;
+			const gl = _gl$6;
+			const uniform = _program$39.uniform;
 			if (_upload.length < total * FLOATS) _upload = new Float32Array(total * FLOATS * 2);
 			_upload.set(shadow.data.subarray(0, shadow.count * FLOATS), 0);
 			_upload.set(main.data.subarray(0, main.count * FLOATS), shadow.count * FLOATS);
 			gl.bindBuffer(gl.ARRAY_BUFFER, _instanceBuffer$3);
 			gl.bufferData(gl.ARRAY_BUFFER, _upload, gl.STREAM_DRAW, 0, total * FLOATS);
-			gl.useProgram(_program$38);
+			gl.useProgram(_program$39);
 			gl.bindVertexArray(_vao);
 			gl.uniformMatrix4fv(uniform.uProjectionMat, false, _projection);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, _modelView$2);
@@ -86885,7 +87212,7 @@ var init_SpriteRenderer$2 = __esmMin((() => {
 // src/Renderer/SpriteRenderer.fs?raw
 var SpriteRenderer_default;
 var init_SpriteRenderer$1 = __esmMin((() => {
-	SpriteRenderer_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform sampler2D uPalette;\r\n\r\nuniform bool uUsePal;\r\nuniform vec4 uSpriteRendererColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform float uShadow;\r\nuniform vec2 uTextSize;\r\nuniform bool uIsRGBA;\r\n\r\n// With palette we don't have a good result because of the gl.NEAREST, so smooth it.\r\nvec4 bilinearSample(vec2 uv, sampler2D indexT, sampler2D LUT) {\r\n    vec2 TextInterval = 1.0 / uTextSize;\r\n\r\n    float tlLUT = texture(indexT, uv ).x;\r\n    float trLUT = texture(indexT, uv + vec2(TextInterval.x, 0.0)).x;\r\n    float blLUT = texture(indexT, uv + vec2(0.0, TextInterval.y)).x;\r\n    float brLUT = texture(indexT, uv + TextInterval).x;\r\n\r\n    vec4 transparent = vec4( 0.0, 0.0, 0.0, 0.0);\r\n\r\n    vec4 tl = tlLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(tlLUT,1.0)).rgb, 1.0);\r\n    vec4 tr = trLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(trLUT,1.0)).rgb, 1.0);\r\n    vec4 bl = blLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(blLUT,1.0)).rgb, 1.0);\r\n    vec4 br = brLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(brLUT,1.0)).rgb, 1.0);\r\n\r\n    vec2 f  = fract( uv.xy * uTextSize );\r\n    vec4 tA = mix( tl, tr, f.x );\r\n    vec4 tB = mix( bl, br, f.x );\r\n\r\n    return mix( tA, tB, f.y );\r\n}\r\n\r\n\r\nvoid main(void) {\r\n\r\n    // Don't render if it's not shown.\r\n    if (uSpriteRendererColor.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    // Calculate texture\r\n    vec4 textureSample;\r\n    if (uUsePal) {\r\n        textureSample = bilinearSample( vTextureCoord, uDiffuse, uPalette );\r\n    }\r\n    else {\r\n        textureSample = texture( uDiffuse, vTextureCoord.st );\r\n    }\r\n\r\n    // No alpha, skip.\r\n    if ( textureSample.a == 0.0 )\r\n        discard;\r\n\r\n    // Apply shadow, apply color\r\n    textureSample.rgb   *= uShadow;\r\n    fragColor   = textureSample * uSpriteRendererColor;\r\n\r\n    // Fog feature\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	SpriteRenderer_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform sampler2D uPalette;\r\n\r\nuniform bool uUsePal;\r\nuniform vec4 uSpriteRendererColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform float uShadow;\r\nuniform vec2 uTextSize;\r\nuniform bool uIsRGBA;\r\n\r\n// With palette we don't have a good result because of the gl.NEAREST, so smooth it.\r\nvec4 bilinearSample(vec2 uv, sampler2D indexT, sampler2D LUT) {\r\n    vec2 TextInterval = 1.0 / uTextSize;\r\n\r\n    float tlLUT = texture(indexT, uv ).x;\r\n    float trLUT = texture(indexT, uv + vec2(TextInterval.x, 0.0)).x;\r\n    float blLUT = texture(indexT, uv + vec2(0.0, TextInterval.y)).x;\r\n    float brLUT = texture(indexT, uv + TextInterval).x;\r\n\r\n    vec4 transparent = vec4( 0.0, 0.0, 0.0, 0.0);\r\n\r\n    vec4 tl = tlLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(tlLUT,1.0)).rgb, 1.0);\r\n    vec4 tr = trLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(trLUT,1.0)).rgb, 1.0);\r\n    vec4 bl = blLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(blLUT,1.0)).rgb, 1.0);\r\n    vec4 br = brLUT == 0.0 ? transparent : vec4( texture(LUT, vec2(brLUT,1.0)).rgb, 1.0);\r\n\r\n    vec2 f  = fract( uv.xy * uTextSize );\r\n    vec4 tA = mix( tl, tr, f.x );\r\n    vec4 tB = mix( bl, br, f.x );\r\n\r\n    return mix( tA, tB, f.y );\r\n}\r\n\r\n\r\nvoid main(void) {\r\n\r\n    // Don't render if it's not shown.\r\n    if (uSpriteRendererColor.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    // Calculate texture\r\n    vec4 textureSample;\r\n    if (uUsePal) {\r\n        textureSample = bilinearSample( vTextureCoord, uDiffuse, uPalette );\r\n    }\r\n    else {\r\n        textureSample = texture( uDiffuse, vTextureCoord.st );\r\n    }\r\n\r\n    // No alpha, skip.\r\n    if ( textureSample.a == 0.0 )\r\n        discard;\r\n\r\n    // Apply shadow, apply color\r\n    textureSample.rgb   *= uShadow;\r\n    fragColor   = textureSample * uSpriteRendererColor;\r\n\r\n    // Fog feature\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/SpriteRenderer.js
 /**
@@ -86897,8 +87224,8 @@ function RenderCanvas3D(isBlendModeOne) {
 		RecordCanvas3D.call(this, isBlendModeOne);
 		return;
 	}
-	const uniform = _program$37.uniform;
-	const gl = _gl$4;
+	const uniform = _program$38.uniform;
+	const gl = _gl$5;
 	const use_pal = this.image.palette !== null;
 	if (isBlendModeOne) gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
 	else if (isBlendModeOne === false) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -86921,9 +87248,9 @@ function RenderCanvas3D(isBlendModeOne) {
 	gl.uniform1f(uniform.uSpriteRendererZindex, this.zIndex++);
 	if (this.angle !== _angle) {
 		_angle = this.angle;
-		mat4$24.identity(_matrix$6);
-		if (_angle) mat4$24.rotateZ(_matrix$6, _matrix$6, -_angle / 180 * Math.PI);
-		gl.uniformMatrix4fv(uniform.uSpriteRendererAngle, false, _matrix$6);
+		mat4$25.identity(_matrix$7);
+		if (_angle) mat4$25.rotateZ(_matrix$7, _matrix$7, -_angle / 180 * Math.PI);
+		gl.uniformMatrix4fv(uniform.uSpriteRendererAngle, false, _matrix$7);
 	}
 	_offset[0] = this.offset[0] / 175 * this.xSize;
 	_offset[1] = this.offset[1] / 175 * this.ySize - .5;
@@ -87107,13 +87434,13 @@ function setDepth(depthTest, depthMask) {
 	if (_depthTest !== depthTest) {
 		_depthTest = depthTest;
 		if (direct) {
-			if (depthTest) _gl$4.enable(_gl$4.DEPTH_TEST);
-			else _gl$4.disable(_gl$4.DEPTH_TEST);
+			if (depthTest) _gl$5.enable(_gl$5.DEPTH_TEST);
+			else _gl$5.disable(_gl$5.DEPTH_TEST);
 		}
 	}
 	if (_depthMask !== depthMask) {
 		_depthMask = depthMask;
-		if (direct) _gl$4.depthMask(depthMask);
+		if (direct) _gl$5.depthMask(depthMask);
 	}
 }
 /**
@@ -87121,12 +87448,12 @@ function setDepth(depthTest, depthMask) {
 * the bound texture.
 */
 function syncAfterBatch() {
-	_gl$4.useProgram(_program$37);
-	_gl$4.activeTexture(_gl$4.TEXTURE0);
+	_gl$5.useProgram(_program$38);
+	_gl$5.activeTexture(_gl$5.TEXTURE0);
 	_texture$7 = null;
 	_groupId++;
 }
-var mat4$24, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$37, _buffer$21, _ctx$4, _gl$4, _groupId, _lastGroupId, _shadow, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$7, _usepal, _pos$8, _matrix$6, _size$7, _offset, SpriteRenderer;
+var mat4$25, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$38, _buffer$21, _ctx$4, _gl$5, _groupId, _lastGroupId, _shadow, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$7, _usepal, _pos$8, _matrix$7, _size$7, _offset, SpriteRenderer;
 var init_SpriteRenderer = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -87135,7 +87462,7 @@ var init_SpriteRenderer = __esmMin((() => {
 	init_SpriteBatch();
 	init_SpriteRenderer$2();
 	init_SpriteRenderer$1();
-	mat4$24 = gl_matrix_default.mat4;
+	mat4$25 = gl_matrix_default.mat4;
 	MAX_COLORS_PER_PALETTE = 8;
 	RenderCanvas2D = (function RenderCanvas2DClosure() {
 		const _cache = /* @__PURE__ */ new WeakMap();
@@ -87168,10 +87495,10 @@ var init_SpriteRenderer = __esmMin((() => {
 			_ctx$4.restore();
 		};
 	})();
-	_program$37 = null;
+	_program$38 = null;
 	_buffer$21 = null;
 	_ctx$4 = null;
-	_gl$4 = null;
+	_gl$5 = null;
 	_groupId = 0;
 	_lastGroupId = 0;
 	_shadow = null;
@@ -87184,12 +87511,12 @@ var init_SpriteRenderer = __esmMin((() => {
 	_texture$7 = null;
 	_usepal = null;
 	_pos$8 = /* @__PURE__ */ new Int16Array(2);
-	_matrix$6 = /* @__PURE__ */ new Float32Array(16);
+	_matrix$7 = /* @__PURE__ */ new Float32Array(16);
 	_size$7 = /* @__PURE__ */ new Float32Array(2);
 	_offset = /* @__PURE__ */ new Float32Array(2);
 	SpriteRenderer = class {
 		static get gl() {
-			return _gl$4;
+			return _gl$5;
 		}
 		static get is2D() {
 			return this.render === RenderCanvas2D;
@@ -87306,7 +87633,7 @@ var init_SpriteRenderer = __esmMin((() => {
 					1
 				]), gl.STATIC_DRAW);
 			}
-			if (!_program$37) _program$37 = WebGL_default.createShaderProgram(gl, SpriteRenderer_default$1, SpriteRenderer_default);
+			if (!_program$38) _program$38 = WebGL_default.createShaderProgram(gl, SpriteRenderer_default$1, SpriteRenderer_default);
 			SpriteBatch.enabled = Configs.get("spriteBatching", true) !== false;
 		}
 		/**
@@ -87318,17 +87645,17 @@ var init_SpriteRenderer = __esmMin((() => {
 		* @param {object} fog structure
 		*/
 		static bind3DContext(gl, modelView, projection, fog) {
-			const attribute = _program$37.attribute;
-			const uniform = _program$37.uniform;
+			const attribute = _program$38.attribute;
+			const uniform = _program$38.uniform;
 			if (SpriteBatch.active) {
 				this.flushBatch();
 				SpriteBatch.invalidate();
 			}
 			SpriteBatch.setFrame(modelView, projection, fog, Camera.zoom);
-			gl.useProgram(_program$37);
+			gl.useProgram(_program$38);
 			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
-			gl.uniformMatrix4fv(uniform.uViewModelMat, false, mat4$24.invert(_matrix$6, modelView));
+			gl.uniformMatrix4fv(uniform.uViewModelMat, false, mat4$25.invert(_matrix$7, modelView));
 			gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
 			gl.uniform1f(uniform.uFogNear, fog.near);
 			gl.uniform1f(uniform.uFogFar, fog.far);
@@ -87347,7 +87674,7 @@ var init_SpriteRenderer = __esmMin((() => {
 			this.render = RenderCanvas3D;
 			this.xSize = 5;
 			this.ySize = 5;
-			_gl$4 = gl;
+			_gl$5 = gl;
 			_depthMask = true;
 			_groupId++;
 		}
@@ -87357,7 +87684,7 @@ var init_SpriteRenderer = __esmMin((() => {
 		* @param {object} gl context
 		*/
 		static unbind(gl) {
-			const attribute = _program$37.attribute;
+			const attribute = _program$38.attribute;
 			gl.disableVertexAttribArray(attribute.aPosition);
 			gl.disableVertexAttribArray(attribute.aTextureCoord);
 		}
@@ -87391,7 +87718,7 @@ var init_SpriteRenderer = __esmMin((() => {
 		* @param {function} execute function with this parameters before restore gl state.
 		*/
 		static runWithDepth(depthTest, depthMask, depthCorrection, fn) {
-			if (!_gl$4) {
+			if (!_gl$5) {
 				fn();
 				return;
 			}
@@ -87449,37 +87776,70 @@ var init_SpriteRenderer = __esmMin((() => {
 // src/Renderer/Map/Water.vs?raw
 var Water_default$2;
 var init_Water$2 = __esmMin((() => {
-	Water_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec2 aTextureCoord;\r\n\r\nout vec2 vTextureCoord;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\nuniform float uWaveHeight;\r\nuniform float uWavePitch;\r\nuniform float uWaterOffset;\r\n\r\nconst float PI = 3.14159265358979323846264;\r\n\r\nvoid main(void) {\r\n    float x       = mod( aPosition.x, 2.0);\r\n    float y       = mod( aPosition.z, 2.0);\r\n    float diff    = x < 1.0 ? y < 1.0 ? 1.0 : -1.0 : 0.0;\r\n    float Height  = sin((PI / 180.0) * (uWaterOffset + 0.5 * uWavePitch * (aPosition.x + aPosition.z + diff))) * uWaveHeight;\r\n\r\n    gl_Position   = uProjectionMat * uModelViewMat * vec4( aPosition.x, aPosition.y + Height, aPosition.z, 1.0);\r\n    vTextureCoord = aTextureCoord;\r\n}";
+	Water_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec2 aTextureCoord;\r\nin float aGround;\r\nin float aDiagonal;\r\n\r\nout vec2 vTextureCoord;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\nuniform float uWaveHeight;\r\nuniform float uWavePitch;\r\nuniform float uWavePhase;\r\n\r\n// ClientSine: the sine table read at whole degrees\r\nfloat clientSine(float degrees) {\r\n    return sin(radians(trunc(degrees)));\r\n}\r\n\r\n// GroundGeometry::DrawWaterCell: the wave height at a diagonal (column + row)\r\nfloat waveHeight(float diagonal) {\r\n    return aPosition.y + clientSine(diagonal * uWavePitch + uWavePhase) * uWaveHeight;\r\n}\r\n\r\nvoid main(void) {\r\n    // The cell's corners at x + y = d, d + 1, d + 2 take the waves of d - 1, d and d + 1\r\n    float corner = (aPosition.x + aPosition.z) * 0.5 - aDiagonal;\r\n    float middle = waveHeight(aDiagonal);\r\n\r\n    // BuildWaterPrimitive: no water on the cell this frame when no ground corner is below the middle\r\n    if (!(aGround > middle)) {\r\n        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);\r\n        vTextureCoord = aTextureCoord;\r\n        return;\r\n    }\r\n\r\n    float height = waveHeight(aDiagonal + corner - 1.0);\r\n    gl_Position   = uProjectionMat * uModelViewMat * vec4(aPosition.x, height, aPosition.z, 1.0);\r\n    vTextureCoord = aTextureCoord;\r\n}\r\n";
 }));
 // src/Renderer/Map/Water.fs?raw
 var Water_default$1;
 var init_Water$1 = __esmMin((() => {
-	Water_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\n\r\nuniform float uOpacity;\r\n\r\nvoid main(void) {\r\n    \r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n    textureSample.a = uOpacity;\r\n    \r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n    \r\n    textureSample.a *= uOpacity;\r\n    \r\n    fragColor   = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	Water_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\n// the vertex colour: white at 0x90 alpha, or the map's ambient, opaque\r\nuniform vec4  uColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n    fragColor = vec4(textureSample.rgb * uColor.rgb, uColor.a);\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}\r\n";
 }));
 // src/Renderer/Map/Water.js
+/**
+* The client's water frame and phase at a game tick (GroundGeometry::UpdateWater runs 60 times a second):
+* the phase adds the zone's speed each update and goes back by 360 above 180, the image moves on every
+* animSpeed updates
+*
+* @param {object} zone
+* @param {number} updates - the updates since the map loaded
+* @return {{image: number, phase: number}}
+*/
+function zoneState(zone, updates) {
+	const animation = zone.animSpeed > 0 ? zone.animSpeed : 1;
+	let phase = updates * zone.waveSpeed % 360;
+	if (phase > 180) phase -= 360;
+	else if (phase <= -180) phase += 360;
+	return {
+		image: Math.floor(updates / animation) % 32,
+		phase
+	};
+}
 /**
 * Initialize water data
 *
 * @param {object} gl context
-* @param {object} water data
+* @param {object} water data: zones, types, images (32 for each type), mesh, vertCount, ranges
 */
 function init$12(gl, water) {
 	_vertCount = water.vertCount;
-	_waveHeight = water.waveHeight;
-	_waveSpeed = water.waveSpeed;
-	water.level;
-	_animSpeed = water.animSpeed;
-	_wavePitch = water.wavePitch;
-	_waterOpacity = water.type !== 4 && water.type !== 6 ? .8 : 1;
+	_ambientLit = !!water.ambientLit;
 	if (!_vertCount) return;
-	if (!_program$36) _program$36 = WebGL_default.createShaderProgram(gl, Water_default$2, Water_default$1);
+	if (!_program$37) _program$37 = WebGL_default.createShaderProgram(gl, Water_default$2, Water_default$1);
 	_buffer$20 = gl.createBuffer();
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$20);
 	gl.bufferData(gl.ARRAY_BUFFER, water.mesh, gl.STATIC_DRAW);
-	function onTextureLoaded(texture, index) {
-		_textures$7[index] = texture;
-	}
-	for (let i = 0; i < 32; ++i) WebGL_default.texture(gl, water.images[i], onTextureLoaded, i);
+	const types = water.types || [water.type];
+	const byType = /* @__PURE__ */ new Map();
+	_textures$7 = [];
+	types.forEach((type, t) => {
+		const list = new Array(32);
+		byType.set(type, list);
+		for (let i = 0; i < 32; ++i) WebGL_default.worldTexture(gl, water.images[t * 32 + i], false, (texture) => {
+			list[i] = texture;
+			_textures$7.push(texture);
+		}, i);
+	});
+	const zones = water.zones && water.zones.length ? water.zones : [water];
+	const ranges = water.ranges || [[0, _vertCount]];
+	_zones = zones.map((zone, i) => ({
+		level: zone.level,
+		waveHeight: zone.waveHeight,
+		waveSpeed: zone.waveSpeed,
+		wavePitch: zone.wavePitch,
+		animSpeed: zone.animSpeed,
+		first: ranges[i] ? ranges[i][0] : 0,
+		count: ranges[i] ? ranges[i][1] : 0,
+		textures: byType.get(zone.type) || []
+	})).filter((zone) => zone.count > 0);
 }
 /**
 * Render water
@@ -87493,86 +87853,94 @@ function init$12(gl, water) {
 */
 function render$13(gl, modelView, projection, fog, light, tick) {
 	if (!_vertCount) return;
-	const uniform = _program$36.uniform;
-	const attribute = _program$36.attribute;
-	const frame = tick / (1e3 / 60);
-	gl.useProgram(_program$36);
+	const uniform = _program$37.uniform;
+	const attribute = _program$37.attribute;
+	const updates = Math.floor(tick / 16);
+	gl.useProgram(_program$37);
 	gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 	gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
 	gl.uniform1f(uniform.uFogNear, fog.near);
 	gl.uniform1f(uniform.uFogFar, fog.far);
 	gl.uniform3fv(uniform.uFogColor, fog.color);
+	if (_ambientLit && light && light.ambient) gl.uniform4f(uniform.uColor, light.ambient[0], light.ambient[1], light.ambient[2], 1);
+	else gl.uniform4f(uniform.uColor, 1, 1, 1, 144 / 255);
 	gl.enableVertexAttribArray(attribute.aPosition);
 	gl.enableVertexAttribArray(attribute.aTextureCoord);
+	gl.enableVertexAttribArray(attribute.aGround);
+	gl.enableVertexAttribArray(attribute.aDiagonal);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$20);
-	gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 20, 0);
-	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 20, 12);
+	gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 28, 0);
+	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 28, 12);
+	gl.vertexAttribPointer(attribute.aGround, 1, gl.FLOAT, false, 28, 20);
+	gl.vertexAttribPointer(attribute.aDiagonal, 1, gl.FLOAT, false, 28, 24);
 	gl.activeTexture(gl.TEXTURE0);
 	gl.uniform1i(uniform.uDiffuse, 0);
-	gl.uniform1f(uniform.uWaveHeight, _waveHeight);
-	gl.uniform1f(uniform.uOpacity, _waterOpacity);
-	gl.uniform1f(uniform.uWavePitch, _wavePitch);
-	gl.uniform1f(uniform.uWaterOffset, frame * _waveSpeed % 360 - 180);
-	gl.bindTexture(gl.TEXTURE_2D, _textures$7[frame / _animSpeed % 32 | 0]);
 	gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 	SpriteRenderer.runWithDepth(true, false, false, function() {
-		gl.drawArrays(gl.TRIANGLES, 0, _vertCount);
+		for (const zone of _zones) {
+			const state = zoneState(zone, updates);
+			const texture = zone.textures[state.image];
+			if (!texture) continue;
+			gl.uniform1f(uniform.uWaveHeight, zone.waveHeight);
+			gl.uniform1f(uniform.uWavePitch, zone.wavePitch);
+			gl.uniform1f(uniform.uWavePhase, state.phase);
+			gl.bindTexture(gl.TEXTURE_2D, texture);
+			gl.drawArrays(gl.TRIANGLES, zone.first, zone.count);
+		}
 	});
 	gl.disableVertexAttribArray(attribute.aPosition);
 	gl.disableVertexAttribArray(attribute.aTextureCoord);
+	gl.disableVertexAttribArray(attribute.aGround);
+	gl.disableVertexAttribArray(attribute.aDiagonal);
 }
 /**
 * Clean texture/buffer from memory
 *
 * @param {object} gl context
 */
-function free$7(gl) {
-	let i;
+function free$8(gl) {
 	if (_buffer$20) {
 		gl.deleteBuffer(_buffer$20);
 		_buffer$20 = null;
 	}
-	if (_program$36) {
-		gl.deleteProgram(_program$36);
-		_program$36 = null;
+	if (_program$37) {
+		gl.deleteProgram(_program$37);
+		_program$37 = null;
 	}
-	for (i = 0; i < 32; ++i) if (_textures$7[i]) {
-		gl.deleteTexture(_textures$7[i]);
-		_textures$7[i] = null;
-	}
+	_textures$7.forEach((texture) => gl.deleteTexture(texture));
+	_textures$7 = [];
+	_zones = [];
 	_vertCount = 0;
 }
-var _program$36, _buffer$20, _vertCount, _textures$7, _waveSpeed, _waveHeight, _wavePitch, _animSpeed, _waterOpacity, Water_default;
+var _program$37, _buffer$20, _vertCount, _zones, _ambientLit, _textures$7, Water_default;
 var init_Water = __esmMin((() => {
 	init_WebGL();
 	init_SpriteRenderer();
 	init_Water$2();
 	init_Water$1();
-	_program$36 = null;
+	_program$37 = null;
 	_buffer$20 = null;
 	_vertCount = 0;
-	_textures$7 = new Array(32);
-	_waveSpeed = 0;
-	_waveHeight = 0;
-	_wavePitch = 0;
-	_animSpeed = 0;
-	_waterOpacity = .9;
+	_zones = [];
+	_ambientLit = false;
+	_textures$7 = [];
 	Water_default = {
 		init: init$12,
-		free: free$7,
-		render: render$13
+		free: free$8,
+		render: render$13,
+		zoneState
 	};
 }));
 // src/Renderer/Effects/Shaders/GLSL/Models.vs?raw
 var Models_default$2;
 var init_Models$2 = __esmMin((() => {
-	Models_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal;\r\nin vec2 aTextureCoord;\r\nin float aAlpha;\r\n\r\nout vec2 vTextureCoord;\r\nout float vLightWeighting;\r\nout float vAlpha;\r\nout vec3 vWorldPos;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\nuniform vec3 uLightDirection;\r\n\r\nvoid main(void) {\r\n	gl_Position     = uProjectionMat * uModelViewMat * vec4( aPosition, 1.0);\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vAlpha          = aAlpha;\r\n	vWorldPos       = aPosition;\r\n\r\n	float dotProduct = dot(aVertexNormal, uLightDirection );\r\n	vLightWeighting = max(dotProduct, 0.0);\r\n}";
+	Models_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal; // the face colour MapLoader baked (ModelLighting.js), not a normal\r\nin vec2 aTextureCoord;\r\n\r\nout vec2 vTextureCoord;\r\nout vec3 vColor;\r\nout vec3 vWorldPos;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\n\r\nvoid main(void) {\r\n	gl_Position     = uProjectionMat * uModelViewMat * vec4( aPosition, 1.0);\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vWorldPos       = aPosition;\r\n	// C3dActor::Prepare lights each face corner once, when the map loads\r\n	vColor          = aVertexNormal;\r\n}";
 }));
 // src/Renderer/Effects/Shaders/GLSL/Models.fs?raw
 var Models_default$1;
 var init_Models$1 = __esmMin((() => {
-	Models_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vLightWeighting;\r\nin float vAlpha;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\nuniform bool uLightMapUse;\r\nuniform vec3 uLightEnv;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	if (textureSample.a == 0.0) {\r\n		discard;\r\n	}\r\n\r\n	if (!occluderFade(vWorldPos, textureSample.a)) {\r\n		discard;\r\n	}\r\n\r\n	vec3 color = ((uLightMapUse ? vLightWeighting : 1.0) * uLightDiffuse + uLightAmbient);\r\n	textureSample.rgb *= clamp(color, 0.0, 1.0);\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	textureSample.a *= vAlpha;\r\n\r\n	fragColor = textureSample;\r\n	\r\n	if (uFogUse) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n\r\n}";
+	Models_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec3 vColor;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3 uLightEnv;\r\n\r\n// The client's alpha test (CRendererDX9::DrawQueues / DrawAlphaQueues), on the texture's 8-bit alpha:\r\n// fragments under uAlphaRef go, or with uAlphaBelow only those under it stay (the two-pass queue's second pass).\r\n// uAlphaOpaque: the opaque queue, drawn without blending.\r\nuniform float uAlphaRef;\r\nuniform bool  uAlphaBelow;\r\nuniform bool  uAlphaOpaque;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	float alpha8 = floor(textureSample.a * 255.0 + 0.5);\r\n	if (alpha8 == 0.0 || (uAlphaBelow ? alpha8 >= uAlphaRef : alpha8 < uAlphaRef)) {\r\n		discard;\r\n	}\r\n	if (uAlphaOpaque) {\r\n		textureSample.a = 1.0;\r\n	}\r\n\r\n	if (!occluderFade(vWorldPos, textureSample.a)) {\r\n		discard;\r\n	}\r\n\r\n	textureSample.rgb *= vColor;\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	// no RSM alpha: the client colours a model with its actor's alpha (C3dNode::Draw), 255 unless faded\r\n	fragColor = textureSample;\r\n	\r\n	if (uFogUse) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n\r\n}";
 }));
 // src/Renderer/Effects/Shaders/GLSL/OccluderFade.glsl?raw
 var OccluderFade_default;
@@ -87580,14 +87948,14 @@ var init_OccluderFade$1 = __esmMin((() => {
 	OccluderFade_default = "// Fades world geometry lying between the camera and the followed entity\r\n// (third person camera). Included by the model fragment shaders.\r\n//\r\n// uOccluderFadeMode:\r\n//   0 - disabled\r\n//   1 - dither (screen-door, single opaque pass)\r\n//   2 - alpha, opaque pass: discard fragments inside the fade capsule\r\n//   3 - alpha, blend pass: draw only fragments inside the fade capsule, translucent\r\n//   4 - line of sight query: keep only fragments inside the (narrow) capsule,\r\n//       used with an occlusion query to detect geometry covering the entity\r\n\r\nuniform int   uOccluderFadeMode;\r\nuniform vec3  uOccluderFadeEye;\r\nuniform vec3  uOccluderFadeFocus;\r\nuniform float uOccluderFadeRadius;\r\nuniform float uOccluderFadeOpacity;\r\nuniform float uOccluderFadeStrength;\r\n\r\nconst float OCCLUDER_FADE_BAYER[16] = float[16](\r\n	 0.0,  8.0,  2.0, 10.0,\r\n	12.0,  4.0, 14.0,  6.0,\r\n	 3.0, 11.0,  1.0,  9.0,\r\n	15.0,  7.0, 13.0,  5.0\r\n);\r\n\r\n// The faded region is a cylinder of constant radius from the eye to the focus,\r\n// cut by a vertical plane through the focus (so a raised camera never fades\r\n// anything behind the player); it closes over this distance (cells) before it.\r\nconst float OCCLUDER_FADE_END = 0.5;\r\n\r\n// x: distance to the eye->focus axis,\r\n// y: signed horizontal distance past the focus, along the view direction\r\nvec2 occluderFadeCylinder(vec3 worldPos) {\r\n	vec3 axis = uOccluderFadeFocus - uOccluderFadeEye;\r\n	vec3 rel  = worldPos - uOccluderFadeEye;\r\n	float len  = max(length(axis), 0.01);\r\n	float t    = clamp(dot(rel, axis) / (len * len), 0.0, 1.0);\r\n	// cut plane normal: horizontal view direction, tilting back to the view\r\n	// axis as the camera gets steep (a vertical plane is meaningless top-down)\r\n	vec3 level = vec3(axis.x, 0.0, axis.z);\r\n	float flatness = length(level) / len;\r\n	vec3 hdir  = level / max(length(level), 0.01);\r\n	vec3 cut   = normalize(mix(axis / len, hdir, smoothstep(0.3, 0.6, flatness)));\r\n	return vec2(length(rel - axis * t), dot(worldPos - uOccluderFadeFocus, cut));\r\n}\r\n\r\n// 0.0 = untouched, 1.0 = fully inside the cylinder between eye and focus\r\nfloat occluderFadeAmount(vec3 worldPos) {\r\n	vec2 c = occluderFadeCylinder(worldPos);\r\n	float radial = 1.0 - smoothstep(uOccluderFadeRadius * 0.5, uOccluderFadeRadius, c.x);\r\n	float along  = 1.0 - smoothstep(-OCCLUDER_FADE_END, 0.0, c.y);\r\n	return radial * along * uOccluderFadeStrength;\r\n}\r\n\r\n// Applies the fade to the fragment alpha. Returns false when the fragment must be discarded.\r\nbool occluderFade(vec3 worldPos, inout float alpha) {\r\n	if (uOccluderFadeMode == 0) {\r\n		return true;\r\n	}\r\n\r\n	if (uOccluderFadeMode == 4) {\r\n		vec2 c = occluderFadeCylinder(worldPos);\r\n		// stop short of the focus so the floor under the entity does not count\r\n		return c.x < uOccluderFadeRadius && c.y < -0.5;\r\n	}\r\n\r\n	float fade = occluderFadeAmount(worldPos);\r\n	float visibility = 1.0 - fade * (1.0 - uOccluderFadeOpacity);\r\n\r\n	if (uOccluderFadeMode == 1) {\r\n		ivec2 p = ivec2(gl_FragCoord.xy) & 3;\r\n		float threshold = (OCCLUDER_FADE_BAYER[p.x + p.y * 4] + 0.5) / 16.0;\r\n		return visibility > threshold;\r\n	}\r\n\r\n	if (uOccluderFadeMode == 2) {\r\n		return fade < 0.01;\r\n	}\r\n\r\n	if (fade < 0.01) {\r\n		return false;\r\n	}\r\n	alpha *= visibility;\r\n	return true;\r\n}\r\n";
 }));
 // src/Renderer/Map/OccluderFade.js
-var mat4$23, vec3$7, SHADER_INCLUDE, MODE, SETTING, QUERY, QUERY_RADIUS, FADE_IN_MS, FADE_OUT_MS, _inverse, _eye, _queries, _queryPending, _queryHit, _strength, _lastTick$1, OccluderFade;
+var mat4$24, vec3$7, SHADER_INCLUDE, MODE, SETTING, QUERY, QUERY_RADIUS, FADE_IN_MS, FADE_OUT_MS, _inverse, _eye, _queries, _queryPending, _queryHit, _strength, _lastTick$2, OccluderFade;
 var init_OccluderFade = __esmMin((() => {
 	init_OccluderFade$1();
 	init_Camera();
 	init_Graphics();
 	init_SpriteRenderer();
 	init_gl_matrix();
-	({mat4: mat4$23, vec3: vec3$7} = gl_matrix_default);
+	({mat4: mat4$24, vec3: vec3$7} = gl_matrix_default);
 	SHADER_INCLUDE = "// #include OccluderFade.glsl";
 	MODE = {
 		OFF: 0,
@@ -87608,13 +87976,13 @@ var init_OccluderFade = __esmMin((() => {
 	QUERY_RADIUS = .7;
 	FADE_IN_MS = 150;
 	FADE_OUT_MS = 300;
-	_inverse = mat4$23.create();
+	_inverse = mat4$24.create();
 	_eye = vec3$7.create();
 	_queries = [null, null];
 	_queryPending = [false, false];
 	_queryHit = [false, false];
 	_strength = 0;
-	_lastTick$1 = 0;
+	_lastTick$2 = 0;
 	OccluderFade = class OccluderFade {
 		static MODE = MODE;
 		static SETTING = SETTING;
@@ -87670,12 +88038,12 @@ var init_OccluderFade = __esmMin((() => {
 		* @param {number} tick
 		*/
 		static beginFrame(gl, modelView, tick) {
-			mat4$23.invert(_inverse, modelView);
+			mat4$24.invert(_inverse, modelView);
 			_eye[0] = _inverse[12];
 			_eye[1] = _inverse[13];
 			_eye[2] = _inverse[14];
-			const dt = _lastTick$1 ? Math.min(tick - _lastTick$1, 100) : 0;
-			_lastTick$1 = tick;
+			const dt = _lastTick$2 ? Math.min(tick - _lastTick$2, 100) : 0;
+			_lastTick$2 = tick;
 			if (!OccluderFade.isActive()) {
 				_strength = 0;
 				return;
@@ -87792,9 +88160,109 @@ var init_OccluderFade = __esmMin((() => {
 				_queryHit[i] = false;
 			}
 			_strength = 0;
-			_lastTick$1 = 0;
+			_lastTick$2 = 0;
 		}
 	};
+}));
+// src/Renderer/Map/ModelAlpha.js
+/**
+* @param {string} filename texture path
+* @returns {boolean} whether the client gives the texture an alpha channel (and the model part the alpha queue)
+*/
+function isAlphaTexture(filename) {
+	return /\.(tga|png)$/i.test(filename || "");
+}
+/**
+* @param {WebGLRenderingContext} gl
+* @param {object} uniform program uniforms
+* @param {number} ref 8-bit reference
+* @param {boolean} below keep only the fragments under the reference
+* @param {boolean} opaque drawn without blending
+*/
+function setAlphaTest(gl, uniform, ref, below, opaque) {
+	gl.uniform1f(uniform.uAlphaRef, ref);
+	gl.uniform1i(uniform.uAlphaBelow, below ? 1 : 0);
+	gl.uniform1i(uniform.uAlphaOpaque, opaque ? 1 : 0);
+}
+/**
+* The passes of the alpha queue
+*
+* @param {boolean} twoPass the RSW flag
+* @returns {Array<{depthWrite: function(number): boolean, ref: function(number): number, below: boolean}>}
+* each a function of the placement's flag
+*/
+function alphaPasses(twoPass) {
+	if (twoPass) {
+		const ref = (flag) => flag ? 1 : 240;
+		return [{
+			depthWrite: () => true,
+			ref,
+			below: false
+		}, {
+			depthWrite: () => false,
+			ref,
+			below: true,
+			skip: (flag) => !!flag
+		}];
+	}
+	return [{
+		depthWrite: (flag) => !!flag,
+		ref: () => 1,
+		below: false
+	}];
+}
+/**
+* The view depth of a point (the client's 1 / rhw)
+*
+* @param {mat4} modelView
+* @param {number} x
+* @param {number} y
+* @param {number} z
+* @returns {number} distance in front of the camera
+*/
+function viewDepth(modelView, x, y, z) {
+	return -(modelView[2] * x + modelView[6] * y + modelView[10] * z + modelView[14]);
+}
+/**
+* The client's alpha queue order: CRenderer::Submit keys each model draw (one node's faces of one texture) on its
+* first vertex's rhw and CRendererDX9::DrawAlphaQueues sorts the queue by it, smallest first: far to near.
+*
+* @param {Array<{depth: number}>} entries
+* @returns {Array} entries, sorted in place
+*/
+function sortFarToNear(entries) {
+	return entries.sort((a, b) => b.depth - a.depth);
+}
+/**
+* Draw one alpha queue for several model kinds, sorted far to near as the client does (queue_018C holds the static
+* and the animated models' parts together). Each entry: { depth, flag, owner, part }; an owner is
+* { uniform, begin(), draw(part), end() }, bound again whenever the owner changes along the queue.
+*
+* @param {WebGLRenderingContext} gl
+* @param {boolean} twoPass the RSW flag
+* @param {Array<object>} entries
+*/
+function drawSortedAlphaQueue(gl, twoPass, entries) {
+	if (!entries.length) return;
+	sortFarToNear(entries);
+	gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+	for (const pass of alphaPasses(twoPass)) {
+		let owner = null;
+		for (const entry of entries) {
+			if (pass.skip && pass.skip(entry.flag)) continue;
+			if (entry.owner !== owner) {
+				if (owner) owner.end();
+				owner = entry.owner;
+				owner.begin();
+			}
+			setAlphaTest(gl, owner.uniform, pass.ref(entry.flag), pass.below, false);
+			SpriteRenderer.runWithDepth(true, pass.depthWrite(entry.flag), true, () => owner.draw(entry.part));
+		}
+		if (owner) owner.end();
+	}
+}
+var init_ModelAlpha = __esmMin((() => {
+	init_SpriteRenderer();
 }));
 // src/Renderer/Map/Models.js
 /**
@@ -87807,10 +88275,13 @@ function buildBatches() {
 	let current = null;
 	for (let i = 0, count = _objects.length; i < count; ++i) {
 		if (!_objects[i].complete) continue;
-		if (current && current.texture === _objects[i].texture && current.vertOffset + current.vertCount === _objects[i].vertOffset) current.vertCount += _objects[i].vertCount;
+		if (current && !_objects[i].alphaTexture && current.texture === _objects[i].texture && current.flag === _objects[i].flag && current.vertOffset + current.vertCount === _objects[i].vertOffset) current.vertCount += _objects[i].vertCount;
 		else {
 			current = {
 				texture: _objects[i].texture,
+				alphaTexture: _objects[i].alphaTexture,
+				flag: _objects[i].flag,
+				sortPos: _objects[i].sortPos,
 				vertOffset: _objects[i].vertOffset,
 				vertCount: _objects[i].vertCount
 			};
@@ -87831,40 +88302,55 @@ function init$11(gl, data) {
 	_batchesReady = false;
 	_pendingTextures$1 = count;
 	if (!_buffer$19) _buffer$19 = gl.createBuffer();
-	if (!_program$35) _program$35 = WebGL_default.createShaderProgram(gl, Models_default$2, OccluderFade.injectShader(Models_default$1));
+	if (!_program$36) _program$36 = WebGL_default.createShaderProgram(gl, Models_default$2, OccluderFade.injectShader(Models_default$1));
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$19);
 	gl.bufferData(gl.ARRAY_BUFFER, data.buffer, gl.STATIC_DRAW);
-	function onTextureLoaded(texture, index) {
-		_objects[index].texture = texture;
-		_objects[index].complete = true;
-		_pendingTextures$1--;
+	const users = /* @__PURE__ */ new Map();
+	function onTextureLoaded(texture, key) {
+		for (const index of users.get(key)) {
+			_objects[index].texture = texture;
+			_objects[index].complete = true;
+			_pendingTextures$1--;
+		}
 		if (_pendingTextures$1 <= 0) buildBatches();
 	}
 	for (let i = 0; i < count; ++i) {
 		if (!_objects[i]) _objects[i] = {};
 		_objects[i].vertCount = data.infos[i].vertCount;
 		_objects[i].vertOffset = data.infos[i].vertOffset;
+		_objects[i].alphaTexture = isAlphaTexture(data.infos[i].filename);
+		_objects[i].flag = data.infos[i].flag | 0;
+		_objects[i].sortPos = data.infos[i].sortPos || null;
+		_objects[i].alphaEntry = null;
 		_objects[i].complete = false;
-		WebGL_default.texture(gl, data.infos[i].texture, onTextureLoaded, i);
+		const key = data.infos[i].filename ?? i;
+		if (users.has(key)) users.get(key).push(i);
+		else users.set(key, [i]);
+	}
+	for (const [key, indices] of users) {
+		const first = indices[0];
+		WebGL_default.worldTexture(gl, data.infos[first].texture, _objects[first].alphaTexture, onTextureLoaded, key);
 	}
 }
 /**
 * Issue the draw calls for every loaded mesh
 *
 * @param {object} gl context
+* @param {function(object): boolean} [filter] which batches/meshes to draw, all by default
 */
-function drawMeshes(gl) {
+function drawMeshes(gl, filter) {
 	let i, count;
 	if (_batchesReady) {
 		let lastTexture = null;
 		for (i = 0, count = _batches$1.length; i < count; ++i) {
+			if (filter && !filter(_batches$1[i])) continue;
 			if (_batches$1[i].texture !== lastTexture) {
 				gl.bindTexture(gl.TEXTURE_2D, _batches$1[i].texture);
 				lastTexture = _batches$1[i].texture;
 			}
 			gl.drawArrays(gl.TRIANGLES, _batches$1[i].vertOffset, _batches$1[i].vertCount);
 		}
-	} else for (i = 0, count = _objects.length; i < count; ++i) if (_objects[i].complete) {
+	} else for (i = 0, count = _objects.length; i < count; ++i) if (_objects[i].complete && (!filter || filter(_objects[i]))) {
 		gl.bindTexture(gl.TEXTURE_2D, _objects[i].texture);
 		gl.drawArrays(gl.TRIANGLES, _objects[i].vertOffset, _objects[i].vertCount);
 	}
@@ -87879,17 +88365,12 @@ function drawMeshes(gl) {
 * @param {object} light structure
 */
 function bind$1(gl, modelView, projection, fog, light) {
-	const uniform = _program$35.uniform;
-	const attribute = _program$35.attribute;
-	gl.useProgram(_program$35);
+	const uniform = _program$36.uniform;
+	const attribute = _program$36.attribute;
+	gl.useProgram(_program$36);
 	gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
-	gl.uniform3fv(uniform.uLightDirection, light.direction);
-	gl.uniform1f(uniform.uLightOpacity, light.opacity);
-	gl.uniform3fv(uniform.uLightAmbient, light.ambient);
-	gl.uniform3fv(uniform.uLightDiffuse, light.diffuse);
 	gl.uniform3fv(uniform.uLightEnv, light.env);
-	gl.uniform1i(uniform.uLightMapUse, Map_default.lightmap);
 	gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
 	gl.uniform1f(uniform.uFogNear, fog.near);
 	gl.uniform1f(uniform.uFogFar, fog.far);
@@ -87897,12 +88378,10 @@ function bind$1(gl, modelView, projection, fog, light) {
 	gl.enableVertexAttribArray(attribute.aPosition);
 	gl.enableVertexAttribArray(attribute.aVertexNormal);
 	gl.enableVertexAttribArray(attribute.aTextureCoord);
-	gl.enableVertexAttribArray(attribute.aAlpha);
 	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$19);
 	gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 36, 0);
 	gl.vertexAttribPointer(attribute.aVertexNormal, 3, gl.FLOAT, false, 36, 12);
 	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 36, 24);
-	gl.vertexAttribPointer(attribute.aAlpha, 1, gl.FLOAT, false, 36, 32);
 	gl.activeTexture(gl.TEXTURE0);
 	gl.uniform1i(uniform.uDiffuse, 0);
 }
@@ -87912,11 +88391,10 @@ function bind$1(gl, modelView, projection, fog, light) {
 * @param {object} gl context
 */
 function unbind(gl) {
-	const attribute = _program$35.attribute;
+	const attribute = _program$36.attribute;
 	gl.disableVertexAttribArray(attribute.aPosition);
 	gl.disableVertexAttribArray(attribute.aVertexNormal);
 	gl.disableVertexAttribArray(attribute.aTextureCoord);
-	gl.disableVertexAttribArray(attribute.aAlpha);
 }
 /**
 * Render models (opaque pass)
@@ -87929,10 +88407,71 @@ function unbind(gl) {
 * @param {object} light structure
 */
 function render$12(gl, modelView, projection, normalMat, fog, light) {
+	const uniform = _program$36.uniform;
 	bind$1(gl, modelView, projection, fog, light);
-	OccluderFade.renderOpaque(gl, _program$35.uniform, () => drawMeshes(gl));
-	OccluderFade.renderQuery(gl, _program$35.uniform, () => drawMeshes(gl), OccluderFade.QUERY.MODELS);
+	setAlphaTest(gl, uniform, 207, false, true);
+	OccluderFade.renderOpaque(gl, uniform, () => drawMeshes(gl, isOpaque$1));
+	setAlphaTest(gl, uniform, 1, false, false);
+	OccluderFade.renderQuery(gl, uniform, () => drawMeshes(gl), OccluderFade.QUERY.MODELS);
 	unbind(gl);
+}
+/**
+* Render the models' alpha queue (TGA/PNG textures), after the sprites as the client draws it
+*
+* @param {object} gl context
+* @param {mat4} modelView
+* @param {mat4} projection
+* @param {mat3} normalMat
+* @param {object} fog structure
+* @param {object} light structure
+* @param {boolean} twoPass the RSW flag
+*/
+function renderAlpha$1(gl, modelView, projection, normalMat, fog, light, twoPass) {
+	const entries = [];
+	collectAlpha$1(gl, modelView, projection, normalMat, fog, light, entries);
+	drawSortedAlphaQueue(gl, twoPass, entries);
+}
+/**
+* Add the models' alpha parts (TGA/PNG textures) to this frame's alpha queue, each keyed on its view depth
+*
+* @param {object} gl context
+* @param {mat4} modelView
+* @param {mat4} projection
+* @param {mat3} normalMat
+* @param {object} fog structure
+* @param {object} light structure
+* @param {Array<object>} out the queue
+*/
+function collectAlpha$1(gl, modelView, projection, normalMat, fog, light, out) {
+	if (!_program$36) return;
+	const parts = _batchesReady ? _batches$1 : _objects;
+	_alphaOwner$1.gl = gl;
+	_alphaOwner$1.uniform = _program$36.uniform;
+	_alphaOwner$1.frame = {
+		modelView,
+		projection,
+		fog,
+		light
+	};
+	for (let i = 0, count = parts.length; i < count; ++i) {
+		const part = parts[i];
+		if (!part.alphaTexture || !_batchesReady && !part.complete) continue;
+		const p = part.sortPos;
+		if (!part.alphaEntry) part.alphaEntry = {
+			depth: 0,
+			flag: part.flag,
+			owner: _alphaOwner$1,
+			part
+		};
+		part.alphaEntry.depth = p ? viewDepth(modelView, p[0], p[1], p[2]) : 0;
+		out.push(part.alphaEntry);
+	}
+}
+function isOpaque$1(part) {
+	return !part.alphaTexture;
+}
+function isAlpha$1(part) {
+	return part.alphaTexture;
 }
 /**
 * Render the faded (see-through) part of the models, translucent.
@@ -87947,8 +88486,14 @@ function render$12(gl, modelView, projection, normalMat, fog, light) {
 */
 function renderFaded$1(gl, modelView, projection, normalMat, fog, light) {
 	if (!OccluderFade.needsBlendPass()) return;
+	const uniform = _program$36.uniform;
 	bind$1(gl, modelView, projection, fog, light);
-	OccluderFade.renderBlend(gl, _program$35.uniform, () => drawMeshes(gl));
+	OccluderFade.renderBlend(gl, uniform, () => {
+		setAlphaTest(gl, uniform, 207, false, true);
+		drawMeshes(gl, isOpaque$1);
+		setAlphaTest(gl, uniform, 1, false, false);
+		drawMeshes(gl, isAlpha$1);
+	});
 	unbind(gl);
 }
 /**
@@ -87956,50 +88501,2024 @@ function renderFaded$1(gl, modelView, projection, normalMat, fog, light) {
 *
 * @param {object} gl context
 */
-function free$6(gl) {
+function free$7(gl) {
 	let i, count;
 	if (_buffer$19) {
 		gl.deleteBuffer(_buffer$19);
 		_buffer$19 = null;
 	}
-	if (_program$35) {
-		gl.deleteProgram(_program$35);
-		_program$35 = null;
+	if (_program$36) {
+		gl.deleteProgram(_program$36);
+		_program$36 = null;
 	}
 	for (i = 0, count = _objects.length; i < count; ++i) gl.deleteTexture(_objects[i].texture);
 	_objects.length = 0;
 	_batches$1.length = 0;
 	_batchesReady = false;
 }
-var _program$35, _buffer$19, _objects, _batches$1, _batchesReady, _pendingTextures$1, Models_default;
+var _program$36, _buffer$19, _objects, _batches$1, _batchesReady, _pendingTextures$1, _alphaOwner$1, Models_default;
 var init_Models = __esmMin((() => {
 	init_Models$2();
 	init_Models$1();
 	init_WebGL();
-	init_Map();
 	init_OccluderFade();
-	_program$35 = null;
+	init_ModelAlpha();
+	_program$36 = null;
 	_buffer$19 = null;
 	_objects = [];
 	_batches$1 = [];
 	_batchesReady = false;
 	_pendingTextures$1 = 0;
+	_alphaOwner$1 = {
+		gl: null,
+		uniform: null,
+		frame: null,
+		begin() {
+			const { gl, frame } = this;
+			gl.bindVertexArray(null);
+			bind$1(gl, frame.modelView, frame.projection, frame.fog, frame.light);
+			OccluderFade.setUniforms(gl, this.uniform, OccluderFade.opaqueMode());
+		},
+		draw(part) {
+			this.gl.bindTexture(this.gl.TEXTURE_2D, part.texture);
+			this.gl.drawArrays(this.gl.TRIANGLES, part.vertOffset, part.vertCount);
+		},
+		end() {
+			unbind(this.gl);
+		}
+	};
 	Models_default = {
 		init: init$11,
 		render: render$12,
+		renderAlpha: renderAlpha$1,
+		collectAlpha: collectAlpha$1,
 		renderFaded: renderFaded$1,
-		free: free$6
+		free: free$7
 	};
 }));
 // src/Renderer/Map/AnimatedModels.vs?raw
 var AnimatedModels_default$2;
 var init_AnimatedModels$2 = __esmMin((() => {
-	AnimatedModels_default$2 = "#version 300 es  \r\nprecision highp float;  \r\n  \r\nin vec3 aPosition;  \r\nin vec3 aNormal;  \r\nin vec2 aTextureCoord;  \r\nin float aAlpha;  \r\nin float aMatrixIndex;  \r\n  \r\nout vec2 vTextureCoord;  \r\nout float vLightWeighting;  \r\nout float vAlpha;  \r\nout float vFogFactor;  \r\nout vec3 vWorldPos;  \r\n  \r\nuniform mat4 uModelViewMat;  \r\nuniform mat4 uProjectionMat;  \r\nuniform mat3 uNormalMat;  \r\n  \r\nuniform vec3 uLightDirection;  \r\nuniform float uLightOpacity;  \r\nuniform vec3 uLightAmbient;  \r\nuniform vec3 uLightDiffuse;  \r\n  \r\nuniform bool uFogUse;  \r\nuniform float uFogNear;  \r\nuniform float uFogFar;  \r\n  \r\nuniform highp sampler2D uMatrixTexture;  \r\n  \r\nmat4 fetchMatrix(int index) {  \r\n    int width = textureSize(uMatrixTexture, 0).x;  \r\n    int pixelIndex = index * 4;  \r\n    ivec2 base = ivec2(pixelIndex % width, pixelIndex / width);  \r\n    vec4 row0 = texelFetch(uMatrixTexture, base, 0);  \r\n    vec4 row1 = texelFetch(uMatrixTexture, base + ivec2(1, 0), 0);  \r\n    vec4 row2 = texelFetch(uMatrixTexture, base + ivec2(2, 0), 0);  \r\n    vec4 row3 = texelFetch(uMatrixTexture, base + ivec2(3, 0), 0);  \r\n    return mat4(row0, row1, row2, row3);  \r\n}  \r\n  \r\nvoid main(void) {  \r\n    mat4 M = fetchMatrix(int(aMatrixIndex));  \r\n    vec4 worldPos = M * vec4(aPosition, 1.0);  \r\n    vec4 position = uModelViewMat * worldPos;  \r\n    gl_Position = uProjectionMat * position;  \r\n  \r\n    vTextureCoord = aTextureCoord;  \r\n    vAlpha = aAlpha;  \r\n    vWorldPos = worldPos.xyz;  \r\n  \r\n    vec3 c0 = normalize(M[0].xyz);  \r\n    vec3 c1 = normalize(M[1].xyz);  \r\n    vec3 c2 = normalize(M[2].xyz);  \r\n    mat3 rotMat = mat3(c0, c1, c2);  \r\n    vec3 normal = normalize(rotMat * aNormal);  \r\n  \r\n    float lightWeight = max(dot(normal, uLightDirection), 0.0);  \r\n    vLightWeighting = (1.0 - uLightOpacity) + lightWeight * uLightOpacity;  \r\n  \r\n    if (uFogUse) {  \r\n        float depth = length(position.xyz);  \r\n        vFogFactor = clamp((uFogFar - depth) / (uFogFar - uFogNear), 0.0, 1.0);  \r\n    } else {  \r\n        vFogFactor = 1.0;  \r\n    }  \r\n}";
+	AnimatedModels_default$2 = "#version 300 es  \r\nprecision highp float;  \r\n  \r\nin vec3 aPosition;  \r\nin vec3 aNormal;  \r\nin vec2 aTextureCoord;  \r\nin float aAlpha;  \r\nin float aMatrixIndex;  \r\n  \r\nout vec2 vTextureCoord;  \r\nout vec3 vColor;\r\nout float vAlpha;  \r\nout float vFogFactor;  \r\nout vec3 vWorldPos;  \r\n  \r\nuniform mat4 uModelViewMat;  \r\nuniform mat4 uProjectionMat;  \r\nuniform mat3 uNormalMat;  \r\n  \r\nuniform vec3 uLightDirection;  \r\nuniform bool uUnlit;\r\nuniform vec3 uLightAmbient;  \r\nuniform vec3 uLightDiffuse;  \r\n  \r\nuniform bool uFogUse;  \r\nuniform float uFogNear;  \r\nuniform float uFogFar;  \r\n  \r\nuniform highp sampler2D uMatrixTexture;  \r\n// the frame-0 matrices: C3dActor::Assign animates to frame 0 and Prepare lights the model once from there\r\nuniform highp sampler2D uLitMatrixTexture;\r\n  \r\nmat4 fetchMatrix(highp sampler2D matrices, int index) {  \r\n    int width = textureSize(matrices, 0).x;  \r\n    int pixelIndex = index * 4;  \r\n    ivec2 base = ivec2(pixelIndex % width, pixelIndex / width);  \r\n    vec4 row0 = texelFetch(matrices, base, 0);  \r\n    vec4 row1 = texelFetch(matrices, base + ivec2(1, 0), 0);  \r\n    vec4 row2 = texelFetch(matrices, base + ivec2(2, 0), 0);  \r\n    vec4 row3 = texelFetch(matrices, base + ivec2(3, 0), 0);  \r\n    return mat4(row0, row1, row2, row3);  \r\n}  \r\n  \r\nvoid main(void) {  \r\n    mat4 M = fetchMatrix(uMatrixTexture, int(aMatrixIndex));  \r\n    // the placement's colour rides in the fourth row, which an affine matrix leaves 0\r\n    vec3 placement = vec3(M[0].w, M[1].w, M[2].w);\r\n    M[0].w = 0.0;\r\n    M[1].w = 0.0;\r\n    M[2].w = 0.0;\r\n    vec4 worldPos = M * vec4(aPosition, 1.0);  \r\n    vec4 position = uModelViewMat * worldPos;  \r\n    gl_Position = uProjectionMat * position;  \r\n  \r\n    vTextureCoord = aTextureCoord;  \r\n    // an alpha of 1.5 or more is alpha + 2: the vertex takes half the light (RSM.vertexAlpha)\r\n    float halved = step(1.5, aAlpha);\r\n    vAlpha = aAlpha - 2.0 * halved;\r\n    float shade = 1.0 - 0.5 * halved;\r\n    vWorldPos = worldPos.xyz;  \r\n  \r\n    mat4 L = fetchMatrix(uLitMatrixTexture, int(aMatrixIndex));\r\n    vec3 c0 = normalize(L[0].xyz);  \r\n    vec3 c1 = normalize(L[1].xyz);  \r\n    vec3 c2 = normalize(L[2].xyz);  \r\n    mat3 rotMat = mat3(c0, c1, c2);  \r\n    vec3 normal = normalize(rotMat * aNormal);  \r\n  \r\n    // C3dActor::Prepare's LitColor: min(dot x diffuse + ambient, 1), halved on a shaded vertex, times the placement\r\n    // colour; unlit models take the colour alone. The client reads the RSW light opacity and never uses it.\r\n    float lightWeight = max(dot(normal, uLightDirection), 0.0);  \r\n    vColor = uUnlit ? placement : min(lightWeight * uLightDiffuse + uLightAmbient, vec3(1.0)) * shade * placement;\r\n  \r\n    if (uFogUse) {  \r\n        float depth = length(position.xyz);  \r\n        vFogFactor = clamp((uFogFar - depth) / (uFogFar - uFogNear), 0.0, 1.0);  \r\n    } else {  \r\n        vFogFactor = 1.0;  \r\n    }  \r\n}";
 }));
 // src/Renderer/Map/AnimatedModels.fs?raw
 var AnimatedModels_default$1;
 var init_AnimatedModels$1 = __esmMin((() => {
-	AnimatedModels_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;  \r\nin float vLightWeighting;  \r\nin float vAlpha;  \r\nin vec3 vWorldPos;\r\nout vec4 fragColor;  \r\n  \r\nuniform sampler2D uDiffuse;  \r\n  \r\nuniform bool  uFogUse;  \r\nuniform float uFogNear;  \r\nuniform float uFogFar;  \r\nuniform vec3  uFogColor;  \r\n  \r\nuniform vec3  uLightAmbient;  \r\nuniform vec3  uLightDiffuse;  \r\nuniform float uLightOpacity;  \r\nuniform vec3  uLightEnv;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);  \r\n    if (textureSample.a == 0.0) {  \r\n        discard;  \r\n    }  \r\n\r\n    if (!occluderFade(vWorldPos, textureSample.a)) {\r\n        discard;\r\n    }\r\n  \r\n    vec3 color = (vLightWeighting * uLightDiffuse + uLightAmbient);  \r\n    textureSample.rgb *= clamp(color, 0.0, 1.0);  \r\n    textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);  \r\n    textureSample.a *= vAlpha;  \r\n  \r\n    fragColor = textureSample;  \r\n  \r\n    if (uFogUse) {  \r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;  \r\n        float fogFactor = smoothstep(uFogNear, uFogFar, depth);  \r\n        fragColor    = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);  \r\n    } \r\n}";
+	AnimatedModels_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;  \r\nin vec3 vColor;\r\nin float vAlpha;  \r\nin vec3 vWorldPos;\r\nout vec4 fragColor;  \r\n  \r\nuniform sampler2D uDiffuse;  \r\n  \r\nuniform bool  uFogUse;  \r\nuniform float uFogNear;  \r\nuniform float uFogFar;  \r\nuniform vec3  uFogColor;  \r\n  \r\nuniform vec3  uLightEnv;\r\n\r\n// The client's alpha test (CRendererDX9::DrawQueues / DrawAlphaQueues), on the texture's 8-bit alpha:\r\n// fragments under uAlphaRef go, or with uAlphaBelow only those under it stay (the two-pass queue's second pass).\r\n// uAlphaOpaque: the opaque queue, drawn without blending.\r\nuniform float uAlphaRef;\r\nuniform bool  uAlphaBelow;\r\nuniform bool  uAlphaOpaque;\r\n\r\n// #include OccluderFade.glsl\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);  \r\n    float alpha8 = floor(textureSample.a * 255.0 + 0.5);\r\n	if (alpha8 == 0.0 || (uAlphaBelow ? alpha8 >= uAlphaRef : alpha8 < uAlphaRef)) {\r\n		discard;\r\n	}\r\n	if (uAlphaOpaque) {\r\n		textureSample.a = 1.0;\r\n	}  \r\n\r\n    if (!occluderFade(vWorldPos, textureSample.a)) {\r\n        discard;\r\n    }\r\n  \r\n    textureSample.rgb *= vColor;\r\n    textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);  \r\n	// no RSM alpha: the client colours a model with its actor's alpha (C3dNode::Draw), 255 unless faded\r\n	fragColor = textureSample;  \r\n  \r\n    if (uFogUse) {  \r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;  \r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);  \r\n        fragColor    = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);  \r\n    } \r\n}";
+}));
+// src/Loaders/Model.js
+/**
+* Interpolate rotation keyframes using SLERP
+*
+* @param {Array} keyframes
+* @param {number} frame
+* @param {number} animLen
+* @returns {Array|null} quaternion or null
+*/
+function getRotationAtFrame$2(keyframes, frame, animLen) {
+	if (!keyframes || keyframes.length === 0) return null;
+	if (keyframes.length === 1) return keyframes[0].q;
+	let prev = keyframes[0];
+	let next = null;
+	for (let i = 0; i < keyframes.length; i++) {
+		if (keyframes[i].frame > frame) {
+			next = keyframes[i];
+			break;
+		}
+		prev = keyframes[i];
+	}
+	if (!next) return prev.q;
+	const frameDiff = next.frame - prev.frame;
+	if (frameDiff === 0) return prev.q;
+	const t = (frame - prev.frame) / frameDiff;
+	return slerpQuat$1(prev.q, next.q, t);
+}
+/**
+* SLERP quaternion interpolation
+*/
+function slerpQuat$1(q1, q2, t) {
+	const result = /* @__PURE__ */ new Float32Array(4);
+	let dot = q1[0] * q2[0] + q1[1] * q2[1] + q1[2] * q2[2] + q1[3] * q2[3];
+	let q2Sign = 1;
+	if (dot < 0) {
+		dot = -dot;
+		q2Sign = -1;
+	}
+	let scale0, scale1;
+	if (dot > .9995) {
+		scale0 = 1 - t;
+		scale1 = t * q2Sign;
+	} else {
+		const theta = Math.acos(dot);
+		const sinTheta = Math.sin(theta);
+		scale0 = Math.sin((1 - t) * theta) / sinTheta;
+		scale1 = Math.sin(t * theta) / sinTheta * q2Sign;
+	}
+	result[0] = scale0 * q1[0] + scale1 * q2[0];
+	result[1] = scale0 * q1[1] + scale1 * q2[1];
+	result[2] = scale0 * q1[2] + scale1 * q2[2];
+	result[3] = scale0 * q1[3] + scale1 * q2[3];
+	return result;
+}
+/**
+* Interpolate position keyframes
+*
+* @param {Array} keyframes
+* @param {number} frame
+* @param {number} animLen
+* @returns {Array|null} position or null
+*/
+function getPositionAtFrame$2(keyframes, frame, animLen) {
+	if (!keyframes || keyframes.length === 0) return null;
+	if (keyframes.length === 1) return [
+		keyframes[0].px,
+		keyframes[0].py,
+		keyframes[0].pz
+	];
+	let prev = keyframes[0];
+	let next = null;
+	for (let i = 0; i < keyframes.length; i++) {
+		if (keyframes[i].frame > frame) {
+			next = keyframes[i];
+			break;
+		}
+		prev = keyframes[i];
+	}
+	if (!next) return [
+		prev.px,
+		prev.py,
+		prev.pz
+	];
+	const frameDiff = next.frame - prev.frame;
+	if (frameDiff === 0) return [
+		prev.px,
+		prev.py,
+		prev.pz
+	];
+	const t = (frame - prev.frame) / frameDiff;
+	return [
+		prev.px + (next.px - prev.px) * t,
+		prev.py + (next.py - prev.py) * t,
+		prev.pz + (next.pz - prev.pz) * t
+	];
+}
+/**
+* Interpolate scale keyframes
+*
+* @param {Array} keyframes
+* @param {number} frame
+* @param {number} animLen
+* @returns {Array|null} scale or null
+*/
+function getScaleAtFrame$2(keyframes, frame, animLen) {
+	if (!keyframes || keyframes.length === 0) return null;
+	if (keyframes.length === 1) return keyframes[0].Scale;
+	let prev = keyframes[0];
+	let next = null;
+	for (let i = 0; i < keyframes.length; i++) {
+		if (keyframes[i].Frame > frame) {
+			next = keyframes[i];
+			break;
+		}
+		prev = keyframes[i];
+	}
+	if (!next) return prev.Scale;
+	const frameDiff = next.Frame - prev.Frame;
+	if (frameDiff === 0) return prev.Scale;
+	const t = (frame - prev.Frame) / frameDiff;
+	return [
+		prev.Scale[0] + (next.Scale[0] - prev.Scale[0]) * t,
+		prev.Scale[1] + (next.Scale[1] - prev.Scale[1]) * t,
+		prev.Scale[2] + (next.Scale[2] - prev.Scale[2]) * t
+	];
+}
+var vec3$6, mat3$5, mat4$23, Box, Node, RSM;
+var init_Model = __esmMin((() => {
+	init_BinaryReader();
+	init_gl_matrix();
+	vec3$6 = gl_matrix_default.vec3;
+	mat3$5 = gl_matrix_default.mat3;
+	mat4$23 = gl_matrix_default.mat4;
+	Box = class {
+		constructor() {
+			this.max = vec3$6.fromValues(-1e400, -1e400, -1e400);
+			this.min = vec3$6.fromValues(1e400, 1e400, 1e400);
+			this.offset = vec3$6.create();
+			this.range = vec3$6.create();
+			this.center = vec3$6.create();
+		}
+	};
+	Node = class {
+		/**
+		* Node Constructor
+		*
+		* @param {object} rsm
+		* @param {object} fp BinaryReader
+		* @param {boolean} only
+		*/
+		constructor(rsm, fp, only) {
+			let i, j, k, count;
+			const version = rsm.version;
+			let posKeyframes, scaleKeyFrames, textureKeyFrameGroup;
+			let textures = [];
+			this.main = rsm;
+			this.is_only = only;
+			if (version >= 2.2) {
+				this.name = fp.readBinaryString(fp.readLong());
+				this.parentname = fp.readBinaryString(fp.readLong());
+			} else {
+				this.name = fp.readBinaryString(40);
+				this.parentname = fp.readBinaryString(40);
+			}
+			count = fp.readLong();
+			textures = new Array(count);
+			for (i = 0; i < count; i++) textures[i] = version >= 2.3 ? fp.readBinaryString(fp.readLong()) : fp.readLong();
+			this.mat3 = [
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat()
+			];
+			this.offset = [
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat()
+			];
+			if (version >= 2.2) {
+				this.pos = [
+					0,
+					0,
+					0
+				];
+				this.rotangle = 0;
+				this.rotaxis = [
+					0,
+					0,
+					0
+				];
+				this.scale = [
+					1,
+					1,
+					1
+				];
+				this.flip = [
+					1,
+					-1,
+					1
+				];
+			} else {
+				this.pos = [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				];
+				this.rotangle = fp.readFloat();
+				this.rotaxis = [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				];
+				this.scale = [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				];
+				this.flip = [
+					1,
+					1,
+					1
+				];
+			}
+			count = fp.readLong();
+			const vertices = new Array(count);
+			for (i = 0; i < count; ++i) vertices[i] = [
+				fp.readFloat(),
+				fp.readFloat(),
+				fp.readFloat()
+			];
+			count = fp.readLong();
+			const tvertices = new Float32Array(count * 6);
+			for (i = 0, j = 0; i < count; ++i, j += 6) {
+				if (version >= 1.2) {
+					tvertices[j + 0] = fp.readUByte() / 255;
+					tvertices[j + 1] = fp.readUByte() / 255;
+					tvertices[j + 2] = fp.readUByte() / 255;
+					tvertices[j + 3] = fp.readUByte() / 255;
+				} else tvertices[j + 0] = tvertices[j + 1] = tvertices[j + 2] = tvertices[j + 3] = 1;
+				tvertices[j + 4] = fp.readFloat();
+				tvertices[j + 5] = fp.readFloat();
+			}
+			count = fp.readLong();
+			const faces = new Array(count);
+			for (i = 0; i < count; ++i) {
+				let len = -1;
+				if (version >= 2.2) len = fp.readLong();
+				faces[i] = {
+					vertidx: [
+						fp.readUShort(),
+						fp.readUShort(),
+						fp.readUShort()
+					],
+					tvertidx: [
+						fp.readUShort(),
+						fp.readUShort(),
+						fp.readUShort()
+					],
+					texid: fp.readUShort(),
+					padding: fp.readUShort(),
+					twoSide: fp.readLong()
+				};
+				if (version >= 1.2) {
+					faces[i].smoothGroup = fp.readLong();
+					if (len > 24) faces[i].smoothGroup_1 = fp.readLong();
+					if (len > 28) faces[i].smoothGroup_2 = fp.readLong();
+					if (len > 32) fp.seek(len - 32, SEEK_CUR);
+				}
+			}
+			if (version >= 1.6) {
+				count = fp.readLong();
+				scaleKeyFrames = new Array(count);
+				for (i = 0; i < count; i++) scaleKeyFrames[i] = {
+					Frame: fp.readLong(),
+					Scale: [
+						fp.readFloat(),
+						fp.readFloat(),
+						fp.readFloat()
+					],
+					Data: fp.readFloat()
+				};
+			}
+			count = fp.readLong();
+			const rotKeyframes = new Array(count);
+			for (i = 0; i < count; ++i) rotKeyframes[i] = {
+				frame: fp.readLong(),
+				q: [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				]
+			};
+			if (version >= 2.2) {
+				count = fp.readLong();
+				posKeyframes = new Array(count);
+				for (i = 0; i < count; ++i) posKeyframes[i] = {
+					frame: fp.readLong(),
+					px: fp.readFloat(),
+					py: fp.readFloat(),
+					pz: fp.readFloat(),
+					Data: fp.readLong()
+				};
+			}
+			if (version >= 2.3) {
+				count = fp.readLong();
+				textureKeyFrameGroup = new Array(count);
+				for (i = 0; i < count; ++i) {
+					const textureId = fp.readLong();
+					const amountTextureAnimations = fp.readLong();
+					if (!textureKeyFrameGroup[i]) textureKeyFrameGroup[i] = [];
+					if (!textureKeyFrameGroup[i][textureId]) textureKeyFrameGroup[i][textureId] = [];
+					for (j = 0; j < amountTextureAnimations; ++j) {
+						const type = fp.readLong();
+						const amountFrames = fp.readLong();
+						if (!textureKeyFrameGroup[i][textureId][type]) textureKeyFrameGroup[i][textureId][type] = [];
+						for (k = 0; k < amountFrames; ++k) textureKeyFrameGroup[i][textureId][type].push({
+							frame: fp.readLong(),
+							offset: fp.readFloat()
+						});
+					}
+				}
+			}
+			this.box = new RSM.Box();
+			this.matrix = mat4$23.create();
+			this.textures = textures;
+			this.vertices = vertices;
+			this.tvertices = tvertices;
+			this.faces = faces;
+			this.rotKeyframes = rotKeyframes;
+			this.posKeyframes = posKeyframes;
+			this.scaleKeyFrames = scaleKeyFrames;
+			this.textureKeyFrameGroup = textureKeyFrameGroup;
+		}
+		/**
+		* Calculate node bounding box
+		*
+		* @param {mat4} _matrix
+		*/
+		calcBoundingBox(_matrix) {
+			let i, j, count;
+			const v = vec3$6.create();
+			const box = this.box;
+			const nodes = this.main.nodes;
+			const matrix = mat4$23.create();
+			const vertices = this.vertices;
+			const max = Math.max, min = Math.min;
+			let x, y, z;
+			mat4$23.copy(this.matrix, _matrix);
+			if (this.baseMatrix) mat4$23.multiply(this.matrix, this.matrix, this.baseMatrix);
+			mat4$23.translate(this.matrix, this.matrix, this.pos);
+			if (!this.rotKeyframes.length) mat4$23.rotate(this.matrix, this.matrix, this.rotangle, this.rotaxis);
+			else mat4$23.rotateQuat(this.matrix, this.matrix, this.rotKeyframes[0].q);
+			mat4$23.scale(this.matrix, this.matrix, this.scale);
+			mat4$23.copy(matrix, this.matrix);
+			if (!this.is_only) mat4$23.translate(matrix, matrix, this.offset);
+			mat4$23.multiply(matrix, matrix, mat3$5.toMat4(this.mat3));
+			for (i = 0, count = vertices.length; i < count; ++i) {
+				x = vertices[i][0];
+				y = vertices[i][1];
+				z = vertices[i][2];
+				v[0] = matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12];
+				v[1] = matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13];
+				v[2] = matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14];
+				for (j = 0; j < 3; j++) {
+					box.min[j] = min(v[j], box.min[j]);
+					box.max[j] = max(v[j], box.max[j]);
+				}
+			}
+			for (i = 0; i < 3; i++) {
+				box.offset[i] = (box.max[i] + box.min[i]) / 2;
+				box.range[i] = (box.max[i] - box.min[i]) / 2;
+				box.center[i] = box.min[i] + box.range[i];
+			}
+			for (i = 0, count = nodes.length; i < count; ++i) {
+				if (this.absoluteTransform) break;
+				if (nodes[i].parentname === this.name && this.name !== this.parentname) nodes[i].calcBoundingBox(this.matrix);
+			}
+		}
+		/**
+		* Compile Node
+		*
+		* @param {mat4} instance_matrix
+		*/
+		compile(instance_matrix) {
+			const modelViewMat = mat4$23.create();
+			const normalMat = mat4$23.create();
+			const textures = this.textures;
+			const faces = this.faces;
+			const vertices = this.vertices;
+			const mesh = {};
+			const mesh_size = [];
+			const shadeGroup = new Array(32);
+			const shadeGroupUsed = new Array(32);
+			let i, x, y, z, count;
+			const matrix = mat4$23.create();
+			mat4$23.identity(matrix);
+			mat4$23.translate(matrix, matrix, [
+				-this.main.box.center[0],
+				-this.main.box.max[1],
+				-this.main.box.center[2]
+			]);
+			mat4$23.multiply(matrix, matrix, this.matrix);
+			if (!this.is_only) mat4$23.translate(matrix, matrix, this.offset);
+			mat4$23.multiply(matrix, matrix, mat3$5.toMat4(this.mat3));
+			mat4$23.multiply(modelViewMat, instance_matrix, matrix);
+			mat4$23.extractRotation(normalMat, modelViewMat);
+			count = vertices.length;
+			const vert = new Float32Array(count * 3);
+			for (i = 0; i < count; ++i) {
+				x = vertices[i][0];
+				y = vertices[i][1];
+				z = vertices[i][2];
+				vert[i * 3 + 0] = modelViewMat[0] * x + modelViewMat[4] * y + modelViewMat[8] * z + modelViewMat[12];
+				vert[i * 3 + 1] = modelViewMat[1] * x + modelViewMat[5] * y + modelViewMat[9] * z + modelViewMat[13];
+				vert[i * 3 + 2] = modelViewMat[2] * x + modelViewMat[6] * y + modelViewMat[10] * z + modelViewMat[14];
+			}
+			const face_normal = new Float32Array(faces.length * 3);
+			for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
+			for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
+			for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
+			switch (this.main.shadeType) {
+				default:
+				case RSM.SHADING.NONE:
+					this.calcNormal_NONE(face_normal);
+					this.generate_mesh_FLAT(vert, face_normal, mesh);
+					break;
+				case RSM.SHADING.FLAT:
+					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
+					this.generate_mesh_FLAT(vert, face_normal, mesh);
+					break;
+				case RSM.SHADING.SMOOTH:
+					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
+					this.calcNormal_SMOOTH(face_normal, shadeGroupUsed, shadeGroup);
+					this.generate_mesh_SMOOTH(vert, shadeGroup, mesh);
+			}
+			return mesh;
+		}
+		/**
+		* Compile Node at a specific animation frame
+		*
+		* @param {mat4} instance_matrix
+		* @param {number} frame - Animation frame
+		* @param {number} animLen - Total animation length
+		*/
+		compileAtFrame(instance_matrix, frame, animLen) {
+			const modelViewMat = mat4$23.create();
+			const normalMat = mat4$23.create();
+			const textures = this.textures;
+			const faces = this.faces;
+			const vertices = this.vertices;
+			const mesh = {};
+			const mesh_size = [];
+			const shadeGroup = new Array(32);
+			const shadeGroupUsed = new Array(32);
+			let i, x, y, z, count;
+			const matrix = mat4$23.create();
+			mat4$23.identity(matrix);
+			mat4$23.translate(matrix, matrix, [
+				-this.main.box.center[0],
+				-this.main.box.max[1],
+				-this.main.box.center[2]
+			]);
+			const nodeMatrix = mat4$23.create();
+			mat4$23.identity(nodeMatrix);
+			if (this.baseMatrix) mat4$23.multiply(nodeMatrix, nodeMatrix, this.baseMatrix);
+			const animPos = getPositionAtFrame$2(this.posKeyframes, frame, animLen);
+			if (animPos) mat4$23.translate(nodeMatrix, nodeMatrix, animPos);
+			else mat4$23.translate(nodeMatrix, nodeMatrix, this.pos);
+			const animRot = getRotationAtFrame$2(this.rotKeyframes, frame, animLen);
+			if (animRot) mat4$23.rotateQuat(nodeMatrix, nodeMatrix, animRot);
+			else if (this.rotKeyframes && this.rotKeyframes.length > 0) mat4$23.rotateQuat(nodeMatrix, nodeMatrix, this.rotKeyframes[0].q);
+			else mat4$23.rotate(nodeMatrix, nodeMatrix, this.rotangle, this.rotaxis);
+			const animScale = getScaleAtFrame$2(this.scaleKeyFrames, frame, animLen);
+			if (animScale) mat4$23.scale(nodeMatrix, nodeMatrix, animScale);
+			else mat4$23.scale(nodeMatrix, nodeMatrix, this.scale);
+			mat4$23.multiply(matrix, matrix, nodeMatrix);
+			if (!this.is_only) mat4$23.translate(matrix, matrix, this.offset);
+			mat4$23.multiply(matrix, matrix, mat3$5.toMat4(this.mat3));
+			mat4$23.multiply(modelViewMat, instance_matrix, matrix);
+			mat4$23.extractRotation(normalMat, modelViewMat);
+			count = vertices.length;
+			const vert = new Float32Array(count * 3);
+			for (i = 0; i < count; ++i) {
+				x = vertices[i][0];
+				y = vertices[i][1];
+				z = vertices[i][2];
+				vert[i * 3 + 0] = modelViewMat[0] * x + modelViewMat[4] * y + modelViewMat[8] * z + modelViewMat[12];
+				vert[i * 3 + 1] = modelViewMat[1] * x + modelViewMat[5] * y + modelViewMat[9] * z + modelViewMat[13];
+				vert[i * 3 + 2] = modelViewMat[2] * x + modelViewMat[6] * y + modelViewMat[10] * z + modelViewMat[14];
+			}
+			const face_normal = new Float32Array(faces.length * 3);
+			for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
+			for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
+			for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
+			switch (this.main.shadeType) {
+				default:
+				case RSM.SHADING.NONE:
+					this.calcNormal_NONE(face_normal);
+					this.generate_mesh_FLAT(vert, face_normal, mesh);
+					break;
+				case RSM.SHADING.FLAT:
+					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
+					this.generate_mesh_FLAT(vert, face_normal, mesh);
+					break;
+				case RSM.SHADING.SMOOTH:
+					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
+					this.calcNormal_SMOOTH(face_normal, shadeGroupUsed, shadeGroup);
+					this.generate_mesh_SMOOTH(vert, shadeGroup, mesh);
+			}
+			return mesh;
+		}
+		/**
+		* Generate default normals
+		*
+		* @param {Float32Array[]} out
+		*/
+		calcNormal_NONE(out) {
+			let i, count;
+			for (i = 1, count = out.length; i < count; i += 3) out[i] = -1;
+		}
+		/**
+		* Generate FLAT normals
+		*
+		* @param {Float32Array[]} out
+		* @param {mat4} normalMat
+		* @param {Array} groupUsed
+		*/
+		calcNormal_FLAT(out, normalMat, groupUsed) {
+			let i, j, count;
+			let face;
+			const temp_vec = vec3$6.create();
+			const faces = this.faces;
+			const vertices = this.vertices;
+			for (i = 0, j = 0, count = faces.length; i < count; ++i, j += 3) {
+				face = faces[i];
+				vec3$6.calcNormal(vertices[face.vertidx[0]], vertices[face.vertidx[1]], vertices[face.vertidx[2]], temp_vec);
+				out[j] = normalMat[0] * temp_vec[0] + normalMat[4] * temp_vec[1] + normalMat[8] * temp_vec[2] + normalMat[12];
+				out[j + 1] = normalMat[1] * temp_vec[0] + normalMat[5] * temp_vec[1] + normalMat[9] * temp_vec[2] + normalMat[13];
+				out[j + 2] = normalMat[2] * temp_vec[0] + normalMat[6] * temp_vec[1] + normalMat[10] * temp_vec[2] + normalMat[14];
+				groupUsed[face.smoothGroup] = true;
+			}
+		}
+		/**
+		* Generate smooth normals
+		*
+		* @param {Float32Array[]} normal
+		* @param {Array} groupUsed
+		* @param {Array} group
+		*/
+		calcNormal_SMOOTH(normal, groupUsed, group) {
+			let i, j, k, l, v, x, y, z, len;
+			const size = this.vertices.length;
+			const faces = this.faces;
+			let face, norm;
+			const count = faces.length;
+			for (j = 0; j < 32; ++j) {
+				if (!groupUsed[j]) continue;
+				group[j] = new Float32Array(size * 3);
+				norm = group[j];
+				for (v = 0, l = 0; v < size; ++v, l += 3) {
+					x = 0;
+					y = 0;
+					z = 0;
+					for (i = 0, k = 0; i < count; ++i, k += 3) {
+						face = faces[i];
+						if (face.smoothGroup === j && (face.vertidx[0] === v || face.vertidx[1] === v || face.vertidx[2] === v)) {
+							x += normal[k];
+							y += normal[k + 1];
+							z += normal[k + 2];
+						}
+					}
+					len = 1 / Math.sqrt(x * x + y * y + z * z);
+					norm[l] = x * len;
+					norm[l + 1] = y * len;
+					norm[l + 2] = z * len;
+				}
+			}
+		}
+		/**
+		* Generate Mesh (with normals type FLAT)
+		*
+		* @param {Float32Array[]} vert
+		* @param {Float32Array[]} norm
+		* @param {Array} mesh
+		*/
+		generate_mesh_FLAT(vert, norm, mesh) {
+			let a, b, o, i, j, k, t, count;
+			const faces = this.faces;
+			const textures = this.textures;
+			const tver = this.tvertices;
+			const alpha = this.main.alpha;
+			const shadeType = this.main.shadeType;
+			const offset = [];
+			let face, idx, tidx, out;
+			for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
+			for (i = 0, o = 0, k = 0, count = faces.length; i < count; ++i, k += 3) {
+				face = faces[i];
+				idx = face.vertidx;
+				tidx = face.tvertidx;
+				t = textures[face.texid];
+				out = mesh[t];
+				o = offset[t];
+				for (j = 0; j < 3; j++, o += 9) {
+					a = idx[j] * 3;
+					b = tidx[j] * 6;
+					out[o + 0] = vert[a + 0];
+					out[o + 1] = vert[a + 1];
+					out[o + 2] = vert[a + 2];
+					out[o + 3] = norm[k + 0];
+					out[o + 4] = norm[k + 1];
+					out[o + 5] = norm[k + 2];
+					out[o + 6] = tver[b + 4];
+					out[o + 7] = tver[b + 5];
+					out[o + 8] = RSM.vertexAlpha(alpha, tver, tidx[j], shadeType);
+				}
+				offset[t] = o;
+			}
+		}
+		/**
+		* Generate Mesh (with normals type SMOOTH)
+		*
+		* @param {Float32Array[]} vert
+		* @param {Array} shadeGroup
+		* @param {Array} mesh
+		*/
+		generate_mesh_SMOOTH(vert, shadeGroup, mesh) {
+			let a, b, o, i, j, t, count;
+			const faces = this.faces;
+			const textures = this.textures;
+			const tver = this.tvertices;
+			const alpha = this.main.alpha;
+			const shadeType = this.main.shadeType;
+			const offset = [];
+			let norm, face, idx, tidx, out;
+			for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
+			for (i = 0, o = 0, count = faces.length; i < count; ++i) {
+				face = faces[i];
+				norm = shadeGroup[face.smoothGroup];
+				idx = face.vertidx;
+				tidx = face.tvertidx;
+				t = textures[face.texid];
+				out = mesh[t];
+				o = offset[t];
+				for (j = 0; j < 3; j++, o += 9) {
+					a = idx[j] * 3;
+					b = tidx[j] * 6;
+					out[o + 0] = vert[a + 0];
+					out[o + 1] = vert[a + 1];
+					out[o + 2] = vert[a + 2];
+					out[o + 3] = norm[a + 0];
+					out[o + 4] = norm[a + 1];
+					out[o + 5] = norm[a + 2];
+					out[o + 6] = tver[b + 4];
+					out[o + 7] = tver[b + 5];
+					out[o + 8] = RSM.vertexAlpha(alpha, tver, tidx[j], shadeType);
+				}
+				offset[t] = o;
+			}
+		}
+	};
+	RSM = class RSM {
+		constructor(data) {
+			if (data) this.load(data);
+		}
+		/**
+		* Model Shading type
+		*/
+		static SHADING = {
+			NONE: 0,
+			FLAT: 1,
+			SMOOTH: 2
+		};
+		/**
+		* Bounding Box
+		*/
+		static Box = Box;
+		/**
+		* A mesh vertex's alpha, carrying C3dNode::Prepare's half light: a lit (flat or smooth) model takes
+		* half the light at a texture vertex whose colour is not 0. The model shaders read an alpha of 1.5 or
+		* more as that flag (alpha + 2), which keeps the mesh at 9 floats a vertex.
+		*
+		* @param {number} alpha model alpha (0-1)
+		* @param {Float32Array} tvertices texture vertices, 6 floats each (colour bytes / 255, u, v)
+		* @param {number} index texture vertex index
+		* @param {number} shadeType RSM.SHADING
+		* @returns {number}
+		*/
+		static vertexAlpha(alpha, tvertices, index, shadeType) {
+			const b = index * 6;
+			const coloured = tvertices[b] || tvertices[b + 1] || tvertices[b + 2] || tvertices[b + 3];
+			return shadeType !== RSM.SHADING.NONE && coloured ? alpha + 2 : alpha;
+		}
+		/**
+		* Loading RSM file
+		*
+		* @param {ArrayBuffer} data
+		*/
+		load(data) {
+			let i, count;
+			let posKeyframes;
+			let mainNodeName = null;
+			const textures = [];
+			const additionalTextures = [];
+			const fp = new BinaryReader(data);
+			const header = fp.readBinaryString(4);
+			if (header !== "GRSM" && header !== "GRSX") throw new Error(`RSM::load() - Incorrect header "${header}", must be "GRSM"`);
+			const major = fp.readByte();
+			const minor = fp.readByte();
+			this.version = major + minor / 10;
+			if (major === 2) {
+				this.loadRsm2(fp, minor);
+				return;
+			}
+			this.animLen = fp.readLong();
+			this.shadeType = fp.readLong();
+			this.main_node = null;
+			this.alpha = this.version >= 1.4 ? fp.readUByte() / 255 : 1;
+			if (this.version >= 2.3) {
+				this.frameRatePerSecond = fp.readFloat();
+				count = fp.readLong();
+				for (i = 0; i < count; i++) textures.push(fp.readBinaryString(fp.readLong()));
+			} else if (this.version >= 2.2) {
+				this.frameRatePerSecond = fp.readFloat();
+				count = fp.readLong();
+				for (i = 0; i < count; ++i) additionalTextures.push(fp.readBinaryString(fp.readLong()));
+				count = fp.readLong();
+				for (i = 0; i < count; i++) textures.push(fp.readBinaryString(fp.readLong()));
+			} else {
+				fp.seek(16, SEEK_CUR);
+				count = fp.readLong();
+				for (i = 0; i < count; ++i) additionalTextures.push(fp.readBinaryString(40));
+				mainNodeName = fp.readBinaryString(40);
+				textures.push(mainNodeName);
+			}
+			count = fp.readLong();
+			const nodes = new Array(count);
+			if (nodes.length === 0) throw new Error("RSM::load() - Model contains no nodes");
+			for (i = 0; i < count; ++i) {
+				nodes[i] = new RSM.Node(this, fp, count === 1);
+				if (mainNodeName && nodes[i].name === mainNodeName) this.main_node = nodes[i];
+			}
+			if (this.main_node === null) this.main_node = nodes[0];
+			if (this.version < 1.6) {
+				count = fp.readLong();
+				posKeyframes = new Array(count);
+				for (i = 0; i < count; ++i) posKeyframes[i] = {
+					frame: fp.readLong(),
+					px: fp.readFloat(),
+					py: fp.readFloat(),
+					pz: fp.readFloat(),
+					data: fp.readFloat()
+				};
+				this.posKeyframes = posKeyframes;
+			} else this.posKeyframes = [];
+			count = fp.offset >= fp.length ? 0 : fp.readLong();
+			const volumebox = new Array(count);
+			for (i = 0; i < count; ++i) volumebox[i] = {
+				size: [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				],
+				pos: [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				],
+				rot: [
+					fp.readFloat(),
+					fp.readFloat(),
+					fp.readFloat()
+				],
+				flag: this.version >= 1.3 ? fp.readLong() : 0
+			};
+			this.textures = additionalTextures;
+			this.nodes = nodes;
+			if (this.version >= 2.3) {
+				for (i = 0; i < this.main_node.textures.length; i++) if (!this.textures.includes(this.main_node.textures[i])) {
+					const texture = this.main_node.textures[i];
+					this.textures.push(texture);
+					this.main_node.textures[i] = this.textures.indexOf(texture);
+				}
+				this.nodes.forEach((node) => {
+					for (i = 0; i < node.textures.length; i++) if (typeof node.textures[i] !== "number") {
+						const texture = node.textures[i];
+						if (!this.textures.includes(texture)) this.textures.push(texture);
+						node.textures[i] = this.textures.indexOf(texture);
+					}
+				});
+			}
+			this.volumebox = volumebox;
+			this.instances = [];
+			this.box = new RSM.Box();
+			this.calcBoundingBox();
+		}
+		/**
+		* Load an RSM2 model.
+		*
+		* RSM2 stores an absolute 3x4 world transform per node and uses
+		* length-prefixed strings. Versions 2.2 and 2.3 also use different face
+		* encodings, so they cannot be parsed by the legacy Node constructor.
+		* The transform is baked into the vertices here while retaining the
+		* existing Node/renderer mesh API.
+		*
+		* @param {object} fp BinaryReader
+		* @param {number} minor RSM2 minor version
+		*/
+		loadRsm2(fp, minor) {
+			let i;
+			const readString = () => fp.readBinaryString(fp.readLong());
+			this.animLen = fp.readLong();
+			this.shadeType = fp.readLong();
+			this.alpha = fp.readUByte() / 255;
+			this.frameRatePerSecond = fp.readFloat();
+			const sharedTextures = [];
+			if (minor <= 2) {
+				const textureCount = fp.readLong();
+				for (i = 0; i < textureCount; i++) sharedTextures.push(readString());
+			}
+			const rootNodeCount = fp.readLong();
+			const rootNodeNames = new Array(rootNodeCount);
+			for (i = 0; i < rootNodeCount; i++) rootNodeNames[i] = readString();
+			const nodeCount = fp.readLong();
+			const nodes = new Array(nodeCount);
+			const allTextures = sharedTextures.slice();
+			const addTexture = (texture) => {
+				let index = allTextures.indexOf(texture);
+				if (index === -1) {
+					index = allTextures.length;
+					allTextures.push(texture);
+				}
+				return index;
+			};
+			for (i = 0; i < nodeCount; i++) {
+				const name = readString();
+				const parentname = readString();
+				const textureCount = fp.readLong();
+				const nodeTextures = new Array(textureCount);
+				for (let j = 0; j < textureCount; j++) {
+					const texture = minor <= 2 ? sharedTextures[fp.readLong()] : readString();
+					nodeTextures[j] = addTexture(texture || "");
+				}
+				const transform = new Array(12);
+				for (let j = 0; j < transform.length; j++) transform[j] = fp.readFloat();
+				const vertexCount = fp.readLong();
+				const vertices = new Array(vertexCount);
+				for (let j = 0; j < vertexCount; j++) {
+					const x = fp.readFloat();
+					const y = fp.readFloat();
+					const z = fp.readFloat();
+					vertices[j] = [
+						x,
+						y,
+						z
+					];
+				}
+				const tvertexCount = fp.readLong();
+				const tvertices = new Float32Array(tvertexCount * 6);
+				for (let j = 0; j < tvertexCount; j++) {
+					const offset = j * 6;
+					tvertices[offset + 0] = fp.readUByte() / 255;
+					tvertices[offset + 1] = fp.readUByte() / 255;
+					tvertices[offset + 2] = fp.readUByte() / 255;
+					tvertices[offset + 3] = fp.readUByte() / 255;
+					tvertices[offset + 4] = fp.readFloat();
+					tvertices[offset + 5] = fp.readFloat();
+				}
+				const faceCount = fp.readLong();
+				const faces = new Array(faceCount);
+				for (let j = 0; j < faceCount; j++) {
+					let faceLength = 24;
+					if (minor >= 2) faceLength = fp.readLong();
+					const face = {
+						vertidx: [
+							fp.readUShort(),
+							fp.readUShort(),
+							fp.readUShort()
+						],
+						tvertidx: [
+							fp.readUShort(),
+							fp.readUShort(),
+							fp.readUShort()
+						],
+						texid: fp.readUShort(),
+						padding: fp.readUShort(),
+						twoSide: fp.readLong(),
+						smoothGroup: 0
+					};
+					if (minor === 1 || minor >= 2) face.smoothGroup = fp.readLong();
+					const consumed = minor >= 2 ? 24 : 24;
+					if (minor >= 2 && faceLength > consumed) fp.seek(faceLength - consumed, SEEK_CUR);
+					faces[j] = face;
+				}
+				const scaleCount = fp.readLong();
+				const scaleKeyFrames = new Array(scaleCount);
+				for (let j = 0; j < scaleCount; j++) scaleKeyFrames[j] = {
+					Frame: fp.readLong(),
+					Scale: [
+						fp.readFloat(),
+						fp.readFloat(),
+						fp.readFloat()
+					],
+					Data: fp.readFloat()
+				};
+				const rotationCount = fp.readLong();
+				const rotationKeyFrames = new Array(rotationCount);
+				for (let j = 0; j < rotationCount; j++) rotationKeyFrames[j] = {
+					frame: fp.readLong(),
+					q: [
+						fp.readFloat(),
+						fp.readFloat(),
+						fp.readFloat(),
+						fp.readFloat()
+					]
+				};
+				const positionCount = fp.readLong();
+				const positionKeyFrames = new Array(positionCount);
+				for (let j = 0; j < positionCount; j++) positionKeyFrames[j] = {
+					frame: fp.readLong(),
+					px: fp.readFloat(),
+					py: fp.readFloat(),
+					pz: fp.readFloat(),
+					Data: fp.readLong()
+				};
+				const textureAnimations = {};
+				if (minor === 3) {
+					const uvAnimationCount = fp.readLong();
+					for (let j = 0; j < uvAnimationCount; j++) {
+						const slot = fp.readLong();
+						const channels = textureAnimations[slot] || (textureAnimations[slot] = {});
+						const typeCount = fp.readLong();
+						for (let k = 0; k < typeCount; k++) {
+							const channel = fp.readLong();
+							const keys = channels[channel] || (channels[channel] = []);
+							const keyCount = fp.readLong();
+							for (let key = 0; key < keyCount; key++) keys.push({
+								frame: fp.readLong(),
+								value: fp.readFloat()
+							});
+						}
+					}
+				}
+				const node = Object.create(Node.prototype);
+				node.main = this;
+				node.is_only = true;
+				node.name = name;
+				node.parentname = parentname || null;
+				node.textures = nodeTextures;
+				node.mat3 = [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				];
+				node.offset = [
+					0,
+					0,
+					0
+				];
+				node.pos = [
+					0,
+					0,
+					0
+				];
+				node.rotangle = 0;
+				node.rotaxis = [
+					0,
+					0,
+					0
+				];
+				node.scale = [
+					1,
+					1,
+					1
+				];
+				node.flip = [
+					1,
+					-1,
+					1
+				];
+				node.box = new RSM.Box();
+				node.matrix = mat4$23.create();
+				node.vertices = vertices;
+				node.tvertices = tvertices;
+				node.faces = faces;
+				node.rotKeyframes = rotationKeyFrames;
+				node.posKeyframes = positionKeyFrames;
+				node.scaleKeyFrames = scaleKeyFrames;
+				node.textureKeyFrameGroup = [];
+				node.textureAnimations = textureAnimations;
+				node.absoluteTransform = true;
+				node.baseMatrix = mat4$23.create();
+				node.baseMatrix[0] = transform[0];
+				node.baseMatrix[1] = transform[1];
+				node.baseMatrix[2] = transform[2];
+				node.baseMatrix[4] = transform[3];
+				node.baseMatrix[5] = transform[4];
+				node.baseMatrix[6] = transform[5];
+				node.baseMatrix[8] = transform[6];
+				node.baseMatrix[9] = transform[7];
+				node.baseMatrix[10] = transform[8];
+				node.baseMatrix[12] = transform[9];
+				node.baseMatrix[13] = transform[10];
+				node.baseMatrix[14] = transform[11];
+				nodes[i] = node;
+			}
+			if (fp.offset + 4 <= fp.length) {
+				const volumeBoxCount = fp.readLong();
+				const remaining = fp.length - fp.offset;
+				const volumeBoxSize = remaining === volumeBoxCount * 40 || remaining < volumeBoxCount * 232 ? 40 : 232;
+				if (volumeBoxCount >= 0 && fp.offset + volumeBoxCount * volumeBoxSize <= fp.length) fp.seek(volumeBoxCount * volumeBoxSize, SEEK_CUR);
+			}
+			this.textures = allTextures;
+			this.nodes = nodes;
+			if (nodes.length === 0) throw new Error("RSM::load() - Model contains no nodes");
+			this.main_node = rootNodeNames.map((name) => nodes.find((node) => node.name === name)).find(Boolean) || nodes[0];
+			this.posKeyframes = [];
+			this.volumebox = [];
+			this.instances = [];
+			this.box = new RSM.Box();
+			this.calcBoundingBox();
+		}
+		/**
+		* Create a model instance
+		*
+		* @param {object} model
+		* @param {number} width
+		* @param {number} height
+		*/
+		createInstance(model, width, height) {
+			const matrix = mat4$23.create();
+			mat4$23.identity(matrix);
+			mat4$23.translate(matrix, matrix, [
+				model.position[0] + width,
+				model.position[1],
+				model.position[2] + height
+			]);
+			mat4$23.rotateZ(matrix, matrix, model.rotation[2] / 180 * Math.PI);
+			mat4$23.rotateX(matrix, matrix, model.rotation[0] / 180 * Math.PI);
+			mat4$23.rotateY(matrix, matrix, model.rotation[1] / 180 * Math.PI);
+			mat4$23.scale(matrix, matrix, model.scale);
+			if (this.main_node.main.version >= 2) {
+				mat4$23.scale(matrix, matrix, this.main_node.flip);
+				mat4$23.translate(matrix, matrix, this.main_node.offset);
+				mat4$23.translate(matrix, matrix, [
+					0,
+					this.box.range[1],
+					0
+				]);
+				mat4$23.translate(matrix, matrix, this.box.offset);
+			}
+			this.instances.push(matrix);
+			if (!this.instancePlayback) this.instancePlayback = [];
+			const speed = Number(model.animSpeed);
+			this.instancePlayback.push({
+				type: model.animType | 0,
+				speed: speed > 0 && speed <= 100 ? speed : 1
+			});
+			if (!this.instanceFlags) this.instanceFlags = [];
+			this.instanceFlags.push(model.UnknownByte ? 1 : 0);
+			if (!this.instanceColors) this.instanceColors = [];
+			this.instanceColors.push(model.UnknownByte2 === void 0 ? -1 : model.UnknownByte2);
+		}
+		/**
+		* Calculate model bounding box
+		*/
+		calcBoundingBox() {
+			let i, j;
+			const box = this.box;
+			const matrix = mat4$23.create();
+			const nodes = this.nodes;
+			const min = Math.min, max = Math.max;
+			const count = nodes.length;
+			mat4$23.identity(matrix);
+			if (this.main_node.absoluteTransform) for (j = 0; j < count; ++j) nodes[j].calcBoundingBox(matrix);
+			else this.main_node.calcBoundingBox(matrix);
+			for (i = 0; i < 3; ++i) {
+				for (j = 0; j < count; ++j) {
+					box.max[i] = max(box.max[i], nodes[j].box.max[i]);
+					box.min[i] = min(box.min[i], nodes[j].box.min[i]);
+				}
+				box.offset[i] = (box.max[i] + box.min[i]) / 2;
+				box.range[i] = (box.max[i] - box.min[i]) / 2;
+				box.center[i] = box.min[i] + box.range[i];
+			}
+		}
+		/**
+		* Compile Model
+		*/
+		compile() {
+			const nodes = this.nodes;
+			const instances = this.instances;
+			const node_count = nodes.length;
+			const instance_count = instances.length;
+			let i, j, k;
+			const meshes = new Array(node_count * instance_count);
+			for (i = 0, k = 0; i < node_count; ++i) for (j = 0; j < instance_count; ++j, k++) meshes[k] = nodes[i].compile(instances[j]);
+			return {
+				meshes,
+				textures: this.textures
+			};
+		}
+		/**
+		* Check if this model has animation keyframes
+		*
+		* @return {boolean}
+		*/
+		hasAnimation() {
+			if (this._hasanimation) return true;
+			for (let i = 0; i < this.nodes.length; i++) {
+				const node = this.nodes[i];
+				if (node.rotKeyframes && node.rotKeyframes.length > 0 || node.posKeyframes && node.posKeyframes.length > 0 || node.scaleKeyFrames && node.scaleKeyFrames.length > 0 || node.textureAnimations && Object.keys(node.textureAnimations).length > 0) {
+					this._hasanimation = true;
+					return true;
+				}
+			}
+			return false;
+		}
+		static Node = Node;
+		/**
+		* Compile Model at a specific animation frame
+		*
+		* @param {number} frame - Animation frame
+		*/
+		compileAtFrame(frame) {
+			const nodes = this.nodes;
+			const instances = this.instances;
+			const animLen = this.animLen || 1;
+			const node_count = nodes.length;
+			const instance_count = instances.length;
+			let i, j, k;
+			const meshes = new Array(node_count * instance_count);
+			for (i = 0, k = 0; i < node_count; ++i) for (j = 0; j < instance_count; ++j, k++) meshes[k] = nodes[i].compileAtFrame(instances[j], frame, animLen);
+			return {
+				meshes,
+				textures: this.textures
+			};
+		}
+	};
+}));
+// src/Renderer/Map/ModelLighting.js
+/**
+* The RSW placement colour as r, g, b in 0..1
+*
+* @param {number} value the record's int (B, G, R, A bytes, low to high)
+* @returns {number[]} rgb
+*/
+function placementColor(value) {
+	const v = value | 0;
+	return [
+		(v >>> 16 & 255) / 255,
+		(v >>> 8 & 255) / 255,
+		(v & 255) / 255
+	];
+}
+var init_ModelLighting = __esmMin((() => {
+	init_gl_matrix();
+	gl_matrix_default.mat4;
+}));
+// src/Renderer/Effects/RsmEffect.vs?raw
+var RsmEffect_default$1;
+var init_RsmEffect$2 = __esmMin((() => {
+	RsmEffect_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal;\r\nin vec2 aTextureCoord;\r\nin float aAlpha;\r\n\r\nout vec2 vTextureCoord;\r\nout float vLightWeighting;\r\nout float vAlpha;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\nuniform mat4 uModelMat;\r\nuniform mat3 uNodeNormalMat;\r\nuniform float uApplyNodeNormal;\r\n\r\nuniform vec3 uLightDirection;\r\nuniform mat3 uNormalMat;\r\n\r\nuniform vec3 uPosition;\r\nuniform float uSize;\r\n\r\nvoid main(void) {\r\n\r\n	vec4 position  = vec4(uPosition.x + 0.55, -uPosition.z - 0.5, uPosition.y, 1.0);\r\n	vec3 wp = (uModelMat * vec4(aPosition, 1.0)).xyz;  \r\n	position += vec4(wp.x * uSize, wp.y * -uSize, wp.z * uSize, 0.0);\r\n\r\n	gl_Position	 = uProjectionMat * uModelViewMat * position;\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vAlpha		  = aAlpha;\r\n\r\n	vec4 lDirection  = uModelViewMat * vec4( uLightDirection, 0.0);\r\n	vec3 dirVector   = normalize(lDirection.xyz);\r\n	vec3 worldNormal = uApplyNodeNormal > 0.5 ? (uNodeNormalMat * aVertexNormal) : aVertexNormal;\r\n	vec3 viewNormal  = uNormalMat * worldNormal;\r\n	float dotProduct = dot( viewNormal, dirVector );\r\n	vLightWeighting  = max( dotProduct, 0.5 );\r\n}";
+}));
+// src/Renderer/Effects/RsmEffect.fs?raw
+var RsmEffect_default;
+var init_RsmEffect$1 = __esmMin((() => {
+	RsmEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vLightWeighting;\r\nin float vAlpha;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	if (textureSample.a == 0.0) {\r\n		discard;\r\n	}\r\n\r\n	vec3 Ambient	= uLightAmbient * uLightOpacity;\r\n	vec3 Diffuse	= uLightDiffuse * vLightWeighting;\r\n	vec4 LightColor = vec4( Ambient + Diffuse, 1.0);\r\n\r\n	fragColor	= textureSample * clamp(LightColor, 0.0, 1.0);\r\n	fragColor.a *= vAlpha;\r\n\r\n	if (uFogUse) {\r\n		float depth	 = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor	= mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n}";
+}));
+// src/Renderer/Effects/RsmEffect.js
+/**
+* Create a per-effect scratchpad context to avoid shared mutable state
+* across effect instances.
+*/
+function createScratch() {
+	return {
+		matrix: mat4$21.create(),
+		nodeMatrix: mat4$21.create(),
+		mat4Node: mat4$21.create(),
+		quat: quat$1.create(),
+		vec3Pos: vec3$5.create(),
+		vec3Scale: vec3$5.create(),
+		vec3BoxCenter: vec3$5.create(),
+		normalMat: mat4$21.create(),
+		tempVec: vec3$5.create()
+	};
+}
+/**
+* Interpolate between two quaternions using SLERP
+*/
+function slerpQuat(ctx, q1, q2, t) {
+	quat$1.slerp(ctx.quat, q1, q2, t);
+	return ctx.quat;
+}
+/**
+* Interpolate between two vec3 using linear interpolation
+*/
+function lerpVec3(ctx, v1, v2, t) {
+	vec3$5.lerp(ctx.vec3Scale, v1, v2, t);
+	return ctx.vec3Scale;
+}
+/**
+* Get rotation at a specific frame from keyframes
+*/
+function getRotationAtFrame$1(ctx, rotKeyframes, frame, animLen) {
+	if (!rotKeyframes || rotKeyframes.length === 0) return null;
+	if (rotKeyframes.length === 1) return rotKeyframes[0].q;
+	let prevIdx = 0;
+	let nextIdx = 0;
+	for (let i = 0; i < rotKeyframes.length; i++) {
+		if (rotKeyframes[i].frame <= frame) prevIdx = i;
+		if (rotKeyframes[i].frame >= frame) {
+			nextIdx = i;
+			break;
+		}
+	}
+	if (nextIdx === 0 || rotKeyframes[nextIdx].frame < frame) {
+		prevIdx = rotKeyframes.length - 1;
+		nextIdx = 0;
+	}
+	if (prevIdx === nextIdx) return rotKeyframes[prevIdx].q;
+	const prevFrame = rotKeyframes[prevIdx].frame;
+	let nextFrame = rotKeyframes[nextIdx].frame;
+	if (nextFrame < prevFrame) nextFrame += animLen;
+	if (frame < prevFrame) frame += animLen;
+	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
+	t = Math.max(0, Math.min(1, t));
+	return slerpQuat(ctx, rotKeyframes[prevIdx].q, rotKeyframes[nextIdx].q, t);
+}
+/**
+* A C3dNodeV1's rotation keys as the client samples them (LegacyRotationTrack::Sample, ModelAnimation.cpp): the pair
+* around the frame by an amount it does not clamp (a frame before the second key extrapolates from the first two:
+* a trap's frame 3), and no rotation past the last key, with ModelRotationKey::Interpolate's weights
+*
+* @return {Float32Array|null} null for no rotation
+*/
+function getClientRotationAtFrame(ctx, keys, frame) {
+	if (keys.length === 1) return keys[0].q;
+	let next = 1;
+	while (next < keys.length && !(keys[next].frame > frame)) next++;
+	if (next === keys.length) return null;
+	const a = keys[next - 1].q;
+	const b = keys[next].q;
+	if (a[3] === 1 && b[3] === 1) return null;
+	const amount = Math.fround((frame - keys[next - 1].frame) / (keys[next].frame - keys[next - 1].frame));
+	let magnitude = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+	let flip = false;
+	if (magnitude < 0) {
+		magnitude = -magnitude;
+		flip = true;
+	}
+	let first, second;
+	if (1e-6 > 1 - magnitude) {
+		second = amount;
+		first = 1 - amount;
+	} else {
+		const angle = Math.acos(magnitude);
+		const denominator = Math.sin(angle);
+		const phase = angle * amount;
+		first = Math.sin(angle - phase) / denominator;
+		second = Math.sin(phase) / denominator;
+	}
+	if (flip) second = -second;
+	const out = ctx.quat;
+	for (let i = 0; i < 4; i++) out[i] = a[i] * first + b[i] * second;
+	return out;
+}
+/**
+* Get position at a specific frame from keyframes
+*/
+function getPositionAtFrame$1(ctx, posKeyframes, frame, animLen) {
+	if (!posKeyframes || posKeyframes.length === 0) return null;
+	if (posKeyframes.length === 1) {
+		ctx.vec3Pos[0] = posKeyframes[0].px;
+		ctx.vec3Pos[1] = posKeyframes[0].py;
+		ctx.vec3Pos[2] = posKeyframes[0].pz;
+		return ctx.vec3Pos;
+	}
+	let prevIdx = 0;
+	let nextIdx = 0;
+	for (let i = 0; i < posKeyframes.length; i++) {
+		if (posKeyframes[i].frame <= frame) prevIdx = i;
+		if (posKeyframes[i].frame >= frame) {
+			nextIdx = i;
+			break;
+		}
+	}
+	if (nextIdx === 0 || posKeyframes[nextIdx].frame < frame) {
+		prevIdx = posKeyframes.length - 1;
+		nextIdx = 0;
+	}
+	if (prevIdx === nextIdx) {
+		const kf = posKeyframes[prevIdx];
+		ctx.vec3Pos[0] = kf.px;
+		ctx.vec3Pos[1] = kf.py;
+		ctx.vec3Pos[2] = kf.pz;
+		return ctx.vec3Pos;
+	}
+	const prevFrame = posKeyframes[prevIdx].frame;
+	let nextFrame = posKeyframes[nextIdx].frame;
+	if (nextFrame < prevFrame) nextFrame += animLen;
+	if (frame < prevFrame) frame += animLen;
+	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
+	t = Math.max(0, Math.min(1, t));
+	const p1 = posKeyframes[prevIdx];
+	const p2 = posKeyframes[nextIdx];
+	ctx.vec3Pos[0] = p1.px + (p2.px - p1.px) * t;
+	ctx.vec3Pos[1] = p1.py + (p2.py - p1.py) * t;
+	ctx.vec3Pos[2] = p1.pz + (p2.pz - p1.pz) * t;
+	return ctx.vec3Pos;
+}
+/**
+* Get scale at a specific frame from keyframes
+*/
+function getScaleAtFrame$1(ctx, scaleKeyFrames, frame, animLen) {
+	if (!scaleKeyFrames || scaleKeyFrames.length === 0) return null;
+	if (scaleKeyFrames.length === 1) return scaleKeyFrames[0].Scale;
+	let prevIdx = 0;
+	let nextIdx = 0;
+	for (let i = 0; i < scaleKeyFrames.length; i++) {
+		if (scaleKeyFrames[i].Frame <= frame) prevIdx = i;
+		if (scaleKeyFrames[i].Frame >= frame) {
+			nextIdx = i;
+			break;
+		}
+	}
+	if (nextIdx === 0 || scaleKeyFrames[nextIdx].Frame < frame) {
+		prevIdx = scaleKeyFrames.length - 1;
+		nextIdx = 0;
+	}
+	if (prevIdx === nextIdx) return scaleKeyFrames[prevIdx].Scale;
+	const prevFrame = scaleKeyFrames[prevIdx].Frame;
+	let nextFrame = scaleKeyFrames[nextIdx].Frame;
+	if (nextFrame < prevFrame) nextFrame += animLen;
+	if (frame < prevFrame) frame += animLen;
+	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
+	t = Math.max(0, Math.min(1, t));
+	return lerpVec3(ctx, scaleKeyFrames[prevIdx].Scale, scaleKeyFrames[nextIdx].Scale, t);
+}
+/**
+* Calculate normals (NONE type)
+*/
+function calcNormal_NONE(out) {
+	for (let i = 1, count = out.length; i < count; i += 3) out[i] = -1;
+}
+/**
+* Calculate normals (FLAT type) - uses identity normalMat (local space)
+*/
+function calcNormal_FLAT(node, out, groupUsed, tempVec) {
+	let i, j, count;
+	let face;
+	const faces = node.faces;
+	const vertices = node.vertices;
+	for (i = 0, j = 0, count = faces.length; i < count; ++i, j += 3) {
+		face = faces[i];
+		vec3$5.calcNormal(vertices[face.vertidx[0]], vertices[face.vertidx[1]], vertices[face.vertidx[2]], tempVec);
+		out[j] = tempVec[0];
+		out[j + 1] = tempVec[1];
+		out[j + 2] = tempVec[2];
+		if (face.smoothGroup !== void 0) groupUsed[face.smoothGroup] = true;
+	}
+}
+/**
+* Calculate normals (SMOOTH type)
+*/
+function calcNormal_SMOOTH(node, normal, groupUsed, group) {
+	let i, j, k, l, v, x, y, z, len;
+	const size = node.vertices.length;
+	const faces = node.faces;
+	let face, norm;
+	const count = faces.length;
+	for (j = 0; j < 32; ++j) {
+		if (!groupUsed[j]) continue;
+		group[j] = new Float32Array(size * 3);
+		norm = group[j];
+		for (v = 0, l = 0; v < size; ++v, l += 3) {
+			x = 0;
+			y = 0;
+			z = 0;
+			for (i = 0, k = 0; i < count; ++i, k += 3) {
+				face = faces[i];
+				if (face.smoothGroup === j && (face.vertidx[0] === v || face.vertidx[1] === v || face.vertidx[2] === v)) {
+					x += normal[k];
+					y += normal[k + 1];
+					z += normal[k + 2];
+				}
+			}
+			len = 1 / Math.sqrt(x * x + y * y + z * z);
+			if (!isFinite(len)) len = 1;
+			norm[l] = x * len;
+			norm[l + 1] = y * len;
+			norm[l + 2] = z * len;
+		}
+	}
+}
+/**
+* Generate mesh (FLAT normals)
+*/
+function generate_mesh_FLAT(node, vert, norm, mesh) {
+	let a, b, o, i, j, k, t, count;
+	const faces = node.faces;
+	const textures = node.textures;
+	const tver = node.tvertices;
+	const alpha = node.main.alpha;
+	const offset = [];
+	let face, idx, tidx, out;
+	for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
+	for (i = 0, o = 0, k = 0, count = faces.length; i < count; ++i, k += 3) {
+		face = faces[i];
+		idx = face.vertidx;
+		tidx = face.tvertidx;
+		t = textures[face.texid];
+		out = mesh[t];
+		o = offset[t];
+		for (j = 0; j < 3; j++, o += 9) {
+			a = idx[j] * 3;
+			b = tidx[j] * 6;
+			out[o + 0] = vert[a + 0];
+			out[o + 1] = vert[a + 1];
+			out[o + 2] = vert[a + 2];
+			out[o + 3] = norm[k + 0];
+			out[o + 4] = norm[k + 1];
+			out[o + 5] = norm[k + 2];
+			out[o + 6] = tver[b + 4];
+			out[o + 7] = tver[b + 5];
+			out[o + 8] = alpha;
+		}
+		offset[t] = o;
+	}
+}
+/**
+* Generate mesh (SMOOTH normals)
+*/
+function generate_mesh_SMOOTH(node, vert, shadeGroup, mesh) {
+	let a, b, o, i, j, t, count;
+	const faces = node.faces;
+	const textures = node.textures;
+	const tver = node.tvertices;
+	const alpha = node.main.alpha;
+	const offset = [];
+	let norm, face, idx, tidx, out;
+	for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
+	for (i = 0, o = 0, count = faces.length; i < count; ++i) {
+		face = faces[i];
+		norm = shadeGroup[face.smoothGroup];
+		idx = face.vertidx;
+		tidx = face.tvertidx;
+		t = textures[face.texid];
+		out = mesh[t];
+		o = offset[t];
+		for (j = 0; j < 3; j++, o += 9) {
+			a = idx[j] * 3;
+			b = tidx[j] * 6;
+			out[o + 0] = vert[a + 0];
+			out[o + 1] = vert[a + 1];
+			out[o + 2] = vert[a + 2];
+			out[o + 3] = norm[a + 0];
+			out[o + 4] = norm[a + 1];
+			out[o + 5] = norm[a + 2];
+			out[o + 6] = tver[b + 4];
+			out[o + 7] = tver[b + 5];
+			out[o + 8] = alpha;
+		}
+		offset[t] = o;
+	}
+}
+/**
+* A node's transform at a frame, after its parent's: C3dNodeV1::Draw draws each child with its parent's transform
+* composed in (combined.Compose(this->transform, parent)), as the static Node.calcBoundingBox chains node.matrix.
+* Without it an animated model's child stood apart from its parent (Skid Trap's sign off its plank).
+*
+* @param {object} ctx scratch
+* @param {object} node
+* @param {mat4|null} parentMatrix the parent's transform at this frame
+* @param {number} frame
+* @param {number} animLen
+* @param {boolean} client the client's legacy key sampling (a trap's held frame, CSkill::ShowModel)
+* @param {mat4} nodeMatrix out
+*/
+function getNodeTransformAtFrame(ctx, node, parentMatrix, frame, animLen, client, nodeMatrix) {
+	if (parentMatrix) mat4$21.copy(nodeMatrix, parentMatrix);
+	else if (node._parentMatrix) mat4$21.copy(nodeMatrix, node._parentMatrix);
+	else mat4$21.identity(nodeMatrix);
+	if (node.baseMatrix) mat4$21.multiply(nodeMatrix, nodeMatrix, node.baseMatrix);
+	const animPos = getPositionAtFrame$1(ctx, node.posKeyframes, frame, animLen);
+	if (animPos) mat4$21.translate(nodeMatrix, nodeMatrix, animPos);
+	else mat4$21.translate(nodeMatrix, nodeMatrix, node.pos);
+	const legacyKeys = client && node.main.version < 2 && node.rotKeyframes && node.rotKeyframes.length > 0;
+	const animRot = legacyKeys ? getClientRotationAtFrame(ctx, node.rotKeyframes, frame) : getRotationAtFrame$1(ctx, node.rotKeyframes, frame, animLen);
+	if (animRot) mat4$21.rotateQuat(nodeMatrix, nodeMatrix, animRot);
+	else if (legacyKeys) {} else if (node.rotKeyframes && node.rotKeyframes.length > 0) mat4$21.rotateQuat(nodeMatrix, nodeMatrix, node.rotKeyframes[0].q);
+	else mat4$21.rotate(nodeMatrix, nodeMatrix, node.rotangle, node.rotaxis);
+	const animScale = getScaleAtFrame$1(ctx, node.scaleKeyFrames, frame, animLen);
+	if (animScale) mat4$21.scale(nodeMatrix, nodeMatrix, animScale);
+	else mat4$21.scale(nodeMatrix, nodeMatrix, node.scale);
+}
+/**
+* Get node matrix from its transform at a frame (world space, no camera view)
+*/
+function getNodeMatrixAtFrame(ctx, node, instanceMatrix, nodeMatrix, outMat, outNormalMat) {
+	const matrix = ctx.matrix;
+	mat4$21.identity(matrix);
+	ctx.vec3BoxCenter[0] = -node.main.box.center[0];
+	ctx.vec3BoxCenter[1] = -node.main.box.max[1];
+	ctx.vec3BoxCenter[2] = -node.main.box.center[2];
+	mat4$21.translate(matrix, matrix, ctx.vec3BoxCenter);
+	mat4$21.multiply(matrix, matrix, nodeMatrix);
+	if (!node.is_only) mat4$21.translate(matrix, matrix, node.offset);
+	mat4$21.multiply(matrix, matrix, mat3$4.toMat4(node.mat3, ctx.mat4Node));
+	mat4$21.multiply(outMat, instanceMatrix, matrix);
+	mat4$21.extractRotation(ctx.normalMat, outMat);
+	mat3$4.fromMat4(outNormalMat, ctx.normalMat);
+}
+/**
+* Compile a node in LOCAL space (no modelViewMat, no instance matrix)
+*/
+function compileNodeLocal(ctx, node) {
+	const textures = node.textures;
+	const faces = node.faces;
+	const vertices = node.vertices;
+	const mesh = {};
+	const mesh_size = [];
+	const shadeGroup = new Array(32).fill(null);
+	const shadeGroupUsed = new Array(32).fill(false);
+	let i, x, y, z, count;
+	count = vertices.length;
+	const vert = new Float32Array(count * 3);
+	for (i = 0; i < count; ++i) {
+		x = vertices[i][0];
+		y = vertices[i][1];
+		z = vertices[i][2];
+		vert[i * 3 + 0] = x;
+		vert[i * 3 + 1] = y;
+		vert[i * 3 + 2] = z;
+	}
+	const face_normal = new Float32Array(faces.length * 3);
+	for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
+	for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
+	for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
+	switch (node.main.shadeType) {
+		default:
+		case 0:
+			calcNormal_NONE(face_normal);
+			generate_mesh_FLAT(node, vert, face_normal, mesh);
+			break;
+		case 1:
+			calcNormal_FLAT(node, face_normal, shadeGroupUsed, ctx.tempVec);
+			generate_mesh_FLAT(node, vert, face_normal, mesh);
+			break;
+		case 2:
+			calcNormal_FLAT(node, face_normal, shadeGroupUsed, ctx.tempVec);
+			calcNormal_SMOOTH(node, face_normal, shadeGroupUsed, shadeGroup);
+			generate_mesh_SMOOTH(node, vert, shadeGroup, mesh);
+	}
+	return mesh;
+}
+/**
+* Get node matrix for non-animated model (mirrors Node.compile in Loaders/Model.js)
+*/
+function getNodeMatrixStatic(ctx, node, instanceMatrix, outMat, outNormalMat) {
+	const matrix = ctx.matrix;
+	mat4$21.identity(matrix);
+	ctx.vec3BoxCenter[0] = -node.main.box.center[0];
+	ctx.vec3BoxCenter[1] = -node.main.box.max[1];
+	ctx.vec3BoxCenter[2] = -node.main.box.center[2];
+	mat4$21.translate(matrix, matrix, ctx.vec3BoxCenter);
+	mat4$21.multiply(matrix, matrix, node.matrix);
+	if (!node.is_only) mat4$21.translate(matrix, matrix, node.offset);
+	mat4$21.multiply(matrix, matrix, mat3$4.toMat4(node.mat3, ctx.mat4Node));
+	mat4$21.multiply(outMat, instanceMatrix, matrix);
+	mat4$21.extractRotation(ctx.normalMat, outMat);
+	mat3$4.fromMat4(outNormalMat, ctx.normalMat);
+}
+function initModel(gl, data) {
+	const self = this;
+	const count = data.infos.length;
+	this.objects.length = count;
+	if (!this.buffer) this.buffer = gl.createBuffer();
+	gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+	gl.bufferData(gl.ARRAY_BUFFER, data.buffer, gl.STATIC_DRAW);
+	const glTextureCache = /* @__PURE__ */ new Map();
+	const pending = /* @__PURE__ */ new Map();
+	for (let i = 0; i < count; ++i) {
+		if (!this.objects[i]) this.objects[i] = {};
+		const info = data.infos[i];
+		const obj = this.objects[i];
+		obj.vertCount = info.vertCount;
+		obj.vertOffset = info.vertOffset;
+		obj.complete = false;
+		obj.modelMat = info.modelMat;
+		obj.normalMat = info.normalMat;
+		obj.nodeIndex = info.nodeIndex;
+		obj.instIndex = info.instIndex;
+		obj.applyNodeNormal = info.shadeType === 1 || info.shadeType === 2;
+		if (!info.textureData) continue;
+		const texPath = info.texPath;
+		if (glTextureCache.has(texPath)) {
+			obj.texture = glTextureCache.get(texPath);
+			obj.complete = true;
+			continue;
+		}
+		if (pending.has(texPath)) {
+			pending.get(texPath).push(i);
+			continue;
+		}
+		const waiting = [i];
+		pending.set(texPath, waiting);
+		WebGL_default.texture(gl, info.textureData, function(texture) {
+			glTextureCache.set(texPath, texture);
+			pending.delete(texPath);
+			for (let k = 0; k < waiting.length; ++k) {
+				self.objects[waiting[k]].texture = texture;
+				self.objects[waiting[k]].complete = true;
+			}
+		});
+	}
+}
+/**
+* Update node matrices for current animation frame
+*/
+function updateNodeMatrices(self, frame, client) {
+	const ctx = self._scratch;
+	const model = self.model;
+	const nodes = model.nodes;
+	const instances = model.instances;
+	if (!self._nodeTransforms) {
+		self._nodeTransforms = nodes.map(() => mat4$21.create());
+		self._nodeParents = nodes.map((node) => {
+			if (!node.parentname || node.parentname === node.name || node.absoluteTransform) return -1;
+			const parent = nodes.findIndex((other) => other.name === node.parentname);
+			return parent >= 0 && !nodes[parent].absoluteTransform ? parent : -1;
+		});
+	}
+	const transforms = self._nodeTransforms;
+	const parents = self._nodeParents;
+	const state = new Uint8Array(nodes.length);
+	const transformOf = (n) => {
+		if (state[n] === 0) {
+			state[n] = 1;
+			const parent = parents[n] >= 0 && state[parents[n]] !== 1 ? transformOf(parents[n]) : null;
+			getNodeTransformAtFrame(ctx, nodes[n], parent, frame, model.animLen, client, transforms[n]);
+			state[n] = 2;
+		}
+		return transforms[n];
+	};
+	for (let i = 0, count = self.objects.length; i < count; ++i) {
+		const obj = self.objects[i];
+		getNodeMatrixAtFrame(ctx, nodes[obj.nodeIndex], instances[obj.instIndex], transformOf(obj.nodeIndex), obj.modelMat, obj.normalMat);
+	}
+}
+var _program$35, _normalMat, mat4$21, mat3$4, quat$1, vec3$5, _light$1, RsmEffect;
+var init_RsmEffect = __esmMin((() => {
+	init_RsmEffect$2();
+	init_RsmEffect$1();
+	init_WebGL();
+	init_gl_matrix();
+	init_Client();
+	init_Model();
+	_program$35 = null;
+	_normalMat = /* @__PURE__ */ new Float32Array(9);
+	mat4$21 = gl_matrix_default.mat4;
+	mat3$4 = gl_matrix_default.mat3;
+	quat$1 = gl_matrix_default.quat;
+	vec3$5 = gl_matrix_default.vec3;
+	_light$1 = {
+		opacity: 1,
+		ambient: new Float32Array([
+			Math.PI,
+			Math.PI,
+			Math.PI
+		]),
+		diffuse: new Float32Array([
+			0,
+			0,
+			0
+		]),
+		direction: new Float32Array([
+			0,
+			1,
+			0
+		])
+	};
+	RsmEffect = class {
+		constructor(params) {
+			this.position = params.Inst.position;
+			this.size = params.effect.size || 1;
+			this.filename = "data\\model\\" + params.effect.file + (/\.rsm2?$/i.test(params.effect.file) ? "" : ".rsm");
+			this.objects = [];
+			this.buffer = null;
+			this.model = null;
+			this.startTick = params.Inst.startTick || 0;
+			this.lastFrame = -1;
+			this.isAnimated = false;
+			this.animLen = 0;
+			this.fps = 30;
+			this.globalParameters = {
+				position: /* @__PURE__ */ new Float32Array(3),
+				rotation: /* @__PURE__ */ new Float32Array(3),
+				scale: ((k) => new Float32Array([
+					-k,
+					-k,
+					k
+				]))(params.effect.scale || .075),
+				filename: null
+			};
+			this._Params = params;
+			this._scratch = createScratch();
+			this.modelFrame = params.effect.modelFrame;
+			this.playTick = -1;
+		}
+		/**
+		* CSkill::SendMsg AM_SKILL / AM_SETJOB (the trap goes off): m_model->playback = MODEL_PLAYBACK_ONCE
+		*
+		* @param {number} tick
+		*/
+		playOnce(tick) {
+			if (this.modelFrame !== void 0 && this.playTick < 0) this.playTick = tick;
+		}
+		/**
+		* The frame CSkill's model is at (C3dActorV1/V2::Update, MODEL_PLAYBACK_ONCE). V1 steps its frame from 0 by
+		* speed * 100 (SetSpeed(1) keeps 1/3: 33) an update, an update a GetTickCount change (15.625 ms), and holds
+		* animationLength - 1; V2 is (tick - startTick) ms, the actor made when the model showed, up to its duration - 1,
+		* at framesPerSecond.
+		*
+		* @param {number} tick
+		* @return {number}
+		*/
+		clientModelFrame(tick) {
+			if (this.model.version < 2) {
+				if (this.playTick < 0) return this.modelFrame;
+				const updates = Math.floor((tick - this.playTick) / 15.625);
+				return Math.min(updates * 33, this.animLen - 1);
+			}
+			const duration = Math.fround(1e3 * this.animLen / this.fps);
+			const ms = this.playTick < 0 ? this.modelFrame : Math.min(Math.max(0, Math.trunc(tick - this.startTick)), Math.trunc(duration - 1));
+			return this.fps * ms / 1e3;
+		}
+		static init(gl) {
+			_program$35 = WebGL_default.createShaderProgram(gl, RsmEffect_default$1, RsmEffect_default);
+			this.ready = true;
+		}
+		init(gl, tick) {
+			const self = this;
+			let count, total, offset, length;
+			Client.getFile(this.filename, function(buf) {
+				self.model = new RSM(buf);
+				self.isAnimated = false;
+				self.animLen = self.model.animLen || 0;
+				self.fps = self.model.frameRatePerSecond || 30;
+				for (let n = 0; n < self.model.nodes.length; n++) {
+					const node = self.model.nodes[n];
+					if (node.rotKeyframes && node.rotKeyframes.length > 0 || node.posKeyframes && node.posKeyframes.length > 0 || node.scaleKeyFrames && node.scaleKeyFrames.length > 0) {
+						self.isAnimated = true;
+						break;
+					}
+				}
+				const objects = [];
+				let object;
+				self.globalParameters.filename = self.filename.replace("data/model/", "") + Math.floor(Math.random() * 15);
+				self.model.createInstance(self.globalParameters, 0, 0);
+				const nodes = self.model.nodes;
+				const instances = self.model.instances;
+				if (self.animLen <= 0) for (let ni = 0; ni < nodes.length; ni++) {
+					const node = nodes[ni];
+					node._parentMatrix = null;
+					if (node.parentname && node.parentname !== node.name) {
+						const parent = nodes.find((n) => n.name === node.parentname);
+						if (parent && !parent.absoluteTransform) node._parentMatrix = parent.matrix;
+					}
+				}
+				for (let ni = 0; ni < nodes.length; ni++) {
+					const localMesh = compileNodeLocal(self._scratch, nodes[ni]);
+					const textureKeys = Object.keys(localMesh);
+					for (let ki = 0; ki < textureKeys.length; ki++) {
+						const texIdx = textureKeys[ki];
+						objects.push({
+							texture: self.model.textures[texIdx],
+							alpha: self.model.alpha,
+							mesh: localMesh[texIdx],
+							nodeIndex: ni
+						});
+					}
+				}
+				total = 0;
+				const objCount = objects.length;
+				for (let i = 0; i < objCount; ++i) {
+					object = objects[i];
+					length = object.mesh.length;
+					object.vertOffset = total / 9;
+					object.vertCount = length / 9;
+					total += length;
+				}
+				const buffer = new Float32Array(total);
+				offset = 0;
+				for (let i = 0; i < objCount; ++i) {
+					object = objects[i];
+					length = object.mesh.length;
+					buffer.set(object.mesh, offset);
+					offset += length;
+				}
+				const drawInfos = [];
+				for (let ii = 0; ii < instances.length; ii++) for (let oi = 0; oi < objCount; oi++) {
+					const obj = objects[oi];
+					drawInfos.push({
+						texPath: `data/texture/${obj.texture}`,
+						textureData: null,
+						vertOffset: obj.vertOffset,
+						vertCount: obj.vertCount,
+						nodeIndex: obj.nodeIndex,
+						instIndex: ii,
+						modelMat: mat4$21.create(),
+						normalMat: mat3$4.create(),
+						shadeType: nodes[obj.nodeIndex].main.shadeType
+					});
+				}
+				count = drawInfos.length;
+				const textureDataCache = /* @__PURE__ */ new Map();
+				let i = -1;
+				function loadNextTexture() {
+					if (++i === count) {
+						initModel.call(self, gl, {
+							buffer,
+							infos: drawInfos
+						});
+						if (self.isAnimated) updateNodeMatrices(self, self.modelFrame !== void 0 ? self.clientModelFrame(0) : 0, self.modelFrame !== void 0);
+						else for (let k = 0; k < count; ++k) {
+							const obj = self.objects[k];
+							getNodeMatrixStatic(self._scratch, nodes[obj.nodeIndex], instances[obj.instIndex], obj.modelMat, obj.normalMat);
+						}
+						self.ready = true;
+						return;
+					}
+					const info = drawInfos[i];
+					const texPath = info.texPath;
+					if (textureDataCache.has(texPath)) {
+						info.textureData = textureDataCache.get(texPath);
+						loadNextTexture();
+						return;
+					}
+					Client.loadFile(texPath, (_data) => {
+						textureDataCache.set(texPath, _data);
+						info.textureData = _data;
+						loadNextTexture();
+					}, () => {
+						loadNextTexture();
+					});
+				}
+				loadNextTexture();
+			});
+			this.needInit = false;
+		}
+		free(gl) {
+			const deletedTextures = /* @__PURE__ */ new Set();
+			for (let i = 0, count = this.objects.length; i < count; ++i) {
+				const obj = this.objects[i];
+				if (obj && obj.texture && !deletedTextures.has(obj.texture)) {
+					deletedTextures.add(obj.texture);
+					gl.deleteTexture(obj.texture);
+				}
+			}
+			if (this.buffer) {
+				gl.deleteBuffer(this.buffer);
+				this.buffer = null;
+			}
+			this.objects.length = 0;
+			this.ready = false;
+		}
+		static free(gl) {
+			if (_program$35) {
+				gl.deleteProgram(_program$35);
+				_program$35 = null;
+			}
+			this.ready = false;
+		}
+		static beforeRender(gl, modelView, projection, fog, tick) {
+			mat4$21.toInverseMat3(modelView, _normalMat);
+			mat3$4.transpose(_normalMat, _normalMat);
+			const uniform = _program$35.uniform;
+			const attribute = _program$35.attribute;
+			gl.useProgram(_program$35);
+			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
+			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
+			gl.uniformMatrix3fv(uniform.uNormalMat, false, _normalMat);
+			gl.uniform3fv(uniform.uLightDirection, _light$1.direction);
+			gl.uniform1f(uniform.uLightOpacity, _light$1.opacity);
+			gl.uniform3fv(uniform.uLightAmbient, _light$1.ambient);
+			gl.uniform3fv(uniform.uLightDiffuse, _light$1.diffuse);
+			gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
+			gl.uniform1f(uniform.uFogNear, fog.near);
+			gl.uniform1f(uniform.uFogFar, fog.far);
+			gl.uniform3fv(uniform.uFogColor, fog.color);
+			gl.enableVertexAttribArray(attribute.aPosition);
+			gl.enableVertexAttribArray(attribute.aVertexNormal);
+			gl.enableVertexAttribArray(attribute.aTextureCoord);
+			gl.enableVertexAttribArray(attribute.aAlpha);
+			gl.activeTexture(gl.TEXTURE0);
+			gl.uniform1i(uniform.uDiffuse, 0);
+		}
+		render(gl, tick) {
+			const uniform = _program$35.uniform;
+			if (this.modelFrame !== void 0 && this.isAnimated && this.model && this.animLen > 0) {
+				const frame = this.clientModelFrame(tick);
+				if (frame !== this.lastFrame) {
+					updateNodeMatrices(this, frame, true);
+					this.lastFrame = frame;
+				}
+			} else if (this.isAnimated && this.model && this.animLen > 0) {
+				const elapsed = tick - this.startTick;
+				const frame = Math.floor(elapsed * this.fps / 1e3 % this.animLen);
+				if (frame !== this.lastFrame) {
+					updateNodeMatrices(this, frame);
+					this.lastFrame = frame;
+				}
+			}
+			gl.uniform3fv(uniform.uPosition, this.position);
+			gl.uniform1f(uniform.uSize, this.size);
+			gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+			const attribute = _program$35.attribute;
+			gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 36, 0);
+			gl.vertexAttribPointer(attribute.aVertexNormal, 3, gl.FLOAT, false, 36, 12);
+			gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 36, 24);
+			gl.vertexAttribPointer(attribute.aAlpha, 1, gl.FLOAT, false, 36, 32);
+			for (let i = 0, count = this.objects.length; i < count; ++i) {
+				const obj = this.objects[i];
+				if (obj && obj.complete) {
+					gl.bindTexture(gl.TEXTURE_2D, obj.texture);
+					gl.uniformMatrix4fv(uniform.uModelMat, false, obj.modelMat);
+					gl.uniformMatrix3fv(uniform.uNodeNormalMat, false, obj.normalMat);
+					gl.uniform1f(uniform.uApplyNodeNormal, obj.applyNodeNormal ? 1 : 0);
+					gl.drawArrays(gl.TRIANGLES, obj.vertOffset, obj.vertCount);
+				}
+			}
+		}
+		static afterRender(gl) {
+			const attribute = _program$35.attribute;
+			gl.disableVertexAttribArray(attribute.aPosition);
+			gl.disableVertexAttribArray(attribute.aVertexNormal);
+			gl.disableVertexAttribArray(attribute.aTextureCoord);
+			gl.disableVertexAttribArray(attribute.aAlpha);
+			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+		}
+	};
 }));
 // src/Renderer/Map/AnimatedModels.js
 /**
@@ -88016,12 +90535,14 @@ function init$10(gl) {
 		uLightAmbient: gl.getUniformLocation(_program$34, "uLightAmbient"),
 		uLightDiffuse: gl.getUniformLocation(_program$34, "uLightDiffuse"),
 		uLightEnv: gl.getUniformLocation(_program$34, "uLightEnv"),
+		uUnlit: gl.getUniformLocation(_program$34, "uUnlit"),
 		uFogUse: gl.getUniformLocation(_program$34, "uFogUse"),
 		uFogNear: gl.getUniformLocation(_program$34, "uFogNear"),
 		uFogFar: gl.getUniformLocation(_program$34, "uFogFar"),
 		uFogColor: gl.getUniformLocation(_program$34, "uFogColor"),
 		uDiffuse: gl.getUniformLocation(_program$34, "uDiffuse"),
 		uMatrixTexture: gl.getUniformLocation(_program$34, "uMatrixTexture"),
+		uLitMatrixTexture: gl.getUniformLocation(_program$34, "uLitMatrixTexture"),
 		uOccluderFadeMode: gl.getUniformLocation(_program$34, "uOccluderFadeMode"),
 		uOccluderFadeEye: gl.getUniformLocation(_program$34, "uOccluderFadeEye"),
 		uOccluderFadeFocus: gl.getUniformLocation(_program$34, "uOccluderFadeFocus"),
@@ -88040,12 +90561,13 @@ function init$10(gl) {
 /**
 * Free resources
 */
-function free$5(gl) {
+function free$6(gl) {
 	for (let i = 0; i < _animatedModels.length; i++) {
 		const model = _animatedModels[i];
 		if (model.vao) gl.deleteVertexArray(model.vao);
 		if (model.buffer) gl.deleteBuffer(model.buffer);
 		if (model.matrixTexture) gl.deleteTexture(model.matrixTexture);
+		if (model.litMatrixTexture && model.litMatrixTexture !== model.matrixTexture) gl.deleteTexture(model.litMatrixTexture);
 		for (const tex in model.textureObjects) if (model.textureObjects[tex]) gl.deleteTexture(model.textureObjects[tex]);
 	}
 	_animatedModels = [];
@@ -88142,7 +90664,7 @@ function add$2(gl, modelData) {
 	const instances = [];
 	for (let i = 0; i < modelData.instances.length; i++) {
 		const instArray = modelData.instances[i];
-		const matrix = mat4$22.create();
+		const matrix = mat4$20.create();
 		for (let j = 0; j < 16; j++) matrix[j] = instArray[j];
 		instances.push(matrix);
 	}
@@ -88169,57 +90691,60 @@ function add$2(gl, modelData) {
 			rotKeyframes: srcNode.rotKeyframes || [],
 			posKeyframes: srcNode.posKeyframes || [],
 			scaleKeyFrames: srcNode.scaleKeyFrames || [],
+			textureAnimations: srcNode.textureAnimations || null,
+			baseMatrix: srcNode.baseMatrix ? new Float32Array(srcNode.baseMatrix) : null,
 			_isStatic: !hasAnyAnimation,
 			_index: n,
 			_cache: {
-				local: mat4$22.create(),
-				final: mat4$22.create(),
+				local: mat4$20.create(),
+				final: mat4$20.create(),
 				instances: new Array(instances.length)
 			}
 		};
 		if (node._isStatic) {
-			const local = mat4$22.create();
-			mat4$22.identity(local);
-			mat4$22.translate(local, local, node.pos);
-			mat4$22.rotate(local, local, node.rotangle, node.rotaxis);
-			mat4$22.scale(local, local, node.scale);
+			const local = mat4$20.create();
+			mat4$20.identity(local);
+			mat4$20.translate(local, local, node.pos);
+			mat4$20.rotate(local, local, node.rotangle, node.rotaxis);
+			mat4$20.scale(local, local, node.scale);
 			node._staticLocalMatrix = local;
 		}
-		for (let k = 0; k < instances.length; k++) node._cache.instances[k] = mat4$22.create();
+		for (let k = 0; k < instances.length; k++) node._cache.instances[k] = mat4$20.create();
 		if (node.rotKeyframes) for (let rk = 0; rk < node.rotKeyframes.length; rk++) {
 			const kf = node.rotKeyframes[rk];
 			totalAnimationLength = Math.max(totalAnimationLength, kf.frame || 0);
-			if (kf.q) kf._quat = quat$1.fromValues(kf.q[0], kf.q[1], kf.q[2], kf.q[3]);
+			if (kf.q) kf._quat = quat.fromValues(kf.q[0], kf.q[1], kf.q[2], kf.q[3]);
 		}
 		if (node.posKeyframes) for (let pk = 0; pk < node.posKeyframes.length; pk++) {
 			const kf = node.posKeyframes[pk];
 			totalAnimationLength = Math.max(totalAnimationLength, kf.frame || 0);
-			kf._vec = vec3$6.fromValues(kf.px, kf.py, kf.pz);
+			kf._vec = vec3$4.fromValues(kf.px, kf.py, kf.pz);
 		}
 		if (node.scaleKeyFrames) for (let sk = 0; sk < node.scaleKeyFrames.length; sk++) {
 			const kf = node.scaleKeyFrames[sk];
 			totalAnimationLength = Math.max(totalAnimationLength, kf.Frame || 0);
-			kf._vec = vec3$6.fromValues(kf.Scale[0], kf.Scale[1], kf.Scale[2]);
+			kf._vec = vec3$4.fromValues(kf.Scale[0], kf.Scale[1], kf.Scale[2]);
 		}
-		const suffixMat = mat4$22.create();
-		mat4$22.identity(suffixMat);
-		if (!node.is_only) mat4$22.translate(suffixMat, suffixMat, node.offset);
-		mat4$22.multiply(suffixMat, suffixMat, mat3$5.toMat4(node.mat3, _tempMat4Node));
+		const suffixMat = mat4$20.create();
+		mat4$20.identity(suffixMat);
+		if (!node.is_only) mat4$20.translate(suffixMat, suffixMat, node.offset);
+		mat4$20.multiply(suffixMat, suffixMat, mat3$3.toMat4(node.mat3, _tempMat4Node));
 		node._cachedSuffix = suffixMat;
 		nodes.push(node);
 	}
-	let animLen = modelData.animLen || 0;
+	for (const node of nodes) {
+		if (!node.baseMatrix) continue;
+		const parent = node.parentname && node.parentname !== node.name && nodes.find((n) => n.name === node.parentname);
+		node._rsm2Local = mat4$20.create();
+		if (parent && parent.baseMatrix) {
+			mat4$20.invert(node._rsm2Local, parent.baseMatrix);
+			mat4$20.multiply(node._rsm2Local, node._rsm2Local, node.baseMatrix);
+		} else mat4$20.copy(node._rsm2Local, node.baseMatrix);
+	}
+	const animLen = modelData.animLen || 0;
 	const textureGroups = {};
 	let totalFloats = 0;
-	if (animLen === 0) {
-		for (let n = 0; n < nodes.length; n++) {
-			const node = nodes[n];
-			if (node.rotKeyframes) for (let rk = 0; rk < node.rotKeyframes.length; rk++) animLen = Math.max(animLen, node.rotKeyframes[rk].frame || 0);
-			if (node.posKeyframes) for (let pk = 0; pk < node.posKeyframes.length; pk++) animLen = Math.max(animLen, node.posKeyframes[pk].frame || 0);
-			if (node.scaleKeyFrames) for (let sk = 0; sk < node.scaleKeyFrames.length; sk++) animLen = Math.max(animLen, node.scaleKeyFrames[sk].Frame || 0);
-		}
-		animLen = animLen + 1;
-	}
+	const instanceFlags = modelData.instanceFlags || [];
 	for (let n = 0; n < nodes.length; n++) {
 		const node = nodes[n];
 		node._flatNormals = precalcFlatNormals(node);
@@ -88233,23 +90758,24 @@ function add$2(gl, modelData) {
 			if (!facesPerTex[tid]) facesPerTex[tid] = 0;
 			facesPerTex[tid]++;
 		}
-		for (const tid in facesPerTex) {
-			if (!textureGroups[tid]) textureGroups[tid] = {
+		for (const tid in facesPerTex) for (let inst = 0; inst < instances.length; inst++) {
+			const vertCount = facesPerTex[tid] * 3;
+			const floatCount = vertCount * 10;
+			const flag = instanceFlags[inst] ? 1 : 0;
+			const key = tid + ":" + flag;
+			if (!textureGroups[key]) textureGroups[key] = {
 				count: 0,
+				flag,
 				writePlan: []
 			};
-			for (let inst = 0; inst < instances.length; inst++) {
-				const vertCount = facesPerTex[tid] * 3;
-				const floatCount = vertCount * 10;
-				textureGroups[tid].writePlan.push({
-					nodeIndex: n,
-					instanceIndex: inst,
-					faceCount: facesPerTex[tid],
-					targetOffset: 0
-				});
-				textureGroups[tid].count += vertCount;
-				totalFloats += floatCount;
-			}
+			textureGroups[key].writePlan.push({
+				nodeIndex: n,
+				instanceIndex: inst,
+				faceCount: facesPerTex[tid],
+				targetOffset: 0
+			});
+			textureGroups[key].count += vertCount;
+			totalFloats += floatCount;
 		}
 	}
 	let currentOffset = 0;
@@ -88264,20 +90790,52 @@ function add$2(gl, modelData) {
 		}
 		meshInfos.push({
 			textureIdx: parseInt(tid),
+			alphaTexture: isAlphaTexture(modelData.textures[parseInt(tid)]),
+			flag: group.flag,
 			vertOffset: startOffset / 10,
 			vertCount: (currentOffset - startOffset) / 10
 		});
 	}
 	const staticBuffer = new Float32Array(totalFloats);
 	const numInstances = instances.length;
+	const uvPlans = [];
+	const uvTextures = /* @__PURE__ */ new Set();
+	const alphaParts = [];
 	for (const tid in textureGroups) {
-		const plans = textureGroups[tid].writePlan;
+		const group = textureGroups[tid];
+		const plans = group.writePlan;
 		const textureId = parseInt(tid);
 		for (let p = 0; p < plans.length; p++) {
 			const plan = plans[p];
 			const node = nodes[plan.nodeIndex];
 			const matrixIndex = plan.nodeIndex * numInstances + plan.instanceIndex;
 			writeNodeGeometry(node, textureId, plan.targetOffset, staticBuffer, modelData.alpha, matrixIndex, modelData.shadeType);
+			if (node.textureAnimations && nodeAnimatesTexture(node, textureId)) {
+				uvPlans.push({
+					node,
+					textureId,
+					instanceIndex: plan.instanceIndex,
+					offset: plan.targetOffset
+				});
+				uvTextures.add(textureId);
+			}
+			if (isAlphaTexture(modelData.textures[textureId])) {
+				const o = plan.targetOffset;
+				alphaParts.push({
+					textureIdx: textureId,
+					flag: group.flag,
+					vertOffset: o / 10,
+					vertCount: plan.faceCount * 3,
+					node,
+					instanceIndex: plan.instanceIndex,
+					sortPos: [
+						staticBuffer[o],
+						staticBuffer[o + 1],
+						staticBuffer[o + 2]
+					],
+					alphaEntry: null
+				});
+			}
 		}
 	}
 	const totalMatrices = nodes.length * numInstances;
@@ -88316,22 +90874,31 @@ function add$2(gl, modelData) {
 		matrixTexWidth,
 		matrixTexHeight,
 		meshInfos,
+		alphaParts,
+		major: modelData.major || 1,
+		instancePlayback: modelData.instancePlayback || [],
+		instanceColors: instances.map((_, i) => placementColor(modelData.instanceColors && modelData.instanceColors[i] !== void 0 ? modelData.instanceColors[i] : -1)),
+		instanceFrames: new Array(instances.length).fill(-1),
+		startTick: -1,
+		staticBuffer: uvPlans.length ? staticBuffer : null,
+		uvPlans,
+		uvTextures,
 		lastFrame: -1,
 		lastAnimFrame: -1,
 		staticModel: !hasAnyAnimation,
 		_nodeMap: {},
 		_globalMatrices: new Array(nodes.length)
 	};
-	animModel._boxMat = mat4$22.create();
-	mat4$22.identity(animModel._boxMat);
-	mat4$22.translate(animModel._boxMat, animModel._boxMat, [
+	animModel._boxMat = mat4$20.create();
+	mat4$20.identity(animModel._boxMat);
+	mat4$20.translate(animModel._boxMat, animModel._boxMat, [
 		-animModel.box.center[0],
 		-animModel.box.max[1],
 		-animModel.box.center[2]
 	]);
 	for (let n = 0; n < nodes.length; n++) {
 		animModel._nodeMap[nodes[n].name] = nodes[n];
-		animModel._globalMatrices[n] = mat4$22.create();
+		animModel._globalMatrices[n] = mat4$20.create();
 	}
 	gl.bindBuffer(gl.ARRAY_BUFFER, animModel.buffer);
 	gl.bufferData(gl.ARRAY_BUFFER, staticBuffer, gl.STATIC_DRAW);
@@ -88354,22 +90921,40 @@ function add$2(gl, modelData) {
 	gl.bindVertexArray(null);
 	_animatedModels.push(animModel);
 	updateModelBuffer(gl, animModel, 0, true);
+	animModel.litMatrixTexture = matrixTexture;
+	if (hasAnyAnimation) {
+		animModel.litMatrixTexture = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, animModel.litMatrixTexture);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, matrixTexWidth, matrixTexHeight, 0, gl.RGBA, gl.FLOAT, animModel.matrixData);
+		gl.bindTexture(gl.TEXTURE_2D, null);
+	}
 }
 /**
 * Load a texture for a model
 */
 function loadTexture$7(gl, model, path, index) {
 	Client.loadFile(path, function(data) {
-		WebGL_default.texture(gl, data, function(texture) {
+		WebGL_default.worldTexture(gl, data, isAlphaTexture(path), function(texture) {
+			if (model.uvTextures && model.uvTextures.has(index)) {
+				gl.bindTexture(gl.TEXTURE_2D, texture);
+				gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+				gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+				gl.bindTexture(gl.TEXTURE_2D, null);
+			}
 			model.textureObjects[index] = texture;
 		});
 	}, function() {
 		model.textureObjects[index] = null;
 	});
 }
-function getPositionAtFrame$2(keyframes, frame, out) {
+function getPositionAtFrame(keyframes, frame, out, start) {
 	if (!keyframes || keyframes.length === 0) return null;
 	if (keyframes.length === 1) return keyframes[0]._vec;
+	if (frame < keyframes[0].frame) return start && keyframes[0].frame > 0 ? vec3$4.lerp(out, start, keyframes[0]._vec, frame / keyframes[0].frame) : keyframes[0]._vec;
 	let prev = keyframes[0], next = null;
 	for (let i = 0; i < keyframes.length; i++) {
 		if (keyframes[i].frame > frame) {
@@ -88380,11 +90965,12 @@ function getPositionAtFrame$2(keyframes, frame, out) {
 	}
 	if (!next) return prev._vec;
 	const t = (frame - prev.frame) / (next.frame - prev.frame);
-	return vec3$6.lerp(out, prev._vec, next._vec, t);
+	return vec3$4.lerp(out, prev._vec, next._vec, t);
 }
-function getRotationAtFrame$2(keyframes, frame, out) {
+function getRotationAtFrame(keyframes, frame, out, start) {
 	if (!keyframes || keyframes.length === 0) return null;
 	if (keyframes.length === 1) return keyframes[0]._quat;
+	if (frame < keyframes[0].frame) return start && keyframes[0].frame > 0 ? quat.slerp(out, start, keyframes[0]._quat, frame / keyframes[0].frame) : keyframes[0]._quat;
 	let prev = keyframes[0], next = null;
 	for (let i = 0; i < keyframes.length; i++) {
 		if (keyframes[i].frame > frame) {
@@ -88395,11 +90981,13 @@ function getRotationAtFrame$2(keyframes, frame, out) {
 	}
 	if (!next) return prev._quat;
 	const t = (frame - prev.frame) / (next.frame - prev.frame);
-	return quat$1.slerp(out, prev._quat, next._quat, t);
+	return quat.slerp(out, prev._quat, next._quat, t);
 }
-function getScaleAtFrame$2(keyframes, frame, out) {
+function getScaleAtFrame(keyframes, frame, out, start) {
 	if (!keyframes || keyframes.length === 0) return null;
 	if (keyframes.length === 1) return keyframes[0]._vec;
+	const f0 = typeof keyframes[0].Frame !== "undefined" ? keyframes[0].Frame : keyframes[0].frame;
+	if (frame < f0) return start && f0 > 0 ? vec3$4.lerp(out, start, keyframes[0]._vec, frame / f0) : keyframes[0]._vec;
 	let prev = keyframes[0], next = null;
 	for (let i = 0; i < keyframes.length; i++) {
 		if ((typeof keyframes[i].Frame !== "undefined" ? keyframes[i].Frame : keyframes[i].frame) > frame) {
@@ -88412,7 +91000,120 @@ function getScaleAtFrame$2(keyframes, frame, out) {
 	const fPrev = typeof prev.Frame !== "undefined" ? prev.Frame : prev.frame;
 	const fNext = typeof next.Frame !== "undefined" ? next.Frame : next.frame;
 	const t = (frame - fPrev) / (fNext - fPrev);
-	return vec3$6.lerp(out, prev._vec, next._vec, t);
+	return vec3$4.lerp(out, prev._vec, next._vec, t);
+}
+/**
+* The keyframe a placement shows (C3dActorV1/V2::Update and Animate). Type 1 plays once, 2 loops, anything
+* else stays on frame 0. RSM2 runs on the clock: elapsed ms times the speed, in frames at the model's
+* fps, restarting after animLen frames. RSM1 moves on by trunc(speed / 3 * 100) frames at each update
+* (a 16 ms game tick), back to 0 once past animLen.
+*
+* @param {object} model - major, fps, animLen
+* @param {object} playback - type, speed
+* @param {number} elapsed - ms since the model was placed
+* @return {number} frame
+*/
+function playbackFrame(model, playback, elapsed) {
+	if (!playback || playback.type !== 1 && playback.type !== 2) return 0;
+	const length = model.animLen || 0;
+	if (model.major >= 2) {
+		const fps = model.fps || 0;
+		const duration = fps > 0 ? 1e3 * length / fps : 0;
+		let ms = Math.floor(elapsed * playback.speed);
+		if (duration <= 0 || ms < 0) return 0;
+		ms = playback.type === 1 ? Math.min(ms, Math.floor(duration - 1)) : ms % duration;
+		return fps * Math.floor(ms) / 1e3;
+	}
+	const step = Math.trunc(playback.speed / 3 * 100);
+	if (step <= 0 || length <= 0) return 0;
+	const updates = Math.floor(elapsed / 16);
+	if (playback.type === 1) return Math.min(updates * step, length - 1);
+	return updates % Math.ceil(length / step) * step;
+}
+/**
+* Whether a node animates the texture coordinates of the faces drawn with a texture
+*/
+function nodeAnimatesTexture(node, textureId) {
+	for (const slot in node.textureAnimations) if (node.textures[slot] === textureId) return true;
+	return false;
+}
+/**
+* ModelTextureChannels::Sample: each channel (u offset, v offset, u scale, v scale, rotation) between its
+* keys, the last value after the last key
+*
+* @param {object} channels - {channel: [{frame, value}]}
+* @param {number} frame
+* @param {Array<number>} out - [0, 0, 1, 1, 0] when no key moves it
+*/
+function sampleTextureChannels(channels, frame, out) {
+	out[0] = 0;
+	out[1] = 0;
+	out[2] = 1;
+	out[3] = 1;
+	out[4] = 0;
+	for (let channel = 0; channel < 5; ++channel) {
+		const keys = channels[channel];
+		if (!keys || keys.length === 0) continue;
+		const last = keys[keys.length - 1];
+		if (frame >= last.frame || keys.length === 1) {
+			out[channel] = keys.length === 1 && frame < last.frame ? keys[0].value : last.value;
+			continue;
+		}
+		let next = 1;
+		while (next < keys.length && frame >= keys[next].frame) ++next;
+		const previous = keys[next - 1];
+		const amount = (frame - previous.frame) / (keys[next].frame - previous.frame);
+		out[channel] = (1 - amount) * previous.value + amount * keys[next].value;
+	}
+	return out;
+}
+/**
+* TransformModelUV: rotate around the texture centre, scale, then offset
+*
+* @param {number} u
+* @param {number} v
+* @param {Array<number>} t - sampled channels
+* @param {Array<number>} out - [u, v]
+*/
+function transformUV(u, v, t, out) {
+	const cos = Math.cos(t[4]);
+	const sin = Math.sin(t[4]);
+	out[0] = (cos * (u - .5) - sin * (v - .5)) * t[2] + .5 + t[0];
+	out[1] = (sin * (u - .5) + cos * (v - .5)) * t[3] + .5 + t[1];
+	return out;
+}
+/**
+* Rewrite the moving texture coordinates of a model for its placements' frames and upload them
+*/
+function updateTextureAnimation(gl, model) {
+	const buffer = model.staticBuffer;
+	gl.bindBuffer(gl.ARRAY_BUFFER, model.buffer);
+	for (let p = 0; p < model.uvPlans.length; p++) {
+		const plan = model.uvPlans[p];
+		const node = plan.node;
+		const frame = model.instanceFrames[plan.instanceIndex];
+		let o = plan.offset;
+		const start = o;
+		for (let f = 0; f < node.faces.length; f++) {
+			const face = node.faces[f];
+			if (node.textures[face.texid] !== plan.textureId) continue;
+			const channels = node.textureAnimations[face.texid];
+			if (channels) sampleTextureChannels(channels, frame, _uvChannels);
+			for (let vi = 0; vi < 3; vi++) {
+				const tIdx = face.tvertidx[vi];
+				const u = node.tvertices[tIdx * 6 + 4];
+				const v = node.tvertices[tIdx * 6 + 5];
+				if (channels) {
+					transformUV(u, v, _uvChannels, _uv);
+					buffer[o + 6] = _uv[0];
+					buffer[o + 7] = _uv[1];
+				}
+				o += 10;
+			}
+		}
+		gl.bufferSubData(gl.ARRAY_BUFFER, start * 4, buffer, start, o - start);
+	}
+	gl.bindBuffer(gl.ARRAY_BUFFER, null);
 }
 /**
 * Write static geometry (model space positions, precomputed normals, UVs, alpha, matrixIndex)
@@ -88458,22 +91159,48 @@ function writeNodeGeometry(node, textureId, offset, buffer, alpha, matrixIndex, 
 			}
 			buffer[o++] = tvertices[tIdx * 6 + 4];
 			buffer[o++] = tvertices[tIdx * 6 + 5];
-			buffer[o++] = alpha;
+			buffer[o++] = RSM.vertexAlpha(alpha, tvertices, tIdx, shadeType);
 			buffer[o++] = matrixIndex;
 		}
 	}
 }
 /**
-* Update model buffer at frame
+* C3dNodeV2::Animate: the scale keys', then the rotation keys' (or, without any, the node's own transform),
+* then the position keys' translation (or the node's own); the parent's is chained in after
+*
+* @param {object} node
+* @param {number} frame
+* @param {mat4} out
+* @return {mat4} out
 */
-function updateModelBuffer(gl, model, frame, force) {
-	const frameDuration = 1e3 / (model.fps / (GraphicsSettings.performanceMode ? 2 : 1.14));
-	const currentAnimFrame = Math.floor(frame / frameDuration);
-	if (!force && model.lastAnimFrame === currentAnimFrame && !model.staticModel) return;
-	if (model.staticModel && model.lastAnimFrame !== -1 && !force) return;
-	model.lastAnimFrame = currentAnimFrame;
-	model.lastFrame = frame;
-	model.box;
+function rsm2NodeTransform(node, frame, out) {
+	const local = node._rsm2Local;
+	if (!node._rsm2Base) {
+		const rot = quat.create();
+		quat.fromMat3(rot, mat3$3.fromMat4(mat3$3.create(), local));
+		quat.normalize(rot, rot);
+		node._rsm2Base = {
+			rotation: rot,
+			position: vec3$4.fromValues(local[12], local[13], local[14]),
+			scale: vec3$4.fromValues(1, 1, 1)
+		};
+	}
+	const base = node._rsm2Base;
+	const rotation = getRotationAtFrame(node.rotKeyframes, frame, _tempQuat, base.rotation);
+	if (rotation) mat4$20.fromQuat(out, rotation);
+	else mat4$20.copy(out, local);
+	const scale = getScaleAtFrame(node.scaleKeyFrames, frame, _tempVec3Scale, base.scale);
+	if (scale) mat4$20.scale(out, out, scale);
+	const position = getPositionAtFrame(node.posKeyframes, frame, _tempVec3, base.position);
+	out[12] = position ? position[0] : local[12];
+	out[13] = position ? position[1] : local[13];
+	out[14] = position ? position[2] : local[14];
+	return out;
+}
+/**
+* The node matrices at a frame (model space, box-centred), into finals
+*/
+function computeNodeFinals(model, frame, finals) {
 	const nodeMap = model._nodeMap;
 	const globalMatrices = model._globalMatrices;
 	for (let n = 0; n < model.nodes.length; n++) {
@@ -88481,40 +91208,106 @@ function updateModelBuffer(gl, model, frame, force) {
 		const globalMatrix = globalMatrices[n];
 		if (node.parentname && nodeMap[node.parentname] && node.parentname !== node.name) {
 			const parentIdx = nodeMap[node.parentname]._index;
-			mat4$22.copy(globalMatrix, globalMatrices[parentIdx]);
-		} else mat4$22.identity(globalMatrix);
-		if (node._isStatic) mat4$22.multiply(globalMatrix, globalMatrix, node._staticLocalMatrix);
+			mat4$20.copy(globalMatrix, globalMatrices[parentIdx]);
+		} else mat4$20.identity(globalMatrix);
+		if (node._rsm2Local) {
+			rsm2NodeTransform(node, frame, _tempMat4);
+			mat4$20.multiply(globalMatrix, globalMatrix, _tempMat4);
+		} else if (node._isStatic) mat4$20.multiply(globalMatrix, globalMatrix, node._staticLocalMatrix);
 		else {
-			const animPos = getPositionAtFrame$2(node.posKeyframes, frame, _tempVec3);
-			mat4$22.translate(globalMatrix, globalMatrix, animPos || node.pos);
-			const animRot = getRotationAtFrame$2(node.rotKeyframes, frame, _tempQuat);
-			if (animRot) {
-				mat4$22.fromQuat(_tempMat4, animRot);
-				mat4$22.multiply(globalMatrix, globalMatrix, _tempMat4);
-			} else mat4$22.rotate(globalMatrix, globalMatrix, node.rotangle, node.rotaxis);
-			const animScale = getScaleAtFrame$2(node.scaleKeyFrames, frame, _tempVec3Scale);
-			mat4$22.scale(globalMatrix, globalMatrix, animScale || node.scale);
+			const animPos = getPositionAtFrame(node.posKeyframes, frame, _tempVec3);
+			mat4$20.translate(globalMatrix, globalMatrix, animPos || node.pos);
+			if (node.rotKeyframes && node.rotKeyframes.length) {
+				const animRot = getClientRotationAtFrame(_legacyCtx, node.rotKeyframes, Math.floor(frame));
+				if (animRot) {
+					mat4$20.fromQuat(_tempMat4, animRot);
+					mat4$20.multiply(globalMatrix, globalMatrix, _tempMat4);
+				}
+			} else mat4$20.rotate(globalMatrix, globalMatrix, node.rotangle, node.rotaxis);
+			const animScale = getScaleAtFrame(node.scaleKeyFrames, frame, _tempVec3Scale);
+			mat4$20.scale(globalMatrix, globalMatrix, animScale || node.scale);
 		}
-		const finalNodeMatrix = node._cache.final;
-		mat4$22.copy(finalNodeMatrix, model._boxMat);
-		mat4$22.multiply(finalNodeMatrix, finalNodeMatrix, globalMatrix);
-		mat4$22.multiply(finalNodeMatrix, finalNodeMatrix, node._cachedSuffix);
-		node.finalMatrix = finalNodeMatrix;
+		const finalNodeMatrix = finals[n];
+		mat4$20.copy(finalNodeMatrix, model._boxMat);
+		mat4$20.multiply(finalNodeMatrix, finalNodeMatrix, globalMatrix);
+		mat4$20.multiply(finalNodeMatrix, finalNodeMatrix, node._cachedSuffix);
 	}
-	const matrixData = model.matrixData;
+}
+/**
+* The time the model has played: its clock starts on the first render (the renderer's tick), not on the set-up
+* call that samples frame 0 when the model is added
+*
+* @param {object} model
+* @param {number} tick - game tick (ms)
+* @param {boolean} setup - the set-up call
+* @returns {number} elapsed ms
+*/
+function animationElapsed(model, tick, setup) {
+	if (model.startTick < 0) {
+		if (setup) return 0;
+		model.startTick = tick;
+	}
+	return tick - model.startTick;
+}
+/**
+* Update the model's matrices (and moving texture coordinates) for each placement's frame
+*
+* @param {object} gl
+* @param {object} model
+* @param {number} tick - game tick (ms)
+* @param {boolean} force
+*/
+function updateModelBuffer(gl, model, tick, force) {
+	let elapsed = animationElapsed(model, tick, force);
+	if (GraphicsSettings.performanceMode) elapsed = Math.floor(elapsed / 66) * 66;
+	let changed = force || model.lastAnimFrame === -1;
 	const numInstances = model.instances.length;
-	for (let n = 0; n < model.nodes.length; n++) {
-		const node = model.nodes[n];
-		for (let i = 0; i < numInstances; i++) {
-			const destMat = node._cache.instances[i];
-			mat4$22.multiply(destMat, model.instances[i], node.finalMatrix);
-			const matrixIndex = n * numInstances + i;
-			matrixData.set(destMat, matrixIndex * 16);
+	for (let i = 0; i < numInstances; i++) {
+		const frame = playbackFrame(model, model.instancePlayback[i], elapsed);
+		if (frame !== model.instanceFrames[i]) {
+			model.instanceFrames[i] = frame;
+			changed = true;
+		}
+	}
+	if (!changed) return;
+	model.lastAnimFrame = elapsed;
+	model.lastFrame = elapsed;
+	if (!model._finalsByFrame) {
+		model._finalsByFrame = /* @__PURE__ */ new Map();
+		model._finalsPool = [];
+	}
+	const byFrame = model._finalsByFrame;
+	byFrame.clear();
+	let used = 0;
+	const matrixData = model.matrixData;
+	for (let i = 0; i < numInstances; i++) {
+		const frame = model.instanceFrames[i];
+		let finals = byFrame.get(frame);
+		if (!finals) {
+			finals = model._finalsPool[used];
+			if (!finals) {
+				finals = model.nodes.map(() => mat4$20.create());
+				model._finalsPool[used] = finals;
+			}
+			used++;
+			computeNodeFinals(model, frame, finals);
+			byFrame.set(frame, finals);
+		}
+		for (let n = 0; n < model.nodes.length; n++) {
+			const destMat = model.nodes[n]._cache.instances[i];
+			mat4$20.multiply(destMat, model.instances[i], finals[n]);
+			const at = (n * numInstances + i) * 16;
+			matrixData.set(destMat, at);
+			const color = model.instanceColors[i];
+			matrixData[at + 3] = color[0];
+			matrixData[at + 7] = color[1];
+			matrixData[at + 11] = color[2];
 		}
 	}
 	gl.bindTexture(gl.TEXTURE_2D, model.matrixTexture);
 	gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, model.matrixTexWidth, model.matrixTexHeight, gl.RGBA, gl.FLOAT, matrixData);
 	gl.bindTexture(gl.TEXTURE_2D, null);
+	if (model.uvPlans.length) updateTextureAnimation(gl, model);
 }
 /**
 * Bind program and per-frame uniforms shared by both model passes
@@ -88526,7 +91319,6 @@ function bind(gl, modelView, projection, normalMat, fog, light) {
 	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 	gl.uniformMatrix3fv(uniform.uNormalMat, false, normalMat);
 	gl.uniform3fv(uniform.uLightDirection, light.direction);
-	gl.uniform1f(uniform.uLightOpacity, light.opacity);
 	gl.uniform3fv(uniform.uLightAmbient, light.ambient);
 	gl.uniform3fv(uniform.uLightDiffuse, light.diffuse);
 	gl.uniform3fv(uniform.uLightEnv, light.env);
@@ -88538,21 +91330,29 @@ function bind(gl, modelView, projection, normalMat, fog, light) {
 	gl.uniform1i(uniform.uDiffuse, 0);
 	gl.activeTexture(gl.TEXTURE1);
 	gl.uniform1i(uniform.uMatrixTexture, 1);
+	gl.uniform1i(uniform.uLitMatrixTexture, 2);
 }
 /**
 * Issue the draw calls for every animated model
+*
+* @param {WebGLRenderingContext} gl
+* @param {function(object): boolean} [filter] which mesh parts to draw, all by default
 */
-function drawModels(gl) {
+function drawModels(gl, filter) {
 	for (let m = 0; m < _animatedModels.length; m++) {
 		const model = _animatedModels[m];
 		if (!model.buffer || model.meshInfos.length === 0) continue;
+		gl.uniform1i(_program$34.uniform.uUnlit, model.shadeType === 0 ? 1 : 0);
 		gl.activeTexture(gl.TEXTURE1);
 		gl.bindTexture(gl.TEXTURE_2D, model.matrixTexture);
+		gl.activeTexture(gl.TEXTURE2);
+		gl.bindTexture(gl.TEXTURE_2D, model.litMatrixTexture);
 		gl.activeTexture(gl.TEXTURE0);
 		gl.bindVertexArray(model.vao);
 		for (let i = 0; i < model.meshInfos.length; i++) {
 			const info = model.meshInfos[i];
 			const texture = model.textureObjects[info.textureIdx];
+			if (filter && !filter(info)) continue;
 			if (texture) {
 				gl.bindTexture(gl.TEXTURE_2D, texture);
 				gl.drawArrays(gl.TRIANGLES, info.vertOffset, info.vertCount);
@@ -88567,11 +91367,10 @@ function render$11(gl, modelView, projection, normalMat, fog, light, tick) {
 	if (_animatedModels.length === 0) return;
 	if (!_program$34) init$10(gl);
 	bind(gl, modelView, projection, normalMat, fog, light);
-	for (let m = 0; m < _animatedModels.length; m++) {
-		const model = _animatedModels[m];
-		updateModelBuffer(gl, model, tick % (model.animLen || 1), false);
-	}
-	OccluderFade.renderOpaque(gl, _program$34.uniform, () => drawModels(gl));
+	for (let m = 0; m < _animatedModels.length; m++) updateModelBuffer(gl, _animatedModels[m], tick, false);
+	setAlphaTest(gl, _program$34.uniform, 207, false, true);
+	OccluderFade.renderOpaque(gl, _program$34.uniform, () => drawModels(gl, isOpaque));
+	setAlphaTest(gl, _program$34.uniform, 1, false, false);
 	OccluderFade.renderQuery(gl, _program$34.uniform, () => drawModels(gl), OccluderFade.QUERY.ANIMATED);
 	gl.bindVertexArray(null);
 }
@@ -88581,9 +91380,69 @@ function render$11(gl, modelView, projection, normalMat, fog, light, tick) {
 */
 function renderFaded(gl, modelView, projection, normalMat, fog, light) {
 	if (_animatedModels.length === 0 || !_program$34 || !OccluderFade.needsBlendPass()) return;
+	const uniform = _program$34.uniform;
 	bind(gl, modelView, projection, normalMat, fog, light);
-	OccluderFade.renderBlend(gl, _program$34.uniform, () => drawModels(gl));
+	OccluderFade.renderBlend(gl, uniform, () => {
+		setAlphaTest(gl, uniform, 207, false, true);
+		drawModels(gl, isOpaque);
+		setAlphaTest(gl, uniform, 1, false, false);
+		drawModels(gl, isAlpha);
+	});
 	gl.bindVertexArray(null);
+}
+/**
+* Render the animated models' alpha queue (TGA/PNG textures), after the sprites as the client draws it.
+* Reuses the vertex data uploaded by render() this frame.
+*
+* @param {boolean} twoPass the RSW flag
+*/
+function renderAlpha(gl, modelView, projection, normalMat, fog, light, twoPass) {
+	const entries = [];
+	collectAlpha(gl, modelView, projection, normalMat, fog, light, entries);
+	drawSortedAlphaQueue(gl, twoPass, entries);
+}
+/**
+* Add the animated models' alpha parts (TGA/PNG textures) to this frame's alpha queue, each keyed on the view
+* depth of its first vertex where this frame's matrices put it
+*
+* @param {Array<object>} out the queue
+*/
+function collectAlpha(gl, modelView, projection, normalMat, fog, light, out) {
+	if (_animatedModels.length === 0 || !_program$34) return;
+	_alphaOwner.gl = gl;
+	_alphaOwner.uniform = _program$34.uniform;
+	_alphaOwner.frame = {
+		modelView,
+		projection,
+		normalMat,
+		fog,
+		light
+	};
+	for (const model of _animatedModels) {
+		if (!model.buffer) continue;
+		for (const part of model.alphaParts) {
+			if (!model.textureObjects[part.textureIdx]) continue;
+			const m = part.node._cache.instances[part.instanceIndex];
+			const [x, y, z] = part.sortPos;
+			if (!part.alphaEntry) part.alphaEntry = {
+				depth: 0,
+				flag: part.flag,
+				owner: _alphaOwner,
+				part: {
+					model,
+					part
+				}
+			};
+			part.alphaEntry.depth = viewDepth(modelView, m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]);
+			out.push(part.alphaEntry);
+		}
+	}
+}
+function isOpaque(info) {
+	return !info.alphaTexture;
+}
+function isAlpha(info) {
+	return info.alphaTexture;
 }
 /**
 * Check if there are animated models
@@ -88591,7 +91450,7 @@ function renderFaded(gl, modelView, projection, normalMat, fog, light) {
 function hasAnimatedModels() {
 	return _animatedModels.length > 0;
 }
-var mat3$5, mat4$22, vec3$6, quat$1, _tempVec3, _tempVec3Scale, _tempQuat, _tempMat4, _tempMat4Node, _program$34, _animatedModels, AnimatedModels_default;
+var mat3$3, mat4$20, vec3$4, quat, _tempVec3, _tempVec3Scale, _tempQuat, _legacyCtx, _tempMat4, _tempMat4Node, _program$34, _animatedModels, _uvChannels, _uv, _alphaOwner, AnimatedModels_default;
 var init_AnimatedModels = __esmMin((() => {
 	init_Client();
 	init_gl_matrix();
@@ -88600,22 +91459,67 @@ var init_AnimatedModels = __esmMin((() => {
 	init_AnimatedModels$2();
 	init_AnimatedModels$1();
 	init_OccluderFade();
-	mat3$5 = gl_matrix_default.mat3;
-	mat4$22 = gl_matrix_default.mat4;
-	vec3$6 = gl_matrix_default.vec3;
-	quat$1 = gl_matrix_default.quat;
-	_tempVec3 = vec3$6.create();
-	_tempVec3Scale = vec3$6.create();
-	_tempQuat = quat$1.create();
-	_tempMat4 = mat4$22.create();
-	_tempMat4Node = mat4$22.create();
+	init_ModelAlpha();
+	init_Model();
+	init_ModelLighting();
+	init_RsmEffect();
+	mat3$3 = gl_matrix_default.mat3;
+	mat4$20 = gl_matrix_default.mat4;
+	vec3$4 = gl_matrix_default.vec3;
+	quat = gl_matrix_default.quat;
+	_tempVec3 = vec3$4.create();
+	_tempVec3Scale = vec3$4.create();
+	_tempQuat = quat.create();
+	_legacyCtx = { quat: /* @__PURE__ */ new Float32Array(4) };
+	_tempMat4 = mat4$20.create();
+	_tempMat4Node = mat4$20.create();
 	_program$34 = null;
 	_animatedModels = [];
+	_uvChannels = [
+		0,
+		0,
+		1,
+		1,
+		0
+	];
+	_uv = [0, 0];
+	_alphaOwner = {
+		gl: null,
+		uniform: null,
+		frame: null,
+		begin() {
+			const { gl, frame } = this;
+			bind(gl, frame.modelView, frame.projection, frame.normalMat, frame.fog, frame.light);
+			OccluderFade.setUniforms(gl, this.uniform, OccluderFade.opaqueMode());
+		},
+		draw({ model, part }) {
+			const gl = this.gl;
+			gl.uniform1i(this.uniform.uUnlit, model.shadeType === 0 ? 1 : 0);
+			gl.activeTexture(gl.TEXTURE1);
+			gl.bindTexture(gl.TEXTURE_2D, model.matrixTexture);
+			gl.activeTexture(gl.TEXTURE2);
+			gl.bindTexture(gl.TEXTURE_2D, model.litMatrixTexture);
+			gl.activeTexture(gl.TEXTURE0);
+			gl.bindVertexArray(model.vao);
+			gl.bindTexture(gl.TEXTURE_2D, model.textureObjects[part.textureIdx]);
+			gl.drawArrays(gl.TRIANGLES, part.vertOffset, part.vertCount);
+		},
+		end() {
+			this.gl.bindVertexArray(null);
+		}
+	};
 	AnimatedModels_default = {
+		playbackFrame,
+		animationElapsed,
+		sampleTextureChannels,
+		rsm2NodeTransform,
+		transformUV,
 		init: init$10,
-		free: free$5,
+		free: free$6,
 		add: add$2,
 		render: render$11,
+		renderAlpha,
+		collectAlpha,
 		renderFaded,
 		hasAnimatedModels
 	};
@@ -92297,7 +95201,7 @@ var init_GR2Model$1 = __esmMin((() => {
 // src/Renderer/GR2/GR2Model.fs?raw
 var GR2Model_default;
 var init_GR2Model = __esmMin((() => {
-	GR2Model_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vLightWeighting;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uAlphaRef;      // client HARD alpha-test (207/255), not roBrowser's a == 0.0\r\nuniform float uAlpha;         // per-instance entity alpha (removal fade); 1.0 = opaque\r\n\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3 uFogColor;\r\n\r\nuniform vec3 uLightAmbient;\r\nuniform vec3 uLightDiffuse;\r\nuniform vec3 uLightEnv;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n\r\n	// Client hard alpha-test (fcn.005384e0.c:32-34, ALPHAREF 0xCF): discard alpha < 207/255,\r\n	// keep the rest OPAQUE. Clips the linear alpha ramp to a tight 1-texel edge.\r\n	if (textureSample.a < uAlphaRef) {\r\n		discard;\r\n	}\r\n\r\n	// Phase-0 grayscale directional light: uLightDiffuse / uLightAmbient are fed grayscale\r\n	// (R=G=B) so the shade is the RE directional gradient MODULATE'd with the texel.\r\n	vec3 color = (vLightWeighting * uLightDiffuse + uLightAmbient);\r\n	textureSample.rgb *= clamp(color, 0.0, 1.0);\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	// Kept fragments are opaque except during a removal fade, where uAlpha ramps the FINAL alpha\r\n	// down (the discard above already cut the texture edge). uAlpha = 1.0 -> unchanged.\r\n	textureSample.a = uAlpha;\r\n\r\n	fragColor = textureSample;\r\n\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, depth);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}\r\n";
+	GR2Model_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vLightWeighting;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uAlphaRef;      // client HARD alpha-test (207/255), not roBrowser's a == 0.0\r\nuniform float uAlpha;         // per-instance entity alpha (removal fade); 1.0 = opaque\r\n\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3 uFogColor;\r\n\r\nuniform vec3 uLightAmbient;\r\nuniform vec3 uLightDiffuse;\r\nuniform vec3 uLightEnv;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n\r\n	// Client hard alpha-test (fcn.005384e0.c:32-34, ALPHAREF 0xCF): discard alpha < 207/255,\r\n	// keep the rest OPAQUE. Clips the linear alpha ramp to a tight 1-texel edge.\r\n	if (textureSample.a < uAlphaRef) {\r\n		discard;\r\n	}\r\n\r\n	// Phase-0 grayscale directional light: uLightDiffuse / uLightAmbient are fed grayscale\r\n	// (R=G=B) so the shade is the RE directional gradient MODULATE'd with the texel.\r\n	vec3 color = (vLightWeighting * uLightDiffuse + uLightAmbient);\r\n	textureSample.rgb *= clamp(color, 0.0, 1.0);\r\n	textureSample.rgb *= clamp(uLightEnv, 0.0, 1.0);\r\n	// Kept fragments are opaque except during a removal fade, where uAlpha ramps the FINAL alpha\r\n	// down (the discard above already cut the texture edge). uAlpha = 1.0 -> unchanged.\r\n	textureSample.a = uAlpha;\r\n\r\n	fragColor = textureSample;\r\n\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}\r\n";
 }));
 // src/Renderer/GR2/GR2ModelRenderer.js
 function gr2Basename(path) {
@@ -92343,7 +95247,7 @@ function init$9(gl) {
 /**
 * Free all type GL resources and drop every instance (MapRenderer calls this on map unload).
 */
-function free$4(gl) {
+function free$5(gl) {
 	for (const path in _types) {
 		const type = _types[path];
 		const submeshes = type.submeshes;
@@ -92613,7 +95517,7 @@ function normalize3(v) {
 * Camera.modelView (the view matrix); the per-instance world is composed on top.
 */
 function render$10(gl, modelView, projection, normalMat, fog, light, tick) {
-	_gl$3 = gl;
+	_gl$4 = gl;
 	if (_instances.length === 0 || !light) return;
 	if (!_program$33) init$9(gl);
 	for (const path in _types) {
@@ -92688,9 +95592,9 @@ function render$10(gl, modelView, projection, normalMat, fog, light, tick) {
 				bones = flattenPose(_r(type.parsed, idx, sampleT), type.boneCount);
 			}
 			seen[key] = bones;
-			mat4$21.multiply(_mv$1, modelView, inst.world);
-			mat4$21.toInverseMat3(_mv$1, _nmat$1);
-			mat3$4.transpose(_nmat$1, _nmat$1);
+			mat4$19.multiply(_mv$1, modelView, inst.world);
+			mat4$19.toInverseMat3(_mv$1, _nmat$1);
+			mat3$2.transpose(_nmat$1, _nmat$1);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, _mv$1);
 			gl.uniformMatrix3fv(uniform.uNormalMat, false, _nmat$1);
 			gl.uniformMatrix4fv(uniform.uBones, false, bones);
@@ -92712,7 +95616,7 @@ function render$10(gl, modelView, projection, normalMat, fog, light, tick) {
 					x2: 0,
 					y2: 0
 				});
-				mat4$21.multiply(_mvp, projection, _mv$1);
+				mat4$19.multiply(_mvp, projection, _mv$1);
 				if (!computeBaseSphereRect(_mvp, projection, box)) inst.screenRect = null;
 			}
 			let alpha = 1;
@@ -92879,8 +95783,8 @@ function detach(inst) {
 	if (idx !== -1) _instances.splice(idx, 1);
 	const type = _types[inst.path];
 	if (type && type.refcount > 0) type.refcount--;
-	if (inst.emblemTex && _gl$3) {
-		_gl$3.deleteTexture(inst.emblemTex);
+	if (inst.emblemTex && _gl$4) {
+		_gl$4.deleteTexture(inst.emblemTex);
 		inst.emblemTex = null;
 	}
 	inst.entity = null;
@@ -92970,7 +95874,7 @@ function clear() {
 	for (let i = 0; i < insts.length; i++) detach(insts[i]);
 	_poseCache = {};
 }
-var mat3$4, mat4$21, ALPHA_REF$1, _phaseDiffuse, _phaseAmbient, _phaseEnv, _gr2FlagDiffuse, _gr2EmpDiffuse, _gr2EmpAmbient, _gr2FlagAmbient, GR2_ROSTER, _program$33, _gl$3, _types, _missing, _instances, _poseCache, _dbgCellTile, _dbgTileInst, _dbgCellInited, _debugCell, BASE_SPHERE_HALF_EXTENT, _readyPromise, _mv$1, _mvp, _nmat$1, _lightView$1, _clip, CULL_MARGIN, CLIP_W_EPS, DIR_STEP_DEG, FADE$1, TEX_MISSING_PX$1, TEX_GREY_PX$1, A4_NIBBLE_EXPAND, _emblemCanvas, GR2_VERTEX_STRIDE$1, GR2_VERTEX_LAYOUT$1, GR2ModelRenderer_default;
+var mat3$2, mat4$19, ALPHA_REF$1, _phaseDiffuse, _phaseAmbient, _phaseEnv, _gr2FlagDiffuse, _gr2EmpDiffuse, _gr2EmpAmbient, _gr2FlagAmbient, GR2_ROSTER, _program$33, _gl$4, _types, _missing, _instances, _poseCache, _dbgCellTile, _dbgTileInst, _dbgCellInited, _debugCell, BASE_SPHERE_HALF_EXTENT, _readyPromise, _mv$1, _mvp, _nmat$1, _lightView$1, _clip, CULL_MARGIN, CLIP_W_EPS, DIR_STEP_DEG, FADE$1, TEX_MISSING_PX$1, TEX_GREY_PX$1, A4_NIBBLE_EXPAND, _emblemCanvas, GR2_VERTEX_STRIDE$1, GR2_VERTEX_LAYOUT$1, GR2ModelRenderer_default;
 var init_GR2ModelRenderer = __esmMin((() => {
 	init_Client();
 	init_gl_matrix();
@@ -92987,8 +95891,8 @@ var init_GR2ModelRenderer = __esmMin((() => {
 	init_gr2Banks();
 	init_GR2Model$1();
 	init_GR2Model();
-	mat3$4 = gl_matrix_default.mat3;
-	mat4$21 = gl_matrix_default.mat4;
+	mat3$2 = gl_matrix_default.mat3;
+	mat4$19 = gl_matrix_default.mat4;
 	ALPHA_REF$1 = 207 / 255;
 	_phaseDiffuse = new Float32Array([
 		128 / 255,
@@ -93030,7 +95934,7 @@ var init_GR2ModelRenderer = __esmMin((() => {
 		treasurebox_2: "emp"
 	};
 	_program$33 = null;
-	_gl$3 = null;
+	_gl$4 = null;
 	_types = {};
 	_missing = {};
 	_instances = [];
@@ -93050,9 +95954,9 @@ var init_GR2ModelRenderer = __esmMin((() => {
 	_debugCell = false;
 	BASE_SPHERE_HALF_EXTENT = Math.sqrt(2);
 	_readyPromise = null;
-	_mv$1 = mat4$21.create();
-	_mvp = mat4$21.create();
-	_nmat$1 = mat3$4.create();
+	_mv$1 = mat4$19.create();
+	_mvp = mat4$19.create();
+	_nmat$1 = mat3$2.create();
 	_lightView$1 = /* @__PURE__ */ new Float32Array(3);
 	_clip = /* @__PURE__ */ new Float32Array(4);
 	CULL_MARGIN = .2;
@@ -93106,7 +96010,7 @@ var init_GR2ModelRenderer = __esmMin((() => {
 	];
 	GR2ModelRenderer_default = {
 		init: init$9,
-		free: free$4,
+		free: free$5,
 		render: render$10,
 		attach: attach$1,
 		detach,
@@ -93138,7 +96042,7 @@ function add$1(sound) {
 /**
 * Remove data from memory
 */
-function free$3() {
+function free$4() {
 	_list$5.length = 0;
 }
 /**
@@ -93163,7 +96067,7 @@ var init_Sounds = __esmMin((() => {
 	_list$5 = [];
 	Sounds_default = {
 		add: add$1,
-		free: free$3,
+		free: free$4,
 		render: render$9
 	};
 }));
@@ -150485,7 +153389,7 @@ function updateOverlay() {
 	const last = _marks.maps[_marks.maps.length - 1];
 	_overlay.textContent = (frames ? Math.round(frames * 1e3 / Math.max(elapsed, 1)) : 0) + " fps  " + (frames ? (elapsed / frames).toFixed(1) : "-") + " ms (max " + worst.toFixed(0) + ")\nwork " + (frames ? (work / frames).toFixed(1) : "-") + " ms  draws " + (frames ? Math.round(draws / frames) : 0) + "\n" + (last ? last.map + " load " + Math.round(last.loadMs) + " ms" : "") + (_marks.login !== null ? "  login " + Math.round(_marks.login) + " ms" : "") + (now - _lastFrameStart > 1e3 ? "\n(no frames)" : "");
 }
-var MAX_FRAMES, HITCH_MS, SLOW_MS, MAX_SLOW, DRAW_CALLS, _interval, _work, _draws, _total, _pending$1, _windowStart, _frameStart, _frameTime, _lastFrameStart, _frameDraws, _frameVertices, _totalVertices, _gl$2, _overlay, _overlayTimer, _overlayWanted, _mapStart, _mapName$6, _mapReady, _slow, _slowTotal, _marks, PerfProbe;
+var MAX_FRAMES, HITCH_MS, SLOW_MS, MAX_SLOW, DRAW_CALLS, _interval, _work, _draws, _total, _pending$1, _windowStart, _frameStart, _frameTime, _lastFrameStart, _frameDraws, _frameVertices, _totalVertices, _gl$3, _overlay, _overlayTimer, _overlayWanted, _mapStart, _mapName$6, _mapReady, _slow, _slowTotal, _marks, PerfProbe;
 var init_PerfProbe = __esmMin((() => {
 	init_Configs();
 	MAX_FRAMES = 36e3;
@@ -150511,7 +153415,7 @@ var init_PerfProbe = __esmMin((() => {
 	_frameDraws = 0;
 	_frameVertices = 0;
 	_totalVertices = 0;
-	_gl$2 = null;
+	_gl$3 = null;
 	_overlay = null;
 	_overlayTimer = 0;
 	_overlayWanted = true;
@@ -150542,8 +153446,8 @@ var init_PerfProbe = __esmMin((() => {
 				PerfProbe.enabled = true;
 				PerfProbe.reset();
 			}
-			if (!gl || _gl$2 === gl) return;
-			_gl$2 = gl;
+			if (!gl || _gl$3 === gl) return;
+			_gl$3 = gl;
 			wrapContext(gl);
 			if (!_overlay && _overlayWanted) makeOverlay();
 		}
@@ -150684,7 +153588,7 @@ var init_PerfProbe = __esmMin((() => {
 		*/
 		static overlay(show) {
 			_overlayWanted = !!show;
-			if (show && !_overlay && _gl$2) makeOverlay();
+			if (show && !_overlay && _gl$3) makeOverlay();
 			else if (!show && _overlay) {
 				clearInterval(_overlayTimer);
 				_overlay.remove();
@@ -165906,9 +168810,9 @@ var init_World = __esmMin((() => {
 				1
 			],
 			ambient: [
-				0,
-				0,
-				0
+				.3,
+				.3,
+				.3
 			],
 			opacity: 1,
 			direction: gl_matrix_default.vec3.create()
@@ -165925,7 +168829,8 @@ var init_World = __esmMin((() => {
 			const version = fp.readByte() + fp.readByte() / 10;
 			if (header != "GRSW") throw new Error(`RSW::load() - Invalid header "${header}", must be "GRSW"`);
 			if (version >= 2.5) this.files.buildnumber = fp.readLong();
-			if (version >= 2.2) fp.readByte();
+			this.renderFlag = 0;
+			if (version >= 2.2) this.renderFlag = fp.readUByte();
 			this.files.ini = fp.readBinaryString(40);
 			this.files.gnd = fp.readBinaryString(40);
 			this.files.gat = fp.readBinaryString(40);
@@ -165988,7 +168893,7 @@ var init_World = __esmMin((() => {
 						animSpeed: version >= 1.3 ? fp.readFloat() : 1,
 						blockType: version >= 1.3 ? fp.readLong() : 0,
 						UnknownByte: version >= 2.6 && this.files.buildnumber >= 186 ? fp.readByte() : 0,
-						UnknownByte2: version >= 2.7 ? fp.readLong() : 0,
+						UnknownByte2: version >= 2.7 ? fp.readLong() : -1,
 						filename: fp.readBinaryString(80),
 						nodename: fp.readBinaryString(80),
 						position: [
@@ -166069,6 +168974,7 @@ var init_World = __esmMin((() => {
 			return {
 				water: this.water,
 				light: this.light,
+				renderFlag: this.renderFlag || 0,
 				sound: this.sounds,
 				effect: this.effects
 			};
@@ -166076,11 +168982,22 @@ var init_World = __esmMin((() => {
 	};
 }));
 // src/Loaders/Ground.js
-var vec3$5, vec4$8, GND;
+/**
+* A lightmap channel as the client draws it: GroundLightmapSet::Build uploads the lightmaps as A4R4G4B4
+* (TextureFormat 1, SurfaceDX9's PackColorA4R4G4B4 keeps the top four bits), which DX9 samples as n / 15. The
+* common half shadow (alpha 128) then darkens the ground to 136 / 255, not 128 / 255.
+*
+* @param {number} value 0-255
+* @return {number} 0-255
+*/
+function lightmapTexel(value) {
+	return (value >> 4) * 17;
+}
+var vec3$3, vec4$8, GND;
 var init_Ground = __esmMin((() => {
 	init_BinaryReader();
 	init_gl_matrix();
-	({vec3: vec3$5, vec4: vec4$8} = gl_matrix_default);
+	({vec3: vec3$3, vec4: vec4$8} = gl_matrix_default);
 	GND = class {
 		constructor(data) {
 			if (data) this.load(data);
@@ -166103,31 +169020,26 @@ var init_Ground = __esmMin((() => {
 			this.tiles = this.parseTiles();
 			this.surfaces = this.parseSurfaces();
 			if (this.version >= 1.8) {
-				this.water = {
+				const readRecord = () => ({
 					level: this.fp.readFloat() / 5,
 					type: this.fp.readLong(),
 					waveHeight: this.fp.readFloat() / 5,
 					waveSpeed: this.fp.readFloat(),
 					wavePitch: this.fp.readFloat(),
-					animSpeed: this.fp.readLong(),
-					splitWidth: this.fp.readLong(),
-					splitHeight: this.fp.readLong()
-				};
-				if (this.version >= 1.9) {
-					this.water.Zones = [];
-					const count = this.water.splitWidth * this.water.splitHeight;
-					for (let i = 0; i < count; i++) {
-						const waterSub = {
-							level: this.fp.readFloat(),
-							type: this.fp.readLong(),
-							waveHeight: this.fp.readFloat(),
-							waveSpeed: this.fp.readFloat(),
-							wavePitch: this.fp.readFloat(),
-							animSpeed: this.fp.readLong()
-						};
-						this.water.Zones.push(waterSub);
-					}
-				}
+					animSpeed: this.fp.readLong()
+				});
+				const defaults = readRecord();
+				this.water = { ...defaults };
+				this.water.splitWidth = this.fp.readLong();
+				this.water.splitHeight = this.fp.readLong();
+				this.water.ambientLit = this.version < 1.9 && this.water.type === 4;
+				this.water.zones = [];
+				const count = this.water.splitWidth * this.water.splitHeight;
+				for (let i = 0; i < count; i++) if (this.version >= 1.9) this.water.zones.push(readRecord());
+				else this.water.zones.push({
+					...defaults,
+					level: this.fp.readFloat() / 5
+				});
 			}
 		}
 		/**
@@ -166269,10 +169181,10 @@ var init_Ground = __esmMin((() => {
 				const y = (i / width | 0) * 8;
 				for (_x = 0; _x < 8; ++_x) for (_y = 0; _y < 8; ++_y) {
 					idx = (x + _x + (y + _y) * _width) * 4;
-					out[idx + 0] = data[pos + per_cell + (_x + _y * 8) * 3 + 0];
-					out[idx + 1] = data[pos + per_cell + (_x + _y * 8) * 3 + 1];
-					out[idx + 2] = data[pos + per_cell + (_x + _y * 8) * 3 + 2];
-					out[idx + 3] = data[pos + (_x + _y * 8)];
+					out[idx + 0] = lightmapTexel(data[pos + per_cell + (_x + _y * 8) * 3 + 0]);
+					out[idx + 1] = lightmapTexel(data[pos + per_cell + (_x + _y * 8) * 3 + 1]);
+					out[idx + 2] = lightmapTexel(data[pos + per_cell + (_x + _y * 8) * 3 + 2]);
+					out[idx + 3] = lightmapTexel(data[pos + (_x + _y * 8)]);
 				}
 			}
 			return out;
@@ -166298,9 +169210,102 @@ var init_Ground = __esmMin((() => {
 						b,
 						a
 					], (x + y * width) * 4);
-				}
+				} else data.set([
+					255,
+					255,
+					255,
+					255
+				], (x + y * width) * 4);
 			}
 			return data;
+		}
+		/**
+		* Light of each walkable cell, as RGB: the colour actors are drawn with
+		* (GroundGeometry::InitializeLighting)
+		*
+		* Each walkable cell (two to a ground tile each way) averages five lightmap samples, its own
+		* and the four next to it; a sample is texel (1,1), (5,1), (1,5) or (5,5) of the tile's
+		* lightmap, after the quarter of the tile it is in. The light is RGB / 128 plus the shadow, scaled
+		* down so no channel goes over 1. A walkable cell above the ground's top by more than 2.5
+		* (0.5 here, heights being / 5), as on a bridge, stays white.
+		*
+		* @param {Float32Array} gatCells - GAT cells, 5 values each (4 heights, type)
+		* @param {number} gatWidth
+		* @param {number} gatHeight
+		* @returns {Float32Array} 3 values for each walkable cell, rows of 2 * width
+		*/
+		createLightingData(gatCells, gatWidth, gatHeight) {
+			const width = this.width;
+			const height = this.height;
+			const columns = 2 * width;
+			const rows = 2 * height;
+			const out = new Float32Array(columns * rows * 3).fill(1);
+			const data = this.lightmap.data;
+			const perLightmap = this.lightmap.per_cell * 4;
+			const surfaces = this.surfaces;
+			const tiles = this.tiles;
+			const SAMPLES = [
+				9,
+				13,
+				41,
+				45
+			];
+			const OFFSETS = [
+				[0, 0],
+				[0, -1],
+				[0, 1],
+				[1, 0],
+				[-1, 0]
+			];
+			const sample = (column, row, rgba) => {
+				if (column >= 0 && column >> 1 < width && row >= 0 && row >> 1 < height) {
+					const surface = surfaces[(column >> 1) + (row >> 1) * width];
+					if (surface.tile_up > -1) {
+						const tile = tiles[surface.tile_up];
+						if (tile && tile.light >= 0 && tile.light < this.lightmap.count) {
+							const pixel = SAMPLES[(column & 1) + 2 * (row & 1)];
+							const base = tile.light * perLightmap;
+							rgba[0] += data[base + pixel];
+							rgba[1] += data[base + 64 + pixel * 3];
+							rgba[2] += data[base + 65 + pixel * 3];
+							rgba[3] += data[base + 66 + pixel * 3];
+							return;
+						}
+					}
+				}
+				rgba[0] += 255;
+				rgba[1] += 255;
+				rgba[2] += 255;
+				rgba[3] += 255;
+			};
+			const sum = /* @__PURE__ */ new Float32Array(4);
+			for (let row = 0; row < rows; ++row) for (let column = 0; column < columns; ++column) {
+				let average = 0;
+				if (gatCells && column < gatWidth && row < gatHeight) {
+					const g = (column + row * gatWidth) * 5;
+					average = (gatCells[g] + gatCells[g + 1] + gatCells[g + 2] + gatCells[g + 3]) * .25;
+				}
+				const surface = surfaces[(column >> 1) + (row >> 1) * width];
+				const minimum = surface.tile_up > -1 ? Math.min(...surface.height) : 1e400;
+				if (!(average >= minimum - .5)) continue;
+				sum.fill(0);
+				for (const [dx, dy] of OFFSETS) sample(column + dx, row + dy, sum);
+				const shadow = sum[0] / 5 / 255;
+				let red = sum[1] / 5 * .0078125 + shadow;
+				let green = sum[2] / 5 * .0078125 + shadow;
+				let blue = sum[3] / 5 * .0078125 + shadow;
+				const largest = Math.max(red, green, blue);
+				if (largest > 1) {
+					red /= largest;
+					green /= largest;
+					blue /= largest;
+				}
+				const o = (column + row * columns) * 3;
+				out[o] = red;
+				out[o + 1] = green;
+				out[o + 2] = blue;
+			}
+			return out;
 		}
 		/**
 		* Create ShadowMap data (only used to render shadow on Entities)
@@ -166333,17 +169338,17 @@ var init_Ground = __esmMin((() => {
 			const surfaces = this.surfaces;
 			const width = this.width;
 			const height = this.height;
-			const a = vec3$5.create();
-			const b = vec3$5.create();
-			const c = vec3$5.create();
-			const d = vec3$5.create();
+			const a = vec3$3.create();
+			const b = vec3$3.create();
+			const c = vec3$3.create();
+			const d = vec3$3.create();
 			const count = width * height;
 			const tmp = new Array(count);
 			const normals = new Array(count);
-			const empty_vec = vec3$5.create();
+			const empty_vec = vec3$3.create();
 			let cell;
 			for (y = 0; y < height; ++y) for (x = 0; x < width; ++x) {
-				tmp[x + y * width] = vec3$5.create();
+				tmp[x + y * width] = vec3$3.create();
 				cell = surfaces[x + y * width];
 				if (cell.tile_up > -1) {
 					a[0] = (x + 0) * 2;
@@ -166384,43 +169389,47 @@ var init_Ground = __esmMin((() => {
 						0
 					]
 				];
-				vec3$5.add(n[0], n[0], tmp[x + 0 + (y + 0) * width]);
-				vec3$5.add(n[0], n[0], tmp[x - 1 + (y + 0) * width] || empty_vec);
-				vec3$5.add(n[0], n[0], tmp[x - 1 + (y - 1) * width] || empty_vec);
-				vec3$5.add(n[0], n[0], tmp[x + 0 + (y - 1) * width] || empty_vec);
-				vec3$5.normalize(n[0], n[0]);
-				vec3$5.add(n[1], n[1], tmp[x + 0 + (y + 0) * width]);
-				vec3$5.add(n[1], n[1], tmp[x + 1 + (y + 0) * width] || empty_vec);
-				vec3$5.add(n[1], n[1], tmp[x + 1 + (y - 1) * width] || empty_vec);
-				vec3$5.add(n[1], n[1], tmp[x + 0 + (y - 1) * width] || empty_vec);
-				vec3$5.normalize(n[1], n[1]);
-				vec3$5.add(n[2], n[2], tmp[x + 0 + (y + 0) * width]);
-				vec3$5.add(n[2], n[2], tmp[x + 1 + (y + 0) * width] || empty_vec);
-				vec3$5.add(n[2], n[2], tmp[x + 1 + (y + 1) * width] || empty_vec);
-				vec3$5.add(n[2], n[2], tmp[x + 0 + (y + 1) * width] || empty_vec);
-				vec3$5.normalize(n[2], n[2]);
-				vec3$5.add(n[3], n[3], tmp[x + 0 + (y + 0) * width]);
-				vec3$5.add(n[3], n[3], tmp[x - 1 + (y + 0) * width] || empty_vec);
-				vec3$5.add(n[3], n[3], tmp[x - 1 + (y + 1) * width] || empty_vec);
-				vec3$5.add(n[3], n[3], tmp[x + 0 + (y + 1) * width] || empty_vec);
-				vec3$5.normalize(n[3], n[3]);
+				vec3$3.add(n[0], n[0], tmp[x + 0 + (y + 0) * width]);
+				vec3$3.add(n[0], n[0], tmp[x - 1 + (y + 0) * width] || empty_vec);
+				vec3$3.add(n[0], n[0], tmp[x - 1 + (y - 1) * width] || empty_vec);
+				vec3$3.add(n[0], n[0], tmp[x + 0 + (y - 1) * width] || empty_vec);
+				vec3$3.normalize(n[0], n[0]);
+				vec3$3.add(n[1], n[1], tmp[x + 0 + (y + 0) * width]);
+				vec3$3.add(n[1], n[1], tmp[x + 1 + (y + 0) * width] || empty_vec);
+				vec3$3.add(n[1], n[1], tmp[x + 1 + (y - 1) * width] || empty_vec);
+				vec3$3.add(n[1], n[1], tmp[x + 0 + (y - 1) * width] || empty_vec);
+				vec3$3.normalize(n[1], n[1]);
+				vec3$3.add(n[2], n[2], tmp[x + 0 + (y + 0) * width]);
+				vec3$3.add(n[2], n[2], tmp[x + 1 + (y + 0) * width] || empty_vec);
+				vec3$3.add(n[2], n[2], tmp[x + 1 + (y + 1) * width] || empty_vec);
+				vec3$3.add(n[2], n[2], tmp[x + 0 + (y + 1) * width] || empty_vec);
+				vec3$3.normalize(n[2], n[2]);
+				vec3$3.add(n[3], n[3], tmp[x + 0 + (y + 0) * width]);
+				vec3$3.add(n[3], n[3], tmp[x - 1 + (y + 0) * width] || empty_vec);
+				vec3$3.add(n[3], n[3], tmp[x - 1 + (y + 1) * width] || empty_vec);
+				vec3$3.add(n[3], n[3], tmp[x + 0 + (y + 1) * width] || empty_vec);
+				vec3$3.normalize(n[3], n[3]);
 			}
 			return normals;
 		}
 		/**
 		* Compile GND file
 		*
-		* @param {number} WATER_LEVEL
-		* @param {number} WATER_HEIGHT
+		* @param {object} waterInfo - the map's water: zones (level, waveHeight) split in splitWidth x splitHeight
 		* @return object export
 		*/
-		compile(WATER_LEVEL, WATER_HEIGHT) {
+		compile(waterInfo) {
 			const width = this.width, height = this.height;
 			const surfaces = this.surfaces, tiles = this.tiles;
 			const normals = this.getSmoothNormal();
 			let tile, cell_a, cell_b, n, h_a, h_b;
 			let x, y;
-			const water = [], mesh = [];
+			const zones = waterInfo.zones && waterInfo.zones.length ? waterInfo.zones : [waterInfo];
+			const columns = zones.length > 1 ? waterInfo.splitWidth : 1;
+			const rows = zones.length > 1 ? waterInfo.splitHeight : 1;
+			const zoneWidth = Math.max(1, Math.floor(width / columns)), zoneHeight = Math.max(1, Math.floor(height / rows));
+			const waterZone = (column, row) => Math.min(Math.floor(column / zoneWidth), columns - 1) + Math.min(Math.floor(row / zoneHeight), rows - 1) * columns;
+			const water = zones.map(() => []), mesh = [];
 			const l = {};
 			const lightmap = this.createLightmapImage();
 			const l_count_w = Math.round(Math.sqrt(this.lightmap.count));
@@ -166441,21 +169450,33 @@ var init_Ground = __esmMin((() => {
 					n = normals[x + y * width];
 					lightmap_atlas(tile.light);
 					mesh.push((x + 0) * 2, h_a[0], (y + 0) * 2, n[0][0], n[0][1], n[0][2], tile.u1, tile.v1, l.u1, l.v1, (x + .5) / width, (y + .5) / height, (x + 1) * 2, h_a[1], (y + 0) * 2, n[1][0], n[1][1], n[1][2], tile.u2, tile.v2, l.u2, l.v1, (x + 1.5) / width, (y + .5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, n[2][0], n[2][1], n[2][2], tile.u4, tile.v4, l.u2, l.v2, (x + 1.5) / width, (y + 1.5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, n[2][0], n[2][1], n[2][2], tile.u4, tile.v4, l.u2, l.v2, (x + 1.5) / width, (y + 1.5) / height, (x + 0) * 2, h_a[2], (y + 1) * 2, n[3][0], n[3][1], n[3][2], tile.u3, tile.v3, l.u1, l.v2, (x + .5) / width, (y + 1.5) / height, (x + 0) * 2, h_a[0], (y + 0) * 2, n[0][0], n[0][1], n[0][2], tile.u1, tile.v1, l.u1, l.v1, (x + .5) / width, (y + .5) / height);
-					if (h_a[0] > WATER_LEVEL - WATER_HEIGHT || h_a[1] > WATER_LEVEL - WATER_HEIGHT || h_a[2] > WATER_LEVEL - WATER_HEIGHT || h_a[3] > WATER_LEVEL - WATER_HEIGHT) water.push((x + 0) * 2, WATER_LEVEL, (y + 0) * 2, (x + 0) % 5 / 5, (y + 0) % 5 / 5, (x + 1) * 2, WATER_LEVEL, (y + 0) * 2, (x + 1) % 5 / 5 || 1, (y + 0) % 5 / 5, (x + 1) * 2, WATER_LEVEL, (y + 1) * 2, (x + 1) % 5 / 5 || 1, (y + 1) % 5 / 5 || 1, (x + 1) * 2, WATER_LEVEL, (y + 1) * 2, (x + 1) % 5 / 5 || 1, (y + 1) % 5 / 5 || 1, (x + 0) * 2, WATER_LEVEL, (y + 1) * 2, (x + 0) % 5 / 5, (y + 1) % 5 / 5 || 1, (x + 0) * 2, WATER_LEVEL, (y + 0) * 2, (x + 0) % 5 / 5, (y + 0) % 5 / 5);
+					const zone = waterZone(x, y);
+					const zoneLevel = zones[zone].level;
+					const reach = zoneLevel - Math.abs(zones[zone].waveHeight);
+					const lowest = Math.max(h_a[0], h_a[1], h_a[2], h_a[3]);
+					if (lowest > reach) {
+						const u0 = (x & 3) * .25, v0 = (y & 3) * .25;
+						const u1 = u0 + .25, v1 = v0 + .25;
+						const diagonal = x + y;
+						const x0 = x * 2, x1 = (x + 1) * 2, z0 = y * 2, z1 = (y + 1) * 2;
+						water[zone].push(x0, zoneLevel, z0, u0, v0, lowest, diagonal, x1, zoneLevel, z0, u1, v0, lowest, diagonal, x1, zoneLevel, z1, u1, v1, lowest, diagonal, x1, zoneLevel, z1, u1, v1, lowest, diagonal, x0, zoneLevel, z1, u0, v1, lowest, diagonal, x0, zoneLevel, z0, u0, v0, lowest, diagonal);
+					}
 				}
 				if (cell_a.tile_front > -1 && y + 1 < height) {
 					tile = tiles[cell_a.tile_front];
 					cell_b = surfaces[x + (y + 1) * width];
 					h_b = cell_b.height;
 					lightmap_atlas(tile.light);
-					mesh.push((x + 0) * 2, h_b[0], (y + 1) * 2, 0, 0, 1, tile.u3, tile.v3, l.u1, l.v2, 0, 0, (x + 1) * 2, h_a[3], (y + 1) * 2, 0, 0, 1, tile.u2, tile.v2, l.u2, l.v1, 0, 0, (x + 1) * 2, h_b[1], (y + 1) * 2, 0, 0, 1, tile.u4, tile.v4, l.u2, l.v2, 0, 0, (x + 0) * 2, h_b[0], (y + 1) * 2, 0, 0, 1, tile.u3, tile.v3, l.u1, l.v2, 0, 0, (x + 1) * 2, h_a[3], (y + 1) * 2, 0, 0, 1, tile.u2, tile.v2, l.u2, l.v1, 0, 0, (x + 0) * 2, h_a[2], (y + 1) * 2, 0, 0, 1, tile.u1, tile.v1, l.u1, l.v1, 0, 0);
+					const frontNormal = h_b[0] <= h_a[2] ? -1 : 1;
+					mesh.push((x + 0) * 2, h_b[0], (y + 1) * 2, 0, 0, frontNormal, tile.u3, tile.v3, l.u1, l.v2, (x + .5) / width, (y + 1.5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, 0, 0, frontNormal, tile.u2, tile.v2, l.u2, l.v1, (x + 1.5) / width, (y + 1.5) / height, (x + 1) * 2, h_b[1], (y + 1) * 2, 0, 0, frontNormal, tile.u4, tile.v4, l.u2, l.v2, (x + 1.5) / width, (y + 1.5) / height, (x + 0) * 2, h_b[0], (y + 1) * 2, 0, 0, frontNormal, tile.u3, tile.v3, l.u1, l.v2, (x + .5) / width, (y + 1.5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, 0, 0, frontNormal, tile.u2, tile.v2, l.u2, l.v1, (x + 1.5) / width, (y + 1.5) / height, (x + 0) * 2, h_a[2], (y + 1) * 2, 0, 0, frontNormal, tile.u1, tile.v1, l.u1, l.v1, (x + .5) / width, (y + 1.5) / height);
 				}
 				if (cell_a.tile_right > -1 && x + 1 < width) {
 					tile = tiles[cell_a.tile_right];
 					cell_b = surfaces[x + 1 + y * width];
 					h_b = cell_b.height;
 					lightmap_atlas(tile.light);
-					mesh.push((x + 1) * 2, h_a[1], (y + 0) * 2, 1, 0, 0, tile.u2, tile.v2, l.u2, l.v1, 0, 0, (x + 1) * 2, h_a[3], (y + 1) * 2, 1, 0, 0, tile.u1, tile.v1, l.u1, l.v1, 0, 0, (x + 1) * 2, h_b[0], (y + 0) * 2, 1, 0, 0, tile.u4, tile.v4, l.u2, l.v2, 0, 0, (x + 1) * 2, h_b[0], (y + 0) * 2, 1, 0, 0, tile.u4, tile.v4, l.u2, l.v2, 0, 0, (x + 1) * 2, h_b[2], (y + 1) * 2, 1, 0, 0, tile.u3, tile.v3, l.u1, l.v2, 0, 0, (x + 1) * 2, h_a[3], (y + 1) * 2, 1, 0, 0, tile.u1, tile.v1, l.u1, l.v1, 0, 0);
+					const rightNormal = h_b[0] <= h_a[2] ? -1 : 1;
+					mesh.push((x + 1) * 2, h_a[1], (y + 0) * 2, rightNormal, 0, 0, tile.u2, tile.v2, l.u2, l.v1, (x + 1.5) / width, (y + .5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, rightNormal, 0, 0, tile.u1, tile.v1, l.u1, l.v1, (x + 1.5) / width, (y + 1.5) / height, (x + 1) * 2, h_b[0], (y + 0) * 2, rightNormal, 0, 0, tile.u4, tile.v4, l.u2, l.v2, (x + 1.5) / width, (y + .5) / height, (x + 1) * 2, h_b[0], (y + 0) * 2, rightNormal, 0, 0, tile.u4, tile.v4, l.u2, l.v2, (x + 1.5) / width, (y + .5) / height, (x + 1) * 2, h_b[2], (y + 1) * 2, rightNormal, 0, 0, tile.u3, tile.v3, l.u1, l.v2, (x + 1.5) / width, (y + 1.5) / height, (x + 1) * 2, h_a[3], (y + 1) * 2, rightNormal, 0, 0, tile.u1, tile.v1, l.u1, l.v1, (x + 1.5) / width, (y + 1.5) / height);
 				}
 			}
 			return {
@@ -166468,8 +169489,9 @@ var init_Ground = __esmMin((() => {
 				shadowMap: this.createShadowmapData(),
 				mesh: new Float32Array(mesh),
 				meshVertCount: mesh.length / 12,
-				waterMesh: new Float32Array(water),
-				waterVertCount: water.length / 5
+				waterMesh: new Float32Array(water.flat()),
+				waterVertCount: water.reduce((count, list) => count + list.length, 0) / 7,
+				waterRanges: water.map((list, i) => [water.slice(0, i).reduce((count, other) => count + other.length, 0) / 7, list.length / 7])
 			};
 		}
 	};
@@ -166549,1117 +169571,6 @@ var init_Altitude = __esmMin((() => {
 				cells: this.cells,
 				width: this.width,
 				height: this.height
-			};
-		}
-	};
-}));
-// src/Loaders/Model.js
-/**
-* Interpolate rotation keyframes using SLERP
-*
-* @param {Array} keyframes
-* @param {number} frame
-* @param {number} animLen
-* @returns {Array|null} quaternion or null
-*/
-function getRotationAtFrame$1(keyframes, frame, animLen) {
-	if (!keyframes || keyframes.length === 0) return null;
-	if (keyframes.length === 1) return keyframes[0].q;
-	let prev = keyframes[0];
-	let next = null;
-	for (let i = 0; i < keyframes.length; i++) {
-		if (keyframes[i].frame > frame) {
-			next = keyframes[i];
-			break;
-		}
-		prev = keyframes[i];
-	}
-	if (!next) return prev.q;
-	const frameDiff = next.frame - prev.frame;
-	if (frameDiff === 0) return prev.q;
-	const t = (frame - prev.frame) / frameDiff;
-	return slerpQuat$1(prev.q, next.q, t);
-}
-/**
-* SLERP quaternion interpolation
-*/
-function slerpQuat$1(q1, q2, t) {
-	const result = /* @__PURE__ */ new Float32Array(4);
-	let dot = q1[0] * q2[0] + q1[1] * q2[1] + q1[2] * q2[2] + q1[3] * q2[3];
-	let q2Sign = 1;
-	if (dot < 0) {
-		dot = -dot;
-		q2Sign = -1;
-	}
-	let scale0, scale1;
-	if (dot > .9995) {
-		scale0 = 1 - t;
-		scale1 = t * q2Sign;
-	} else {
-		const theta = Math.acos(dot);
-		const sinTheta = Math.sin(theta);
-		scale0 = Math.sin((1 - t) * theta) / sinTheta;
-		scale1 = Math.sin(t * theta) / sinTheta * q2Sign;
-	}
-	result[0] = scale0 * q1[0] + scale1 * q2[0];
-	result[1] = scale0 * q1[1] + scale1 * q2[1];
-	result[2] = scale0 * q1[2] + scale1 * q2[2];
-	result[3] = scale0 * q1[3] + scale1 * q2[3];
-	return result;
-}
-/**
-* Interpolate position keyframes
-*
-* @param {Array} keyframes
-* @param {number} frame
-* @param {number} animLen
-* @returns {Array|null} position or null
-*/
-function getPositionAtFrame$1(keyframes, frame, animLen) {
-	if (!keyframes || keyframes.length === 0) return null;
-	if (keyframes.length === 1) return [
-		keyframes[0].px,
-		keyframes[0].py,
-		keyframes[0].pz
-	];
-	let prev = keyframes[0];
-	let next = null;
-	for (let i = 0; i < keyframes.length; i++) {
-		if (keyframes[i].frame > frame) {
-			next = keyframes[i];
-			break;
-		}
-		prev = keyframes[i];
-	}
-	if (!next) return [
-		prev.px,
-		prev.py,
-		prev.pz
-	];
-	const frameDiff = next.frame - prev.frame;
-	if (frameDiff === 0) return [
-		prev.px,
-		prev.py,
-		prev.pz
-	];
-	const t = (frame - prev.frame) / frameDiff;
-	return [
-		prev.px + (next.px - prev.px) * t,
-		prev.py + (next.py - prev.py) * t,
-		prev.pz + (next.pz - prev.pz) * t
-	];
-}
-/**
-* Interpolate scale keyframes
-*
-* @param {Array} keyframes
-* @param {number} frame
-* @param {number} animLen
-* @returns {Array|null} scale or null
-*/
-function getScaleAtFrame$1(keyframes, frame, animLen) {
-	if (!keyframes || keyframes.length === 0) return null;
-	if (keyframes.length === 1) return keyframes[0].Scale;
-	let prev = keyframes[0];
-	let next = null;
-	for (let i = 0; i < keyframes.length; i++) {
-		if (keyframes[i].Frame > frame) {
-			next = keyframes[i];
-			break;
-		}
-		prev = keyframes[i];
-	}
-	if (!next) return prev.Scale;
-	const frameDiff = next.Frame - prev.Frame;
-	if (frameDiff === 0) return prev.Scale;
-	const t = (frame - prev.Frame) / frameDiff;
-	return [
-		prev.Scale[0] + (next.Scale[0] - prev.Scale[0]) * t,
-		prev.Scale[1] + (next.Scale[1] - prev.Scale[1]) * t,
-		prev.Scale[2] + (next.Scale[2] - prev.Scale[2]) * t
-	];
-}
-var vec3$4, mat3$3, mat4$20, Box, Node, RSM;
-var init_Model = __esmMin((() => {
-	init_BinaryReader();
-	init_gl_matrix();
-	vec3$4 = gl_matrix_default.vec3;
-	mat3$3 = gl_matrix_default.mat3;
-	mat4$20 = gl_matrix_default.mat4;
-	Box = class {
-		constructor() {
-			this.max = vec3$4.fromValues(-1e400, -1e400, -1e400);
-			this.min = vec3$4.fromValues(1e400, 1e400, 1e400);
-			this.offset = vec3$4.create();
-			this.range = vec3$4.create();
-			this.center = vec3$4.create();
-		}
-	};
-	Node = class {
-		/**
-		* Node Constructor
-		*
-		* @param {object} rsm
-		* @param {object} fp BinaryReader
-		* @param {boolean} only
-		*/
-		constructor(rsm, fp, only) {
-			let i, j, k, count;
-			const version = rsm.version;
-			let posKeyframes, scaleKeyFrames, textureKeyFrameGroup;
-			let textures = [];
-			this.main = rsm;
-			this.is_only = only;
-			if (version >= 2.2) {
-				this.name = fp.readBinaryString(fp.readLong());
-				this.parentname = fp.readBinaryString(fp.readLong());
-			} else {
-				this.name = fp.readBinaryString(40);
-				this.parentname = fp.readBinaryString(40);
-			}
-			count = fp.readLong();
-			textures = new Array(count);
-			for (i = 0; i < count; i++) textures[i] = version >= 2.3 ? fp.readBinaryString(fp.readLong()) : fp.readLong();
-			this.mat3 = [
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat()
-			];
-			this.offset = [
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat()
-			];
-			if (version >= 2.2) {
-				this.pos = [
-					0,
-					0,
-					0
-				];
-				this.rotangle = 0;
-				this.rotaxis = [
-					0,
-					0,
-					0
-				];
-				this.scale = [
-					1,
-					1,
-					1
-				];
-				this.flip = [
-					1,
-					-1,
-					1
-				];
-			} else {
-				this.pos = [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				];
-				this.rotangle = fp.readFloat();
-				this.rotaxis = [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				];
-				this.scale = [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				];
-				this.flip = [
-					1,
-					1,
-					1
-				];
-			}
-			count = fp.readLong();
-			const vertices = new Array(count);
-			for (i = 0; i < count; ++i) vertices[i] = [
-				fp.readFloat(),
-				fp.readFloat(),
-				fp.readFloat()
-			];
-			count = fp.readLong();
-			const tvertices = new Float32Array(count * 6);
-			for (i = 0, j = 0; i < count; ++i, j += 6) {
-				if (version >= 1.2) {
-					tvertices[j + 0] = fp.readUByte() / 255;
-					tvertices[j + 1] = fp.readUByte() / 255;
-					tvertices[j + 2] = fp.readUByte() / 255;
-					tvertices[j + 3] = fp.readUByte() / 255;
-				}
-				tvertices[j + 4] = fp.readFloat() * .98 + .01;
-				tvertices[j + 5] = fp.readFloat() * .98 + .01;
-			}
-			count = fp.readLong();
-			const faces = new Array(count);
-			for (i = 0; i < count; ++i) {
-				let len = -1;
-				if (version >= 2.2) len = fp.readLong();
-				faces[i] = {
-					vertidx: [
-						fp.readUShort(),
-						fp.readUShort(),
-						fp.readUShort()
-					],
-					tvertidx: [
-						fp.readUShort(),
-						fp.readUShort(),
-						fp.readUShort()
-					],
-					texid: fp.readUShort(),
-					padding: fp.readUShort(),
-					twoSide: fp.readLong()
-				};
-				if (version >= 1.2) {
-					faces[i].smoothGroup = fp.readLong();
-					if (len > 24) faces[i].smoothGroup_1 = fp.readLong();
-					if (len > 28) faces[i].smoothGroup_2 = fp.readLong();
-					if (len > 32) fp.seek(len - 32, SEEK_CUR);
-				}
-			}
-			if (version >= 1.6) {
-				count = fp.readLong();
-				scaleKeyFrames = new Array(count);
-				for (i = 0; i < count; i++) scaleKeyFrames[i] = {
-					Frame: fp.readLong(),
-					Scale: [
-						fp.readFloat(),
-						fp.readFloat(),
-						fp.readFloat()
-					],
-					Data: fp.readFloat()
-				};
-			}
-			count = fp.readLong();
-			const rotKeyframes = new Array(count);
-			for (i = 0; i < count; ++i) rotKeyframes[i] = {
-				frame: fp.readLong(),
-				q: [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				]
-			};
-			if (version >= 2.2) {
-				count = fp.readLong();
-				posKeyframes = new Array(count);
-				for (i = 0; i < count; ++i) posKeyframes[i] = {
-					frame: fp.readLong(),
-					px: fp.readFloat(),
-					py: fp.readFloat(),
-					pz: fp.readFloat(),
-					Data: fp.readLong()
-				};
-			}
-			if (version >= 2.3) {
-				count = fp.readLong();
-				textureKeyFrameGroup = new Array(count);
-				for (i = 0; i < count; ++i) {
-					const textureId = fp.readLong();
-					const amountTextureAnimations = fp.readLong();
-					if (!textureKeyFrameGroup[i]) textureKeyFrameGroup[i] = [];
-					if (!textureKeyFrameGroup[i][textureId]) textureKeyFrameGroup[i][textureId] = [];
-					for (j = 0; j < amountTextureAnimations; ++j) {
-						const type = fp.readLong();
-						const amountFrames = fp.readLong();
-						if (!textureKeyFrameGroup[i][textureId][type]) textureKeyFrameGroup[i][textureId][type] = [];
-						for (k = 0; k < amountFrames; ++k) textureKeyFrameGroup[i][textureId][type].push({
-							frame: fp.readLong(),
-							offset: fp.readFloat()
-						});
-					}
-				}
-			}
-			this.box = new RSM.Box();
-			this.matrix = mat4$20.create();
-			this.textures = textures;
-			this.vertices = vertices;
-			this.tvertices = tvertices;
-			this.faces = faces;
-			this.rotKeyframes = rotKeyframes;
-			this.posKeyframes = posKeyframes;
-			this.scaleKeyFrames = scaleKeyFrames;
-			this.textureKeyFrameGroup = textureKeyFrameGroup;
-		}
-		/**
-		* Calculate node bounding box
-		*
-		* @param {mat4} _matrix
-		*/
-		calcBoundingBox(_matrix) {
-			let i, j, count;
-			const v = vec3$4.create();
-			const box = this.box;
-			const nodes = this.main.nodes;
-			const matrix = mat4$20.create();
-			const vertices = this.vertices;
-			const max = Math.max, min = Math.min;
-			let x, y, z;
-			mat4$20.copy(this.matrix, _matrix);
-			if (this.baseMatrix) mat4$20.multiply(this.matrix, this.matrix, this.baseMatrix);
-			mat4$20.translate(this.matrix, this.matrix, this.pos);
-			if (!this.rotKeyframes.length) mat4$20.rotate(this.matrix, this.matrix, this.rotangle, this.rotaxis);
-			else mat4$20.rotateQuat(this.matrix, this.matrix, this.rotKeyframes[0].q);
-			mat4$20.scale(this.matrix, this.matrix, this.scale);
-			mat4$20.copy(matrix, this.matrix);
-			if (!this.is_only) mat4$20.translate(matrix, matrix, this.offset);
-			mat4$20.multiply(matrix, matrix, mat3$3.toMat4(this.mat3));
-			for (i = 0, count = vertices.length; i < count; ++i) {
-				x = vertices[i][0];
-				y = vertices[i][1];
-				z = vertices[i][2];
-				v[0] = matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12];
-				v[1] = matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13];
-				v[2] = matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14];
-				for (j = 0; j < 3; j++) {
-					box.min[j] = min(v[j], box.min[j]);
-					box.max[j] = max(v[j], box.max[j]);
-				}
-			}
-			for (i = 0; i < 3; i++) {
-				box.offset[i] = (box.max[i] + box.min[i]) / 2;
-				box.range[i] = (box.max[i] - box.min[i]) / 2;
-				box.center[i] = box.min[i] + box.range[i];
-			}
-			for (i = 0, count = nodes.length; i < count; ++i) {
-				if (this.absoluteTransform) break;
-				if (nodes[i].parentname === this.name && this.name !== this.parentname) nodes[i].calcBoundingBox(this.matrix);
-			}
-		}
-		/**
-		* Compile Node
-		*
-		* @param {mat4} instance_matrix
-		*/
-		compile(instance_matrix) {
-			const modelViewMat = mat4$20.create();
-			const normalMat = mat4$20.create();
-			const textures = this.textures;
-			const faces = this.faces;
-			const vertices = this.vertices;
-			const mesh = {};
-			const mesh_size = [];
-			const shadeGroup = new Array(32);
-			const shadeGroupUsed = new Array(32);
-			let i, x, y, z, count;
-			const matrix = mat4$20.create();
-			mat4$20.identity(matrix);
-			mat4$20.translate(matrix, matrix, [
-				-this.main.box.center[0],
-				-this.main.box.max[1],
-				-this.main.box.center[2]
-			]);
-			mat4$20.multiply(matrix, matrix, this.matrix);
-			if (!this.is_only) mat4$20.translate(matrix, matrix, this.offset);
-			mat4$20.multiply(matrix, matrix, mat3$3.toMat4(this.mat3));
-			mat4$20.multiply(modelViewMat, instance_matrix, matrix);
-			mat4$20.extractRotation(normalMat, modelViewMat);
-			count = vertices.length;
-			const vert = new Float32Array(count * 3);
-			for (i = 0; i < count; ++i) {
-				x = vertices[i][0];
-				y = vertices[i][1];
-				z = vertices[i][2];
-				vert[i * 3 + 0] = modelViewMat[0] * x + modelViewMat[4] * y + modelViewMat[8] * z + modelViewMat[12];
-				vert[i * 3 + 1] = modelViewMat[1] * x + modelViewMat[5] * y + modelViewMat[9] * z + modelViewMat[13];
-				vert[i * 3 + 2] = modelViewMat[2] * x + modelViewMat[6] * y + modelViewMat[10] * z + modelViewMat[14];
-			}
-			const face_normal = new Float32Array(faces.length * 3);
-			for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
-			for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
-			for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
-			switch (this.main.shadeType) {
-				default:
-				case RSM.SHADING.NONE:
-					this.calcNormal_NONE(face_normal);
-					this.generate_mesh_FLAT(vert, face_normal, mesh);
-					break;
-				case RSM.SHADING.FLAT:
-					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
-					this.generate_mesh_FLAT(vert, face_normal, mesh);
-					break;
-				case RSM.SHADING.SMOOTH:
-					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
-					this.calcNormal_SMOOTH(face_normal, shadeGroupUsed, shadeGroup);
-					this.generate_mesh_SMOOTH(vert, shadeGroup, mesh);
-			}
-			return mesh;
-		}
-		/**
-		* Compile Node at a specific animation frame
-		*
-		* @param {mat4} instance_matrix
-		* @param {number} frame - Animation frame
-		* @param {number} animLen - Total animation length
-		*/
-		compileAtFrame(instance_matrix, frame, animLen) {
-			const modelViewMat = mat4$20.create();
-			const normalMat = mat4$20.create();
-			const textures = this.textures;
-			const faces = this.faces;
-			const vertices = this.vertices;
-			const mesh = {};
-			const mesh_size = [];
-			const shadeGroup = new Array(32);
-			const shadeGroupUsed = new Array(32);
-			let i, x, y, z, count;
-			const matrix = mat4$20.create();
-			mat4$20.identity(matrix);
-			mat4$20.translate(matrix, matrix, [
-				-this.main.box.center[0],
-				-this.main.box.max[1],
-				-this.main.box.center[2]
-			]);
-			const nodeMatrix = mat4$20.create();
-			mat4$20.identity(nodeMatrix);
-			if (this.baseMatrix) mat4$20.multiply(nodeMatrix, nodeMatrix, this.baseMatrix);
-			const animPos = getPositionAtFrame$1(this.posKeyframes, frame, animLen);
-			if (animPos) mat4$20.translate(nodeMatrix, nodeMatrix, animPos);
-			else mat4$20.translate(nodeMatrix, nodeMatrix, this.pos);
-			const animRot = getRotationAtFrame$1(this.rotKeyframes, frame, animLen);
-			if (animRot) mat4$20.rotateQuat(nodeMatrix, nodeMatrix, animRot);
-			else if (this.rotKeyframes && this.rotKeyframes.length > 0) mat4$20.rotateQuat(nodeMatrix, nodeMatrix, this.rotKeyframes[0].q);
-			else mat4$20.rotate(nodeMatrix, nodeMatrix, this.rotangle, this.rotaxis);
-			const animScale = getScaleAtFrame$1(this.scaleKeyFrames, frame, animLen);
-			if (animScale) mat4$20.scale(nodeMatrix, nodeMatrix, animScale);
-			else mat4$20.scale(nodeMatrix, nodeMatrix, this.scale);
-			mat4$20.multiply(matrix, matrix, nodeMatrix);
-			if (!this.is_only) mat4$20.translate(matrix, matrix, this.offset);
-			mat4$20.multiply(matrix, matrix, mat3$3.toMat4(this.mat3));
-			mat4$20.multiply(modelViewMat, instance_matrix, matrix);
-			mat4$20.extractRotation(normalMat, modelViewMat);
-			count = vertices.length;
-			const vert = new Float32Array(count * 3);
-			for (i = 0; i < count; ++i) {
-				x = vertices[i][0];
-				y = vertices[i][1];
-				z = vertices[i][2];
-				vert[i * 3 + 0] = modelViewMat[0] * x + modelViewMat[4] * y + modelViewMat[8] * z + modelViewMat[12];
-				vert[i * 3 + 1] = modelViewMat[1] * x + modelViewMat[5] * y + modelViewMat[9] * z + modelViewMat[13];
-				vert[i * 3 + 2] = modelViewMat[2] * x + modelViewMat[6] * y + modelViewMat[10] * z + modelViewMat[14];
-			}
-			const face_normal = new Float32Array(faces.length * 3);
-			for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
-			for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
-			for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
-			switch (this.main.shadeType) {
-				default:
-				case RSM.SHADING.NONE:
-					this.calcNormal_NONE(face_normal);
-					this.generate_mesh_FLAT(vert, face_normal, mesh);
-					break;
-				case RSM.SHADING.FLAT:
-					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
-					this.generate_mesh_FLAT(vert, face_normal, mesh);
-					break;
-				case RSM.SHADING.SMOOTH:
-					this.calcNormal_FLAT(face_normal, normalMat, shadeGroupUsed);
-					this.calcNormal_SMOOTH(face_normal, shadeGroupUsed, shadeGroup);
-					this.generate_mesh_SMOOTH(vert, shadeGroup, mesh);
-			}
-			return mesh;
-		}
-		/**
-		* Generate default normals
-		*
-		* @param {Float32Array[]} out
-		*/
-		calcNormal_NONE(out) {
-			let i, count;
-			for (i = 1, count = out.length; i < count; i += 3) out[i] = -1;
-		}
-		/**
-		* Generate FLAT normals
-		*
-		* @param {Float32Array[]} out
-		* @param {mat4} normalMat
-		* @param {Array} groupUsed
-		*/
-		calcNormal_FLAT(out, normalMat, groupUsed) {
-			let i, j, count;
-			let face;
-			const temp_vec = vec3$4.create();
-			const faces = this.faces;
-			const vertices = this.vertices;
-			for (i = 0, j = 0, count = faces.length; i < count; ++i, j += 3) {
-				face = faces[i];
-				vec3$4.calcNormal(vertices[face.vertidx[0]], vertices[face.vertidx[1]], vertices[face.vertidx[2]], temp_vec);
-				out[j] = normalMat[0] * temp_vec[0] + normalMat[4] * temp_vec[1] + normalMat[8] * temp_vec[2] + normalMat[12];
-				out[j + 1] = normalMat[1] * temp_vec[0] + normalMat[5] * temp_vec[1] + normalMat[9] * temp_vec[2] + normalMat[13];
-				out[j + 2] = normalMat[2] * temp_vec[0] + normalMat[6] * temp_vec[1] + normalMat[10] * temp_vec[2] + normalMat[14];
-				groupUsed[face.smoothGroup] = true;
-			}
-		}
-		/**
-		* Generate smooth normals
-		*
-		* @param {Float32Array[]} normal
-		* @param {Array} groupUsed
-		* @param {Array} group
-		*/
-		calcNormal_SMOOTH(normal, groupUsed, group) {
-			let i, j, k, l, v, x, y, z, len;
-			const size = this.vertices.length;
-			const faces = this.faces;
-			let face, norm;
-			const count = faces.length;
-			for (j = 0; j < 32; ++j) {
-				if (!groupUsed[j]) continue;
-				group[j] = new Float32Array(size * 3);
-				norm = group[j];
-				for (v = 0, l = 0; v < size; ++v, l += 3) {
-					x = 0;
-					y = 0;
-					z = 0;
-					for (i = 0, k = 0; i < count; ++i, k += 3) {
-						face = faces[i];
-						if (face.smoothGroup === j && (face.vertidx[0] === v || face.vertidx[1] === v || face.vertidx[2] === v)) {
-							x += normal[k];
-							y += normal[k + 1];
-							z += normal[k + 2];
-						}
-					}
-					len = 1 / Math.sqrt(x * x + y * y + z * z);
-					norm[l] = x * len;
-					norm[l + 1] = y * len;
-					norm[l + 2] = z * len;
-				}
-			}
-		}
-		/**
-		* Generate Mesh (with normals type FLAT)
-		*
-		* @param {Float32Array[]} vert
-		* @param {Float32Array[]} norm
-		* @param {Array} mesh
-		*/
-		generate_mesh_FLAT(vert, norm, mesh) {
-			let a, b, o, i, j, k, t, count;
-			const faces = this.faces;
-			const textures = this.textures;
-			const tver = this.tvertices;
-			const alpha = this.main.alpha;
-			const offset = [];
-			let face, idx, tidx, out;
-			for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
-			for (i = 0, o = 0, k = 0, count = faces.length; i < count; ++i, k += 3) {
-				face = faces[i];
-				idx = face.vertidx;
-				tidx = face.tvertidx;
-				t = textures[face.texid];
-				out = mesh[t];
-				o = offset[t];
-				for (j = 0; j < 3; j++, o += 9) {
-					a = idx[j] * 3;
-					b = tidx[j] * 6;
-					out[o + 0] = vert[a + 0];
-					out[o + 1] = vert[a + 1];
-					out[o + 2] = vert[a + 2];
-					out[o + 3] = norm[k + 0];
-					out[o + 4] = norm[k + 1];
-					out[o + 5] = norm[k + 2];
-					out[o + 6] = tver[b + 4];
-					out[o + 7] = tver[b + 5];
-					out[o + 8] = alpha;
-				}
-				offset[t] = o;
-			}
-		}
-		/**
-		* Generate Mesh (with normals type SMOOTH)
-		*
-		* @param {Float32Array[]} vert
-		* @param {Array} shadeGroup
-		* @param {Array} mesh
-		*/
-		generate_mesh_SMOOTH(vert, shadeGroup, mesh) {
-			let a, b, o, i, j, t, count;
-			const faces = this.faces;
-			const textures = this.textures;
-			const tver = this.tvertices;
-			const alpha = this.main.alpha;
-			const offset = [];
-			let norm, face, idx, tidx, out;
-			for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
-			for (i = 0, o = 0, count = faces.length; i < count; ++i) {
-				face = faces[i];
-				norm = shadeGroup[face.smoothGroup];
-				idx = face.vertidx;
-				tidx = face.tvertidx;
-				t = textures[face.texid];
-				out = mesh[t];
-				o = offset[t];
-				for (j = 0; j < 3; j++, o += 9) {
-					a = idx[j] * 3;
-					b = tidx[j] * 6;
-					out[o + 0] = vert[a + 0];
-					out[o + 1] = vert[a + 1];
-					out[o + 2] = vert[a + 2];
-					out[o + 3] = norm[a + 0];
-					out[o + 4] = norm[a + 1];
-					out[o + 5] = norm[a + 2];
-					out[o + 6] = tver[b + 4];
-					out[o + 7] = tver[b + 5];
-					out[o + 8] = alpha;
-				}
-				offset[t] = o;
-			}
-		}
-	};
-	RSM = class RSM {
-		constructor(data) {
-			if (data) this.load(data);
-		}
-		/**
-		* Model Shading type
-		*/
-		static SHADING = {
-			NONE: 0,
-			FLAT: 1,
-			SMOOTH: 2
-		};
-		/**
-		* Bounding Box
-		*/
-		static Box = Box;
-		/**
-		* Loading RSM file
-		*
-		* @param {ArrayBuffer} data
-		*/
-		load(data) {
-			let i, count;
-			let posKeyframes;
-			let mainNodeName = null;
-			const textures = [];
-			const additionalTextures = [];
-			const fp = new BinaryReader(data);
-			const header = fp.readBinaryString(4);
-			if (header !== "GRSM" && header !== "GRSX") throw new Error(`RSM::load() - Incorrect header "${header}", must be "GRSM"`);
-			const major = fp.readByte();
-			const minor = fp.readByte();
-			this.version = major + minor / 10;
-			if (major === 2 && minor >= 2) {
-				this.loadRsm2(fp, minor);
-				return;
-			}
-			this.animLen = fp.readLong();
-			this.shadeType = fp.readLong();
-			this.main_node = null;
-			this.alpha = this.version >= 1.4 ? fp.readUByte() / 255 : 1;
-			if (this.version >= 2.3) {
-				this.frameRatePerSecond = fp.readFloat();
-				count = fp.readLong();
-				for (i = 0; i < count; i++) textures.push(fp.readBinaryString(fp.readLong()));
-			} else if (this.version >= 2.2) {
-				this.frameRatePerSecond = fp.readFloat();
-				count = fp.readLong();
-				for (i = 0; i < count; ++i) additionalTextures.push(fp.readBinaryString(fp.readLong()));
-				count = fp.readLong();
-				for (i = 0; i < count; i++) textures.push(fp.readBinaryString(fp.readLong()));
-			} else {
-				fp.seek(16, SEEK_CUR);
-				count = fp.readLong();
-				for (i = 0; i < count; ++i) additionalTextures.push(fp.readBinaryString(40));
-				mainNodeName = fp.readBinaryString(40);
-				textures.push(mainNodeName);
-			}
-			count = fp.readLong();
-			const nodes = new Array(count);
-			if (nodes.length === 0) throw new Error("RSM::load() - Model contains no nodes");
-			for (i = 0; i < count; ++i) {
-				nodes[i] = new RSM.Node(this, fp, count === 1);
-				if (mainNodeName && nodes[i].name === mainNodeName) this.main_node = nodes[i];
-			}
-			if (this.main_node === null) this.main_node = nodes[0];
-			if (this.version < 1.6) {
-				count = fp.readLong();
-				posKeyframes = new Array(count);
-				for (i = 0; i < count; ++i) posKeyframes[i] = {
-					frame: fp.readLong(),
-					px: fp.readFloat(),
-					py: fp.readFloat(),
-					pz: fp.readFloat(),
-					data: fp.readFloat()
-				};
-				this.posKeyframes = posKeyframes;
-			} else this.posKeyframes = [];
-			count = fp.offset >= fp.length ? 0 : fp.readLong();
-			const volumebox = new Array(count);
-			for (i = 0; i < count; ++i) volumebox[i] = {
-				size: [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				],
-				pos: [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				],
-				rot: [
-					fp.readFloat(),
-					fp.readFloat(),
-					fp.readFloat()
-				],
-				flag: this.version >= 1.3 ? fp.readLong() : 0
-			};
-			this.textures = additionalTextures;
-			this.nodes = nodes;
-			if (this.version >= 2.3) {
-				for (i = 0; i < this.main_node.textures.length; i++) if (!this.textures.includes(this.main_node.textures[i])) {
-					const texture = this.main_node.textures[i];
-					this.textures.push(texture);
-					this.main_node.textures[i] = this.textures.indexOf(texture);
-				}
-				this.nodes.forEach((node) => {
-					for (i = 0; i < node.textures.length; i++) if (typeof node.textures[i] !== "number") {
-						const texture = node.textures[i];
-						if (!this.textures.includes(texture)) this.textures.push(texture);
-						node.textures[i] = this.textures.indexOf(texture);
-					}
-				});
-			}
-			this.volumebox = volumebox;
-			this.instances = [];
-			this.box = new RSM.Box();
-			this.calcBoundingBox();
-		}
-		/**
-		* Load an RSM2 model.
-		*
-		* RSM2 stores an absolute 3x4 world transform per node and uses
-		* length-prefixed strings. Versions 2.2 and 2.3 also use different face
-		* encodings, so they cannot be parsed by the legacy Node constructor.
-		* The transform is baked into the vertices here while retaining the
-		* existing Node/renderer mesh API.
-		*
-		* @param {object} fp BinaryReader
-		* @param {number} minor RSM2 minor version
-		*/
-		loadRsm2(fp, minor) {
-			let i;
-			const readString = () => fp.readBinaryString(fp.readLong());
-			this.animLen = fp.readLong();
-			this.shadeType = fp.readLong();
-			this.alpha = fp.readUByte() / 255;
-			this.frameRatePerSecond = fp.readFloat();
-			const sharedTextures = [];
-			if (minor <= 2) {
-				const textureCount = fp.readLong();
-				for (i = 0; i < textureCount; i++) sharedTextures.push(readString());
-			}
-			const rootNodeCount = fp.readLong();
-			const rootNodeNames = new Array(rootNodeCount);
-			for (i = 0; i < rootNodeCount; i++) rootNodeNames[i] = readString();
-			const nodeCount = fp.readLong();
-			const nodes = new Array(nodeCount);
-			const allTextures = sharedTextures.slice();
-			const addTexture = (texture) => {
-				let index = allTextures.indexOf(texture);
-				if (index === -1) {
-					index = allTextures.length;
-					allTextures.push(texture);
-				}
-				return index;
-			};
-			for (i = 0; i < nodeCount; i++) {
-				const name = readString();
-				const parentname = readString();
-				const textureCount = fp.readLong();
-				const nodeTextures = new Array(textureCount);
-				for (let j = 0; j < textureCount; j++) {
-					const texture = minor <= 2 ? sharedTextures[fp.readLong()] : readString();
-					nodeTextures[j] = addTexture(texture || "");
-				}
-				const transform = new Array(12);
-				for (let j = 0; j < transform.length; j++) transform[j] = fp.readFloat();
-				const vertexCount = fp.readLong();
-				const vertices = new Array(vertexCount);
-				for (let j = 0; j < vertexCount; j++) {
-					const x = fp.readFloat();
-					const y = fp.readFloat();
-					const z = fp.readFloat();
-					vertices[j] = [
-						x,
-						y,
-						z
-					];
-				}
-				const tvertexCount = fp.readLong();
-				const tvertices = new Float32Array(tvertexCount * 6);
-				for (let j = 0; j < tvertexCount; j++) {
-					const offset = j * 6;
-					fp.readULong();
-					tvertices[offset + 4] = fp.readFloat() * .98 + .01;
-					tvertices[offset + 5] = fp.readFloat() * .98 + .01;
-				}
-				const faceCount = fp.readLong();
-				const faces = new Array(faceCount);
-				for (let j = 0; j < faceCount; j++) {
-					let faceLength = 24;
-					if (minor >= 2) faceLength = fp.readLong();
-					const face = {
-						vertidx: [
-							fp.readUShort(),
-							fp.readUShort(),
-							fp.readUShort()
-						],
-						tvertidx: [
-							fp.readUShort(),
-							fp.readUShort(),
-							fp.readUShort()
-						],
-						texid: fp.readUShort(),
-						padding: fp.readUShort(),
-						twoSide: fp.readLong(),
-						smoothGroup: 0
-					};
-					if (minor === 1 || minor >= 2) face.smoothGroup = fp.readLong();
-					const consumed = minor >= 2 ? 24 : 24;
-					if (minor >= 2 && faceLength > consumed) fp.seek(faceLength - consumed, SEEK_CUR);
-					faces[j] = face;
-				}
-				const scaleCount = fp.readLong();
-				const scaleKeyFrames = new Array(scaleCount);
-				for (let j = 0; j < scaleCount; j++) scaleKeyFrames[j] = {
-					Frame: fp.readLong(),
-					Scale: [
-						fp.readFloat(),
-						fp.readFloat(),
-						fp.readFloat()
-					],
-					Data: fp.readFloat()
-				};
-				const rotationCount = fp.readLong();
-				const rotationKeyFrames = new Array(rotationCount);
-				for (let j = 0; j < rotationCount; j++) rotationKeyFrames[j] = {
-					frame: fp.readLong(),
-					q: [
-						fp.readFloat(),
-						fp.readFloat(),
-						fp.readFloat(),
-						fp.readFloat()
-					]
-				};
-				const positionCount = fp.readLong();
-				const positionKeyFrames = new Array(positionCount);
-				for (let j = 0; j < positionCount; j++) positionKeyFrames[j] = {
-					frame: fp.readLong(),
-					px: fp.readFloat(),
-					py: fp.readFloat(),
-					pz: fp.readFloat(),
-					Data: fp.readLong()
-				};
-				if (minor === 3) {
-					const uvAnimationCount = fp.readLong();
-					for (let j = 0; j < uvAnimationCount; j++) {
-						fp.readLong();
-						const typeCount = fp.readLong();
-						for (let k = 0; k < typeCount; k++) {
-							fp.readLong();
-							fp.seek(fp.readLong() * 8, SEEK_CUR);
-						}
-					}
-				}
-				const node = Object.create(Node.prototype);
-				node.main = this;
-				node.is_only = true;
-				node.name = name;
-				node.parentname = parentname || null;
-				node.textures = nodeTextures;
-				node.mat3 = [
-					1,
-					0,
-					0,
-					0,
-					1,
-					0,
-					0,
-					0,
-					1
-				];
-				node.offset = [
-					0,
-					0,
-					0
-				];
-				node.pos = [
-					0,
-					0,
-					0
-				];
-				node.rotangle = 0;
-				node.rotaxis = [
-					0,
-					0,
-					0
-				];
-				node.scale = [
-					1,
-					1,
-					1
-				];
-				node.flip = [
-					1,
-					-1,
-					1
-				];
-				node.box = new RSM.Box();
-				node.matrix = mat4$20.create();
-				node.vertices = vertices;
-				node.tvertices = tvertices;
-				node.faces = faces;
-				node.rotKeyframes = rotationKeyFrames;
-				node.posKeyframes = positionKeyFrames;
-				node.scaleKeyFrames = scaleKeyFrames;
-				node.textureKeyFrameGroup = [];
-				node.absoluteTransform = true;
-				node.baseMatrix = mat4$20.create();
-				node.baseMatrix[0] = transform[0];
-				node.baseMatrix[1] = transform[1];
-				node.baseMatrix[2] = transform[2];
-				node.baseMatrix[4] = transform[3];
-				node.baseMatrix[5] = transform[4];
-				node.baseMatrix[6] = transform[5];
-				node.baseMatrix[8] = transform[6];
-				node.baseMatrix[9] = transform[7];
-				node.baseMatrix[10] = transform[8];
-				node.baseMatrix[12] = transform[9];
-				node.baseMatrix[13] = transform[10];
-				node.baseMatrix[14] = transform[11];
-				nodes[i] = node;
-			}
-			if (fp.offset + 4 <= fp.length) {
-				const volumeBoxCount = fp.readLong();
-				const remaining = fp.length - fp.offset;
-				const volumeBoxSize = remaining === volumeBoxCount * 40 || remaining < volumeBoxCount * 232 ? 40 : 232;
-				if (volumeBoxCount >= 0 && fp.offset + volumeBoxCount * volumeBoxSize <= fp.length) fp.seek(volumeBoxCount * volumeBoxSize, SEEK_CUR);
-			}
-			this.textures = allTextures;
-			this.nodes = nodes;
-			if (nodes.length === 0) throw new Error("RSM::load() - Model contains no nodes");
-			this.main_node = rootNodeNames.map((name) => nodes.find((node) => node.name === name)).find(Boolean) || nodes[0];
-			this.posKeyframes = [];
-			this.volumebox = [];
-			this.instances = [];
-			this.box = new RSM.Box();
-			this.calcBoundingBox();
-		}
-		/**
-		* Create a model instance
-		*
-		* @param {object} model
-		* @param {number} width
-		* @param {number} height
-		*/
-		createInstance(model, width, height) {
-			const matrix = mat4$20.create();
-			mat4$20.identity(matrix);
-			mat4$20.translate(matrix, matrix, [
-				model.position[0] + width,
-				model.position[1],
-				model.position[2] + height
-			]);
-			mat4$20.rotateZ(matrix, matrix, model.rotation[2] / 180 * Math.PI);
-			mat4$20.rotateX(matrix, matrix, model.rotation[0] / 180 * Math.PI);
-			mat4$20.rotateY(matrix, matrix, model.rotation[1] / 180 * Math.PI);
-			mat4$20.scale(matrix, matrix, model.scale);
-			if (this.main_node.main.version >= 2.2) {
-				mat4$20.scale(matrix, matrix, this.main_node.flip);
-				mat4$20.translate(matrix, matrix, this.main_node.offset);
-				mat4$20.translate(matrix, matrix, [
-					0,
-					this.box.range[1],
-					0
-				]);
-				mat4$20.translate(matrix, matrix, this.box.offset);
-			}
-			this.instances.push(matrix);
-		}
-		/**
-		* Calculate model bounding box
-		*/
-		calcBoundingBox() {
-			let i, j;
-			const box = this.box;
-			const matrix = mat4$20.create();
-			const nodes = this.nodes;
-			const min = Math.min, max = Math.max;
-			const count = nodes.length;
-			mat4$20.identity(matrix);
-			this.main_node.calcBoundingBox(matrix);
-			for (i = 0; i < 3; ++i) {
-				for (j = 0; j < count; ++j) {
-					box.max[i] = max(box.max[i], nodes[j].box.max[i]);
-					box.min[i] = min(box.min[i], nodes[j].box.min[i]);
-				}
-				box.offset[i] = (box.max[i] + box.min[i]) / 2;
-				box.range[i] = (box.max[i] - box.min[i]) / 2;
-				box.center[i] = box.min[i] + box.range[i];
-			}
-		}
-		/**
-		* Compile Model
-		*/
-		compile() {
-			const nodes = this.nodes;
-			const instances = this.instances;
-			const node_count = nodes.length;
-			const instance_count = instances.length;
-			let i, j, k;
-			const meshes = new Array(node_count * instance_count);
-			for (i = 0, k = 0; i < node_count; ++i) for (j = 0; j < instance_count; ++j, k++) meshes[k] = nodes[i].compile(instances[j]);
-			return {
-				meshes,
-				textures: this.textures
-			};
-		}
-		/**
-		* Check if this model has animation keyframes
-		*
-		* @return {boolean}
-		*/
-		hasAnimation() {
-			if (this._hasanimation) return true;
-			for (let i = 0; i < this.nodes.length; i++) {
-				const node = this.nodes[i];
-				if (node.rotKeyframes && node.rotKeyframes.length > 0 || node.posKeyframes && node.posKeyframes.length > 0 || node.scaleKeyFrames && node.scaleKeyFrames.length > 0) {
-					this._hasanimation = true;
-					return true;
-				}
-			}
-			return false;
-		}
-		static Node = Node;
-		/**
-		* Compile Model at a specific animation frame
-		*
-		* @param {number} frame - Animation frame
-		*/
-		compileAtFrame(frame) {
-			const nodes = this.nodes;
-			const instances = this.instances;
-			const animLen = this.animLen || 1;
-			const node_count = nodes.length;
-			const instance_count = instances.length;
-			let i, j, k;
-			const meshes = new Array(node_count * instance_count);
-			for (i = 0, k = 0; i < node_count; ++i) for (j = 0; j < instance_count; ++j, k++) meshes[k] = nodes[i].compileAtFrame(instances[j], frame, animLen);
-			return {
-				meshes,
-				textures: this.textures
 			};
 		}
 	};
@@ -168490,8 +170401,8 @@ function findOfficialFootstepTextures() {
 function requestOfficialFootstepTexture(gl) {
 	if (!gl) return;
 	const iconIndex = Math.max(1, Math.min(8, Number(_selectedRoadIcon) || 1));
-	if (_textureRequested && _loadedRoadIcon === iconIndex) return;
-	_textureRequested = true;
+	if (_textureRequested$1 && _loadedRoadIcon === iconIndex) return;
+	_textureRequested$1 = true;
 	_loadedRoadIcon = iconIndex;
 	const token = ++_textureRequestToken;
 	const candidates = findOfficialFootstepTextures();
@@ -168526,7 +170437,7 @@ function requestOfficialFootstepTexture(gl) {
 	};
 	tryNext();
 }
-var _program$32, _buffer$18, _texture$6, _textureRequested, _textureRequestToken, _useTexture, _gl$1, _selectedRoadIcon, _loadedRoadIcon, FALLBACK_FOOTSTEP_TEXTURES, NavigationFootstep;
+var _program$32, _buffer$18, _texture$6, _textureRequested$1, _textureRequestToken, _useTexture, _gl$2, _selectedRoadIcon, _loadedRoadIcon, FALLBACK_FOOTSTEP_TEXTURES, NavigationFootstep;
 var init_NavigationFootstep = __esmMin((() => {
 	init_Client();
 	init_FileManager();
@@ -168535,10 +170446,10 @@ var init_NavigationFootstep = __esmMin((() => {
 	init_NavigationFootstep$2();
 	init_NavigationFootstep$1();
 	_texture$6 = null;
-	_textureRequested = false;
+	_textureRequested$1 = false;
 	_textureRequestToken = 0;
 	_useTexture = false;
-	_gl$1 = null;
+	_gl$2 = null;
 	_selectedRoadIcon = 1;
 	_loadedRoadIcon = 0;
 	FALLBACK_FOOTSTEP_TEXTURES = [
@@ -168584,7 +170495,7 @@ var init_NavigationFootstep = __esmMin((() => {
 			gl.drawArrays(gl.TRIANGLES, 0, 6);
 		}
 		static init(gl) {
-			_gl$1 = gl;
+			_gl$2 = gl;
 			_program$32 = WebGL_default.createShaderProgram(gl, NavigationFootstep_default$1, NavigationFootstep_default);
 			_buffer$18 = gl.createBuffer();
 			gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$18);
@@ -168611,9 +170522,9 @@ var init_NavigationFootstep = __esmMin((() => {
 				_texture$6 = null;
 			}
 			_useTexture = false;
-			_textureRequested = false;
+			_textureRequested$1 = false;
 			_textureRequestToken++;
-			_gl$1 = null;
+			_gl$2 = null;
 			if (_program$32) {
 				gl.deleteProgram(_program$32);
 				_program$32 = null;
@@ -168628,10 +170539,10 @@ var init_NavigationFootstep = __esmMin((() => {
 			index = Math.max(1, Math.min(8, Number(index) || 1));
 			if (_selectedRoadIcon === index && _useTexture && _texture$6) return;
 			_selectedRoadIcon = index;
-			_textureRequested = false;
+			_textureRequested$1 = false;
 			_textureRequestToken++;
 			_useTexture = false;
-			if (_gl$1) requestOfficialFootstepTexture(_gl$1);
+			if (_gl$2) requestOfficialFootstepTexture(_gl$2);
 		}
 		static beforeRender(gl, modelView, projection, fog, tick) {
 			const uniform = _program$32.uniform;
@@ -211489,7 +213400,7 @@ var init_SoundOption = __esmMin((() => {
 	SoundOption_default = UIManager.addComponent(SoundOption);
 }));
 // src/Renderer/FramePacer.js
-var SAMPLES, MIN_SAMPLES, MAX_INTERVAL, _intervals, _sorted, _count, _next, _lastTick, _frames, _framesLimit, FramePacer;
+var SAMPLES, MIN_SAMPLES, MAX_INTERVAL, _intervals, _sorted, _count, _next, _lastTick$1, _frames, _framesLimit, FramePacer;
 var init_FramePacer = __esmMin((() => {
 	SAMPLES = 31;
 	MIN_SAMPLES = 8;
@@ -211498,7 +213409,7 @@ var init_FramePacer = __esmMin((() => {
 	_sorted = new Float32Array(SAMPLES);
 	_count = 0;
 	_next = 0;
-	_lastTick = 0;
+	_lastTick$1 = 0;
 	_frames = 0;
 	_framesLimit = 0;
 	FramePacer = class FramePacer {
@@ -211508,8 +213419,8 @@ var init_FramePacer = __esmMin((() => {
 		* @param {number} now rAF timestamp (ms)
 		*/
 		static sample(now) {
-			const interval = now - _lastTick;
-			_lastTick = now;
+			const interval = now - _lastTick$1;
+			_lastTick$1 = now;
 			if (interval <= 0 || interval > MAX_INTERVAL) return;
 			_intervals[_next] = interval;
 			_next = (_next + 1) % SAMPLES;
@@ -211612,7 +213523,7 @@ var init_FramePacer = __esmMin((() => {
 		static reset() {
 			_count = 0;
 			_next = 0;
-			_lastTick = 0;
+			_lastTick$1 = 0;
 			_frames = 0;
 			_framesLimit = 0;
 		}
@@ -218496,7 +220407,7 @@ var init_StrEffect$2 = __esmMin((() => {
 // src/Renderer/Effects/StrEffect.fs?raw
 var StrEffect_default;
 var init_StrEffect$1 = __esmMin((() => {
-	StrEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec4 vSpriteColor;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	fragColor = texture( uDiffuse, vTextureCoord.st ) * vSpriteColor;\r\n	if ( fragColor.a == 0.0 || (fragColor.r == 0.0 && fragColor.g == 0.0 && fragColor.b == 0.0) ) {\r\n		discard;\r\n	}\r\n\r\n	if ( uFogUse ) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n}";
+	StrEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec4 vSpriteColor;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	fragColor = texture( uDiffuse, vTextureCoord.st ) * vSpriteColor;\r\n	if ( fragColor.a == 0.0 || (fragColor.r == 0.0 && fragColor.g == 0.0 && fragColor.b == 0.0) ) {\r\n		discard;\r\n	}\r\n\r\n	if ( uFogUse ) {\r\n		float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n}";
 }));
 // src/Renderer/Effects/StrEffect.js
 function flushBatch(gl) {
@@ -250845,8 +252756,1624 @@ var init_PokJukWeatherEffect = __esmMin((() => {
 		}
 	};
 }));
+// src/DB/Effects/WeatherEffect.js
+function toRgbArray(color) {
+	const arr = Array.isArray(color) ? color : color && typeof color === "object" ? Object.values(color) : null;
+	if (!arr || arr.length < 3) return [
+		255,
+		255,
+		255
+	];
+	return [
+		Number(arr[0]) || 0,
+		Number(arr[1]) || 0,
+		Number(arr[2]) || 0
+	];
+}
+function toList(value) {
+	if (Array.isArray(value)) return value;
+	if (value && typeof value === "object") return Object.keys(value).sort((a, b) => Number(a) - Number(b)).map((k) => value[k]);
+	return [];
+}
+/**
+* Build a Cloud_Effect layer object with the shared MapSkyData defaults.
+*
+* @param {object} params
+* @returns {object}
+*/
+function makeCloudLayer(params) {
+	return {
+		Num: Number(params.Num) || 0,
+		CullDist: params.CullDist !== void 0 ? Number(params.CullDist) : 130,
+		Color: toRgbArray(params.Color),
+		Size: Number(params.Size) || 0,
+		Size_Extra: Number(params.Size_Extra) || 0,
+		Expand_Rate: params.Expand_Rate !== void 0 ? Number(params.Expand_Rate) : .05,
+		Alpha_Inc_Time: params.Alpha_Inc_Time !== void 0 ? Number(params.Alpha_Inc_Time) : 80,
+		Alpha_Inc_Time_Extra: params.Alpha_Inc_Time_Extra !== void 0 ? Number(params.Alpha_Inc_Time_Extra) : 50,
+		Alpha_Inc_Speed: params.Alpha_Inc_Speed !== void 0 ? Number(params.Alpha_Inc_Speed) : 1,
+		Alpha_Dec_Time: params.Alpha_Dec_Time !== void 0 ? Number(params.Alpha_Dec_Time) : 300,
+		Alpha_Dec_Time_Extra: params.Alpha_Dec_Time_Extra !== void 0 ? Number(params.Alpha_Dec_Time_Extra) : 200,
+		Alpha_Dec_Speed: params.Alpha_Dec_Speed !== void 0 ? Number(params.Alpha_Dec_Speed) : .5,
+		Height: Number(params.Height) || 0,
+		Height_Extra: params.Height_Extra !== void 0 ? Number(params.Height_Extra) : 0
+	};
+}
+/**
+* Build the recurring 2-layer dark-night cloud configuration.
+*
+* @param {number[]} color1
+* @param {number} height1
+* @param {number} height2
+* @returns {Array<object>}
+*/
+function darkNightClouds(color1 = [
+	24,
+	16,
+	43
+], height1 = 50, height2 = 50) {
+	return [makeCloudLayer({
+		Num: 400,
+		CullDist: 400,
+		Color: color1,
+		Size: 20,
+		Size_Extra: 20,
+		Height: height1
+	}), makeCloudLayer({
+		Num: 200,
+		CullDist: 400,
+		Color: [
+			13,
+			22,
+			35
+		],
+		Size: 25,
+		Size_Extra: 20,
+		Height: height2
+	})];
+}
+/**
+* Build the recurring 1-layer white daytime cloud configuration.
+*
+* @param {number} height
+* @returns {Array<object>}
+*/
+function whiteSkyClouds(height) {
+	return [makeCloudLayer({
+		Num: 500,
+		CullDist: 200,
+		Color: [
+			255,
+			255,
+			255
+		],
+		Size: 20,
+		Size_Extra: 20,
+		Height: height,
+		Height_Extra: 10
+	})];
+}
+function normalizeSkyEntry(rawEntry) {
+	if (!rawEntry || typeof rawEntry !== "object") return null;
+	const entry = {};
+	if (rawEntry.BG_Color !== void 0) entry.BG_Color = toRgbArray(rawEntry.BG_Color);
+	if (rawEntry.Star_Effect !== void 0) entry.Star_Effect = Boolean(rawEntry.Star_Effect);
+	if (rawEntry.BG_Fog !== void 0) entry.BG_Fog = Boolean(rawEntry.BG_Fog);
+	if (rawEntry.Old_Cloud_Effect !== void 0) entry.Old_Cloud_Effect = toList(rawEntry.Old_Cloud_Effect).map((v) => Number(v)).filter((v) => !Number.isNaN(v));
+	if (rawEntry.Cloud_Effect !== void 0) entry.Cloud_Effect = toList(rawEntry.Cloud_Effect).filter((layer) => layer && typeof layer === "object").map((layer) => makeCloudLayer(layer));
+	return entry;
+}
+/**
+* Reset Weather.sky in-place to the built-in defaults (single source of truth).
+*/
+function resetMapSkyData() {
+	for (const key of Object.keys(Weather.sky)) delete Weather.sky[key];
+	for (const [key, entry] of Object.entries(DEFAULT_SKY)) Weather.sky[key] = normalizeSkyEntry(entry);
+}
+/**
+* Merge parsed Lua MapSkyData entries into Weather.sky in-place (adding or replacing keys),
+* so every module importing WeatherEffect.js shares the same single source of truth.
+*
+* @param {object|null} luaTable
+*/
+function mergeMapSkyData(luaTable) {
+	if (!luaTable || typeof luaTable !== "object") return;
+	for (const [rawKey, rawEntry] of Object.entries(luaTable)) {
+		const mapKey = String(rawKey).trim().replace(/\.gat$/i, ".rsw").toLowerCase();
+		if (!mapKey) continue;
+		const normalized = normalizeSkyEntry(rawEntry);
+		if (normalized) Weather.sky[mapKey] = normalized;
+	}
+}
+var WEATHER_EFFECT, DEFAULT_SKY, Weather;
+var init_WeatherEffect = __esmMin((() => {
+	WEATHER_EFFECT = {
+		CLOUD: 0,
+		CLOUD2: 1,
+		CLOUD3: 2,
+		CLOUD4: 3,
+		CLOUD5: 4,
+		CLOUD6: 5,
+		CLOUD7: 7,
+		CLOUD8: 8,
+		STARS: 9,
+		CLOUD10: 10,
+		CN_METEOR: 11,
+		HAMMER_OF_GOD: 15
+	};
+	DEFAULT_SKY = {
+		"uknw_ruin2.rsw": {
+			BG_Color: [
+				140,
+				60,
+				50
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					150,
+					90,
+					60
+				],
+				Size: 30,
+				Size_Extra: 30,
+				Height: 80
+			}), makeCloudLayer({
+				Num: 200,
+				CullDist: 400,
+				Color: [
+					160,
+					100,
+					90
+				],
+				Size: 30,
+				Size_Extra: 30,
+				Height: 50
+			})]
+		},
+		"ch1_sf02.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds([
+				24,
+				16,
+				42
+			])
+		},
+		"uknw_ruin.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@ch1a.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					24,
+					16,
+					43
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 80,
+				Height_Extra: 10
+			})]
+		},
+		"ygg_edge.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(270)
+		},
+		"moc_akhet.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"jor_crk_p.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"jor_crk.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"t_garden.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"bl_depth1.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds([
+				24,
+				16,
+				43
+			], 80, 90)
+		},
+		"bl_depth2.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@twas.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@twbs.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_tra.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"herosria.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_ent3.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_out1.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"hero_lb.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"1@exhn.rsw": {
+			BG_Color: [
+				18,
+				18,
+				30
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 1e3,
+				CullDist: 400,
+				Color: [
+					30,
+					30,
+					80
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 100
+			})]
+		},
+		"1@exds.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"2@exds.rsw": {
+			BG_Color: [
+				18,
+				18,
+				30
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					60,
+					60,
+					75
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 50
+			}), makeCloudLayer({
+				Num: 200,
+				CullDist: 400,
+				Color: [
+					80,
+					80,
+					95
+				],
+				Size: 25,
+				Size_Extra: 20,
+				Height: 50
+			})]
+		},
+		"yuno.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"valkyrie.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"rwc01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"himinn.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"airplane.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [4]
+		},
+		"airplane_01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [4]
+		},
+		"sch_gld.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_fild02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"gld2_ald.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"que_qsch01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"bat_b01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"2009rwc_03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"2009rwc_07.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"air_evt.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@pdb.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"gonryun.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"gon_dun02.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"ra_temsky.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"que_temsky.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"sky1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"defence02.rsw": { BG_Color: [
+			102,
+			153,
+			204
+		] },
+		"1@def02.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@dth1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@colo.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@air1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"thana_boss.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"1@tnm2.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"8@thts.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"1@mist.rsw": {
+			BG_Color: [
+				41,
+				0,
+				134
+			],
+			Star_Effect: true
+		},
+		"bif_dun01.rsw": {
+			BG_Color: [
+				41,
+				0,
+				134
+			],
+			Star_Effect: true
+		},
+		"bif_fild01.rsw": {
+			BG_Color: [
+				15,
+				58,
+				147
+			],
+			Star_Effect: true
+		},
+		"1@dth3.rsw": {
+			BG_Color: [
+				15,
+				15,
+				98
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"1@air2.rsw": {
+			BG_Color: [
+				15,
+				15,
+				98
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"ecl_fild01.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"dali.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"dali02.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"1@infi.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"bif_fild02.rsw": {
+			BG_Color: [
+				19,
+				0,
+				59
+			],
+			Star_Effect: true
+		},
+		"1@dth2.rsw": {
+			BG_Color: [
+				255,
+				170,
+				70
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"5@tower.rsw": {
+			BG_Color: [
+				51,
+				0,
+				51
+			],
+			Old_Cloud_Effect: [8]
+		},
+		"t_crack.rsw": {
+			BG_Color: [
+				23,
+				42,
+				72
+			],
+			Old_Cloud_Effect: [11],
+			Star_Effect: true
+		},
+		"1@eom.rsw": {
+			BG_Color: [
+				25,
+				10,
+				8
+			],
+			Old_Cloud_Effect: [10]
+		},
+		"1@sthd.rsw": {
+			BG_Color: [
+				25,
+				10,
+				8
+			],
+			Old_Cloud_Effect: [10]
+		},
+		"gef_fild07.rsw": { Old_Cloud_Effect: [0] },
+		"mjolnir_01.rsw": { Old_Cloud_Effect: [0] },
+		"einbroch.rsw": { Old_Cloud_Effect: [3] },
+		"moc_fild22.rsw": { Old_Cloud_Effect: [5] },
+		"moc_fild22b.rsw": { Old_Cloud_Effect: [5] },
+		"d_mond03.rsw": { Star_Effect: true },
+		"first_sp.rsw": { Old_Cloud_Effect: [15] },
+		"6@tower.rsw": { Old_Cloud_Effect: [7] }
+	};
+	Weather = {
+		sky: {},
+		effects: {}
+	};
+	resetMapSkyData();
+	Weather.effects["xmas.rsw"] = { weather: "snow" };
+	Weather.effects["comodo.rsw"] = { weather: "fireworks" };
+}));
+// src/Renderer/Effects/SkySim.js
+/**
+* Integer random in [0, range - 1], matching ClampedRandom(int range).
+*
+* @param {number} range
+* @param {function(): number} [rng]
+* @returns {number}
+*/
+function clampedRandom(range, rng = Math.random) {
+	const n = range | 0;
+	if (n <= 0) return 0;
+	const val = Math.floor(rng() * n);
+	return val >= 0 ? val < n ? val : n - 1 : 0;
+}
+/**
+* Normalize a map name the same way as ScriptMapName() in File/MapName.cpp.
+* Converts .gat -> .rsw, lowercases, and strips 3-digit instance prefixes
+* (e.g. "0011@ch1a.rsw" -> "1@ch1a.rsw").
+*
+* @param {string} mapName
+* @returns {string}
+*/
+function scriptMapName(mapName) {
+	if (!mapName) return "";
+	let name = String(mapName).trim().replace(/\.gat$/i, ".rsw").toLowerCase();
+	const marker = name.lastIndexOf("@");
+	if (marker >= 4) name = name.slice(0, marker - 4) + name.slice(marker - 1);
+	return name;
+}
+/**
+* Blend background clear color with fog color (CRenderer::BlendColor).
+*
+* @param {number[]} baseColor - normalized [r, g, b]
+* @param {Float32Array|number[]} fogColor - normalized [r, g, b]
+* @param {number} fogAlpha - normalized [0..1]
+* @param {Float32Array|number[]} [out]
+* @returns {Float32Array|number[]}
+*/
+function blendBackgroundColor(baseColor, fogColor, fogAlpha, out = /* @__PURE__ */ new Float32Array(4)) {
+	const alpha = Math.max(0, Math.min(1, fogAlpha || 0));
+	const inverse = 1 - alpha;
+	out[0] = baseColor[0] * inverse + fogColor[0] * alpha;
+	out[1] = baseColor[1] * inverse + fogColor[1] * alpha;
+	out[2] = baseColor[2] * inverse + fogColor[2] * alpha;
+	out[3] = 1;
+	return out;
+}
+/**
+* Step a drifting angle and target in [0, 359] (CCloud::Drift / PrimFieldFireflies).
+*
+* @param {number} angle
+* @param {number} target
+* @param {function(): number} rng
+* @returns {[number, number]}
+*/
+function stepDrift(angle, target, rng) {
+	let a = angle;
+	let t = target;
+	if (t > a) {
+		a = Math.min(359, a + 1);
+		if (t < a) t = clampedRandom(a, rng);
+	} else {
+		a = Math.max(0, a - 1);
+		if (t >= a) t = 359 - clampedRandom(a, rng);
+	}
+	return [a, t];
+}
+/**
+* Reset a single CCloud particle (CCloud::ResetParticles).
+*
+* @param {object} cloud
+* @param {function(): number} [rng]
+*/
+function resetMapCloud(cloud, rng = Math.random) {
+	cloud.driftX = clampedRandom(360, rng);
+	cloud.driftTargetX = clampedRandom(360, rng);
+	cloud.driftZ = clampedRandom(360, rng);
+	cloud.driftTargetZ = clampedRandom(360, rng);
+	cloud.phase = clampedRandom(360, rng);
+	cloud.alpha = 0;
+	cloud.baseScale = cloud.scaleBase + clampedRandom(cloud.scaleRange, rng);
+	cloud.scale = cloud.baseScale;
+	cloud.fadeInEnd = cloud.fadeInBase + clampedRandom(cloud.fadeInRange, rng);
+	cloud.fadeOutStart = cloud.fadeOutBase + clampedRandom(cloud.fadeOutRange, rng);
+	cloud.elapsedFrames = 0;
+	cloud.offsetX = clampedRandom(cloud.offsetRangeX, rng);
+	cloud.offsetY = clampedRandom(cloud.offsetRangeY, rng);
+	cloud.offsetZ = clampedRandom(cloud.offsetRangeZ, rng);
+	cloud.texture = MAP_CLOUD_TEXTURES[clampedRandom(4, rng)];
+}
+/**
+* Create all CCloud particles for a map's Cloud_Effect layers
+* (CMapSkyMgr::CreateClouds in MapSkyMgr.cpp).
+*
+* @param {Array<object>} layers - Cloud_Effect array from MapSkyData
+* @param {number} mapWidthCells - terrain width in GAT cells
+* @param {number} mapHeightCells - terrain height in GAT cells
+* @param {function(): number} [rng]
+* @returns {Array<object>}
+*/
+function createMapClouds(layers, mapWidthCells, mapHeightCells, rng = Math.random) {
+	const clouds = [];
+	if (!Array.isArray(layers) || !layers.length) return clouds;
+	const mapWidth = Math.max(1, mapWidthCells) * 5;
+	const mapHeight = Math.max(1, mapHeightCells) * 5;
+	for (let l = 0; l < layers.length; l++) {
+		const layer = layers[l];
+		const count = layer.Num | 0;
+		const spanX = mapWidth / (count + 1);
+		const spanZ = mapHeight / (count + 1);
+		const halfW = Math.trunc(mapWidth * .5);
+		const halfH = Math.trunc(mapHeight * .5);
+		for (let i = 0; i < count; i++) {
+			const signX = clampedRandom(2, rng);
+			const offX = clampedRandom(halfW, rng);
+			const baseX = (1 - 2 * signX) * offX;
+			const signZ = clampedRandom(2, rng);
+			const offZ = clampedRandom(halfH, rng);
+			const baseZ = (1 - 2 * signZ) * offZ;
+			const cloud = {
+				baseX,
+				baseY: layer.Height,
+				baseZ,
+				range: layer.CullDist ?? 130,
+				r: layer.Color[0] / 255,
+				g: layer.Color[1] / 255,
+				b: layer.Color[2] / 255,
+				scaleBase: layer.Size,
+				scaleRange: layer.Size_Extra,
+				scaleAmplitude: layer.Expand_Rate,
+				fadeInBase: layer.Alpha_Inc_Time,
+				fadeInRange: layer.Alpha_Inc_Time_Extra,
+				fadeInStep: layer.Alpha_Inc_Speed,
+				fadeOutBase: layer.Alpha_Dec_Time,
+				fadeOutRange: layer.Alpha_Dec_Time_Extra,
+				fadeOutStep: layer.Alpha_Dec_Speed,
+				offsetRangeX: spanX,
+				offsetRangeY: layer.Height_Extra,
+				offsetRangeZ: spanZ,
+				driftX: 0,
+				driftTargetX: 0,
+				driftZ: 0,
+				driftTargetZ: 0,
+				phase: 0,
+				baseScale: layer.Size,
+				scale: layer.Size,
+				alpha: 0,
+				fadeInEnd: 0,
+				fadeOutStart: 0,
+				elapsedFrames: 0,
+				offsetX: 0,
+				offsetY: 0,
+				offsetZ: 0,
+				texture: "cloud1"
+			};
+			resetMapCloud(cloud, rng);
+			clouds.push(cloud);
+		}
+	}
+	return clouds;
+}
+/**
+* Advance one CCloud particle by one 60 Hz tick (CCloud::OnProcess).
+*
+* @param {object} cloud
+* @param {function(): number} [rng]
+*/
+function stepMapCloud(cloud, rng = Math.random) {
+	if (cloud.elapsedFrames < cloud.fadeInEnd) cloud.alpha = Math.min(cloud.alpha + cloud.fadeInStep, 255);
+	else if (cloud.elapsedFrames > cloud.fadeOutStart) {
+		cloud.alpha -= cloud.fadeOutStep;
+		if (cloud.alpha <= 0) {
+			resetMapCloud(cloud, rng);
+			return;
+		}
+	}
+	const [dx, tx] = stepDrift(cloud.driftX, cloud.driftTargetX, rng);
+	cloud.driftX = dx;
+	cloud.driftTargetX = tx;
+	const [dz, tz] = stepDrift(cloud.driftZ, cloud.driftTargetZ, rng);
+	cloud.driftZ = dz;
+	cloud.driftTargetZ = tz;
+	cloud.offsetX += SIN_TABLE$1[dx] * .05;
+	cloud.offsetZ += SIN_TABLE$1[dz] * .05;
+	cloud.phase = (cloud.phase + 1) % 360;
+	cloud.scale = cloud.baseScale * cloud.scaleAmplitude * SIN_TABLE$1[cloud.phase] + cloud.baseScale;
+	cloud.elapsedFrames++;
+}
+/**
+* Distance check matching CEffect::InRange (compared against CullDist in client units).
+*
+* @param {object} cloud
+* @param {number} playerClientX
+* @param {number} playerClientY
+* @param {number} playerClientZ
+* @returns {boolean}
+*/
+function isMapCloudInRange(cloud, playerClientX, playerClientY, playerClientZ) {
+	const dx = playerClientX - (cloud.baseX + cloud.offsetX);
+	const dy = playerClientY - (cloud.baseY + cloud.offsetY);
+	const dz = playerClientZ - (cloud.baseZ + cloud.offsetZ);
+	return dx * dx + dy * dy + dz * dz < cloud.range * cloud.range;
+}
+/**
+* Return the CRagEffect::SkyCloud sub-kind list and prim count for a WeatherEffectKind.
+*
+* @param {number} kind - WEATHER_EFFECT value
+* @returns {Array<{ subKind: number, primCount: number }>}
+*/
+function getSkyCloudSpawns(kind) {
+	switch (kind) {
+		case WEATHER_EFFECT.CLOUD: return [{
+			subKind: 0,
+			primCount: 40
+		}];
+		case WEATHER_EFFECT.CLOUD2: return [{
+			subKind: 1,
+			primCount: 60
+		}];
+		case WEATHER_EFFECT.CLOUD3: return [{
+			subKind: 2,
+			primCount: 40
+		}];
+		case WEATHER_EFFECT.CLOUD4: return [{
+			subKind: 3,
+			primCount: 80
+		}];
+		case WEATHER_EFFECT.CLOUD5: return [{
+			subKind: 4,
+			primCount: 80
+		}];
+		case WEATHER_EFFECT.CLOUD6: return [{
+			subKind: 5,
+			primCount: 80
+		}];
+		case WEATHER_EFFECT.CLOUD7: return [{
+			subKind: 7,
+			primCount: 80
+		}];
+		case WEATHER_EFFECT.CLOUD8: return [{
+			subKind: 8,
+			primCount: 80
+		}];
+		case WEATHER_EFFECT.STARS: return [{
+			subKind: 9,
+			primCount: 65
+		}];
+		case WEATHER_EFFECT.CLOUD10: return [{
+			subKind: 5,
+			primCount: 30
+		}];
+		case WEATHER_EFFECT.CN_METEOR: return [
+			{
+				subKind: 11,
+				primCount: 40
+			},
+			{
+				subKind: 12,
+				primCount: 40
+			},
+			{
+				subKind: 13,
+				primCount: 40
+			},
+			{
+				subKind: 14,
+				primCount: 40
+			}
+		];
+		case WEATHER_EFFECT.HAMMER_OF_GOD: return [{
+			subKind: 15,
+			primCount: 65
+		}];
+		default: return [];
+	}
+}
+/**
+* Visual & behavioral profile for each SkyCloud sub-kind (RagEffect.cpp + EffectPrimitiveRendering.cpp).
+*
+* @param {number} subKind
+* @returns {object}
+*/
+function getSkyCloudProfile(subKind) {
+	switch (subKind) {
+		case 0: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 2,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 2: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 2,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 3: return {
+			color: [
+				252 / 255,
+				171 / 255,
+				143 / 255
+			],
+			additive: false,
+			animated: false,
+			textures: FOG_TEXTURES,
+			alphaInc: 1,
+			alphaEnd: 170,
+			driftX: .015,
+			driftZ: .015,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 4: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .2,
+			driftZ: .05,
+			unidirectionalX: true,
+			yOffset: 0
+		};
+		case 5: return {
+			color: [
+				94 / 255,
+				0,
+				0
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 2,
+			alphaEnd: 80,
+			driftX: .035,
+			driftZ: .035,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 7: return {
+			color: [
+				0,
+				0,
+				0
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 8: return {
+			color: [
+				1,
+				180 / 255,
+				180 / 255
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 9: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: true,
+			animated: true,
+			textures: STAR_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 11: return {
+			color: [
+				94 / 255,
+				0,
+				0
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 1,
+			alphaEnd: 70,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 12: return {
+			color: [
+				0,
+				0,
+				0
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 1,
+			alphaEnd: 70,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 13: return {
+			color: [
+				1,
+				180 / 255,
+				180 / 255
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 1,
+			alphaEnd: 70,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 14: return {
+			color: [
+				63 / 255,
+				72 / 255,
+				.8
+			],
+			additive: true,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 1,
+			alphaEnd: 70,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+		case 15: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: true,
+			animated: false,
+			textures: STAR_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: -110
+		};
+		default: return {
+			color: [
+				1,
+				1,
+				1
+			],
+			additive: false,
+			animated: false,
+			textures: CLOUD_TEXTURES,
+			alphaInc: 3,
+			alphaEnd: 80,
+			driftX: .05,
+			driftZ: .05,
+			unidirectionalX: false,
+			yOffset: 0
+		};
+	}
+}
+/**
+* Respawn horizontal offsets of a PP_CLOUD particle around playerClientPos.
+*
+* @param {object} p
+* @param {number} playerClientX
+* @param {number} playerClientZ
+* @param {boolean} isEclFild01
+* @param {function(number, number): number} [getTerrainClientY] - (clientX, clientZ) => clientY
+* @param {function(): number} [rng]
+*/
+function placeSkyCloudXZ(p, playerClientX, playerClientZ, isEclFild01, getTerrainClientY, rng) {
+	const k = p.subKind;
+	let offX, offZ;
+	if (k === 0 || k === 2 || k === 3 || k === 5) {
+		offX = clampedRandom(300, rng) - 150;
+		offZ = clampedRandom(300, rng) - 150;
+	} else {
+		const spread = (k === 9 || k === 15) && isEclFild01 ? 400 : 200;
+		offX = clampedRandom(spread, rng) + 25;
+		offZ = clampedRandom(spread, rng) + 25;
+		if (clampedRandom(2, rng) === 0) offX = -offX;
+		if (clampedRandom(2, rng) === 0) offZ = -offZ;
+	}
+	p.x = playerClientX + offX;
+	p.z = playerClientZ + offZ;
+	if (k === 3 && getTerrainClientY) p.y = getTerrainClientY(p.x, p.z) - 20 - clampedRandom(5, rng);
+}
+/**
+* Create PP_CLOUD particles for a list of WeatherEffectKind values (e.g. Old_Cloud_Effect + Star_Effect).
+*
+* @param {number[]} kinds - array of WEATHER_EFFECT values
+* @param {object} opts
+* @param {number} opts.playerClientX
+* @param {number} opts.playerClientY
+* @param {number} opts.playerClientZ
+* @param {string} [opts.mapName]
+* @param {function(number, number): number} [opts.getTerrainClientY]
+* @param {function(): number} [opts.rng]
+* @returns {Array<object>}
+*/
+function createSkyCloudParticles(kinds, opts) {
+	const particles = [];
+	if (!Array.isArray(kinds) || !kinds.length) return particles;
+	const rng = opts.rng || Math.random;
+	const playerClientX = opts.playerClientX || 0;
+	const playerClientY = opts.playerClientY || 0;
+	const playerClientZ = opts.playerClientZ || 0;
+	const isEclFild01 = scriptMapName(opts.mapName || "") === "ecl_fild01.rsw";
+	const getTerrainClientY = opts.getTerrainClientY;
+	for (let ki = 0; ki < kinds.length; ki++) {
+		const spawns = getSkyCloudSpawns(kinds[ki]);
+		for (let si = 0; si < spawns.length; si++) {
+			const { subKind, primCount } = spawns[si];
+			const profile = getSkyCloudProfile(subKind);
+			for (let pi = 0; pi < primCount; pi++) {
+				const baseTexIdx = subKind === 9 || subKind === 15 ? 0 : clampedRandom(3, rng);
+				for (let slot = 0; slot < 4; slot++) {
+					let y;
+					if (subKind === 0) y = clampedRandom(10, rng) - 125;
+					else if (subKind === 2) y = clampedRandom(10, rng);
+					else if (subKind === 3) y = 0;
+					else if (subKind === 5) y = clampedRandom(10, rng) + 20;
+					else if (subKind === 9 || subKind === 15) y = clampedRandom(10, rng) + 80;
+					else y = clampedRandom(10, rng) + 40;
+					const distance = subKind === 3 ? clampedRandom(10, rng) + 35 : clampedRandom(20, rng) + 30;
+					const p = {
+						subKind,
+						x: 0,
+						y,
+						z: 0,
+						yOffset: profile.yOffset,
+						gateY: -152,
+						process: subKind === 0 && playerClientY > -152 ? 300 : 0,
+						alpha: 0,
+						rotStart: clampedRandom(200, rng) + 300,
+						driftX: clampedRandom(360, rng),
+						driftTargetX: clampedRandom(360, rng),
+						driftZ: clampedRandom(360, rng),
+						driftTargetZ: clampedRandom(360, rng),
+						distance,
+						phase: clampedRandom(360, rng),
+						scale: distance,
+						texIdx: baseTexIdx,
+						textures: profile.textures,
+						texture: profile.textures[baseTexIdx],
+						r: profile.color[0],
+						g: profile.color[1],
+						b: profile.color[2],
+						additive: profile.additive,
+						animated: profile.animated,
+						alphaInc: profile.alphaInc,
+						alphaEnd: profile.alphaEnd,
+						driftSpeedX: profile.driftX,
+						driftSpeedZ: profile.driftZ,
+						unidirectionalX: profile.unidirectionalX
+					};
+					placeSkyCloudXZ(p, playerClientX, playerClientZ, isEclFild01, getTerrainClientY, rng);
+					particles.push(p);
+				}
+			}
+		}
+	}
+	return particles;
+}
+/**
+* Advance one PP_CLOUD particle by one 60 Hz tick (PrimFieldFireflies + RenderFieldPanel size).
+*
+* @param {object} p
+* @param {object} opts
+* @param {number} opts.playerClientX
+* @param {number} opts.playerClientY
+* @param {number} opts.playerClientZ
+* @param {boolean} [opts.isEclFild01]
+* @param {function(number, number): number} [opts.getTerrainClientY]
+* @param {function(): number} [opts.rng]
+*/
+function stepSkyCloudParticle(p, opts) {
+	const rng = opts.rng || Math.random;
+	const playerClientX = opts.playerClientX || 0;
+	const playerClientY = opts.playerClientY || 0;
+	const playerClientZ = opts.playerClientZ || 0;
+	const isEclFild01 = !!opts.isEclFild01;
+	p.process++;
+	if (p.animated && p.process % 14 === 0) {
+		p.texIdx = (p.texIdx + 1) % 6;
+		p.texture = p.textures[p.texIdx];
+	}
+	if (p.subKind === 0) {
+		if (p.process < p.alphaEnd && playerClientY < p.gateY) p.alpha += p.alphaInc;
+	} else if (p.process < p.alphaEnd) p.alpha += p.alphaInc;
+	if (p.process > p.rotStart) {
+		p.alpha -= 1;
+		if (p.alpha <= 0) {
+			p.process = p.subKind === 0 && playerClientY > p.gateY ? 300 : 0;
+			p.alpha = 0;
+			placeSkyCloudXZ(p, playerClientX, playerClientZ, isEclFild01, opts.getTerrainClientY, rng);
+		}
+	}
+	if (isEclFild01 && p.alpha > 100) p.alpha = 100;
+	const [dx, tx] = stepDrift(p.driftX, p.driftTargetX, rng);
+	p.driftX = dx;
+	p.driftTargetX = tx;
+	const [dz, tz] = stepDrift(p.driftZ, p.driftTargetZ, rng);
+	p.driftZ = dz;
+	p.driftTargetZ = tz;
+	const sx = SIN_TABLE$1[dx];
+	if (p.unidirectionalX) p.x += Math.abs(sx) * p.driftSpeedX;
+	else p.x += sx * p.driftSpeedX;
+	p.z += SIN_TABLE$1[dz] * p.driftSpeedZ;
+	p.phase = (p.phase + 1) % 360;
+	p.scale = p.distance * SIN_TABLE$1[p.phase] * .05 + p.distance;
+}
+var SKY_TICK_MS, DEG2RAD, SIN_TABLE$1, CLOUD_TEXTURES, FOG_TEXTURES, STAR_TEXTURES, MAP_CLOUD_TEXTURES;
+var init_SkySim = __esmMin((() => {
+	init_WeatherEffect();
+	SKY_TICK_MS = 1e3 / 60;
+	DEG2RAD = Math.PI / 180;
+	SIN_TABLE$1 = /* @__PURE__ */ new Float32Array(360);
+	for (let i = 0; i < 360; i++) SIN_TABLE$1[i] = Math.sin(i * DEG2RAD);
+	CLOUD_TEXTURES = [
+		"cloud4",
+		"cloud1",
+		"cloud2"
+	];
+	FOG_TEXTURES = [
+		"fog1",
+		"fog2",
+		"fog3"
+	];
+	STAR_TEXTURES = [
+		"star01",
+		"star02",
+		"star03",
+		"star04",
+		"star05",
+		"star06"
+	];
+	MAP_CLOUD_TEXTURES = [
+		"cloud1",
+		"cloud2",
+		"cloud3",
+		"cloud4"
+	];
+}));
 // src/Renderer/Effects/CloudWeatherEffect.js
-var FADEOUT_TAIL_MS$1, _instance$1, _mapName$2, PROFILE_MAP, CloudWeatherEffect;
+function getTerrainClientY$1(clientX, clientZ) {
+	const cellX = clientX / 5 + (Altitude.width || 0) * .5 - .5;
+	const cellZ = clientZ / 5 + (Altitude.height || 0) * .5 - .5;
+	return -Altitude.getCellHeight(cellX, cellZ) * 5;
+}
+function getPlayerClientPos$1() {
+	const pos = SessionStorage_default.Entity && SessionStorage_default.Entity.position;
+	const halfW = (Altitude.width || 0) * .5;
+	const halfH = (Altitude.height || 0) * .5;
+	if (!pos) return [
+		0,
+		0,
+		0
+	];
+	return [
+		(pos[0] + .5 - halfW) * 5,
+		-pos[2] * 5,
+		(pos[1] + .5 - halfH) * 5
+	];
+}
+function resolveEffectId(params) {
+	const inst = params && params.Inst;
+	if (!inst) return;
+	return inst.effectID ?? inst.effectId;
+}
+var FADEOUT_TAIL_MS$1, MAX_STEPS_PER_FRAME$1, _instance$1, _mapName$2, EFFECT_TO_WEATHER_KIND, CLOUD_WEATHER_EFFECT_IDS, TEXTURE_PATHS$1, CloudWeatherEffect;
 var init_CloudWeatherEffect = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -250854,133 +254381,76 @@ var init_CloudWeatherEffect = __esmMin((() => {
 	init_SpriteRenderer();
 	init_Renderer();
 	init_MapRenderer();
-	init_gl_matrix();
+	init_Altitude$1();
+	init_WeatherEffect();
+	init_SkySim();
 	FADEOUT_TAIL_MS$1 = 2e3;
+	MAX_STEPS_PER_FRAME$1 = 15;
 	_instance$1 = null;
 	_mapName$2 = "";
-	PROFILE_MAP = {
-		229: {
-			maxClouds: 40,
-			overlay: true,
-			speed: .05,
-			area: 35,
-			zindex: -125,
-			cloudColor: [
-				1,
-				1,
-				1,
-				.18
-			]
-		},
-		230: {
-			maxClouds: 60,
-			overlay: false,
-			speed: .05,
-			area: 35,
-			zindex: 40,
-			cloudColor: [
-				1,
-				1,
-				1,
-				.58
-			]
-		},
-		233: {
-			maxClouds: 40,
-			overlay: true,
-			speed: .015,
-			area: 45,
-			zindex: 1,
-			cloudColor: [
-				.47,
-				.43,
-				.39,
-				.78
-			]
-		},
-		515: {
-			maxClouds: 80,
-			overlay: false,
-			speed: .05,
-			area: 35,
-			zindex: -125,
-			cloudColor: [
-				1,
-				1,
-				1,
-				.58
-			]
-		},
-		516: {
-			maxClouds: 80,
-			overlay: false,
-			speed: .2,
-			area: 50,
-			zindex: 40,
-			cloudColor: [
-				.88,
-				.83,
-				.76,
-				.7
-			]
-		},
-		592: {
-			maxClouds: 80,
-			overlay: false,
-			speed: .035,
-			area: 35,
-			zindex: 40,
-			cloudColor: [
-				1,
-				1,
-				1,
-				.58
-			]
-		},
-		697: {
-			maxClouds: 80,
-			overlay: false,
-			speed: .05,
-			area: 35,
-			zindex: 40,
-			cloudColor: [
-				.2,
-				.31,
-				.63,
-				.55
-			]
-		},
-		698: {
-			maxClouds: 80,
-			overlay: false,
-			speed: .05,
-			area: 35,
-			zindex: 40,
-			cloudColor: [
-				1,
-				.55,
-				.2,
-				.62
-			]
-		}
+	EFFECT_TO_WEATHER_KIND = {
+		229: WEATHER_EFFECT.CLOUD,
+		230: WEATHER_EFFECT.CLOUD2,
+		233: WEATHER_EFFECT.CLOUD3,
+		515: WEATHER_EFFECT.CLOUD4,
+		516: WEATHER_EFFECT.CLOUD5,
+		592: WEATHER_EFFECT.CLOUD6,
+		697: WEATHER_EFFECT.CLOUD7,
+		698: WEATHER_EFFECT.CLOUD8,
+		945: WEATHER_EFFECT.STARS,
+		1045: WEATHER_EFFECT.CLOUD10,
+		1115: WEATHER_EFFECT.CN_METEOR,
+		1145: WEATHER_EFFECT.HAMMER_OF_GOD
+	};
+	CLOUD_WEATHER_EFFECT_IDS = new Set(Object.keys(EFFECT_TO_WEATHER_KIND).map(Number));
+	TEXTURE_PATHS$1 = {
+		cloud1: "data/texture/effect/cloud1.tga",
+		cloud2: "data/texture/effect/cloud2.tga",
+		cloud4: "data/texture/effect/cloud4.tga",
+		fog1: "data/texture/effect/fog1.tga",
+		fog2: "data/texture/effect/fog2.tga",
+		fog3: "data/texture/effect/fog3.tga",
+		star01: "data/texture/effect/star01.bmp",
+		star02: "data/texture/effect/star02.bmp",
+		star03: "data/texture/effect/star03.bmp",
+		star04: "data/texture/effect/star04.bmp",
+		star05: "data/texture/effect/star05.bmp",
+		star06: "data/texture/effect/star06.bmp"
 	};
 	CloudWeatherEffect = class CloudWeatherEffect {
 		constructor(Params) {
-			this.effectID = Params.Inst.effectId;
+			this.effectID = resolveEffectId(Params);
 			this.ownerAID = Params.Init.ownerAID;
 			this.startTick = Params.Inst.startTick;
-			this.endTick = Params.Inst.endTick;
-			this._profile = PROFILE_MAP[this.effectID] || PROFILE_MAP[229];
-			this._clouds = new Array(this._profile.maxClouds);
-			this._textures = [];
-			this._color = null;
-			this._display = true;
+			this.endTick = Params.Inst.endTick ?? -1;
+			this._weatherKind = EFFECT_TO_WEATHER_KIND[this.effectID] ?? WEATHER_EFFECT.CLOUD;
+			this._particles = [];
+			this._textures = Object.create(null);
+			this._texGen = 0;
+			this._lastTick = 0;
+			this._accumulator = 0;
+			this._stepOpts = {
+				playerClientX: 0,
+				playerClientY: 0,
+				playerClientZ: 0,
+				isEclFild01: false,
+				getTerrainClientY: getTerrainClientY$1
+			};
 			this.needCleanUp = false;
 		}
 		static isActive() {
 			return _instance$1;
 		}
-		static beforeRender(gl, modelView, projection, fog) {
+		static supportsEffect(effectId) {
+			return CLOUD_WEATHER_EFFECT_IDS.has(effectId);
+		}
+		static reset(gl) {
+			if (!_instance$1) return;
+			_instance$1._texGen++;
+			_instance$1._textures = Object.create(null);
+			if (gl) _instance$1.loadNeededTextures(gl);
+		}
+		static beforeRender() {
 			SpriteRenderer.shadow = 1;
 			SpriteRenderer.angle = 0;
 			SpriteRenderer.offset[0] = 0;
@@ -251001,13 +254471,20 @@ var init_CloudWeatherEffect = __esmMin((() => {
 		static startOrRestart(Params) {
 			const now = Params.Inst.startTick || Renderer.tick;
 			const currentMap = MapRenderer.currentMap;
+			const effectId = resolveEffectId(Params);
 			if (_mapName$2 !== currentMap) {
+				if (_instance$1) _instance$1.free();
 				_instance$1 = null;
 				_mapName$2 = currentMap;
 			}
 			if (_instance$1 && !_instance$1.needCleanUp) {
-				if (_instance$1.endTick > 0) _instance$1.endTick = -1;
-				return _instance$1;
+				if (_instance$1.effectID !== effectId) {
+					_instance$1.free();
+					_instance$1 = null;
+				} else {
+					if (_instance$1.endTick > 0) _instance$1.endTick = -1;
+					return _instance$1;
+				}
 			}
 			_instance$1 = new CloudWeatherEffect(Params);
 			_mapName$2 = currentMap;
@@ -251017,6 +254494,7 @@ var init_CloudWeatherEffect = __esmMin((() => {
 		static renderAll(gl, modelView, projection, fog, tick) {
 			if (!_instance$1) return;
 			if (_mapName$2 !== MapRenderer.currentMap) {
+				_instance$1.free();
 				_instance$1 = null;
 				return;
 			}
@@ -251028,104 +254506,103 @@ var init_CloudWeatherEffect = __esmMin((() => {
 			}
 			this.afterRender(gl);
 		}
-		static stop(ownerAID, tick) {
+		static stop(ownerAID, tick, effectId = null) {
 			if (!_instance$1) return;
+			if (effectId !== null && effectId !== void 0 && _instance$1.effectID !== effectId) return;
 			const now = tick || Renderer.tick;
 			if (_instance$1.endTick === -1) _instance$1.endTick = now + FADEOUT_TAIL_MS$1;
 		}
 		init(now) {
 			const gl = Renderer.getContext();
-			this._display = true;
-			this._color = this._profile.cloudColor;
-			if (!this._textures.length && this._display) {
-				const files = this.effectID === 233 ? [
-					"fog1",
-					"fog2",
-					"fog3"
-				] : [
-					"cloud4",
-					"cloud1",
-					"cloud2"
-				];
-				this._textures.length = files.length;
-				for (let i = 0; i < files.length; i++) this.loadCloudTexture(gl, i, files[i]);
-			}
-			this.setUpCloudData(now);
+			const [px, py, pz] = getPlayerClientPos$1();
+			this._lastTick = now || 0;
+			this._accumulator = 0;
+			this._particles = createSkyCloudParticles([this._weatherKind], {
+				playerClientX: px,
+				playerClientY: py,
+				playerClientZ: pz,
+				mapName: _mapName$2,
+				getTerrainClientY: getTerrainClientY$1
+			});
+			this.loadNeededTextures(gl);
 		}
-		loadCloudTexture(gl, i, fileName) {
-			Client.loadFile(`data/texture/effect/${fileName}.tga`, (buffer) => {
+		loadNeededTextures(gl) {
+			if (!gl || !this._particles.length) return;
+			const gen = this._texGen;
+			const neededTextures = /* @__PURE__ */ new Set();
+			for (let i = 0; i < this._particles.length; i++) {
+				const texList = this._particles[i].textures;
+				for (let t = 0; t < texList.length; t++) neededTextures.add(texList[t]);
+			}
+			neededTextures.forEach((name) => {
+				if (TEXTURE_PATHS$1[name]) this.loadCloudTexture(gl, name, TEXTURE_PATHS$1[name], gen);
+			});
+		}
+		loadCloudTexture(gl, name, path, gen) {
+			Client.loadFile(path, (buffer) => {
 				WebGL_default.texture(gl, buffer, (texture) => {
-					this._textures[i] = texture;
+					if (!this._textures || gen !== this._texGen) {
+						if (!gl.isContextLost()) gl.deleteTexture(texture);
+						return;
+					}
+					this._textures[name] = texture;
 				});
 			});
 		}
-		setUpCloudData(now) {
-			for (let i = 0; i < this._profile.maxClouds; i++) {
-				if (!this._clouds[i]) this._clouds[i] = {
-					position: vec3$9.create(),
-					direction: vec3$9.create(),
-					born_tick: 0,
-					death_tick: 0
-				};
-				this.cloudInit(this._clouds[i], now);
-				this._clouds[i].sprite = Math.random() * (this._textures.length - 1) | 0;
-				this._clouds[i].death_tick = this._clouds[i].born_tick + Math.random() * 8e3;
-				this._clouds[i].born_tick -= 2e3;
-			}
-			this._clouds.sort(function(a, b) {
-				return a.sprite - b.sprite;
-			});
-		}
-		cloudInit(cloud, now) {
-			const pos = SessionStorage_default.Entity.position;
-			const area = this._profile.area;
-			const speed = this._profile.speed;
-			cloud.position[0] = pos[0] + (Math.random() * area | 0) * (Math.random() > .5 ? 1 : -1);
-			cloud.position[1] = pos[1] + (Math.random() * area | 0) * (Math.random() > .5 ? 1 : -1);
-			cloud.position[2] = -10;
-			cloud.direction[0] = (Math.random() * 2 - 1) * speed;
-			cloud.direction[1] = (Math.random() * 2 - 1) * speed;
-			cloud.direction[2] = (Math.random() * .1 - .05) * speed;
-			cloud.born_tick = cloud.death_tick ? cloud.death_tick + 2e3 : now;
-			cloud.death_tick = cloud.born_tick + 6e3;
-			cloud._lastTick = cloud.born_tick;
-		}
 		render(gl, tick) {
-			if (!this._display) return;
+			if (!this._particles.length) return;
 			if (this.endTick > 0 && tick >= this.endTick) {
 				this.needCleanUp = true;
 				return;
 			}
-			SpriteRenderer.color.set(this._color);
+			let fadeFactor = 1;
+			if (this.endTick > 0) fadeFactor = Math.max(0, (this.endTick - tick) / FADEOUT_TAIL_MS$1);
+			const [px, py, pz] = getPlayerClientPos$1();
+			if (this._lastTick === 0) this._lastTick = tick;
+			const dt = Math.min(Math.max(tick - this._lastTick, 0), 250);
+			this._lastTick = tick;
+			this._accumulator += dt;
+			let steps = 0;
+			while (this._accumulator >= 16.666666666666668 && steps < MAX_STEPS_PER_FRAME$1) {
+				this._accumulator -= SKY_TICK_MS;
+				steps++;
+				this._stepOpts.playerClientX = px;
+				this._stepOpts.playerClientY = py;
+				this._stepOpts.playerClientZ = pz;
+				this._stepOpts.isEclFild01 = _mapName$2.toLowerCase().endsWith("ecl_fild01.rsw");
+				for (let i = 0; i < this._particles.length; i++) stepSkyCloudParticle(this._particles[i], this._stepOpts);
+			}
+			if (steps === MAX_STEPS_PER_FRAME$1) this._accumulator = 0;
+			const halfW = (Altitude.width || 0) * .5;
+			const halfH = (Altitude.height || 0) * .5;
 			SpriteRenderer.shadow = 1;
 			SpriteRenderer.angle = 0;
-			SpriteRenderer.size[0] = 1e3;
-			SpriteRenderer.size[1] = 1e3;
 			SpriteRenderer.offset[0] = 0;
 			SpriteRenderer.offset[1] = 0;
 			SpriteRenderer.image.palette = null;
 			SpriteRenderer.depth = 0;
-			const max = this._profile.maxClouds;
-			const overlay = this._profile.overlay;
-			const zindex = this._profile.zindex;
-			for (let i = 0; i < max; i++) {
-				const cloud = this._clouds[i];
-				let opacity;
-				if (cloud.born_tick + 1e3 > tick) opacity = Math.min((tick - cloud.born_tick) / 1e3, this._color[3]);
-				else if (cloud.death_tick + 2e3 < tick) {
-					this.cloudInit(cloud, tick);
-					opacity = 0;
-				} else if (cloud.death_tick < tick) opacity = this._color[3] - (tick - cloud.death_tick) / 2e3;
-				else opacity = this._color[3];
-				SpriteRenderer.zIndex = zindex;
-				SpriteRenderer.color[3] = opacity;
-				SpriteRenderer.image.texture = this._textures[cloud.sprite];
-				const dt = Math.min(tick - (cloud._lastTick || cloud.born_tick), 250);
-				cloud._lastTick = tick;
-				vec3$9.scaleAndAdd(cloud.position, cloud.position, cloud.direction, dt / 25);
-				SpriteRenderer.position.set(cloud.position);
-				SpriteRenderer.runWithDepth(!overlay, false, !overlay, () => {
-					SpriteRenderer.render();
+			SpriteRenderer.zIndex = 0;
+			for (let i = 0; i < this._particles.length; i++) {
+				const p = this._particles[i];
+				if (p.alpha <= 0) continue;
+				const texture = this._textures[p.texture];
+				if (!texture) continue;
+				const wx = p.x / 5 + halfW;
+				const wy = (p.y + p.yOffset) / 5;
+				const wz = p.z / 5 + halfH;
+				const spriteSize = p.scale * Math.SQRT2 * 7;
+				SpriteRenderer.color[0] = p.r;
+				SpriteRenderer.color[1] = p.g;
+				SpriteRenderer.color[2] = p.b;
+				SpriteRenderer.color[3] = Math.min(1, p.alpha / 255) * fadeFactor;
+				SpriteRenderer.size[0] = spriteSize;
+				SpriteRenderer.size[1] = spriteSize;
+				SpriteRenderer.image.texture = texture;
+				SpriteRenderer.position[0] = wx - .5;
+				SpriteRenderer.position[1] = wz - .5;
+				SpriteRenderer.position[2] = -wy;
+				SpriteRenderer.runWithDepth(true, false, true, () => {
+					SpriteRenderer.render(p.additive);
 				});
 			}
 		}
@@ -251133,9 +254610,16 @@ var init_CloudWeatherEffect = __esmMin((() => {
 		* Cleanup
 		*/
 		free() {
-			this._clouds = null;
+			const gl = Renderer.getContext();
+			if (gl && this._textures && !gl.isContextLost()) {
+				const keys = Object.keys(this._textures);
+				for (let i = 0; i < keys.length; i++) {
+					const tex = this._textures[keys[i]];
+					if (tex) gl.deleteTexture(tex);
+				}
+			}
+			this._particles = [];
 			this._textures = null;
-			this._color = null;
 		}
 	};
 }));
@@ -252228,7 +255712,7 @@ var init_Cylinder$2 = __esmMin((() => {
 // src/Renderer/Effects/Cylinder.fs?raw
 var Cylinder_default;
 var init_Cylinder$1 = __esmMin((() => {
-	Cylinder_default = "#version 300 es\r\n\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uSpriteRendererColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n\r\n    if (uSpriteRendererColor.a ==  0.0) {\r\n        discard;\r\n    }\r\n\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.01 && textureSample.g < 0.01 && textureSample.b < 0.01) {\r\n        discard;\r\n    }\r\n\r\n    fragColor   = textureSample * uSpriteRendererColor;\r\n\r\n    if (uFogUse) {\r\n        float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	Cylinder_default = "#version 300 es\r\n\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uSpriteRendererColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n\r\n    if (uSpriteRendererColor.a ==  0.0) {\r\n        discard;\r\n    }\r\n\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.01 && textureSample.g < 0.01 && textureSample.b < 0.01) {\r\n        discard;\r\n    }\r\n\r\n    fragColor   = textureSample * uSpriteRendererColor;\r\n\r\n    if (uFogUse) {\r\n        float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/Cylinder.js
 function getCylinderGeometry(gl, totalCircleSides, circleSides, repeatTextureX) {
@@ -252290,7 +255774,7 @@ function generateCylinder(totalCircleSides, circleSides, repeatTextureX) {
 	}
 	return new Float32Array(mesh);
 }
-var _program$30, blendMode$3, mat4$19, _matrix$5, _geometryCaches, Cylinder;
+var _program$30, blendMode$3, mat4$18, _matrix$6, _geometryCaches, Cylinder;
 var init_Cylinder = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -252300,8 +255784,8 @@ var init_Cylinder = __esmMin((() => {
 	init_Cylinder$2();
 	init_Cylinder$1();
 	blendMode$3 = {};
-	mat4$19 = gl_matrix_default.mat4;
-	_matrix$5 = mat4$19.create();
+	mat4$18 = gl_matrix_default.mat4;
+	_matrix$6 = mat4$18.create();
 	_geometryCaches = /* @__PURE__ */ new WeakMap();
 	Cylinder = class {
 		constructor(effect, EF_Inst_Par, EF_Init_Par) {
@@ -252454,11 +255938,11 @@ var init_Cylinder = __esmMin((() => {
 				this.position[2]
 			];
 			if (this.rotate || this.angleX || this.angleY || this.angleZ || this.rotateWithCamera || this.fixedPerspective) {
-				mat4$19.identity(_matrix$5);
-				if (this.rotate) mat4$19.rotateY(_matrix$5, _matrix$5, tick / 4 / 180 * Math.PI);
-				if (this.angleX) mat4$19.rotateX(_matrix$5, _matrix$5, this.angleX / 180 * Math.PI);
-				if (this.angleY) mat4$19.rotateY(_matrix$5, _matrix$5, this.angleY / 180 * Math.PI);
-				if (this.angleZ) mat4$19.rotateZ(_matrix$5, _matrix$5, this.angleZ / 180 * Math.PI);
+				mat4$18.identity(_matrix$6);
+				if (this.rotate) mat4$18.rotateY(_matrix$6, _matrix$6, tick / 4 / 180 * Math.PI);
+				if (this.angleX) mat4$18.rotateX(_matrix$6, _matrix$6, this.angleX / 180 * Math.PI);
+				if (this.angleY) mat4$18.rotateY(_matrix$6, _matrix$6, this.angleY / 180 * Math.PI);
+				if (this.angleZ) mat4$18.rotateZ(_matrix$6, _matrix$6, this.angleZ / 180 * Math.PI);
 				if (this.rotateWithCamera || this.fixedPerspective) {
 					let magic = this.posY;
 					if (this.fixedPerspective) {
@@ -252467,21 +255951,21 @@ var init_Cylinder = __esmMin((() => {
 							currentPosition[2] += this.posZ * Math.cos(vcRad) - this.posY * Math.sin(vcRad);
 							magic = this.posY * Math.sin(vcRad) + this.posZ * Math.sin(vcRad);
 						}
-						mat4$19.rotateX(_matrix$5, _matrix$5, vcRad);
+						mat4$18.rotateX(_matrix$6, _matrix$6, vcRad);
 					}
 					const hcRad = Camera.angle[1] * Math.PI / 180;
 					if (this.posX || this.posY) {
 						currentPosition[0] += this.posX * Math.cos(hcRad) - magic * Math.sin(hcRad);
 						currentPosition[1] += magic * Math.cos(hcRad) + this.posX * Math.sin(hcRad);
 					}
-					mat4$19.rotateY(_matrix$5, _matrix$5, hcRad);
+					mat4$18.rotateY(_matrix$6, _matrix$6, hcRad);
 				} else {
 					currentPosition[0] += this.posX;
 					currentPosition[1] += this.posY;
 					currentPosition[2] += this.posZ;
 				}
 				gl.uniform1i(uniform.uRotate, true);
-				gl.uniformMatrix4fv(uniform.uRotationMat, false, _matrix$5);
+				gl.uniformMatrix4fv(uniform.uRotationMat, false, _matrix$6);
 			} else {
 				currentPosition[0] += this.posX;
 				currentPosition[1] += this.posY;
@@ -252794,7 +256278,7 @@ var init_EffectPrim$2 = __esmMin((() => {
 // src/Renderer/Effects/EffectPrim.fs?raw
 var EffectPrim_default;
 var init_EffectPrim$1 = __esmMin((() => {
-	EffectPrim_default = "#version 300 es\r\n\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    fragColor = textureSample * uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep(uFogNear, uFogFar, depth);\r\n        fragColor       = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n    }\r\n}\r\n";
+	EffectPrim_default = "#version 300 es\r\n\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord.st);\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    fragColor = textureSample * uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor       = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n    }\r\n}\r\n";
 }));
 // src/Renderer/Effects/EffectPrim.js
 var _program$29, EffectPrim;
@@ -253274,681 +256758,6 @@ var init_BezierArcThrow = __esmMin((() => {
 		static beforeRender(gl, modelView, projection, fog, tick) {
 			_modelView = modelView;
 			super.beforeRender(gl, modelView, projection, fog, tick);
-		}
-	};
-}));
-// src/Renderer/Effects/RsmEffect.vs?raw
-var RsmEffect_default$1;
-var init_RsmEffect$2 = __esmMin((() => {
-	RsmEffect_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec3 aVertexNormal;\r\nin vec2 aTextureCoord;\r\nin float aAlpha;\r\n\r\nout vec2 vTextureCoord;\r\nout float vLightWeighting;\r\nout float vAlpha;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\nuniform mat4 uModelMat;\r\nuniform mat3 uNodeNormalMat;\r\nuniform float uApplyNodeNormal;\r\n\r\nuniform vec3 uLightDirection;\r\nuniform mat3 uNormalMat;\r\n\r\nuniform vec3 uPosition;\r\nuniform float uSize;\r\n\r\nvoid main(void) {\r\n\r\n	vec4 position  = vec4(uPosition.x + 0.55, -uPosition.z - 0.5, uPosition.y, 1.0);\r\n	vec3 wp = (uModelMat * vec4(aPosition, 1.0)).xyz;  \r\n	position += vec4(wp.x * uSize, wp.y * -uSize, wp.z * uSize, 0.0);\r\n\r\n	gl_Position	 = uProjectionMat * uModelViewMat * position;\r\n\r\n	vTextureCoord   = aTextureCoord;\r\n	vAlpha		  = aAlpha;\r\n\r\n	vec4 lDirection  = uModelViewMat * vec4( uLightDirection, 0.0);\r\n	vec3 dirVector   = normalize(lDirection.xyz);\r\n	vec3 worldNormal = uApplyNodeNormal > 0.5 ? (uNodeNormalMat * aVertexNormal) : aVertexNormal;\r\n	vec3 viewNormal  = uNormalMat * worldNormal;\r\n	float dotProduct = dot( viewNormal, dirVector );\r\n	vLightWeighting  = max( dotProduct, 0.5 );\r\n}";
-}));
-// src/Renderer/Effects/RsmEffect.fs?raw
-var RsmEffect_default;
-var init_RsmEffect$1 = __esmMin((() => {
-	RsmEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vLightWeighting;\r\nin float vAlpha;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nuniform vec3  uLightAmbient;\r\nuniform vec3  uLightDiffuse;\r\nuniform float uLightOpacity;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample  = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n	if (textureSample.a == 0.0) {\r\n		discard;\r\n	}\r\n\r\n	vec3 Ambient	= uLightAmbient * uLightOpacity;\r\n	vec3 Diffuse	= uLightDiffuse * vLightWeighting;\r\n	vec4 LightColor = vec4( Ambient + Diffuse, 1.0);\r\n\r\n	fragColor	= textureSample * clamp(LightColor, 0.0, 1.0);\r\n	fragColor.a *= vAlpha;\r\n\r\n	if (uFogUse) {\r\n		float depth	 = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n		fragColor	= mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n	}\r\n}";
-}));
-// src/Renderer/Effects/RsmEffect.js
-/**
-* Create a per-effect scratchpad context to avoid shared mutable state
-* across effect instances.
-*/
-function createScratch() {
-	return {
-		matrix: mat4$18.create(),
-		nodeMatrix: mat4$18.create(),
-		mat4Node: mat4$18.create(),
-		quat: quat.create(),
-		vec3Pos: vec3$3.create(),
-		vec3Scale: vec3$3.create(),
-		vec3BoxCenter: vec3$3.create(),
-		normalMat: mat4$18.create(),
-		tempVec: vec3$3.create()
-	};
-}
-/**
-* Interpolate between two quaternions using SLERP
-*/
-function slerpQuat(ctx, q1, q2, t) {
-	quat.slerp(ctx.quat, q1, q2, t);
-	return ctx.quat;
-}
-/**
-* Interpolate between two vec3 using linear interpolation
-*/
-function lerpVec3(ctx, v1, v2, t) {
-	vec3$3.lerp(ctx.vec3Scale, v1, v2, t);
-	return ctx.vec3Scale;
-}
-/**
-* Get rotation at a specific frame from keyframes
-*/
-function getRotationAtFrame(ctx, rotKeyframes, frame, animLen) {
-	if (!rotKeyframes || rotKeyframes.length === 0) return null;
-	if (rotKeyframes.length === 1) return rotKeyframes[0].q;
-	let prevIdx = 0;
-	let nextIdx = 0;
-	for (let i = 0; i < rotKeyframes.length; i++) {
-		if (rotKeyframes[i].frame <= frame) prevIdx = i;
-		if (rotKeyframes[i].frame >= frame) {
-			nextIdx = i;
-			break;
-		}
-	}
-	if (nextIdx === 0 || rotKeyframes[nextIdx].frame < frame) {
-		prevIdx = rotKeyframes.length - 1;
-		nextIdx = 0;
-	}
-	if (prevIdx === nextIdx) return rotKeyframes[prevIdx].q;
-	const prevFrame = rotKeyframes[prevIdx].frame;
-	let nextFrame = rotKeyframes[nextIdx].frame;
-	if (nextFrame < prevFrame) nextFrame += animLen;
-	if (frame < prevFrame) frame += animLen;
-	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
-	t = Math.max(0, Math.min(1, t));
-	return slerpQuat(ctx, rotKeyframes[prevIdx].q, rotKeyframes[nextIdx].q, t);
-}
-/**
-* Get position at a specific frame from keyframes
-*/
-function getPositionAtFrame(ctx, posKeyframes, frame, animLen) {
-	if (!posKeyframes || posKeyframes.length === 0) return null;
-	if (posKeyframes.length === 1) {
-		ctx.vec3Pos[0] = posKeyframes[0].px;
-		ctx.vec3Pos[1] = posKeyframes[0].py;
-		ctx.vec3Pos[2] = posKeyframes[0].pz;
-		return ctx.vec3Pos;
-	}
-	let prevIdx = 0;
-	let nextIdx = 0;
-	for (let i = 0; i < posKeyframes.length; i++) {
-		if (posKeyframes[i].frame <= frame) prevIdx = i;
-		if (posKeyframes[i].frame >= frame) {
-			nextIdx = i;
-			break;
-		}
-	}
-	if (nextIdx === 0 || posKeyframes[nextIdx].frame < frame) {
-		prevIdx = posKeyframes.length - 1;
-		nextIdx = 0;
-	}
-	if (prevIdx === nextIdx) {
-		const kf = posKeyframes[prevIdx];
-		ctx.vec3Pos[0] = kf.px;
-		ctx.vec3Pos[1] = kf.py;
-		ctx.vec3Pos[2] = kf.pz;
-		return ctx.vec3Pos;
-	}
-	const prevFrame = posKeyframes[prevIdx].frame;
-	let nextFrame = posKeyframes[nextIdx].frame;
-	if (nextFrame < prevFrame) nextFrame += animLen;
-	if (frame < prevFrame) frame += animLen;
-	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
-	t = Math.max(0, Math.min(1, t));
-	const p1 = posKeyframes[prevIdx];
-	const p2 = posKeyframes[nextIdx];
-	ctx.vec3Pos[0] = p1.px + (p2.px - p1.px) * t;
-	ctx.vec3Pos[1] = p1.py + (p2.py - p1.py) * t;
-	ctx.vec3Pos[2] = p1.pz + (p2.pz - p1.pz) * t;
-	return ctx.vec3Pos;
-}
-/**
-* Get scale at a specific frame from keyframes
-*/
-function getScaleAtFrame(ctx, scaleKeyFrames, frame, animLen) {
-	if (!scaleKeyFrames || scaleKeyFrames.length === 0) return null;
-	if (scaleKeyFrames.length === 1) return scaleKeyFrames[0].Scale;
-	let prevIdx = 0;
-	let nextIdx = 0;
-	for (let i = 0; i < scaleKeyFrames.length; i++) {
-		if (scaleKeyFrames[i].Frame <= frame) prevIdx = i;
-		if (scaleKeyFrames[i].Frame >= frame) {
-			nextIdx = i;
-			break;
-		}
-	}
-	if (nextIdx === 0 || scaleKeyFrames[nextIdx].Frame < frame) {
-		prevIdx = scaleKeyFrames.length - 1;
-		nextIdx = 0;
-	}
-	if (prevIdx === nextIdx) return scaleKeyFrames[prevIdx].Scale;
-	const prevFrame = scaleKeyFrames[prevIdx].Frame;
-	let nextFrame = scaleKeyFrames[nextIdx].Frame;
-	if (nextFrame < prevFrame) nextFrame += animLen;
-	if (frame < prevFrame) frame += animLen;
-	let t = nextFrame - prevFrame > 0 ? (frame - prevFrame) / (nextFrame - prevFrame) : 0;
-	t = Math.max(0, Math.min(1, t));
-	return lerpVec3(ctx, scaleKeyFrames[prevIdx].Scale, scaleKeyFrames[nextIdx].Scale, t);
-}
-/**
-* Calculate normals (NONE type)
-*/
-function calcNormal_NONE(out) {
-	for (let i = 1, count = out.length; i < count; i += 3) out[i] = -1;
-}
-/**
-* Calculate normals (FLAT type) - uses identity normalMat (local space)
-*/
-function calcNormal_FLAT(node, out, groupUsed, tempVec) {
-	let i, j, count;
-	let face;
-	const faces = node.faces;
-	const vertices = node.vertices;
-	for (i = 0, j = 0, count = faces.length; i < count; ++i, j += 3) {
-		face = faces[i];
-		vec3$3.calcNormal(vertices[face.vertidx[0]], vertices[face.vertidx[1]], vertices[face.vertidx[2]], tempVec);
-		out[j] = tempVec[0];
-		out[j + 1] = tempVec[1];
-		out[j + 2] = tempVec[2];
-		if (face.smoothGroup !== void 0) groupUsed[face.smoothGroup] = true;
-	}
-}
-/**
-* Calculate normals (SMOOTH type)
-*/
-function calcNormal_SMOOTH(node, normal, groupUsed, group) {
-	let i, j, k, l, v, x, y, z, len;
-	const size = node.vertices.length;
-	const faces = node.faces;
-	let face, norm;
-	const count = faces.length;
-	for (j = 0; j < 32; ++j) {
-		if (!groupUsed[j]) continue;
-		group[j] = new Float32Array(size * 3);
-		norm = group[j];
-		for (v = 0, l = 0; v < size; ++v, l += 3) {
-			x = 0;
-			y = 0;
-			z = 0;
-			for (i = 0, k = 0; i < count; ++i, k += 3) {
-				face = faces[i];
-				if (face.smoothGroup === j && (face.vertidx[0] === v || face.vertidx[1] === v || face.vertidx[2] === v)) {
-					x += normal[k];
-					y += normal[k + 1];
-					z += normal[k + 2];
-				}
-			}
-			len = 1 / Math.sqrt(x * x + y * y + z * z);
-			if (!isFinite(len)) len = 1;
-			norm[l] = x * len;
-			norm[l + 1] = y * len;
-			norm[l + 2] = z * len;
-		}
-	}
-}
-/**
-* Generate mesh (FLAT normals)
-*/
-function generate_mesh_FLAT(node, vert, norm, mesh) {
-	let a, b, o, i, j, k, t, count;
-	const faces = node.faces;
-	const textures = node.textures;
-	const tver = node.tvertices;
-	const alpha = node.main.alpha;
-	const offset = [];
-	let face, idx, tidx, out;
-	for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
-	for (i = 0, o = 0, k = 0, count = faces.length; i < count; ++i, k += 3) {
-		face = faces[i];
-		idx = face.vertidx;
-		tidx = face.tvertidx;
-		t = textures[face.texid];
-		out = mesh[t];
-		o = offset[t];
-		for (j = 0; j < 3; j++, o += 9) {
-			a = idx[j] * 3;
-			b = tidx[j] * 6;
-			out[o + 0] = vert[a + 0];
-			out[o + 1] = vert[a + 1];
-			out[o + 2] = vert[a + 2];
-			out[o + 3] = norm[k + 0];
-			out[o + 4] = norm[k + 1];
-			out[o + 5] = norm[k + 2];
-			out[o + 6] = tver[b + 4];
-			out[o + 7] = tver[b + 5];
-			out[o + 8] = alpha;
-		}
-		offset[t] = o;
-	}
-}
-/**
-* Generate mesh (SMOOTH normals)
-*/
-function generate_mesh_SMOOTH(node, vert, shadeGroup, mesh) {
-	let a, b, o, i, j, t, count;
-	const faces = node.faces;
-	const textures = node.textures;
-	const tver = node.tvertices;
-	const alpha = node.main.alpha;
-	const offset = [];
-	let norm, face, idx, tidx, out;
-	for (i = 0, count = textures.length; i < count; ++i) offset[textures[i]] = 0;
-	for (i = 0, o = 0, count = faces.length; i < count; ++i) {
-		face = faces[i];
-		norm = shadeGroup[face.smoothGroup];
-		idx = face.vertidx;
-		tidx = face.tvertidx;
-		t = textures[face.texid];
-		out = mesh[t];
-		o = offset[t];
-		for (j = 0; j < 3; j++, o += 9) {
-			a = idx[j] * 3;
-			b = tidx[j] * 6;
-			out[o + 0] = vert[a + 0];
-			out[o + 1] = vert[a + 1];
-			out[o + 2] = vert[a + 2];
-			out[o + 3] = norm[a + 0];
-			out[o + 4] = norm[a + 1];
-			out[o + 5] = norm[a + 2];
-			out[o + 6] = tver[b + 4];
-			out[o + 7] = tver[b + 5];
-			out[o + 8] = alpha;
-		}
-		offset[t] = o;
-	}
-}
-/**
-* Get node matrix at a specific animation frame (world space, no camera view)
-*/
-function getNodeMatrixAtFrame(ctx, node, instanceMatrix, frame, animLen, outMat, outNormalMat) {
-	const matrix = ctx.matrix;
-	mat4$18.identity(matrix);
-	ctx.vec3BoxCenter[0] = -node.main.box.center[0];
-	ctx.vec3BoxCenter[1] = -node.main.box.max[1];
-	ctx.vec3BoxCenter[2] = -node.main.box.center[2];
-	mat4$18.translate(matrix, matrix, ctx.vec3BoxCenter);
-	const nodeMatrix = ctx.nodeMatrix;
-	if (node._parentMatrix) mat4$18.copy(nodeMatrix, node._parentMatrix);
-	else mat4$18.identity(nodeMatrix);
-	if (node.baseMatrix) mat4$18.multiply(nodeMatrix, nodeMatrix, node.baseMatrix);
-	const animPos = getPositionAtFrame(ctx, node.posKeyframes, frame, animLen);
-	if (animPos) mat4$18.translate(nodeMatrix, nodeMatrix, animPos);
-	else mat4$18.translate(nodeMatrix, nodeMatrix, node.pos);
-	const animRot = getRotationAtFrame(ctx, node.rotKeyframes, frame, animLen);
-	if (animRot) mat4$18.rotateQuat(nodeMatrix, nodeMatrix, animRot);
-	else if (node.rotKeyframes && node.rotKeyframes.length > 0) mat4$18.rotateQuat(nodeMatrix, nodeMatrix, node.rotKeyframes[0].q);
-	else mat4$18.rotate(nodeMatrix, nodeMatrix, node.rotangle, node.rotaxis);
-	const animScale = getScaleAtFrame(ctx, node.scaleKeyFrames, frame, animLen);
-	if (animScale) mat4$18.scale(nodeMatrix, nodeMatrix, animScale);
-	else mat4$18.scale(nodeMatrix, nodeMatrix, node.scale);
-	mat4$18.multiply(matrix, matrix, nodeMatrix);
-	if (!node.is_only) mat4$18.translate(matrix, matrix, node.offset);
-	mat4$18.multiply(matrix, matrix, mat3$2.toMat4(node.mat3, ctx.mat4Node));
-	mat4$18.multiply(outMat, instanceMatrix, matrix);
-	mat4$18.extractRotation(ctx.normalMat, outMat);
-	mat3$2.fromMat4(outNormalMat, ctx.normalMat);
-}
-/**
-* Compile a node in LOCAL space (no modelViewMat, no instance matrix)
-*/
-function compileNodeLocal(ctx, node) {
-	const textures = node.textures;
-	const faces = node.faces;
-	const vertices = node.vertices;
-	const mesh = {};
-	const mesh_size = [];
-	const shadeGroup = new Array(32).fill(null);
-	const shadeGroupUsed = new Array(32).fill(false);
-	let i, x, y, z, count;
-	count = vertices.length;
-	const vert = new Float32Array(count * 3);
-	for (i = 0; i < count; ++i) {
-		x = vertices[i][0];
-		y = vertices[i][1];
-		z = vertices[i][2];
-		vert[i * 3 + 0] = x;
-		vert[i * 3 + 1] = y;
-		vert[i * 3 + 2] = z;
-	}
-	const face_normal = new Float32Array(faces.length * 3);
-	for (i = 0, count = textures.length; i < count; ++i) mesh_size[textures[i]] = 0;
-	for (i = 0, count = faces.length; i < count; ++i) mesh_size[textures[faces[i].texid]]++;
-	for (i = 0, count = textures.length; i < count; ++i) mesh[textures[i]] = new Float32Array(mesh_size[textures[i]] * 9 * 3);
-	switch (node.main.shadeType) {
-		default:
-		case 0:
-			calcNormal_NONE(face_normal);
-			generate_mesh_FLAT(node, vert, face_normal, mesh);
-			break;
-		case 1:
-			calcNormal_FLAT(node, face_normal, shadeGroupUsed, ctx.tempVec);
-			generate_mesh_FLAT(node, vert, face_normal, mesh);
-			break;
-		case 2:
-			calcNormal_FLAT(node, face_normal, shadeGroupUsed, ctx.tempVec);
-			calcNormal_SMOOTH(node, face_normal, shadeGroupUsed, shadeGroup);
-			generate_mesh_SMOOTH(node, vert, shadeGroup, mesh);
-	}
-	return mesh;
-}
-/**
-* Get node matrix for non-animated model (mirrors Node.compile in Loaders/Model.js)
-*/
-function getNodeMatrixStatic(ctx, node, instanceMatrix, outMat, outNormalMat) {
-	const matrix = ctx.matrix;
-	mat4$18.identity(matrix);
-	ctx.vec3BoxCenter[0] = -node.main.box.center[0];
-	ctx.vec3BoxCenter[1] = -node.main.box.max[1];
-	ctx.vec3BoxCenter[2] = -node.main.box.center[2];
-	mat4$18.translate(matrix, matrix, ctx.vec3BoxCenter);
-	mat4$18.multiply(matrix, matrix, node.matrix);
-	if (!node.is_only) mat4$18.translate(matrix, matrix, node.offset);
-	mat4$18.multiply(matrix, matrix, mat3$2.toMat4(node.mat3, ctx.mat4Node));
-	mat4$18.multiply(outMat, instanceMatrix, matrix);
-	mat4$18.extractRotation(ctx.normalMat, outMat);
-	mat3$2.fromMat4(outNormalMat, ctx.normalMat);
-}
-function initModel(gl, data) {
-	const self = this;
-	const count = data.infos.length;
-	this.objects.length = count;
-	if (!this.buffer) this.buffer = gl.createBuffer();
-	gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-	gl.bufferData(gl.ARRAY_BUFFER, data.buffer, gl.STATIC_DRAW);
-	const glTextureCache = /* @__PURE__ */ new Map();
-	const pending = /* @__PURE__ */ new Map();
-	for (let i = 0; i < count; ++i) {
-		if (!this.objects[i]) this.objects[i] = {};
-		const info = data.infos[i];
-		const obj = this.objects[i];
-		obj.vertCount = info.vertCount;
-		obj.vertOffset = info.vertOffset;
-		obj.complete = false;
-		obj.modelMat = info.modelMat;
-		obj.normalMat = info.normalMat;
-		obj.nodeIndex = info.nodeIndex;
-		obj.instIndex = info.instIndex;
-		obj.applyNodeNormal = info.shadeType === 1 || info.shadeType === 2;
-		if (!info.textureData) continue;
-		const texPath = info.texPath;
-		if (glTextureCache.has(texPath)) {
-			obj.texture = glTextureCache.get(texPath);
-			obj.complete = true;
-			continue;
-		}
-		if (pending.has(texPath)) {
-			pending.get(texPath).push(i);
-			continue;
-		}
-		const waiting = [i];
-		pending.set(texPath, waiting);
-		WebGL_default.texture(gl, info.textureData, function(texture) {
-			glTextureCache.set(texPath, texture);
-			pending.delete(texPath);
-			for (let k = 0; k < waiting.length; ++k) {
-				self.objects[waiting[k]].texture = texture;
-				self.objects[waiting[k]].complete = true;
-			}
-		});
-	}
-}
-/**
-* Update node matrices for current animation frame
-*/
-function updateNodeMatrices(self, frame) {
-	const ctx = self._scratch;
-	const model = self.model;
-	const nodes = model.nodes;
-	const instances = model.instances;
-	for (let i = 0, count = self.objects.length; i < count; ++i) {
-		const obj = self.objects[i];
-		getNodeMatrixAtFrame(ctx, nodes[obj.nodeIndex], instances[obj.instIndex], frame, model.animLen, obj.modelMat, obj.normalMat);
-	}
-}
-var _program$28, _normalMat, mat4$18, mat3$2, quat, vec3$3, _light$1, RsmEffect;
-var init_RsmEffect = __esmMin((() => {
-	init_RsmEffect$2();
-	init_RsmEffect$1();
-	init_WebGL();
-	init_gl_matrix();
-	init_Client();
-	init_Model();
-	_program$28 = null;
-	_normalMat = /* @__PURE__ */ new Float32Array(9);
-	mat4$18 = gl_matrix_default.mat4;
-	mat3$2 = gl_matrix_default.mat3;
-	quat = gl_matrix_default.quat;
-	vec3$3 = gl_matrix_default.vec3;
-	_light$1 = {
-		opacity: 1,
-		ambient: new Float32Array([
-			Math.PI,
-			Math.PI,
-			Math.PI
-		]),
-		diffuse: new Float32Array([
-			0,
-			0,
-			0
-		]),
-		direction: new Float32Array([
-			0,
-			1,
-			0
-		])
-	};
-	RsmEffect = class {
-		constructor(params) {
-			this.position = params.Inst.position;
-			this.size = params.effect.size || 1;
-			this.filename = "data\\model\\" + params.effect.file + ".rsm";
-			this.objects = [];
-			this.buffer = null;
-			this.model = null;
-			this.startTick = params.Inst.startTick || 0;
-			this.lastFrame = -1;
-			this.isAnimated = false;
-			this.animLen = 0;
-			this.fps = 30;
-			this.globalParameters = {
-				position: /* @__PURE__ */ new Float32Array(3),
-				rotation: /* @__PURE__ */ new Float32Array(3),
-				scale: new Float32Array([
-					-.075,
-					-.075,
-					.075
-				]),
-				filename: null
-			};
-			this._Params = params;
-			this._scratch = createScratch();
-		}
-		static init(gl) {
-			_program$28 = WebGL_default.createShaderProgram(gl, RsmEffect_default$1, RsmEffect_default);
-			this.ready = true;
-		}
-		init(gl, tick) {
-			const self = this;
-			let count, total, offset, length;
-			Client.getFile(this.filename, function(buf) {
-				self.model = new RSM(buf);
-				self.isAnimated = false;
-				self.animLen = self.model.animLen || 0;
-				self.fps = self.model.frameRatePerSecond || 30;
-				for (let n = 0; n < self.model.nodes.length; n++) {
-					const node = self.model.nodes[n];
-					if (node.rotKeyframes && node.rotKeyframes.length > 0 || node.posKeyframes && node.posKeyframes.length > 0 || node.scaleKeyFrames && node.scaleKeyFrames.length > 0) {
-						self.isAnimated = true;
-						break;
-					}
-				}
-				const objects = [];
-				let object;
-				self.globalParameters.filename = self.filename.replace("data/model/", "") + Math.floor(Math.random() * 15);
-				self.model.createInstance(self.globalParameters, 0, 0);
-				const nodes = self.model.nodes;
-				const instances = self.model.instances;
-				if (self.animLen <= 0) for (let ni = 0; ni < nodes.length; ni++) {
-					const node = nodes[ni];
-					node._parentMatrix = null;
-					if (node.parentname && node.parentname !== node.name) {
-						const parent = nodes.find((n) => n.name === node.parentname);
-						if (parent && !parent.absoluteTransform) node._parentMatrix = parent.matrix;
-					}
-				}
-				for (let ni = 0; ni < nodes.length; ni++) {
-					const localMesh = compileNodeLocal(self._scratch, nodes[ni]);
-					const textureKeys = Object.keys(localMesh);
-					for (let ki = 0; ki < textureKeys.length; ki++) {
-						const texIdx = textureKeys[ki];
-						objects.push({
-							texture: self.model.textures[texIdx],
-							alpha: self.model.alpha,
-							mesh: localMesh[texIdx],
-							nodeIndex: ni
-						});
-					}
-				}
-				total = 0;
-				const objCount = objects.length;
-				for (let i = 0; i < objCount; ++i) {
-					object = objects[i];
-					length = object.mesh.length;
-					object.vertOffset = total / 9;
-					object.vertCount = length / 9;
-					total += length;
-				}
-				const buffer = new Float32Array(total);
-				offset = 0;
-				for (let i = 0; i < objCount; ++i) {
-					object = objects[i];
-					length = object.mesh.length;
-					buffer.set(object.mesh, offset);
-					offset += length;
-				}
-				const drawInfos = [];
-				for (let ii = 0; ii < instances.length; ii++) for (let oi = 0; oi < objCount; oi++) {
-					const obj = objects[oi];
-					drawInfos.push({
-						texPath: `data/texture/${obj.texture}`,
-						textureData: null,
-						vertOffset: obj.vertOffset,
-						vertCount: obj.vertCount,
-						nodeIndex: obj.nodeIndex,
-						instIndex: ii,
-						modelMat: mat4$18.create(),
-						normalMat: mat3$2.create(),
-						shadeType: nodes[obj.nodeIndex].main.shadeType
-					});
-				}
-				count = drawInfos.length;
-				const textureDataCache = /* @__PURE__ */ new Map();
-				let i = -1;
-				function loadNextTexture() {
-					if (++i === count) {
-						initModel.call(self, gl, {
-							buffer,
-							infos: drawInfos
-						});
-						if (self.isAnimated) updateNodeMatrices(self, 0);
-						else for (let k = 0; k < count; ++k) {
-							const obj = self.objects[k];
-							getNodeMatrixStatic(self._scratch, nodes[obj.nodeIndex], instances[obj.instIndex], obj.modelMat, obj.normalMat);
-						}
-						self.ready = true;
-						return;
-					}
-					const info = drawInfos[i];
-					const texPath = info.texPath;
-					if (textureDataCache.has(texPath)) {
-						info.textureData = textureDataCache.get(texPath);
-						loadNextTexture();
-						return;
-					}
-					Client.loadFile(texPath, (_data) => {
-						textureDataCache.set(texPath, _data);
-						info.textureData = _data;
-						loadNextTexture();
-					}, () => {
-						loadNextTexture();
-					});
-				}
-				loadNextTexture();
-			});
-			this.needInit = false;
-		}
-		free(gl) {
-			const deletedTextures = /* @__PURE__ */ new Set();
-			for (let i = 0, count = this.objects.length; i < count; ++i) {
-				const obj = this.objects[i];
-				if (obj && obj.texture && !deletedTextures.has(obj.texture)) {
-					deletedTextures.add(obj.texture);
-					gl.deleteTexture(obj.texture);
-				}
-			}
-			if (this.buffer) {
-				gl.deleteBuffer(this.buffer);
-				this.buffer = null;
-			}
-			this.objects.length = 0;
-			this.ready = false;
-		}
-		static free(gl) {
-			if (_program$28) {
-				gl.deleteProgram(_program$28);
-				_program$28 = null;
-			}
-			this.ready = false;
-		}
-		static beforeRender(gl, modelView, projection, fog, tick) {
-			mat4$18.toInverseMat3(modelView, _normalMat);
-			mat3$2.transpose(_normalMat, _normalMat);
-			const uniform = _program$28.uniform;
-			const attribute = _program$28.attribute;
-			gl.useProgram(_program$28);
-			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
-			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
-			gl.uniformMatrix3fv(uniform.uNormalMat, false, _normalMat);
-			gl.uniform3fv(uniform.uLightDirection, _light$1.direction);
-			gl.uniform1f(uniform.uLightOpacity, _light$1.opacity);
-			gl.uniform3fv(uniform.uLightAmbient, _light$1.ambient);
-			gl.uniform3fv(uniform.uLightDiffuse, _light$1.diffuse);
-			gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
-			gl.uniform1f(uniform.uFogNear, fog.near);
-			gl.uniform1f(uniform.uFogFar, fog.far);
-			gl.uniform3fv(uniform.uFogColor, fog.color);
-			gl.enableVertexAttribArray(attribute.aPosition);
-			gl.enableVertexAttribArray(attribute.aVertexNormal);
-			gl.enableVertexAttribArray(attribute.aTextureCoord);
-			gl.enableVertexAttribArray(attribute.aAlpha);
-			gl.activeTexture(gl.TEXTURE0);
-			gl.uniform1i(uniform.uDiffuse, 0);
-		}
-		render(gl, tick) {
-			const uniform = _program$28.uniform;
-			if (this.isAnimated && this.model && this.animLen > 0) {
-				const elapsed = tick - this.startTick;
-				const frame = Math.floor(elapsed * this.fps / 1e3 % this.animLen);
-				if (frame !== this.lastFrame) {
-					updateNodeMatrices(this, frame);
-					this.lastFrame = frame;
-				}
-			}
-			gl.uniform3fv(uniform.uPosition, this.position);
-			gl.uniform1f(uniform.uSize, this.size);
-			gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-			const attribute = _program$28.attribute;
-			gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, 36, 0);
-			gl.vertexAttribPointer(attribute.aVertexNormal, 3, gl.FLOAT, false, 36, 12);
-			gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 36, 24);
-			gl.vertexAttribPointer(attribute.aAlpha, 1, gl.FLOAT, false, 36, 32);
-			for (let i = 0, count = this.objects.length; i < count; ++i) {
-				const obj = this.objects[i];
-				if (obj && obj.complete) {
-					gl.bindTexture(gl.TEXTURE_2D, obj.texture);
-					gl.uniformMatrix4fv(uniform.uModelMat, false, obj.modelMat);
-					gl.uniformMatrix3fv(uniform.uNodeNormalMat, false, obj.normalMat);
-					gl.uniform1f(uniform.uApplyNodeNormal, obj.applyNodeNormal ? 1 : 0);
-					gl.drawArrays(gl.TRIANGLES, obj.vertOffset, obj.vertCount);
-				}
-			}
-		}
-		static afterRender(gl) {
-			const attribute = _program$28.attribute;
-			gl.disableVertexAttribArray(attribute.aPosition);
-			gl.disableVertexAttribArray(attribute.aVertexNormal);
-			gl.disableVertexAttribArray(attribute.aTextureCoord);
-			gl.disableVertexAttribArray(attribute.aAlpha);
-			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 		}
 	};
 }));
@@ -255086,7 +257895,7 @@ var init_Level99Bubble$2 = __esmMin((() => {
 // src/Renderer/Effects/Level99Bubble.fs?raw
 var Level99Bubble_default;
 var init_Level99Bubble$1 = __esmMin((() => {
-	Level99Bubble_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\nuniform bool uSolidBg;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n	textureSample *= uColor;\r\n	fragColor = textureSample;\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, depth);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}";
+	Level99Bubble_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\nuniform bool uSolidBg;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n	textureSample *= uColor;\r\n	fragColor = textureSample;\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}";
 }));
 // src/Renderer/Effects/Level99Bubble.js
 function randRange$1(min, max) {
@@ -255141,7 +257950,7 @@ function createAnchor(isGhost, seedMaxUnits) {
 		z: 0
 	};
 }
-var DEG_TO_RAD$2, GAME_TO_WORLD, NUM_COLUMNS, ANCHORS_PER_COL, BASE_LIFT, REF_RADIUS, REF_SPEED, REF_DRIFT_K, REF_SEED_MAX, REF_RESET_Y, REF_ALPHA_OFFSET, REF_ALPHA_GAIN, ANCHOR_SIGNS, ANCHOR_PHASE_OFFSETS, debugConfig, _program$27, _buffer$16, BILLBOARD_CORNERS, Level99Bubble;
+var DEG_TO_RAD$2, GAME_TO_WORLD, NUM_COLUMNS, ANCHORS_PER_COL, BASE_LIFT, REF_RADIUS, REF_SPEED, REF_DRIFT_K, REF_SEED_MAX, REF_RESET_Y, REF_ALPHA_OFFSET, REF_ALPHA_GAIN, ANCHOR_SIGNS, ANCHOR_PHASE_OFFSETS, debugConfig, _program$28, _buffer$16, BILLBOARD_CORNERS, Level99Bubble;
 var init_Level99Bubble = __esmMin((() => {
 	init_Level99Bubble$2();
 	init_Level99Bubble$1();
@@ -255381,7 +258190,7 @@ var init_Level99Bubble = __esmMin((() => {
 		}
 		render(gl, tick) {
 			if (!this.ready || !this.texture) return;
-			const uniform = _program$27.uniform;
+			const uniform = _program$28.uniform;
 			const groundZ = Altitude.getCellHeight(this.position[0], this.position[1]);
 			const basePos = [
 				this.position[0] + .5,
@@ -255445,7 +258254,7 @@ var init_Level99Bubble = __esmMin((() => {
 			}
 		}
 		renderBackground(gl, basePos) {
-			const uniform = _program$27.uniform;
+			const uniform = _program$28.uniform;
 			const radius = this.baseRadius * GAME_TO_WORLD * debugConfig.bgRadiusFactor;
 			const height = this.seedMax * GAME_TO_WORLD;
 			function drawQuad(v0, v1, v2, v3) {
@@ -255575,7 +258384,7 @@ var init_Level99Bubble = __esmMin((() => {
 			gl.uniform1i(uniform.uSolidBg, 0);
 		}
 		static init(gl) {
-			_program$27 = WebGL_default.createShaderProgram(gl, Level99Bubble_default$1, Level99Bubble_default);
+			_program$28 = WebGL_default.createShaderProgram(gl, Level99Bubble_default$1, Level99Bubble_default);
 			_buffer$16 = gl.createBuffer();
 			gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$16);
 			gl.bufferData(gl.ARRAY_BUFFER, 120, gl.DYNAMIC_DRAW);
@@ -255583,9 +258392,9 @@ var init_Level99Bubble = __esmMin((() => {
 			this.renderBeforeEntities = true;
 		}
 		static free(gl) {
-			if (_program$27) {
-				gl.deleteProgram(_program$27);
-				_program$27 = null;
+			if (_program$28) {
+				gl.deleteProgram(_program$28);
+				_program$28 = null;
 			}
 			if (_buffer$16) {
 				gl.deleteBuffer(_buffer$16);
@@ -255594,10 +258403,10 @@ var init_Level99Bubble = __esmMin((() => {
 			this.ready = false;
 		}
 		static beforeRender(gl, modelView, projection, fog) {
-			const uniform = _program$27.uniform;
-			const attribute = _program$27.attribute;
+			const uniform = _program$28.uniform;
+			const attribute = _program$28.attribute;
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-			gl.useProgram(_program$27);
+			gl.useProgram(_program$28);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 			gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
@@ -255615,8 +258424,8 @@ var init_Level99Bubble = __esmMin((() => {
 		}
 		static afterRender(gl) {
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-			gl.disableVertexAttribArray(_program$27.attribute.aPosition);
-			gl.disableVertexAttribArray(_program$27.attribute.aTextureCoord);
+			gl.disableVertexAttribArray(_program$28.attribute.aPosition);
+			gl.disableVertexAttribArray(_program$28.attribute.aTextureCoord);
 		}
 	};
 }));
@@ -255651,7 +258460,7 @@ function toScreen(position, matrix, width, height) {
 * @return {number}
 */
 function screenAngle(from, to, matrix, width = Renderer.width, height = Renderer.height) {
-	if (!matrix) matrix = mat4$17.multiply(_matrix$4, Camera.projection, Camera.modelView);
+	if (!matrix) matrix = mat4$17.multiply(_matrix$5, Camera.projection, Camera.modelView);
 	const [x1, y1] = toScreen(from, matrix, width, height);
 	const [x2, y2] = toScreen(to, matrix, width, height);
 	const dx = x2 - x1;
@@ -255682,13 +258491,13 @@ function screenSector(angle) {
 function screenSide(angle) {
 	return angle <= 90 || angle >= 270 ? "right" : "left";
 }
-var mat4$17, vec4$7, _matrix$4, _point;
+var mat4$17, vec4$7, _matrix$5, _point;
 var init_ScreenDirection = __esmMin((() => {
 	init_gl_matrix();
 	init_Camera();
 	init_Renderer();
 	({mat4: mat4$17, vec4: vec4$7} = gl_matrix_default);
-	_matrix$4 = mat4$17.create();
+	_matrix$5 = mat4$17.create();
 	_point = vec4$7.create();
 }));
 // src/Renderer/Effects/ShuffledGrid.js
@@ -255764,10 +258573,10 @@ var init_QuadHorn$2 = __esmMin((() => {
 // src/Renderer/Effects/QuadHorn.fs?raw
 var QuadHorn_default;
 var init_QuadHorn$1 = __esmMin((() => {
-	QuadHorn_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nuniform vec4 uColor;\r\nuniform sampler2D uDiffuse;\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\nout vec4 fragColor;\r\n\r\nvoid main(void) {\r\n    \r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n    \r\n    if (textureSample.a == 0.0 ) { discard; }\r\n    if (textureSample.r < 0.01 && textureSample.g < 0.01 && textureSample.b < 0.01) {\r\n        discard;\r\n        }\r\n    \r\n    fragColor = textureSample * uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	QuadHorn_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nuniform vec4 uColor;\r\nuniform sampler2D uDiffuse;\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\nout vec4 fragColor;\r\n\r\nvoid main(void) {\r\n    \r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n    \r\n    if (textureSample.a == 0.0 ) { discard; }\r\n    if (textureSample.r < 0.01 && textureSample.g < 0.01 && textureSample.b < 0.01) {\r\n        discard;\r\n        }\r\n    \r\n    fragColor = textureSample * uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/QuadHorn.js
-var _program$26, mat4$16, blendMode, vertices, texCoords, rand$1, QuadHorn;
+var _program$27, mat4$16, blendMode, vertices, texCoords, rand$1, QuadHorn;
 var init_QuadHorn = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -255903,8 +258712,8 @@ var init_QuadHorn = __esmMin((() => {
 			this.ready = false;
 		}
 		render(gl, tick) {
-			const uniform = _program$26.uniform;
-			const attribute = _program$26.attribute;
+			const uniform = _program$27.uniform;
+			const attribute = _program$27.attribute;
 			const deltaStart = (tick - this.startTick) / 1e3;
 			const deltaEnd = (tick - this.endTick) / 1e3;
 			gl.bindTexture(gl.TEXTURE_2D, this.texture);
@@ -255991,7 +258800,7 @@ var init_QuadHorn = __esmMin((() => {
 			gl.flush();
 		}
 		static init(gl) {
-			_program$26 = WebGL_default.createShaderProgram(gl, QuadHorn_default$1, QuadHorn_default);
+			_program$27 = WebGL_default.createShaderProgram(gl, QuadHorn_default$1, QuadHorn_default);
 			blendMode[1] = gl.ZERO;
 			blendMode[2] = gl.ONE;
 			blendMode[3] = gl.SRC_COLOR;
@@ -256011,16 +258820,16 @@ var init_QuadHorn = __esmMin((() => {
 			this.renderBeforeEntities = true;
 		}
 		static free(gl) {
-			if (_program$26) {
-				gl.deleteProgram(_program$26);
-				_program$26 = null;
+			if (_program$27) {
+				gl.deleteProgram(_program$27);
+				_program$27 = null;
 			}
 			if (this.buffer) gl.deleteBuffer(this.buffer);
 			this.ready = false;
 		}
 		static beforeRender(gl, modelView, projection, fog, tick) {
-			const uniform = _program$26.uniform;
-			gl.useProgram(_program$26);
+			const uniform = _program$27.uniform;
+			gl.useProgram(_program$27);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 			gl.uniform1i(uniform.uFogUse, fog.use && fog.exist);
@@ -256031,9 +258840,9 @@ var init_QuadHorn = __esmMin((() => {
 			gl.uniform1i(uniform.uDiffuse, 0);
 		}
 		static afterRender(gl) {
-			gl.disableVertexAttribArray(_program$26.attribute.aPosition);
-			gl.disableVertexAttribArray(_program$26.attribute.aTextureCoord);
-			gl.disableVertexAttribArray(_program$26.attribute.aColor);
+			gl.disableVertexAttribArray(_program$27.attribute.aPosition);
+			gl.disableVertexAttribArray(_program$27.attribute.aTextureCoord);
+			gl.disableVertexAttribArray(_program$27.attribute.aColor);
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 		}
 	};
@@ -256159,7 +258968,7 @@ var init_WaterfallEffect$2 = __esmMin((() => {
 // src/Renderer/Effects/WaterfallEffect.fs?raw
 var WaterfallEffect_default;
 var init_WaterfallEffect$1 = __esmMin((() => {
-	WaterfallEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uTexture;\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3 uFogColor;\r\nuniform float uOpacity;\r\n\r\nvoid main(void) {\r\n	fragColor = texture(uTexture, vTextureCoord);\r\n	fragColor.a *= uOpacity;\r\n	if (fragColor.a < 0.01) {\r\n		discard;\r\n	}\r\n	if (uFogUse) {\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, gl_FragCoord.z / gl_FragCoord.w);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.a), fogFactor);\r\n	}\r\n}\r\n";
+	WaterfallEffect_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uTexture;\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3 uFogColor;\r\nuniform float uOpacity;\r\n\r\nvoid main(void) {\r\n	fragColor = texture(uTexture, vTextureCoord);\r\n	fragColor.a *= uOpacity;\r\n	if (fragColor.a < 0.01) {\r\n		discard;\r\n	}\r\n	if (uFogUse) {\r\n		float fogFactor = clamp((gl_FragCoord.z / gl_FragCoord.w - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.a), fogFactor);\r\n	}\r\n}\r\n";
 }));
 // src/Renderer/Effects/WaterfallParticle.vs?raw
 var WaterfallParticle_default$1;
@@ -256169,7 +258978,7 @@ var init_WaterfallParticle$1 = __esmMin((() => {
 // src/Renderer/Effects/WaterfallParticle.fs?raw
 var WaterfallParticle_default;
 var init_WaterfallParticle = __esmMin((() => {
-	WaterfallParticle_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vAlpha;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uTexture;\r\nuniform vec3 uColor;\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\n\r\nvoid main(void) {\r\n	fragColor = texture(uTexture, vTextureCoord);\r\n	fragColor.rgb *= uColor;\r\n	fragColor.a *= vAlpha;\r\n	if (uFogUse) {\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, gl_FragCoord.z / gl_FragCoord.w);\r\n		fragColor.a *= 1.0 - fogFactor;\r\n	}\r\n	if (fragColor.a < 0.01) {\r\n		discard;\r\n	}\r\n}\r\n";
+	WaterfallParticle_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin float vAlpha;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uTexture;\r\nuniform vec3 uColor;\r\nuniform bool uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\n\r\nvoid main(void) {\r\n	fragColor = texture(uTexture, vTextureCoord);\r\n	fragColor.rgb *= uColor;\r\n	fragColor.a *= vAlpha;\r\n	if (uFogUse) {\r\n		float fogFactor = clamp((gl_FragCoord.z / gl_FragCoord.w - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor.a *= 1.0 - fogFactor;\r\n	}\r\n	if (fragColor.a < 0.01) {\r\n		discard;\r\n	}\r\n}\r\n";
 }));
 // src/Renderer/Effects/WaterfallEffect.js
 function textureFiles(textureSet) {
@@ -256243,7 +259052,7 @@ function setVertex(index, x, y, z, u, v) {
 	_vertices[offset + 3] = u;
 	_vertices[offset + 4] = v;
 }
-var mat4$15, _matrix$3, UNIT, LAYER_COUNT, SEGMENT_COUNT, TEXTURE_COUNT, SEGMENT_HEIGHT, EFFECT_TICK_MS, OPACITY, PARTICLE_TEXTURE, PARTICLE_CYCLE_MS, PARTICLE_SIZE, PARTICLE_COLOR, PARTICLE_FLOATS, PARTICLE_CORNERS, _program$25, _particleProgram, _textureCache$1, _vertices, WaterfallEffect;
+var mat4$15, _matrix$4, UNIT, LAYER_COUNT, SEGMENT_COUNT, TEXTURE_COUNT, SEGMENT_HEIGHT, EFFECT_TICK_MS, OPACITY, PARTICLE_TEXTURE, PARTICLE_CYCLE_MS, PARTICLE_SIZE, PARTICLE_COLOR, PARTICLE_FLOATS, PARTICLE_CORNERS, _program$26, _particleProgram, _textureCache$1, _vertices, WaterfallEffect;
 var init_WaterfallEffect = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -256253,7 +259062,7 @@ var init_WaterfallEffect = __esmMin((() => {
 	init_WaterfallParticle$1();
 	init_WaterfallParticle();
 	mat4$15 = gl_matrix_default.mat4;
-	_matrix$3 = mat4$15.create();
+	_matrix$4 = mat4$15.create();
 	UNIT = .2;
 	LAYER_COUNT = 4;
 	SEGMENT_COUNT = 5;
@@ -256316,16 +259125,16 @@ var init_WaterfallEffect = __esmMin((() => {
 			this.textureCache = loadTextures(gl, this.textureSet, this);
 		}
 		render(gl, tick) {
-			const uniform = _program$25.uniform;
-			const attribute = _program$25.attribute;
-			mat4$15.identity(_matrix$3);
-			mat4$15.translate(_matrix$3, _matrix$3, [
+			const uniform = _program$26.uniform;
+			const attribute = _program$26.attribute;
+			mat4$15.identity(_matrix$4);
+			mat4$15.translate(_matrix$4, _matrix$4, [
 				this.position[0] + .5,
 				1 - this.position[2],
 				this.position[1] + .5
 			]);
-			if (this.vertical) mat4$15.rotateY(_matrix$3, _matrix$3, Math.PI / 2);
-			gl.uniformMatrix4fv(uniform.uModelMat, false, _matrix$3);
+			if (this.vertical) mat4$15.rotateY(_matrix$4, _matrix$4, Math.PI / 2);
+			gl.uniformMatrix4fv(uniform.uModelMat, false, _matrix$4);
 			const elapsed = tick - this.startTick;
 			const process = Math.floor(elapsed / EFFECT_TICK_MS);
 			gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
@@ -256371,7 +259180,7 @@ var init_WaterfallEffect = __esmMin((() => {
 			const uniform = _particleProgram.uniform;
 			const attribute = _particleProgram.attribute;
 			gl.useProgram(_particleProgram);
-			gl.uniformMatrix4fv(uniform.uModelMat, false, _matrix$3);
+			gl.uniformMatrix4fv(uniform.uModelMat, false, _matrix$4);
 			gl.uniform1f(uniform.uTime, elapsed / PARTICLE_CYCLE_MS);
 			gl.uniform1f(uniform.uSize, PARTICLE_SIZE);
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
@@ -256388,9 +259197,9 @@ var init_WaterfallEffect = __esmMin((() => {
 			gl.disableVertexAttribArray(attribute.aCorner);
 			gl.disableVertexAttribArray(attribute.aSeed);
 			gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-			gl.useProgram(_program$25);
-			gl.enableVertexAttribArray(_program$25.attribute.aPosition);
-			gl.enableVertexAttribArray(_program$25.attribute.aTextureCoord);
+			gl.useProgram(_program$26);
+			gl.enableVertexAttribArray(_program$26.attribute.aPosition);
+			gl.enableVertexAttribArray(_program$26.attribute.aTextureCoord);
 		}
 		/**
 		* Free WebGL resources
@@ -256435,9 +259244,9 @@ var init_WaterfallEffect = __esmMin((() => {
 			gl.uniform1f(_particleProgram.uniform.uFogFar, fog.far);
 			gl.uniform1i(_particleProgram.uniform.uTexture, 0);
 			gl.uniform3fv(_particleProgram.uniform.uColor, PARTICLE_COLOR);
-			const uniform = _program$25.uniform;
-			const attribute = _program$25.attribute;
-			gl.useProgram(_program$25);
+			const uniform = _program$26.uniform;
+			const attribute = _program$26.attribute;
+			gl.useProgram(_program$26);
 			gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
 			gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
 			gl.uniform1i(uniform.uFogUse, fogUse);
@@ -256460,8 +259269,8 @@ var init_WaterfallEffect = __esmMin((() => {
 		*/
 		static afterRender(gl) {
 			gl.depthMask(true);
-			gl.disableVertexAttribArray(_program$25.attribute.aPosition);
-			gl.disableVertexAttribArray(_program$25.attribute.aTextureCoord);
+			gl.disableVertexAttribArray(_program$26.attribute.aPosition);
+			gl.disableVertexAttribArray(_program$26.attribute.aTextureCoord);
 		}
 		/**
 		* Initialize the effect type
@@ -256469,7 +259278,7 @@ var init_WaterfallEffect = __esmMin((() => {
 		* @param {WebGLRenderingContext} gl
 		*/
 		static init(gl) {
-			_program$25 = WebGL_default.createShaderProgram(gl, WaterfallEffect_default$1, WaterfallEffect_default);
+			_program$26 = WebGL_default.createShaderProgram(gl, WaterfallEffect_default$1, WaterfallEffect_default);
 			_particleProgram = WebGL_default.createShaderProgram(gl, WaterfallParticle_default$1, WaterfallParticle_default);
 			this.ready = true;
 		}
@@ -256487,9 +259296,9 @@ var init_WaterfallEffect = __esmMin((() => {
 				cache.waiters.clear();
 			});
 			_textureCache$1.clear();
-			if (_program$25) gl.deleteProgram(_program$25);
+			if (_program$26) gl.deleteProgram(_program$26);
 			if (_particleProgram) gl.deleteProgram(_particleProgram);
-			_program$25 = null;
+			_program$26 = null;
 			_particleProgram = null;
 			this.ready = false;
 			this.needInit = true;
@@ -256672,7 +259481,7 @@ function clean(name, AID, effectID) {
 	const list = _list$3[name];
 	count = list.length;
 	for (i = 0; i < count; ++i) if ((!AID || list[i]._Params.Init.ownerAID === AID) && (!effectID || effectIdList.includes(list[i]._Params.Inst.effectID))) {
-		if (list[i].free) list[i].free(_gl);
+		if (list[i].free) list[i].free(_gl$1);
 		list.splice(i, 1);
 		i--;
 		count--;
@@ -256699,7 +259508,7 @@ function resetConstructor(ctor, gl, reinit) {
 	}
 	_initializedCtors.delete(ctor);
 }
-var _gl, _list$3, _keys, _keysDirty, _center, _initializedCtors, _uniqueId, targetableUnits, traps, EffectManager;
+var _gl$1, _list$3, _keys, _keysDirty, _center, _initializedCtors, _uniqueId, targetableUnits, traps, EffectManager;
 var init_EffectManager = __esmMin((() => {
 	init_EffectTable();
 	init_SkillEffect();
@@ -256769,7 +259578,7 @@ var init_EffectManager = __esmMin((() => {
 		* Initialize effects manager
 		*/
 		static init(gl) {
-			_gl = gl;
+			_gl$1 = gl;
 			prewarm(gl);
 			if (Configs.get("development")) ProcessCommand_default.add("d_effectmanager", "Print EffectManager list to console.", function() {
 				EffectManager.debug();
@@ -256832,7 +259641,7 @@ var init_EffectManager = __esmMin((() => {
 		*
 		* @param {object} [gl] webgl context
 		*/
-		static reset(gl = _gl) {
+		static reset(gl = _gl$1) {
 			if (!gl) return;
 			Object.keys(_list$3).forEach((key) => {
 				const list = _list$3[key];
@@ -257571,7 +260380,7 @@ var init_EffectManager = __esmMin((() => {
 				for (let i = list.length - 1; i >= 0; --i) {
 					const Params = list[i]._Params;
 					if (Params && Params.effect && Params.effect.castLoop && Params.Init.ownerAID === AID) {
-						if (list[i].free) list[i].free(_gl);
+						if (list[i].free) list[i].free(_gl$1);
 						list.splice(i, 1);
 					}
 				}
@@ -257756,7 +260565,7 @@ function add(mapEffect) {
 /**
 * Remove data from memory
 */
-function free$2() {
+function free$3() {
 	_list$2.length = 0;
 }
 /**
@@ -257803,7 +260612,7 @@ var init_Effects = __esmMin((() => {
 	_list$2 = [];
 	Effects_default = {
 		add,
-		free: free$2,
+		free: free$3,
 		get,
 		remove,
 		spam
@@ -257928,16 +260737,19 @@ var init_EntitySignboard = __esmMin((() => {
 	EntitySignboard_default = UIManager.addComponent(EntitySignboard);
 }));
 // src/Renderer/SignboardManager.js
-var signboards, mat4$14, vec4$6, _pos$7, _size$6, SignboardManager;
+var signboards, mat4$14, vec4$6, _matrix$3, _vector, _pos$7, _size$6, SignboardManager;
 var init_SignboardManager = __esmMin((() => {
 	init_gl_matrix();
 	init_Renderer();
+	init_Altitude$1();
 	init_DBManager();
 	init_EntitySignboard();
 	init_VerticalFlip();
 	signboards = [];
 	mat4$14 = gl_matrix_default.mat4;
 	vec4$6 = gl_matrix_default.vec4;
+	_matrix$3 = mat4$14.create();
+	_vector = vec4$6.create();
 	_pos$7 = /* @__PURE__ */ new Float32Array(4);
 	_size$6 = /* @__PURE__ */ new Float32Array(2);
 	SignboardManager = class {
@@ -257949,54 +260761,65 @@ var init_SignboardManager = __esmMin((() => {
 		*/
 		static add(x, y, signboardData) {
 			const signboardUI = EntitySignboard_default.clone("EntitySignboard", true);
-			signboardData.icon_location = signboardData.icon_location.replace("À¯ÀúÀÎÅÍÆäÀÌ½º\\", "");
+			const iconLocation = (signboardData.icon_location || "").replace("À¯ÀúÀÎÅÍÆäÀÌ½º\\", "");
 			signboardUI.prepare();
 			signboardUI.append();
-			if (signboardData.type === 1) signboardUI.setIconOnly(DB.INTERFACE_PATH + signboardData.icon_location);
-			else signboardUI.setTitle(DB.getTranslatedSignBoard(signboardData.description), DB.INTERFACE_PATH + signboardData.icon_location);
+			signboardUI.ui[0].style.display = "none";
+			if (signboardData.type === 1) signboardUI.setIconOnly(DB.INTERFACE_PATH + iconLocation);
+			else signboardUI.setTitle(DB.getTranslatedSignBoard(signboardData.description), DB.INTERFACE_PATH + iconLocation);
 			signboards.push({
 				type: signboardData.type,
 				x,
 				y,
 				data: signboardData,
-				icon_location: signboardData.icon_location,
+				icon_location: iconLocation,
 				ui: signboardUI,
 				posX: signboardData.type === 1 ? 120 : 140,
 				posY: signboardData.type === 1 ? 15 : 70
 			});
 		}
 		static render(gl, modelView, projection) {
-			const _matrix = mat4$14.create();
-			const _vector = vec4$6.create();
+			if (!signboards.length || !Renderer.width || !Renderer.height) return;
+			_size$6[0] = Renderer.width / 2;
+			_size$6[1] = Renderer.height / 2;
 			signboards.forEach((signboard) => {
 				const ui = signboard.ui.ui[0];
 				_vector[0] = signboard.x + .5;
-				_vector[1] = 0;
+				_vector[1] = -Altitude.getCellHeight(signboard.x, signboard.y);
 				_vector[2] = signboard.y + .5;
-				mat4$14.translate(_matrix, modelView, _vector);
-				_matrix[0] = 1;
-				_matrix[1] = 0;
-				_matrix[2] = 0;
-				_matrix[4] = 0;
-				_matrix[5] = 1;
-				_matrix[6] = 0;
-				_matrix[8] = 0;
-				_matrix[9] = 0;
-				_matrix[10] = 1;
-				mat4$14.multiply(_matrix, projection, _matrix);
+				mat4$14.translate(_matrix$3, modelView, _vector);
+				_matrix$3[0] = 1;
+				_matrix$3[1] = 0;
+				_matrix$3[2] = 0;
+				_matrix$3[4] = 0;
+				_matrix$3[5] = 1;
+				_matrix$3[6] = 0;
+				_matrix$3[8] = 0;
+				_matrix$3[9] = 0;
+				_matrix$3[10] = 1;
+				mat4$14.multiply(_matrix$3, projection, _matrix$3);
 				_pos$7[0] = 0;
 				_pos$7[1] = signboard.posX / 35;
 				_pos$7[2] = 0;
 				_pos$7[3] = 1;
-				_size$6[0] = Renderer.width / 2;
-				_size$6[1] = Renderer.height / 2;
-				vec4$6.transformMat4(_pos$7, _pos$7, _matrix);
-				const z = _pos$7[3] === 0 ? 1 : 1 / _pos$7[3];
+				vec4$6.transformMat4(_pos$7, _pos$7, _matrix$3);
+				if (_pos$7[3] <= 0) {
+					ui.style.display = "none";
+					return;
+				}
+				const z = 1 / _pos$7[3];
 				_pos$7[0] = _size$6[0] + Math.round(_size$6[0] * (_pos$7[0] * z));
 				_pos$7[1] = _size$6[1] - Math.round(_size$6[1] * (_pos$7[1] * z));
 				if (VerticalFlip.isActive()) _pos$7[1] = Renderer.height - _pos$7[1];
-				ui.style.top = (_pos$7[1] | 0) + "px";
-				ui.style.left = (_pos$7[0] - signboard.posY | 0) + "px";
+				const left = _pos$7[0] - signboard.posY | 0;
+				const top = _pos$7[1] | 0;
+				if (left + 200 < 0 || left > Renderer.width + 50 || top + 60 < 0 || top > Renderer.height + 50) {
+					ui.style.display = "none";
+					return;
+				}
+				ui.style.display = "";
+				ui.style.top = top + "px";
+				ui.style.left = left + "px";
 			});
 		}
 		static free() {
@@ -258004,172 +260827,6 @@ var init_SignboardManager = __esmMin((() => {
 			signboards = [];
 		}
 	};
-}));
-// src/DB/Effects/WeatherEffect.js
-var Weather;
-var init_WeatherEffect = __esmMin((() => {
-	Weather = {};
-	Weather.sky = {};
-	Weather.effects = {};
-	Weather.sky["airplane.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["airplane_01.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["gonryun.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["gon_dun02.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["himinn.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["ra_temsky.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["rwc01.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["sch_gld.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["valkyrie.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["yuno.rsw"] = {
-		skyColor: [
-			.4,
-			.6,
-			.8,
-			1
-		],
-		cloudColor: [
-			1,
-			1,
-			1
-		]
-	};
-	Weather.sky["5@tower.rsw"] = {
-		skyColor: [
-			.2,
-			0,
-			.2,
-			1
-		],
-		cloudColor: [
-			1,
-			.7,
-			.7
-		]
-	};
-	Weather.sky["thana_boss.rsw"] = {
-		skyColor: [
-			.88,
-			.83,
-			.76,
-			1
-		],
-		cloudColor: [
-			.37,
-			0,
-			0
-		]
-	};
-	Weather.effects["xmas.rsw"] = { weather: "snow" };
-	Weather.effects["comodo.rsw"] = { weather: "fireworks" };
-	Weather.effects["einbroch.rsw"] = { weather: "cloud3" };
 }));
 // src/Renderer/Effects/PoisonEffect.js
 function ensureFilterFrame(gl) {
@@ -258235,7 +260892,7 @@ var init_Blind$1 = __esmMin((() => {
 	Blind_default = "#version 300 es\r\nprecision mediump float;\r\n\r\nuniform sampler2D uTexture;\r\nuniform float uFocusRadius;\r\nuniform float uFocusFalloff;\r\nuniform vec2 uAspectRatio;\r\n\r\nin vec2 vUv;\r\nout vec4 fragColor;\r\n\r\nvoid main() {\r\n	vec2 uv = (vUv - 0.5) * uAspectRatio;  \r\n	float dist = length(uv); \r\n	vec3 original = texture(uTexture, vUv).rgb;\r\n	float effectMask = smoothstep(uFocusRadius, uFocusRadius + uFocusFalloff, dist);\r\n\r\n	if (effectMask <= 0.01) {\r\n		fragColor = texture(uTexture, vUv);\r\n		return;\r\n	}\r\n	vec3 finalColor = mix(original, vec3(0.0), effectMask);  \r\n	fragColor = vec4(finalColor, 1.0);\r\n}";
 }));
 // src/Renderer/Effects/Shaders/Blind.js
-var _program$24, _buffer$15, _active, Blind;
+var _program$25, _buffer$15, _active, Blind;
 var init_Blind = __esmMin((() => {
 	init_WebGL();
 	init_Camera();
@@ -258251,31 +260908,31 @@ var init_Blind = __esmMin((() => {
 		* @param {WebGLFramebuffer} outputFbo - Target buffer
 		*/
 		static render(gl, inputTexture, outputFbo) {
-			if (!_buffer$15 || !_program$24 || !Blind.isActive()) return;
+			if (!_buffer$15 || !_program$25 || !Blind.isActive()) return;
 			PostProcess.beforeRenderPass(gl, outputFbo);
-			gl.useProgram(_program$24);
+			gl.useProgram(_program$25);
 			const baseRadius = .2;
 			const baseFalloff = .5;
 			const zoom = Camera.zoomFinal;
 			const focusRadius = baseRadius + (63 - zoom) / 1e3;
 			const focusFalloff = baseFalloff + (63 - zoom) / 1e3;
-			gl.uniform1f(_program$24.uniform.uFocusRadius, focusRadius);
-			gl.uniform1f(_program$24.uniform.uFocusFalloff, focusFalloff);
-			gl.uniform2f(_program$24.uniform.uAspectRatio, gl.canvas.width / gl.canvas.height, 1);
+			gl.uniform1f(_program$25.uniform.uFocusRadius, focusRadius);
+			gl.uniform1f(_program$25.uniform.uFocusFalloff, focusFalloff);
+			gl.uniform2f(_program$25.uniform.uAspectRatio, gl.canvas.width / gl.canvas.height, 1);
 			gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$15);
-			const posLoc = _program$24.attribute.aPosition;
+			const posLoc = _program$25.attribute.aPosition;
 			gl.enableVertexAttribArray(posLoc);
 			gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 			gl.activeTexture(gl.TEXTURE0);
 			gl.bindTexture(gl.TEXTURE_2D, inputTexture);
-			gl.uniform1i(_program$24.uniform.uTexture, 0);
+			gl.uniform1i(_program$25.uniform.uTexture, 0);
 			gl.drawArrays(gl.TRIANGLES, 0, 6);
 			PostProcess.afterRenderPass(gl);
 		}
 		static init(gl) {
 			if (!gl) return;
 			try {
-				_program$24 = WebGL_default.createShaderProgram(gl, Common_default, Blind_default);
+				_program$25 = WebGL_default.createShaderProgram(gl, Common_default, Blind_default);
 			} catch (e) {
 				console.error("Error compiling Blind shader.", e);
 				return;
@@ -258305,11 +260962,11 @@ var init_Blind = __esmMin((() => {
 			_active = bool;
 		}
 		static program() {
-			return _program$24;
+			return _program$25;
 		}
 		static clean(gl) {
 			if (_buffer$15) gl.deleteBuffer(_buffer$15);
-			_program$24 = _buffer$15 = null;
+			_program$25 = _buffer$15 = null;
 		}
 	};
 }));
@@ -258414,6 +261071,18 @@ var init_ScreenEffectManager = __esmMin((() => {
 			} else if (weather === "cloud8") {
 				Params.Inst.effectId = EffectConst_default.EF_CLOUD8;
 				CloudWeatherEffect.startOrRestart(Params);
+			} else if (weather === "stars" || weather === "cloud9") {
+				Params.Inst.effectId = EffectConst_default.EF_CLOUD9;
+				CloudWeatherEffect.startOrRestart(Params);
+			} else if (weather === "cloud10") {
+				Params.Inst.effectId = EffectConst_default.EF_CLOUD10;
+				CloudWeatherEffect.startOrRestart(Params);
+			} else if (weather === "cn_meteor") {
+				Params.Inst.effectId = 1115;
+				CloudWeatherEffect.startOrRestart(Params);
+			} else if (weather === "hammer_of_god") {
+				Params.Inst.effectId = 1145;
+				CloudWeatherEffect.startOrRestart(Params);
 			}
 		}
 		static renderStatusEffects(gl, modelView, projection, fog) {
@@ -258497,139 +261166,599 @@ var init_ScreenEffectManager = __esmMin((() => {
 		}
 	};
 }));
+// src/Renderer/Effects/Sky.vs?raw
+var Sky_default$2;
+var init_Sky$2 = __esmMin((() => {
+	Sky_default$2 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec3 aPosition;\r\nin vec2 aOffset;\r\nin vec2 aTextureCoord;\r\nin vec4 aColor;\r\n\r\nout vec2 vTextureCoord;\r\nout vec4 vColor;\r\n\r\nuniform mat4 uModelViewMat;\r\nuniform mat4 uProjectionMat;\r\n\r\nvoid main(void) {\r\n    vec4 viewCenter = uModelViewMat * vec4(aPosition, 1.0);\r\n    viewCenter.xy  += aOffset;\r\n    gl_Position     = uProjectionMat * viewCenter;\r\n    vTextureCoord   = aTextureCoord;\r\n    vColor          = aColor;\r\n}\r\n";
+}));
+// src/Renderer/Effects/Sky.fs?raw
+var Sky_default$1;
+var init_Sky$1 = __esmMin((() => {
+	Sky_default$1 = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec4 vColor;\r\n\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture(uDiffuse, vTextureCoord);\r\n\r\n    if (textureSample.a == 0.0 || vColor.a <= 0.0) {\r\n        discard;\r\n    }\r\n\r\n    fragColor = textureSample * vColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor.rgb   = mix(fragColor.rgb, uFogColor, fogFactor);\r\n    }\r\n}\r\n";
+}));
 // src/Renderer/Effects/Sky.js
 /**
-* Prepare cloud data
+* Convert GAT cell height to desktop client world Y (units, +Y down).
 *
-* @param {object} gl context
+* @param {number} clientX
+* @param {number} clientZ
+* @returns {number}
+*/
+function getTerrainClientY(clientX, clientZ) {
+	const cellX = clientX / 5 + (Altitude.width || 0) * .5 - .5;
+	const cellZ = clientZ / 5 + (Altitude.height || 0) * .5 - .5;
+	return -Altitude.getCellHeight(cellX, cellZ) * 5;
+}
+/**
+* Read player position in desktop client world units.
+*
+* @returns {[number, number, number]}
+*/
+function getPlayerClientPos() {
+	const pos = SessionStorage_default.Entity && SessionStorage_default.Entity.position;
+	const halfW = (Altitude.width || 0) * .5;
+	const halfH = (Altitude.height || 0) * .5;
+	if (!pos) return [
+		0,
+		0,
+		0
+	];
+	return [
+		(pos[0] + .5 - halfW) * 5,
+		-pos[2] * 5,
+		(pos[1] + .5 - halfH) * 5
+	];
+}
+/**
+* Ensure GPU shader program and dynamic quad buffers match the active gl context.
+*
+* @param {WebGLRenderingContext} gl
+*/
+function ensureGpuResources(gl) {
+	if (_gl !== gl) {
+		invalidateGpuState();
+		_gl = gl;
+	}
+	if (!_program$24) _program$24 = WebGL_default.createShaderProgram(gl, Sky_default$2, Sky_default$1);
+	if (!_vbo) _vbo = gl.createBuffer();
+	if (!_ibo || _quadCapacity === 0) ensureQuadCapacity(gl, INITIAL_QUAD_CAPACITY);
+}
+/**
+* Drop GPU handles and texture cache without deleting them (for context loss / GL switch).
+*/
+function invalidateGpuState() {
+	_gpuGen++;
+	_gl = null;
+	_program$24 = null;
+	_vbo = null;
+	_ibo = null;
+	_quadCapacity = 0;
+	_textures$6.fill(null);
+	_textureRequested.fill(0);
+	_appliedClearColor.fill(-1);
+}
+/**
+* Ensure vertex scratch buffer and index buffer can hold `neededQuads` quads.
+*
+* @param {WebGLRenderingContext} gl
+* @param {number} neededQuads
+*/
+function ensureQuadCapacity(gl, neededQuads) {
+	if (neededQuads <= _quadCapacity && _ibo) return;
+	let nextCapacity = Math.max(INITIAL_QUAD_CAPACITY, _quadCapacity || INITIAL_QUAD_CAPACITY);
+	while (nextCapacity < neededQuads) nextCapacity *= 2;
+	if (_vertexData.length < nextCapacity * 4 * STRIDE_FLOATS) _vertexData = new Float32Array(nextCapacity * 4 * STRIDE_FLOATS);
+	const indices = new Uint16Array(nextCapacity * 6);
+	for (let i = 0; i < nextCapacity; i++) {
+		const v = i * 4;
+		const k = i * 6;
+		indices[k + 0] = v + 0;
+		indices[k + 1] = v + 1;
+		indices[k + 2] = v + 2;
+		indices[k + 3] = v + 2;
+		indices[k + 4] = v + 1;
+		indices[k + 5] = v + 3;
+	}
+	if (!_ibo) _ibo = gl.createBuffer();
+	gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, _ibo);
+	gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+	_quadCapacity = nextCapacity;
+}
+/**
+* Request upload of a single sky/star texture by name.
+*
+* @param {WebGLRenderingContext} gl
+* @param {string} name
+*/
+function requestTexture(gl, name) {
+	const idx = TEXTURE_INDEX[name];
+	if (idx === void 0 || _textureRequested[idx]) return;
+	_textureRequested[idx] = 1;
+	const gen = _gpuGen;
+	Client.loadFile(TEXTURE_PATHS[name], function(buffer) {
+		WebGL_default.texture(gl, buffer, function(texture) {
+			if (_gl !== gl || gen !== _gpuGen) {
+				if (!gl.isContextLost()) gl.deleteTexture(texture);
+				return;
+			}
+			_textures$6[idx] = texture;
+		});
+	});
+}
+function entryNeedsRenderer(entry) {
+	if (!entry) return false;
+	return Boolean(entry.Star_Effect) || Array.isArray(entry.Cloud_Effect) && entry.Cloud_Effect.length > 0 || Array.isArray(entry.Old_Cloud_Effect) && entry.Old_Cloud_Effect.length > 0;
+}
+function requestSkyTextures(gl, entry) {
+	if (!entry) return;
+	if (Array.isArray(entry.Cloud_Effect) && entry.Cloud_Effect.length > 0) {
+		requestTexture(gl, "cloud1");
+		requestTexture(gl, "cloud2");
+		requestTexture(gl, "cloud3");
+		requestTexture(gl, "cloud4");
+	}
+	if (entry.Star_Effect) {
+		requestTexture(gl, "star01");
+		requestTexture(gl, "star02");
+		requestTexture(gl, "star03");
+		requestTexture(gl, "star04");
+		requestTexture(gl, "star05");
+		requestTexture(gl, "star06");
+	}
+	if (Array.isArray(entry.Old_Cloud_Effect)) for (let i = 0; i < entry.Old_Cloud_Effect.length; i++) {
+		const kind = entry.Old_Cloud_Effect[i];
+		if (kind === WEATHER_EFFECT.CLOUD4) {
+			requestTexture(gl, "fog1");
+			requestTexture(gl, "fog2");
+			requestTexture(gl, "fog3");
+		} else if (kind === WEATHER_EFFECT.STARS || kind === WEATHER_EFFECT.HAMMER_OF_GOD) {
+			requestTexture(gl, "star01");
+			requestTexture(gl, "star02");
+			requestTexture(gl, "star03");
+			requestTexture(gl, "star04");
+			requestTexture(gl, "star05");
+			requestTexture(gl, "star06");
+		} else {
+			requestTexture(gl, "cloud1");
+			requestTexture(gl, "cloud2");
+			requestTexture(gl, "cloud4");
+		}
+	}
+}
+/**
+* Set gl.clearColor if the effective background color changed.
+*
+* @param {WebGLRenderingContext} gl
+* @param {Float32Array} color
+*/
+function syncClearColor(gl, color) {
+	if (color[0] === _appliedClearColor[0] && color[1] === _appliedClearColor[1] && color[2] === _appliedClearColor[2] && color[3] === _appliedClearColor[3]) return;
+	_appliedClearColor.set(color);
+	gl.clearColor(color[0], color[1], color[2], color[3]);
+}
+/**
+* Prepare map sky data (CMapSkyMgr::Apply).
+*
+* @param {WebGLRenderingContext} gl context
 * @param {string} mapname
 */
 function init$8(gl, mapname) {
-	let i;
-	if (!Weather.sky[mapname]) {
-		gl.clearColor(0, 0, 0, 1);
-		_display = false;
+	const skyKey = scriptMapName(mapname);
+	const entry = Weather.sky[skyKey] || null;
+	_currentMapName = skyKey;
+	_isEclFild01 = skyKey === "ecl_fild01.rsw";
+	_currentSkyEntry = entry;
+	_mapClouds = [];
+	_skyClouds = [];
+	_lastTick = 0;
+	_accumulator = 0;
+	_appliedClearColor.fill(-1);
+	if (!entry) {
+		_baseBgColor[0] = 0;
+		_baseBgColor[1] = 0;
+		_baseBgColor[2] = 0;
+		_baseBgColor[3] = 1;
+		_backgroundFog = false;
+		syncClearColor(gl, _baseBgColor);
 		return;
 	}
-	_color$1 = Weather.sky[mapname].cloudColor;
-	const color = Weather.sky[mapname].skyColor;
-	if (_color$1) _display = true;
-	else _display = false;
-	gl.clearColor(color[0], color[1], color[2], color[3]);
-	if (!_textures$6.length && _display) {
-		_textures$6.length = 8;
-		for (i = 0; i < 7; i++) loadCloudTexture(gl, i);
+	const bg = entry.BG_Color;
+	if (bg) {
+		_baseBgColor[0] = bg[0] / 255;
+		_baseBgColor[1] = bg[1] / 255;
+		_baseBgColor[2] = bg[2] / 255;
+		_baseBgColor[3] = 1;
+	} else {
+		_baseBgColor[0] = 0;
+		_baseBgColor[1] = 0;
+		_baseBgColor[2] = 0;
+		_baseBgColor[3] = 1;
+	}
+	_backgroundFog = Boolean(entry.BG_Fog);
+	syncClearColor(gl, _baseBgColor);
+	if (!entryNeedsRenderer(entry)) return;
+	ensureGpuResources(gl);
+	requestSkyTextures(gl, entry);
+}
+/**
+* Invalidate dead GPU resources on WebGL context loss/restoration while keeping
+* active map sky state intact, and immediately rebuild for the restored context.
+*
+* @param {WebGLRenderingContext} [gl]
+*/
+function reset(gl) {
+	invalidateGpuState();
+	if (gl && !gl.isContextLost() && entryNeedsRenderer(_currentSkyEntry)) {
+		ensureGpuResources(gl);
+		requestSkyTextures(gl, _currentSkyEntry);
 	}
 }
 /**
-* Loading cloud texture index
+* Apply per-frame background color with optional BG_Fog blending (CRendererDX9::ClearWorld).
 *
-* @param {object} gl context
-* @param {number} cloud texture index
+* @param {WebGLRenderingContext} gl
+* @param {object} fog
 */
-function loadCloudTexture(gl, i) {
-	Client.loadFile("data/texture/effect/cloud" + (i + 1) + ".tga", function(buffer) {
-		WebGL_default.texture(gl, buffer, function(texture) {
-			_textures$6[i] = texture;
-		});
-	});
+function applyClearColor(gl, fog) {
+	if (_backgroundFog && fog && fog.use && fog.exist) {
+		blendBackgroundColor(_baseBgColor, fog.color, fog.alpha, _effectiveBgColor);
+		syncClearColor(gl, _effectiveBgColor);
+	} else syncClearColor(gl, _baseBgColor);
 }
 /**
-* Set up cloud data
+* Set up Cloud_Effect, Star_Effect, and Old_Cloud_Effect particle pools.
 */
 function setUpCloudData() {
-	let i = 0;
-	for (; i < MAX_CLOUDS; i++) {
-		if (!_clouds[i]) _clouds[i] = {
-			position: vec3$9.create(),
-			direction: vec3$9.create(),
-			born_tick: 0,
-			death_tick: 0
-		};
-		cloudInit(_clouds[i]);
-		_clouds[i].sprite = Math.random() * (_textures$6.length - 1) | 0;
-		_clouds[i].death_tick = _clouds[i].born_tick + Math.random() * 8e3;
-		_clouds[i].born_tick -= 2e3;
+	if (!_currentSkyEntry) {
+		_mapClouds = [];
+		_skyClouds = [];
+		return;
 	}
-	_clouds.sort(function(a, b) {
-		return a.sprite - b.sprite;
-	});
+	_lastTick = 0;
+	_accumulator = 0;
+	if (Array.isArray(_currentSkyEntry.Cloud_Effect) && _currentSkyEntry.Cloud_Effect.length > 0) _mapClouds = createMapClouds(_currentSkyEntry.Cloud_Effect, Altitude.width || 100, Altitude.height || 100);
+	else _mapClouds = [];
+	const skyKinds = [];
+	if (_currentSkyEntry.Star_Effect) skyKinds.push(WEATHER_EFFECT.STARS);
+	if (Array.isArray(_currentSkyEntry.Old_Cloud_Effect)) for (let i = 0; i < _currentSkyEntry.Old_Cloud_Effect.length; i++) skyKinds.push(_currentSkyEntry.Old_Cloud_Effect[i]);
+	if (skyKinds.length > 0) {
+		const [px, py, pz] = getPlayerClientPos();
+		_skyClouds = createSkyCloudParticles(skyKinds, {
+			playerClientX: px,
+			playerClientY: py,
+			playerClientZ: pz,
+			mapName: _currentMapName,
+			getTerrainClientY
+		});
+	} else _skyClouds = [];
 }
 /**
-* Initialize cloud element
-*/
-function cloudInit(cloud) {
-	const pos = SessionStorage_default.Entity.position;
-	cloud.position[0] = pos[0] + (Math.random() * 35 | 0) * (Math.random() > .5 ? 1 : -1);
-	cloud.position[1] = pos[1] + (Math.random() * 35 | 0) * (Math.random() > .5 ? 1 : -1);
-	cloud.position[2] = -10;
-	cloud.direction[0] = Math.random() * .02 - .01;
-	cloud.direction[1] = Math.random() * .02 - .01;
-	cloud.direction[2] = Math.random() * .002 - .001;
-	cloud.born_tick = cloud.death_tick ? cloud.death_tick + 2e3 : Date.now();
-	cloud.death_tick = cloud.born_tick + 6e3;
-	cloud._lastTick = cloud.born_tick;
-}
-/**
-* Rendering clouds on maps
+* Write one billboard quad into the vertex buffer.
 *
-* @param {object} gl context
+* @param {number} quadIndex
+* @param {number} x
+* @param {number} y
+* @param {number} z
+* @param {number} halfSize
+* @param {number} r
+* @param {number} g
+* @param {number} b
+* @param {number} a
+*/
+function writeQuad$1(quadIndex, x, y, z, halfSize, r, g, b, a) {
+	let o = quadIndex * 4 * STRIDE_FLOATS;
+	const data = _vertexData;
+	data[o + 0] = x;
+	data[o + 1] = y;
+	data[o + 2] = z;
+	data[o + 3] = -halfSize;
+	data[o + 4] = halfSize;
+	data[o + 5] = 0;
+	data[o + 6] = 0;
+	data[o + 7] = r;
+	data[o + 8] = g;
+	data[o + 9] = b;
+	data[o + 10] = a;
+	o += STRIDE_FLOATS;
+	data[o + 0] = x;
+	data[o + 1] = y;
+	data[o + 2] = z;
+	data[o + 3] = halfSize;
+	data[o + 4] = halfSize;
+	data[o + 5] = 1;
+	data[o + 6] = 0;
+	data[o + 7] = r;
+	data[o + 8] = g;
+	data[o + 9] = b;
+	data[o + 10] = a;
+	o += STRIDE_FLOATS;
+	data[o + 0] = x;
+	data[o + 1] = y;
+	data[o + 2] = z;
+	data[o + 3] = -halfSize;
+	data[o + 4] = -halfSize;
+	data[o + 5] = 0;
+	data[o + 6] = 1;
+	data[o + 7] = r;
+	data[o + 8] = g;
+	data[o + 9] = b;
+	data[o + 10] = a;
+	o += STRIDE_FLOATS;
+	data[o + 0] = x;
+	data[o + 1] = y;
+	data[o + 2] = z;
+	data[o + 3] = halfSize;
+	data[o + 4] = -halfSize;
+	data[o + 5] = 1;
+	data[o + 6] = 1;
+	data[o + 7] = r;
+	data[o + 8] = g;
+	data[o + 9] = b;
+	data[o + 10] = a;
+}
+/**
+* Step simulation and render all active map sky layers.
+*
+* @param {WebGLRenderingContext} gl context
 * @param {mat4} modelView
 * @param {mat4} projection
 * @param {object} fog structure
-* @param {number} tick - game tick
+* @param {number} tick - game tick (ms)
 */
 function render$8(gl, modelView, projection, fog, tick) {
-	if (!_display) return;
-	let i, cloud, opacity;
-	SpriteRenderer.bind3DContext(gl, modelView, projection, fog);
-	SpriteRenderer.color.set(_color$1);
-	SpriteRenderer.shadow = 1;
-	SpriteRenderer.angle = 0;
-	SpriteRenderer.size[0] = 500;
-	SpriteRenderer.size[1] = 500;
-	SpriteRenderer.offset[0] = 0;
-	SpriteRenderer.offset[1] = 0;
-	SpriteRenderer.image.palette = null;
-	SpriteRenderer.depth = 0;
-	for (i = 0; i < MAX_CLOUDS; i++) {
-		cloud = _clouds[i];
-		if (cloud.born_tick + 1e3 > tick) opacity = (tick - cloud.born_tick) / 1e3;
-		else if (cloud.death_tick + 2e3 < tick) {
-			cloudInit(cloud);
-			opacity = 0;
-		} else if (cloud.death_tick < tick) opacity = 1 - (tick - cloud.death_tick) / 2e3;
-		else opacity = 1;
-		SpriteRenderer.zIndex = 0;
-		SpriteRenderer.color[3] = opacity;
-		SpriteRenderer.image.texture = _textures$6[cloud.sprite];
-		const dt = Math.min(tick - (cloud._lastTick || cloud.born_tick), 250);
-		cloud._lastTick = tick;
-		vec3$9.scaleAndAdd(cloud.position, cloud.position, cloud.direction, dt / 25);
-		SpriteRenderer.position.set(cloud.position);
-		SpriteRenderer.runWithDepth(true, false, true, function() {
-			SpriteRenderer.render();
-		});
+	if (!_mapClouds.length && !_skyClouds.length) return;
+	ensureGpuResources(gl);
+	const [px, py, pz] = getPlayerClientPos();
+	if (_lastTick === 0) _lastTick = tick;
+	const dt = Math.min(Math.max(tick - _lastTick, 0), 250);
+	_lastTick = tick;
+	_accumulator += dt;
+	let steps = 0;
+	while (_accumulator >= 16.666666666666668 && steps < MAX_STEPS_PER_FRAME) {
+		_accumulator -= SKY_TICK_MS;
+		steps++;
+		for (let i = 0; i < _mapClouds.length; i++) stepMapCloud(_mapClouds[i]);
+		if (_skyClouds.length > 0) {
+			_skyStepOpts.playerClientX = px;
+			_skyStepOpts.playerClientY = py;
+			_skyStepOpts.playerClientZ = pz;
+			_skyStepOpts.isEclFild01 = _isEclFild01;
+			for (let i = 0; i < _skyClouds.length; i++) stepSkyCloudParticle(_skyClouds[i], _skyStepOpts);
+		}
 	}
-	SpriteRenderer.unbind(gl);
+	if (steps === MAX_STEPS_PER_FRAME) _accumulator = 0;
+	for (let i = 0; i < BUCKET_COUNT; i++) _buckets[i].length = 0;
+	let visibleQuads = 0;
+	for (let i = 0; i < _mapClouds.length; i++) {
+		const c = _mapClouds[i];
+		if (c.alpha <= 0 || !isMapCloudInRange(c, px, py, pz)) continue;
+		const texIdx = TEXTURE_INDEX[c.texture];
+		if (!_textures$6[texIdx]) continue;
+		_buckets[BUCKET_MAP_BASE + texIdx].push(c);
+		visibleQuads++;
+	}
+	for (let i = 0; i < _skyClouds.length; i++) {
+		const p = _skyClouds[i];
+		if (p.alpha <= 0) continue;
+		const texIdx = TEXTURE_INDEX[p.texture];
+		if (!_textures$6[texIdx]) continue;
+		const base = p.additive ? BUCKET_SKY_ADD_BASE : BUCKET_SKY_ALPHA_BASE;
+		_buckets[base + texIdx].push(p);
+		visibleQuads++;
+	}
+	if (visibleQuads === 0) return;
+	ensureQuadCapacity(gl, visibleQuads);
+	const halfW = (Altitude.width || 0) * .5;
+	const halfH = (Altitude.height || 0) * .5;
+	let quadCursor = 0;
+	for (let b = 0; b < BUCKET_COUNT; b++) {
+		const list = _buckets[b];
+		if (!list.length) continue;
+		if (b < BUCKET_SKY_ALPHA_BASE) for (let i = 0; i < list.length; i++) {
+			const c = list[i];
+			const wx = (c.baseX + c.offsetX) / 5 + halfW;
+			const wy = (c.baseY + c.offsetY) / 5;
+			const wz = (c.baseZ + c.offsetZ) / 5 + halfH;
+			const halfSize = c.scale / 5;
+			const alpha = Math.min(1, c.alpha / 255);
+			writeQuad$1(quadCursor++, wx, wy, wz, halfSize, c.r, c.g, c.b, alpha);
+		}
+		else for (let i = 0; i < list.length; i++) {
+			const p = list[i];
+			const wx = p.x / 5 + halfW;
+			const wy = (p.y + p.yOffset) / 5;
+			const wz = p.z / 5 + halfH;
+			const halfSize = p.scale * Math.SQRT1_2 / 5;
+			const alpha = Math.min(1, p.alpha / 255);
+			writeQuad$1(quadCursor++, wx, wy, wz, halfSize, p.r, p.g, p.b, alpha);
+		}
+	}
+	const uniform = _program$24.uniform;
+	const attribute = _program$24.attribute;
+	gl.useProgram(_program$24);
+	gl.uniformMatrix4fv(uniform.uModelViewMat, false, modelView);
+	gl.uniformMatrix4fv(uniform.uProjectionMat, false, projection);
+	const fogActive = Boolean(fog && fog.use && fog.exist);
+	if (fogActive) {
+		gl.uniform1f(uniform.uFogNear, fog.near);
+		gl.uniform1f(uniform.uFogFar, fog.far);
+		gl.uniform3fv(uniform.uFogColor, fog.color);
+	}
+	gl.activeTexture(gl.TEXTURE0);
+	gl.uniform1i(uniform.uDiffuse, 0);
+	gl.bindBuffer(gl.ARRAY_BUFFER, _vbo);
+	gl.bufferData(gl.ARRAY_BUFFER, _vertexData.subarray(0, quadCursor * 4 * STRIDE_FLOATS), gl.DYNAMIC_DRAW);
+	gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, _ibo);
+	gl.enableVertexAttribArray(attribute.aPosition);
+	gl.enableVertexAttribArray(attribute.aOffset);
+	gl.enableVertexAttribArray(attribute.aTextureCoord);
+	gl.enableVertexAttribArray(attribute.aColor);
+	gl.vertexAttribPointer(attribute.aPosition, 3, gl.FLOAT, false, STRIDE_BYTES, 0);
+	gl.vertexAttribPointer(attribute.aOffset, 2, gl.FLOAT, false, STRIDE_BYTES, 12);
+	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, STRIDE_BYTES, 20);
+	gl.vertexAttribPointer(attribute.aColor, 4, gl.FLOAT, false, STRIDE_BYTES, 28);
+	gl.enable(gl.DEPTH_TEST);
+	gl.depthMask(false);
+	let drawnQuads = 0;
+	let currentFogState = null;
+	let currentBlendAdd = null;
+	for (let b = 0; b < BUCKET_COUNT; b++) {
+		const list = _buckets[b];
+		if (!list.length) continue;
+		const isMapCloud = b < BUCKET_SKY_ALPHA_BASE;
+		const isAdditive = b >= BUCKET_SKY_ADD_BASE;
+		const texIdx = b % TEXTURE_NAMES.length;
+		const useFog = isMapCloud && fogActive;
+		if (currentFogState !== useFog) {
+			currentFogState = useFog;
+			gl.uniform1i(uniform.uFogUse, useFog);
+		}
+		if (currentBlendAdd !== isAdditive) {
+			currentBlendAdd = isAdditive;
+			if (isAdditive) gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+			else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+		}
+		gl.bindTexture(gl.TEXTURE_2D, _textures$6[texIdx]);
+		gl.drawElements(gl.TRIANGLES, list.length * 6, gl.UNSIGNED_SHORT, drawnQuads * 6 * 2);
+		drawnQuads += list.length;
+	}
+	gl.depthMask(true);
+	if (currentBlendAdd) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+	gl.disableVertexAttribArray(attribute.aPosition);
+	gl.disableVertexAttribArray(attribute.aOffset);
+	gl.disableVertexAttribArray(attribute.aTextureCoord);
+	gl.disableVertexAttribArray(attribute.aColor);
 }
-var MAX_CLOUDS, _clouds, _textures$6, _color$1, _display, Sky_default;
+/**
+* Clean up map sky state and GPU resources.
+*
+* @param {WebGLRenderingContext} [gl]
+*/
+function free$2(gl) {
+	_currentSkyEntry = null;
+	_currentMapName = "";
+	_isEclFild01 = false;
+	_mapClouds = [];
+	_skyClouds = [];
+	_backgroundFog = false;
+	_baseBgColor[0] = 0;
+	_baseBgColor[1] = 0;
+	_baseBgColor[2] = 0;
+	_baseBgColor[3] = 1;
+	_appliedClearColor.fill(-1);
+	_lastTick = 0;
+	_accumulator = 0;
+	for (let i = 0; i < BUCKET_COUNT; i++) _buckets[i].length = 0;
+	if (gl && _gl === gl && !gl.isContextLost()) {
+		if (_vbo) gl.deleteBuffer(_vbo);
+		if (_ibo) gl.deleteBuffer(_ibo);
+		if (_program$24) gl.deleteProgram(_program$24);
+		for (let i = 0; i < _textures$6.length; i++) if (_textures$6[i]) gl.deleteTexture(_textures$6[i]);
+	}
+	invalidateGpuState();
+}
+var STRIDE_FLOATS, STRIDE_BYTES, INITIAL_QUAD_CAPACITY, MAX_STEPS_PER_FRAME, TEXTURE_NAMES, TEXTURE_PATHS, TEXTURE_INDEX, BUCKET_MAP_BASE, BUCKET_SKY_ALPHA_BASE, BUCKET_SKY_ADD_BASE, BUCKET_COUNT, _buckets, _gl, _gpuGen, _program$24, _vbo, _ibo, _quadCapacity, _vertexData, _textures$6, _textureRequested, _currentSkyEntry, _currentMapName, _isEclFild01, _mapClouds, _skyClouds, _backgroundFog, _baseBgColor, _effectiveBgColor, _appliedClearColor, _lastTick, _accumulator, _skyStepOpts, Sky_default;
 var init_Sky = __esmMin((() => {
 	init_WebGL();
 	init_WeatherEffect();
 	init_Client();
 	init_SessionStorage();
-	init_SpriteRenderer();
-	init_gl_matrix();
-	MAX_CLOUDS = 150;
-	_clouds = new Array(MAX_CLOUDS);
-	_textures$6 = [];
-	_color$1 = null;
-	_display = true;
+	init_Altitude$1();
+	init_SkySim();
+	init_Sky$2();
+	init_Sky$1();
+	STRIDE_FLOATS = 11;
+	STRIDE_BYTES = 44;
+	INITIAL_QUAD_CAPACITY = 2048;
+	MAX_STEPS_PER_FRAME = 15;
+	TEXTURE_NAMES = [
+		"cloud1",
+		"cloud2",
+		"cloud3",
+		"cloud4",
+		"fog1",
+		"fog2",
+		"fog3",
+		"star01",
+		"star02",
+		"star03",
+		"star04",
+		"star05",
+		"star06"
+	];
+	TEXTURE_PATHS = {
+		cloud1: "data/texture/effect/cloud1.tga",
+		cloud2: "data/texture/effect/cloud2.tga",
+		cloud3: "data/texture/effect/cloud3.tga",
+		cloud4: "data/texture/effect/cloud4.tga",
+		fog1: "data/texture/effect/fog1.tga",
+		fog2: "data/texture/effect/fog2.tga",
+		fog3: "data/texture/effect/fog3.tga",
+		star01: "data/texture/effect/star01.bmp",
+		star02: "data/texture/effect/star02.bmp",
+		star03: "data/texture/effect/star03.bmp",
+		star04: "data/texture/effect/star04.bmp",
+		star05: "data/texture/effect/star05.bmp",
+		star06: "data/texture/effect/star06.bmp"
+	};
+	TEXTURE_INDEX = Object.create(null);
+	TEXTURE_NAMES.forEach((name, index) => {
+		TEXTURE_INDEX[name] = index;
+	});
+	BUCKET_MAP_BASE = 0;
+	BUCKET_SKY_ALPHA_BASE = TEXTURE_NAMES.length;
+	BUCKET_SKY_ADD_BASE = TEXTURE_NAMES.length * 2;
+	BUCKET_COUNT = TEXTURE_NAMES.length * 3;
+	_buckets = Array.from({ length: BUCKET_COUNT }, () => []);
+	_gl = null;
+	_gpuGen = 0;
+	_program$24 = null;
+	_vbo = null;
+	_ibo = null;
+	_quadCapacity = 0;
+	_vertexData = new Float32Array(INITIAL_QUAD_CAPACITY * 4 * STRIDE_FLOATS);
+	_textures$6 = new Array(TEXTURE_NAMES.length).fill(null);
+	_textureRequested = new Uint8Array(TEXTURE_NAMES.length);
+	_currentSkyEntry = null;
+	_currentMapName = "";
+	_isEclFild01 = false;
+	_mapClouds = [];
+	_skyClouds = [];
+	_backgroundFog = false;
+	_baseBgColor = new Float32Array([
+		0,
+		0,
+		0,
+		1
+	]);
+	_effectiveBgColor = new Float32Array([
+		0,
+		0,
+		0,
+		1
+	]);
+	_appliedClearColor = new Float32Array([
+		-1,
+		-1,
+		-1,
+		-1
+	]);
+	_lastTick = 0;
+	_accumulator = 0;
+	_skyStepOpts = {
+		playerClientX: 0,
+		playerClientY: 0,
+		playerClientZ: 0,
+		isEclFild01: false,
+		getTerrainClientY
+	};
 	Sky_default = {
 		init: init$8,
+		applyClearColor,
 		setUpCloudData,
-		render: render$8
+		render: render$8,
+		reset,
+		free: free$2
 	};
 }));
 // src/Renderer/Effects/Damage.js
@@ -261268,6 +264397,7 @@ function onProgressUpdate(percent) {
 */
 function onWorldComplete(data) {
 	this.light = data.light;
+	this.renderFlag = data.renderFlag || 0;
 	this.water = data.water;
 	this.sounds = data.sound;
 	this.effects = data.effect;
@@ -261299,6 +264429,7 @@ function onGroundComplete(data) {
 	const gl = Renderer.getContext();
 	this.water.mesh = data.waterMesh;
 	this.water.vertCount = data.waterVertCount;
+	this.water.ranges = data.waterRanges;
 	Ground_default.init(gl, data);
 	Water_default.init(gl, this.water);
 	this.sounds.forEach((sound) => {
@@ -261364,6 +264495,7 @@ function registerPostProcessModules(gl) {
 * Once the map finished to load
 */
 function onMapComplete(success, error) {
+	_gridCursor.shown = false;
 	const loadId = MapRenderer._loadId;
 	const worldResource = this.currentMap.replace(/\.gat$/i, ".rsw");
 	const mapInfo = DB.getMap(worldResource);
@@ -261374,10 +264506,11 @@ function onMapComplete(success, error) {
 	BGM.play(mapInfo && mapInfo.mp3 || "01.mp3");
 	this.fog.exist = !!(mapInfo && mapInfo.fog);
 	if (this.fog.exist) {
-		this.fog.near = mapInfo.fog.near * 240;
-		this.fog.far = mapInfo.fog.far * 240;
+		this.fog.near = (mapInfo.fog.near * 1490 + 10) / 5;
+		this.fog.far = (mapInfo.fog.far * 1490 + 10) / 5;
 		this.fog.factor = mapInfo.fog.factor;
 		this.fog.color.set(mapInfo.fog.color);
+		this.fog.alpha = mapInfo.fog.alpha || 0;
 	}
 	Renderer.init();
 	const gl = Renderer.getContext();
@@ -261407,7 +264540,7 @@ function onMapComplete(success, error) {
 		}
 	});
 }
-var mat4$13, _pos$6, _revealing, _nextMap, MapRenderer;
+var mat4$13, _gridCursor, _alphaQueue, _pos$6, _revealing, _nextMap, MapRenderer;
 var init_MapRenderer = __esmMin((() => {
 	init_Thread();
 	init_SoundManager();
@@ -261429,6 +264562,7 @@ var init_MapRenderer = __esmMin((() => {
 	init_Models();
 	init_AnimatedModels();
 	init_OccluderFade();
+	init_ModelAlpha();
 	init_GR2ModelRenderer();
 	init_Sounds();
 	init_Effects();
@@ -261458,6 +264592,12 @@ var init_MapRenderer = __esmMin((() => {
 	init_WebGL();
 	init_PerfProbe();
 	mat4$13 = gl_matrix_default.mat4;
+	_gridCursor = {
+		x: 0,
+		y: 0,
+		shown: false
+	};
+	_alphaQueue = [];
 	_pos$6 = /* @__PURE__ */ new Uint16Array(2);
 	_revealing = false;
 	_nextMap = null;
@@ -261515,7 +264655,8 @@ var init_MapRenderer = __esmMin((() => {
 				1,
 				1,
 				1
-			])
+			]),
+			alpha: 0
 		};
 		/**
 		* Load a map
@@ -261567,6 +264708,7 @@ var init_MapRenderer = __esmMin((() => {
 			EntityManager.free();
 			Damage.free(gl);
 			EffectManager.free(gl);
+			SignboardManager.free();
 			JoystickUI_default.onRestore();
 			Mouse.intersect = false;
 			Background.remove(() => {
@@ -261607,6 +264749,7 @@ var init_MapRenderer = __esmMin((() => {
 			Damage.free(gl);
 			EffectManager.free(gl);
 			SignboardManager.free();
+			Sky_default.free(gl);
 			SoundManager.stop();
 			BGM.stop();
 			PostProcess.clean(gl);
@@ -261624,9 +264767,10 @@ var init_MapRenderer = __esmMin((() => {
 		* @param {object} gl context
 		*/
 		static onRender(tick, gl) {
-			PostProcess.prepare(gl);
 			const fog = MapRenderer.fog;
 			fog.use = Map_default.fog;
+			Sky_default.applyClearColor(gl, fog);
+			PostProcess.prepare(gl);
 			const light = MapRenderer.light;
 			let x, y;
 			Mouse.world.x = -1;
@@ -261652,14 +264796,16 @@ var init_MapRenderer = __esmMin((() => {
 							GridSelector_default.render(gl, modelView, projection, fog, cell.x, cell.y);
 						});
 					}
-					GridSelector_default.render(gl, modelView, projection, fog, x, y);
 				}
+				_gridCursor.x = x;
+				_gridCursor.y = y;
+				_gridCursor.shown = !!isWalkable;
 				if (PacketVerManager_default.value >= 20200101) {
 					if (Cursor.getActualType() === Cursor.ACTION.NOWALK && isWalkable) Cursor.setType(Cursor.ACTION.DEFAULT, false);
 					if (Cursor.getActualType() === Cursor.ACTION.DEFAULT && !isWalkable) Cursor.setType(Cursor.ACTION.NOWALK, false);
 				}
 			}
-			Sky_default.render(gl, modelView, projection, fog, tick);
+			if (_gridCursor.shown) GridSelector_default.render(gl, modelView, projection, fog, _gridCursor.x, _gridCursor.y);
 			OccluderFade.beginFrame(gl, modelView, tick);
 			Models_default.render(gl, modelView, projection, normalMat, fog, light);
 			AnimatedModels_default.render(gl, modelView, projection, normalMat, fog, light, tick);
@@ -261668,6 +264814,11 @@ var init_MapRenderer = __esmMin((() => {
 			ScreenEffectManager.render(gl, modelView, projection, fog, tick, true);
 			EffectManager.render(gl, modelView, projection, fog, tick, true);
 			EntityManager.render(gl, modelView, projection, fog, false);
+			const twoPass = MapRenderer.renderFlag === 1;
+			_alphaQueue.length = 0;
+			Models_default.collectAlpha(gl, modelView, projection, normalMat, fog, light, _alphaQueue);
+			AnimatedModels_default.collectAlpha(gl, modelView, projection, normalMat, fog, light, _alphaQueue);
+			drawSortedAlphaQueue(gl, twoPass, _alphaQueue);
 			Water_default.render(gl, modelView, projection, fog, light, tick);
 			Models_default.renderFaded(gl, modelView, projection, normalMat, fog, light);
 			AnimatedModels_default.renderFaded(gl, modelView, projection, normalMat, fog, light);
@@ -261675,6 +264826,7 @@ var init_MapRenderer = __esmMin((() => {
 			EntityManager.render(gl, modelView, projection, fog, true);
 			Damage.render(gl, modelView, projection, fog, tick);
 			SignboardManager.render(gl, modelView, projection);
+			Sky_default.render(gl, modelView, projection, fog, tick);
 			ScreenEffectManager.render(gl, modelView, projection, fog, tick);
 			Sounds_default.render(SessionStorage_default.Entity.position, tick);
 			if (Mouse.intersect) {
@@ -261691,13 +264843,17 @@ var init_MapRenderer = __esmMin((() => {
 	};
 }));
 // src/Renderer/Camera.js
+/** CameraShake.cpp's Jitter: (rand() % 5 - 2) / divisor */
+function quakeJitter(divisor) {
+	return (Math.floor(Math.random() * 5) - 2) / divisor;
+}
 function save$1() {
 	_pending = false;
 	if (!DB.isIndoor(Camera.currentMap)) Camera_default.zoom = Camera.zoomFinal;
 	else Camera_default.indoorZoom = Camera.zoomFinal;
 	Camera_default.save();
 }
-var mat4$12, mat3$1, vec2$2, vec3$1, _position$1, C_MIN_ZOOM, C_MAX_ZOOM, C_MIN_V_ANGLE_ISOMETRIC, C_MAX_V_ANGLE_ISOMETRIC, C_THIRDPERSON_TRESHOLD_ZOOM, C_MIN_V_ANGLE_3RDPERSON, C_MAX_V_ANGLE_3RDPERSON, C_MIN_V_ANGLE_1STPERSON, C_MAX_V_ANGLE_1STPERSON, C_QUAKE_MULT, _pending, Camera;
+var mat4$12, mat3$1, vec2$2, vec3$1, _position$1, C_MIN_ZOOM, C_MAX_ZOOM, C_MIN_V_ANGLE_ISOMETRIC, C_MAX_V_ANGLE_ISOMETRIC, C_THIRDPERSON_TRESHOLD_ZOOM, C_MIN_V_ANGLE_3RDPERSON, C_MAX_V_ANGLE_3RDPERSON, C_MIN_V_ANGLE_1STPERSON, C_MAX_V_ANGLE_1STPERSON, C_CLIENT_DISTANCE, _shake, _amplitudes, C_CLIENT_MIN_DISTANCE, C_CLIENT_BASE_DISTANCE, C_CLIENT_WHEEL_STEP, C_CLIENT_INDOOR_PITCH_RANGE, C_CLIENT_OUTDOOR_PITCH_RANGE, _pending, Camera;
 var init_Camera = __esmMin((() => {
 	init_KeyEventHandler();
 	init_MouseEventHandler();
@@ -261707,6 +264863,7 @@ var init_Camera = __esmMin((() => {
 	init_gl_matrix();
 	init_Configs();
 	init_DBManager();
+	init_ViewPointTable();
 	init_preload_helper();
 	({mat4: mat4$12, mat3: mat3$1, vec2: vec2$2, vec3: vec3$1} = gl_matrix_default);
 	_position$1 = vec3$1.create();
@@ -261719,7 +264876,14 @@ var init_Camera = __esmMin((() => {
 	C_MAX_V_ANGLE_3RDPERSON = 270;
 	C_MIN_V_ANGLE_1STPERSON = 90;
 	C_MAX_V_ANGLE_1STPERSON = 270;
-	C_QUAKE_MULT = .1;
+	C_CLIENT_DISTANCE = .4;
+	_shake = null;
+	_amplitudes = null;
+	C_CLIENT_MIN_DISTANCE = 230;
+	C_CLIENT_BASE_DISTANCE = 300;
+	C_CLIENT_WHEEL_STEP = 24.3;
+	C_CLIENT_INDOOR_PITCH_RANGE = 10;
+	C_CLIENT_OUTDOOR_PITCH_RANGE = 20;
 	_pending = false;
 	Camera = class Camera {
 		/**
@@ -261785,7 +264949,7 @@ var init_Camera = __esmMin((() => {
 		static altitudeRange = 15;
 		static rotationFrom = -360;
 		static rotationTo = 360;
-		static range = 230;
+		static range = 225;
 		static zoomStep = 15;
 		static zoomStepMult = 1;
 		/**
@@ -261794,7 +264958,7 @@ var init_Camera = __esmMin((() => {
 		static currentMap = "";
 		static indoorRotationFrom = -60;
 		static indoorRotationTo = -25;
-		static indoorRange = 240;
+		static indoorRange = 225;
 		/**
 		* @type {number} camera zoom indoor
 		*/
@@ -261851,47 +265015,62 @@ var init_Camera = __esmMin((() => {
 			return this.angle[0] - 180;
 		}
 		/**
-		* Set screen quake
+		* Set screen quake: CView::Start (CameraShake.cpp). The client keeps one shake; a later one
+		* replaces it when its start comes.
 		*
-		* @param {number} Start tick
-		* @param {number} Duration
-		* @param {number} X axis amount
-		* @param {number} Y axis amount
-		* @param {number} Z axis amount
+		* @param {number} start tick the shake starts at
+		* @param {number} duration ms (650 by default, CAMERA_SHAKE_DEFAULT)
+		* @param {number} xAmt sideways amplitude (client units, 1.0)
+		* @param {number} yAmt pitch amplitude (degrees, 0.2)
+		* @param {number} zAmt distance amplitude (client units, 0.24)
 		*/
 		static setQuake(start, duration, xAmt, yAmt, zAmt) {
-			const quake = {};
-			quake.startTick = start;
-			quake.duration = duration || 650;
-			quake.sideQuake = xAmt || 1;
-			quake.latitudeQuake = yAmt || .2;
-			quake.zoomQuake = zAmt || .24;
-			quake.active = true;
-			this.quakes.push(quake);
+			if (Camera_default.quake === false) return;
+			this.quakes.push({
+				start,
+				duration: duration || 650,
+				horizontal: xAmt ?? 1,
+				distance: zAmt ?? .24,
+				pitch: yAmt ?? .2
+			});
 		}
 		/**
-		* Set screen quake
+		* CView::Apply (CameraShake.cpp), after the smoothing as CView::Update runs it: each drawn frame
+		* the target moves sideways, the distance and the pitch change, by the amplitude (its sign
+		* flipping every frame) plus a jitter of rand() % 5 - 2 tenths (fifteenths for the pitch). At the
+		* end the camera is back on its target, distance and pitch.
 		*
-		* @param {number} Start tick
-		* @param {number} Duration
-		* @param {number} X axis amount
-		* @param {number} Y axis amount
-		* @param {number} Z axis amount
+		* @param {number} tick
 		*/
 		static processQuake(tick) {
-			for (let i = 0; i < this.quakes.length; i++) if (this.quakes[i].active) {
-				if (this.quakes[i].startTick <= tick) {
-					if (this.quakes[i].startTick + this.quakes[i].duration > tick) {
-						this.position[0] += ((Math.random() * 5 - 2.5) / 10 + this.quakes[i].sideQuake) * Math.cos(this.angle[1] * (Math.PI / 180)) * C_QUAKE_MULT;
-						this.position[1] += ((Math.random() * 5 - 2.5) / 10 + this.quakes[i].sideQuake) * -Math.sin(this.angle[1] * (Math.PI / 180)) * C_QUAKE_MULT;
-						this.quakes[i].sideQuake *= -1;
-						this.zoom += ((Math.random() * 5 - 2.5) / 10 + this.quakes[i].zoomQuake) * C_QUAKE_MULT;
-						this.quakes[i].zoomQuake *= -1;
-						this.angle[0] += ((Math.random() * 5 - 2.5) / 15 + this.quakes[i].latitudeQuake) * C_QUAKE_MULT;
-						this.quakes[i].latitudeQuake *= -1;
-					} else this.quakes[i].active = false;
-				}
-			} else this.quakes.splice(i, 1);
+			for (let i = 0; i < this.quakes.length;) if (this.quakes[i].start <= tick) {
+				_shake = this.quakes[i];
+				this.quakes.splice(i, 1);
+			} else i++;
+			if (!_shake) return;
+			if (tick >= _shake.start + _shake.duration) {
+				_shake = null;
+				this.position[0] = -this.target.position[0];
+				this.position[1] = -this.target.position[1];
+				this.position[2] = this.target.position[2];
+				this.zoom = this.zoomFinal;
+				this.angle[0] = this.angleFinal[0];
+				return;
+			}
+			if (_amplitudes === null) _amplitudes = {
+				horizontal: _shake.horizontal,
+				distance: _shake.distance,
+				pitch: _shake.pitch
+			};
+			const yaw = (Math.trunc(-this.angle[1]) % 360 + 360) % 360 * (Math.PI / 180);
+			const side = (quakeJitter(10) + _amplitudes.horizontal) / 5;
+			this.position[0] -= side * Math.cos(yaw);
+			this.position[1] += side * Math.sin(yaw);
+			_amplitudes.horizontal = -_amplitudes.horizontal;
+			this.zoom += (quakeJitter(10) + _amplitudes.distance) * C_CLIENT_DISTANCE;
+			_amplitudes.distance = -_amplitudes.distance;
+			this.angle[0] -= quakeJitter(15) + _amplitudes.pitch;
+			_amplitudes.pitch = -_amplitudes.pitch;
 		}
 		/**
 		* Initialize Camera
@@ -261914,12 +265093,103 @@ var init_Camera = __esmMin((() => {
 			else this.MIN_ZOOM = C_MIN_ZOOM;
 			__vitePreload(() => Promise.resolve().then(() => (init_MapRenderer(), MapRenderer_exports)).then((MapRenderer) => {
 				this.currentMap = MapRenderer.default.currentMap;
-				if (DB.isIndoor(this.currentMap)) {
+				if (this.clientRules()) this.enterClientMap();
+				else if (DB.isIndoor(this.currentMap)) {
 					this.zoomFinal = Camera_default.indoorZoom || 125;
-					this.angleFinal[0] = 230;
+					this.angleFinal[0] = this.indoorRange;
 					this.angleFinal[1] = -40;
 				} else this.zoomFinal = Camera_default.zoom || 125;
 			}), void 0, import.meta.url);
+		}
+		/**
+		* @returns {boolean} whether the client's camera ranges and steps apply (`ClientCamera`, on by default; not
+		* with roBrowser's own first or third person views)
+		*/
+		static clientRules() {
+			return Configs.get("ClientCamera", true) && !this.enable1STPerson && !this.enable3RDPerson;
+		}
+		/**
+		* @returns {number} the client's farthest outdoor distance: 480 with expand sight, else 400
+		* (g_serviceOptionJitterScale)
+		*/
+		static clientFarDistance() {
+			return Configs.get("ExpandSight", false) ? 480 : 400;
+		}
+		/**
+		* Hold the zoom to the client's distance range: the map's (ViewPointTable), indoors 230-300, outdoors 230 to
+		* 400 or 480
+		*/
+		static clampClientZoom() {
+			const view = ViewPointTable_default.get(this.currentMap);
+			let min = C_CLIENT_MIN_DISTANCE;
+			let max;
+			if (view) {
+				min = view.minDistance;
+				max = view.maxDistance;
+			} else max = DB.isIndoor(this.currentMap) ? C_CLIENT_BASE_DISTANCE : this.clientFarDistance();
+			const distance = this.zoomFinal / C_CLIENT_DISTANCE;
+			this.zoomFinal = Math.min(Math.max(distance, min), max) * C_CLIENT_DISTANCE;
+		}
+		/**
+		* Hold the pitch to the client's range: the map's, else -45 - r up to r - 70, or r - 45 while Ctrl is held
+		* within the far distance (r: 20 outdoors, 10 indoors, where the clamps leave -60 without Ctrl)
+		*/
+		static clampClientPitch() {
+			const view = ViewPointTable_default.get(this.currentMap);
+			let pitch = 180 - this.angleFinal[0];
+			if (view) {
+				pitch = Math.max(pitch, view.minPitch);
+				pitch = Math.min(pitch, view.maxPitch);
+			} else {
+				const range = DB.isIndoor(this.currentMap) ? C_CLIENT_INDOOR_PITCH_RANGE : C_CLIENT_OUTDOOR_PITCH_RANGE;
+				pitch = Math.max(pitch, -45 - range);
+				const near = this.zoomFinal / C_CLIENT_DISTANCE <= this.clientFarDistance();
+				pitch = Math.min(pitch, KEYS.CTRL && near ? range - 45 : range - 70);
+			}
+			this.angleFinal[0] = 180 - pitch;
+		}
+		/**
+		* Hold the yaw to the client's range: the map's, indoors 45 ± 20, else free
+		*/
+		static clampClientYaw() {
+			const view = ViewPointTable_default.get(this.currentMap);
+			let low;
+			let high;
+			if (view) {
+				low = view.minYaw;
+				high = view.maxYaw;
+			} else if (DB.isIndoor(this.currentMap)) {
+				low = 25;
+				high = 65;
+			} else return;
+			const yaw = -this.angleFinal[1];
+			this.angleFinal[1] = -Math.min(Math.max(yaw, low), high);
+		}
+		/**
+		* The client's camera on entering a map: the map's own distance, yaw and pitch when it has them, else the last
+		* ones held to the indoor or outdoor ranges, indoors facing 45
+		*/
+		static enterClientMap() {
+			const view = ViewPointTable_default.get(this.currentMap);
+			if (view) {
+				this.zoomFinal = view.distance * C_CLIENT_DISTANCE;
+				this.angleFinal[1] = -view.yaw;
+				this.angleFinal[0] = 180 - view.pitch;
+			} else {
+				const indoor = DB.isIndoor(this.currentMap);
+				const saved = indoor ? Camera_default.indoorZoom : Camera_default.zoom;
+				this.zoomFinal = saved || C_CLIENT_BASE_DISTANCE * C_CLIENT_DISTANCE;
+				const range = indoor ? C_CLIENT_INDOOR_PITCH_RANGE : C_CLIENT_OUTDOOR_PITCH_RANGE;
+				const pitch = Math.min(Math.max(180 - this.angleFinal[0], -45 - range), range - 45);
+				this.angleFinal[0] = 180 - pitch;
+				if (indoor) this.angleFinal[1] = -45;
+				const distance = Math.max(this.zoomFinal / C_CLIENT_DISTANCE, C_CLIENT_MIN_DISTANCE);
+				const max = indoor ? C_CLIENT_BASE_DISTANCE : this.clientFarDistance();
+				this.zoomFinal = Math.min(distance, max) * C_CLIENT_DISTANCE;
+			}
+			this.zoom = this.zoomFinal;
+			this.angle[0] = this.angleFinal[0];
+			this.angle[1] = this.angleFinal[1];
 		}
 		/**
 		* Rotate the camera
@@ -261934,13 +265204,21 @@ var init_Camera = __esmMin((() => {
 				return;
 			}
 			if (action.tick + 500 > tick && Math.abs(action.x - Mouse.screen.x) < 10 && Math.abs(action.y - Mouse.screen.y) < 10) {
-				if (KEYS.SHIFT) {
-					if (DB.isIndoor(this.currentMap)) this.angleFinal[0] = +this.indoorRange;
-					else this.angleFinal[0] = +this.range;
+				if (this.clientRules()) {
+					if (!ViewPointTable_default.get(this.currentMap)) {
+						if (KEYS.CTRL) this.zoomFinal = C_CLIENT_BASE_DISTANCE * C_CLIENT_DISTANCE;
+						if (KEYS.SHIFT) this.angleFinal[0] = 230;
+						if (!KEYS.SHIFT && !KEYS.CTRL && !DB.isIndoor(this.currentMap)) this.angleFinal[1] = 0;
+					}
+				} else {
+					if (KEYS.SHIFT) {
+						if (DB.isIndoor(this.currentMap)) this.angleFinal[0] = +this.indoorRange;
+						else this.angleFinal[0] = +this.range;
+					}
+					if (KEYS.CTRL) this.zoomFinal = 125;
+					else if (DB.isIndoor(this.currentMap)) this.angleFinal[1] = this.indoorRotationTo;
+					else this.angleFinal[1] = 0;
 				}
-				if (KEYS.CTRL) this.zoomFinal = 125;
-				else if (DB.isIndoor(this.currentMap)) this.angleFinal[1] = this.indoorRotationTo;
-				else this.angleFinal[1] = 0;
 			}
 			action.x = Mouse.screen.x;
 			action.y = Mouse.screen.y;
@@ -261951,6 +265229,10 @@ var init_Camera = __esmMin((() => {
 		* Process action when right click is down
 		*/
 		static processMouseAction() {
+			if (this.clientRules()) {
+				this.processClientMouseAction();
+				return;
+			}
 			if (KEYS.SHIFT) {
 				this.angleFinal[0] += (Mouse.screen.y - this.action.y) / Mouse.screen.height * 300;
 				if (DB.isIndoor(this.currentMap)) {
@@ -261993,11 +265275,55 @@ var init_Camera = __esmMin((() => {
 			this.save();
 		}
 		/**
+		* The client's right-button drag (CGameMode::ProcessMouse, MOUSE_BUTTON_HELD), by the mouse's move since the
+		* last frame: without Alt or Shift it turns the yaw a degree a pixel; Shift (no Alt) moves the pitch and Ctrl
+		* the distance by half a pixel, in whole steps
+		*/
+		static processClientMouseAction() {
+			const dx = Mouse.screen.x - this.action.x;
+			const dy = Mouse.screen.y - this.action.y;
+			if (!KEYS.ALT && !KEYS.SHIFT) {
+				this.angleFinal[1] -= dx;
+				if (this.angle[1] > 180 && this.angleFinal[1] > 180) {
+					this.angle[1] -= 360;
+					this.angleFinal[1] -= 360;
+				} else if (this.angle[1] < -180 && this.angleFinal[1] < -180) {
+					this.angle[1] += 360;
+					this.angleFinal[1] += 360;
+				}
+				this.clampClientYaw();
+			}
+			if (!KEYS.ALT && KEYS.SHIFT) {
+				this.angleFinal[0] += Math.trunc(dy / 2);
+				this.clampClientPitch();
+			}
+			if (KEYS.CTRL) {
+				this.zoomFinal -= Math.trunc(dy / 2) * C_CLIENT_DISTANCE;
+				this.clampClientZoom();
+			}
+			this.action.x = +Mouse.screen.x;
+			this.action.y = +Mouse.screen.y;
+			this.updateState();
+			this.save();
+		}
+		/**
 		* Process a MouseWheel, zoom.
 		*
 		* @param {number} delta (zoom)
 		*/
 		static setZoom(delta) {
+			if (delta && this.clientRules()) {
+				if (KEYS.SHIFT) {
+					this.angleFinal[0] -= Math.sign(delta) * 5;
+					this.clampClientPitch();
+				} else {
+					this.zoomFinal += Math.sign(delta) * C_CLIENT_WHEEL_STEP * C_CLIENT_DISTANCE;
+					this.clampClientZoom();
+				}
+				this.updateState();
+				this.save();
+				return;
+			}
 			if (delta) {
 				this.zoomFinal += delta * this.zoomStep * this.zoomStepMult;
 				if (DB.isIndoor(this.currentMap)) this.zoomFinal = Math.min(this.zoomFinal, Math.abs(this.altitudeRange) * this.MAX_ZOOM_INDOOR);
@@ -262050,10 +265376,9 @@ var init_Camera = __esmMin((() => {
 		* @param {number} tick
 		*/
 		static update(tick) {
-			const lerp = Math.min((tick - this.lastTick) * .006, 1);
+			const lerp = 1 - Math.pow(.9, Math.max(tick - this.lastTick, 0) / 16);
 			this.lastTick = tick;
 			if (this.action.x !== -1 && this.action.y !== -1 && this.action.active) this.processMouseAction();
-			this.processQuake(tick);
 			if (Camera_default.smooth && this.state != this.states.first_person) {
 				this.position[0] += (-this.target.position[0] - this.position[0]) * lerp;
 				this.position[1] += (-this.target.position[1] - this.position[1]) * lerp;
@@ -262063,14 +265388,15 @@ var init_Camera = __esmMin((() => {
 				this.position[1] = -this.target.position[1];
 				this.position[2] = this.target.position[2];
 			}
-			this.zoom += (this.zoomFinal - this.zoom) * lerp * 2;
+			this.zoom += (this.zoomFinal - this.zoom) * lerp;
 			let zOffset = 0;
 			if (this.state == this.states.first_person) zOffset = 2;
 			else if (this.state == this.states.third_person && this.zoomFinal < Math.abs(this.altitudeRange) * C_THIRDPERSON_TRESHOLD_ZOOM) zOffset = 1.5;
-			this.angle[0] += (this.angleFinal[0] - this.angle[0]) * lerp * 2;
-			this.angle[1] += (this.angleFinal[1] - this.angle[1]) * lerp * 2;
+			this.angle[0] += (this.angleFinal[0] - this.angle[0]) * lerp;
+			this.angle[1] += (((this.angleFinal[1] - this.angle[1]) % 360 + 540) % 360 - 180) * lerp;
 			this.angle[0] %= 360;
 			this.angle[1] %= 360;
+			this.processQuake(tick);
 			this.direction = Math.floor((this.angle[1] + 22.5) / 45) % 8;
 			const matrix = this.modelView;
 			mat4$12.identity(matrix);
@@ -262344,6 +265670,8 @@ var init_Renderer = __esmMin((() => {
 	init_Client();
 	init_SpriteBatch();
 	init_EffectManager();
+	init_Sky();
+	init_CloudWeatherEffect();
 	init_EntityComposer();
 	init_FramePacer();
 	init_preload_helper();
@@ -262480,6 +265808,8 @@ var init_Renderer = __esmMin((() => {
 			SpriteBatch.contextRestored();
 			EntityComposer.reset();
 			EffectManager.reset(gl);
+			Sky_default.reset(gl);
+			CloudWeatherEffect.reset(gl);
 			this.resize();
 			Client.resumePendingGpuUploads();
 			this.render();
@@ -262636,7 +265966,7 @@ var init_RainWeather$2 = __esmMin((() => {
 // src/Renderer/Effects/RainWeather.fs?raw
 var RainWeather_default;
 var init_RainWeather$1 = __esmMin((() => {
-	RainWeather_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\nuniform float uTime;\r\nuniform vec3 uFogColor;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform bool uFogUse;\r\nuniform vec3 uCameraPos;\r\n\r\nvoid main(void) {\r\n	vec2 uv = vTextureCoord;\r\n	vec2 center = vec2(0.5, 0.5);\r\n	float dist = distance(uv, center);\r\n\r\n	// Multi-layered procedural ripples - made slower for \"standing water\" look\r\n	float wave1 = sin(dist * 20.0 - uTime * 2.2) * 0.5 + 0.5;\r\n	float wave2 = sin(dist * 12.0 + uTime * 1.4 + vWorldPos.x * 0.5) * 0.5 + 0.5;\r\n	float combinedWave = (wave1 * 0.7 + wave2 * 0.3) * (1.0 - dist * 2.0);\r\n\r\n	// Distort UV based on waves for a \"refraction\" feel\r\n	vec2 distortedUV = uv + (uv - center) * combinedWave * 0.035;\r\n	vec4 texColor = texture(uDiffuse, distortedUV);\r\n\r\n	if (texColor.a < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	// Fresnel Effect: Water reflects more at shallow angles\r\n	vec3 viewDir = normalize(uCameraPos - vWorldPos);\r\n	float fresnel = pow(1.0 - max(0.0, dot(viewDir, vec3(0.0, 1.0, 0.0))), 3.5);\r\n\r\n	// Fake sky reflection (Bright Platinum mix)\r\n	vec3 skyReflect = vec3(0.88, 0.92, 1.0); \r\n	float reflectFactor = (pow(combinedWave, 2.5) * 0.45 + fresnel * 0.5) * 0.8;\r\n	\r\n	// Brighter deep water tone\r\n	texColor.rgb *= 0.98; \r\n	texColor.rgb = mix(texColor.rgb, skyReflect, reflectFactor);\r\n\r\n	// Dynamic specular highlight (shine) on wave peaks\r\n	float shine = pow(combinedWave, 8.0) * 0.55 + fresnel * 0.1;\r\n	texColor.rgb += vec3(shine);\r\n\r\n	// Final color with alpha from uColor\r\n	vec4 finalColor = texColor * uColor;\r\n\r\n	// Apply Fog\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, depth);\r\n		finalColor.rgb = mix(finalColor.rgb, uFogColor, fogFactor);\r\n	}\r\n\r\n	fragColor = finalColor;\r\n}\r\n";
+	RainWeather_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nin vec3 vWorldPos;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\nuniform float uTime;\r\nuniform vec3 uFogColor;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform bool uFogUse;\r\nuniform vec3 uCameraPos;\r\n\r\nvoid main(void) {\r\n	vec2 uv = vTextureCoord;\r\n	vec2 center = vec2(0.5, 0.5);\r\n	float dist = distance(uv, center);\r\n\r\n	// Multi-layered procedural ripples - made slower for \"standing water\" look\r\n	float wave1 = sin(dist * 20.0 - uTime * 2.2) * 0.5 + 0.5;\r\n	float wave2 = sin(dist * 12.0 + uTime * 1.4 + vWorldPos.x * 0.5) * 0.5 + 0.5;\r\n	float combinedWave = (wave1 * 0.7 + wave2 * 0.3) * (1.0 - dist * 2.0);\r\n\r\n	// Distort UV based on waves for a \"refraction\" feel\r\n	vec2 distortedUV = uv + (uv - center) * combinedWave * 0.035;\r\n	vec4 texColor = texture(uDiffuse, distortedUV);\r\n\r\n	if (texColor.a < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	// Fresnel Effect: Water reflects more at shallow angles\r\n	vec3 viewDir = normalize(uCameraPos - vWorldPos);\r\n	float fresnel = pow(1.0 - max(0.0, dot(viewDir, vec3(0.0, 1.0, 0.0))), 3.5);\r\n\r\n	// Fake sky reflection (Bright Platinum mix)\r\n	vec3 skyReflect = vec3(0.88, 0.92, 1.0); \r\n	float reflectFactor = (pow(combinedWave, 2.5) * 0.45 + fresnel * 0.5) * 0.8;\r\n	\r\n	// Brighter deep water tone\r\n	texColor.rgb *= 0.98; \r\n	texColor.rgb = mix(texColor.rgb, skyReflect, reflectFactor);\r\n\r\n	// Dynamic specular highlight (shine) on wave peaks\r\n	float shine = pow(combinedWave, 8.0) * 0.55 + fresnel * 0.1;\r\n	texColor.rgb += vec3(shine);\r\n\r\n	// Final color with alpha from uColor\r\n	vec4 finalColor = texColor * uColor;\r\n\r\n	// Apply Fog\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		finalColor.rgb = mix(finalColor.rgb, uFogColor, fogFactor);\r\n	}\r\n\r\n	fragColor = finalColor;\r\n}\r\n";
 }));
 // src/Renderer/Effects/RainWeather.js
 function ensureDropFrame(gl) {
@@ -263548,7 +266878,7 @@ var init_SwirlingAura$2 = __esmMin((() => {
 // src/Renderer/Effects/SwirlingAura.fs?raw
 var SwirlingAura_default;
 var init_SwirlingAura$1 = __esmMin((() => {
-	SwirlingAura_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	vec4 texColor = texture(uDiffuse, vTextureCoord);\r\n\r\n	if (texColor.a < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	// Discard near-black pixels\r\n	if (texColor.r < 0.01 && texColor.g < 0.01 && texColor.b < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	fragColor = texColor * uColor;\r\n\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = smoothstep(uFogNear, uFogFar, depth);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}";
+	SwirlingAura_default = "#version 300 es\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform vec4 uColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n	vec4 texColor = texture(uDiffuse, vTextureCoord);\r\n\r\n	if (texColor.a < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	// Discard near-black pixels\r\n	if (texColor.r < 0.01 && texColor.g < 0.01 && texColor.b < 0.01) {\r\n		discard;\r\n	}\r\n\r\n	fragColor = texColor * uColor;\r\n\r\n	if (uFogUse) {\r\n		float depth = gl_FragCoord.z / gl_FragCoord.w;\r\n		float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n		fragColor = mix(fragColor, vec4(uFogColor, fragColor.w), fogFactor);\r\n	}\r\n}";
 }));
 // src/Renderer/Effects/SwirlingAura.js
 var mat4$10, E_DIVISION, FULL_DISPLAY_ANGLE, DEG_TO_RAD$1, SwirlingAura;
@@ -263989,7 +267319,7 @@ var init_Tiles$2 = __esmMin((() => {
 // src/Renderer/Effects/Tiles.fs?raw
 var Tiles_default;
 var init_Tiles$1 = __esmMin((() => {
-	Tiles_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\nuniform sampler2D uDiffuse;\r\nuniform float alpha;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\n    void main(void) {\r\n        vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n        if (textureSample.r < 0.1 && textureSample.g < 0.1 && textureSample.b < 0.1) {\r\n            discard;\r\n        }\r\n        textureSample.a = alpha;\r\n        fragColor = textureSample;\r\n    \r\n    if (uFogUse) {\r\n    float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n    float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n    fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	Tiles_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\nuniform sampler2D uDiffuse;\r\nuniform float alpha;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\n    void main(void) {\r\n        vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n        if (textureSample.r < 0.1 && textureSample.g < 0.1 && textureSample.b < 0.1) {\r\n            discard;\r\n        }\r\n        textureSample.a = alpha;\r\n        fragColor = textureSample;\r\n    \r\n    if (uFogUse) {\r\n    float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n    float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n    fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/Tiles.js
 function loadTexture$6(gl, texture, cb) {
@@ -265280,7 +268610,7 @@ var init_LockOnTarget$2 = __esmMin((() => {
 // src/Renderer/Effects/LockOnTarget.fs?raw
 var LockOnTarget_default;
 var init_LockOnTarget$1 = __esmMin((() => {
-	LockOnTarget_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uColor;\r\nout vec4 fragColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    fragColor     = textureSample;\r\n    fragColor.gb *= uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	LockOnTarget_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uColor;\r\nout vec4 fragColor;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    fragColor     = textureSample;\r\n    fragColor.gb *= uColor;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/LockOnTarget.js
 var _texture$5, _program$13, _buffer$4, mat4$9, _matrix$2, LockOnTarget;
@@ -265492,7 +268822,7 @@ var init_MagicRing$2 = __esmMin((() => {
 // src/Renderer/Effects/MagicRing.fs?raw
 var MagicRing_default;
 var init_MagicRing$1 = __esmMin((() => {
-	MagicRing_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.5 || textureSample.g < 0.5 || textureSample.b < 0.5) {\r\n        discard;\r\n    }\r\n    textureSample.a = 0.7;\r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	MagicRing_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.5 || textureSample.g < 0.5 || textureSample.b < 0.5) {\r\n        discard;\r\n    }\r\n    textureSample.a = 0.7;\r\n    fragColor = textureSample;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/MagicRing.js
 /**
@@ -265788,7 +269118,7 @@ var init_MagicTarget$2 = __esmMin((() => {
 // src/Renderer/Effects/MagicTarget.fs?raw
 var MagicTarget_default;
 var init_MagicTarget$1 = __esmMin((() => {
-	MagicTarget_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uAlpha;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.1 || textureSample.g < 0.1 || textureSample.b < 0.1) {\r\n        discard;\r\n    }\r\n\r\n    fragColor = vec4(textureSample.rgb, textureSample.a * uAlpha);\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	MagicTarget_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\nuniform float uAlpha;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 textureSample = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (textureSample.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (textureSample.r < 0.1 || textureSample.g < 0.1 || textureSample.b < 0.1) {\r\n        discard;\r\n    }\r\n\r\n    fragColor = vec4(textureSample.rgb, textureSample.a * uAlpha);\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/MagicTarget.js
 var _texture$4, _program$11, mat4$7, MagicTarget;
@@ -265932,7 +269262,7 @@ var init_PropertyGround$2 = __esmMin((() => {
 // src/Renderer/Effects/PropertyGround.fs?raw
 var PropertyGround_default;
 var init_PropertyGround$1 = __esmMin((() => {
-	PropertyGround_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 texture = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (texture.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (texture.r < 0.5 || texture.g < 0.5 || texture.b < 0.5) {\r\n        discard;\r\n    }\r\n    texture.a = 0.42;\r\n    fragColor = texture;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = smoothstep( uFogNear, uFogFar, depth );\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
+	PropertyGround_default = "#version 300 es\r\n#pragma vscode_glsllint_stage : frag\r\nprecision highp float;\r\n\r\nin vec2 vTextureCoord;\r\nout vec4 fragColor;\r\n\r\nuniform sampler2D uDiffuse;\r\n\r\nuniform bool  uFogUse;\r\nuniform float uFogNear;\r\nuniform float uFogFar;\r\nuniform vec3  uFogColor;\r\n\r\nvoid main(void) {\r\n    vec4 texture = texture( uDiffuse,  vTextureCoord.st );\r\n\r\n    if (texture.a == 0.0) {\r\n        discard;\r\n    }\r\n\r\n    if (texture.r < 0.5 || texture.g < 0.5 || texture.b < 0.5) {\r\n        discard;\r\n    }\r\n    texture.a = 0.42;\r\n    fragColor = texture;\r\n\r\n    if (uFogUse) {\r\n        float depth     = gl_FragCoord.z / gl_FragCoord.w;\r\n        float fogFactor = clamp((depth - uFogNear) / max(uFogFar - uFogNear, 0.0001), 0.0, 1.0);\r\n        fragColor    = mix( fragColor, vec4( uFogColor, fragColor.w ), fogFactor );\r\n    }\r\n}";
 }));
 // src/Renderer/Effects/PropertyGround.js
 /**
@@ -282115,6 +285445,13 @@ var init_EffectTable = __esmMin((() => {
 				this.add(new CasterMarks(Params.Init.ownerEntity, Params.Inst.startTick, 300, 934), Params);
 			}
 		}],
+		945: [{
+			type: "FUNC",
+			attachedEntity: false,
+			func: function(Params) {
+				CloudWeatherEffect.startOrRestart(Params);
+			}
+		}],
 		959: [{
 			type: "STR",
 			file: "poison_mist",
@@ -282945,6 +286282,13 @@ var init_EffectTable = __esmMin((() => {
 			texturePath: "meister/mt_energy_cannonade/energy_cannonade_hit/",
 			min: "meister/mt_energy_cannonade/energy_cannonade_hit/min_energy_cannonade_hit"
 		}],
+		1045: [{
+			type: "FUNC",
+			attachedEntity: false,
+			func: function(Params) {
+				CloudWeatherEffect.startOrRestart(Params);
+			}
+		}],
 		1055: [{
 			type: "STR",
 			file: "chill",
@@ -282989,6 +286333,20 @@ var init_EffectTable = __esmMin((() => {
 						return true;
 					}
 				});
+			}
+		}],
+		1115: [{
+			type: "FUNC",
+			attachedEntity: false,
+			func: function(Params) {
+				CloudWeatherEffect.startOrRestart(Params);
+			}
+		}],
+		1145: [{
+			type: "FUNC",
+			attachedEntity: false,
+			func: function(Params) {
+				CloudWeatherEffect.startOrRestart(Params);
 			}
 		}],
 		1186: [
@@ -287828,13 +291186,15 @@ var init_EffectTable = __esmMin((() => {
 }));
 // src/DB/Bootstrap/DBLoadPlan.js
 function createDBLoadPlan(DB, context) {
-	const { mergeAchievements, Configs, Ez2streffect, mergeAccessoryNames, legacyItemRows, setJokeRow, setLegacyMapMusic, setLegacyMapName, setMapAlias, mergeMonsterNames, MsgEmotionCSV, MsgStringTable, setMsgStringTable, mergeSkillIds, NaviLinkDistanceTable, NaviLinkTable, NaviMapTable, NaviMobTable, NaviNpcDistanceTable, NaviNpcTable, Network, PACKET, PACKETVER, PrivateAirship, mergeRandomOptions, ReputeGroup, ReputeInfo, mergeRobeNames, setScreamRow, parseBuyingStoreItem, fillNaviTable, getSystemAliases, loadAttendanceFile, loadBSONFile, loadCSV, loadCashShopBanner, loadEnchantListFile, loadFontFromClient, loadHatEffectInfo, loadItemDBTable, loadItemInfo, loadItemReformFile, loadLaphineSysFile, loadLaphineUpgFile, loadLuaTable, loadLuaValue, loadMapTbl, loadMoveInfoTable, loadPetEvolution, loadPetInfo, loadPrivateAirship, loadQuestInfo, loadSignBoardData, loadSignBoardList, loadSkillInfoList, loadSkillTreeView, loadStateIconInfo, loadTable, loadTitleTable, loadTownInfoFile, loadWeaponTable, loadWorldMapInfo, loadXMLFile, mergeEz2Effects, ownerNames, parseFogEntry, parseIndoorEntry, parseQuestEntry, parseLegacySkillDescription, setPetTalkTable, setSkillDescription, tryLoadLuaAliases, getUserCharpage, userCharpage } = context;
+	const { mergeAchievements, Configs, Ez2streffect, mergeAccessoryNames, legacyItemRows, setJokeRow, setLegacyMapMusic, setLegacyMapName, setMapAlias, mergeMonsterNames, MsgEmotionCSV, MsgStringTable, setMsgStringTable, mergeSkillIds, NaviLinkDistanceTable, NaviLinkTable, NaviMapTable, NaviMobTable, NaviNpcDistanceTable, NaviNpcTable, Network, PACKET, PACKETVER, PrivateAirship, mergeRandomOptions, ReputeGroup, ReputeInfo, mergeRobeNames, setScreamRow, parseBuyingStoreItem, fillNaviTable, getSystemAliases, loadAttendanceFile, loadBSONFile, loadCSV, loadCashShopBanner, loadEnchantListFile, loadFontFromClient, loadHatEffectInfo, loadItemDBTable, loadItemInfo, loadItemReformFile, loadLaphineSysFile, loadLaphineUpgFile, loadLuaTable, loadLuaValue, loadMapTbl, loadMoveInfoTable, loadPetEvolution, loadPetInfo, loadPrivateAirship, loadQuestInfo, loadSignBoardData, loadSignBoardList, loadSkillInfoList, loadSkillTreeView, loadStateIconInfo, loadTable, loadTitleTable, loadTownInfoFile, loadWeaponTable, loadWorldMapInfo, loadXMLFile, mergeEz2Effects, mergeMapSkyData, ownerNames, parseFogEntry, parseIndoorEntry, parseQuestEntry, parseLegacySkillDescription, setPetTalkTable, setSkillDescription, tryLoadLuaAliases, getUserCharpage, userCharpage } = context;
 	const resolveUserCharpage = getUserCharpage ?? userCharpage;
 	function loadLazy(onLoad) {
 		loadFontFromClient("System/Font/");
 		loadTable("data/mp3nametable.txt", "#", 2, function(_index, key, val) {
 			setLegacyMapMusic(_index, key, val);
 		}, onLoad());
+		const onViewPoint = onLoad();
+		ViewPointTable_default.load().catch((error) => console.warn("[ViewPointTable] ", error)).finally(() => onViewPoint());
 		loadTable("data/mapnametable.txt", "#", 2, function(_index, key, val) {
 			setLegacyMapName(_index, key, val);
 		}, onLoad(), true);
@@ -287958,6 +291318,7 @@ function createDBLoadPlan(DB, context) {
 		loadTable("data/cardpostfixnametable.txt", "#", 1, legacyItemRows.isPostfix, onLoad(), true);
 		loadTable("data/fogparametertable.txt", "#", 5, parseFogEntry, onLoad());
 		loadTable("data/indoorrswtable.txt", "#", 1, parseIndoorEntry, onLoad());
+		loadLuaValue(DB.LUA_PATH + "mapskydata/mapskydata.lub", "MapSkyData", mergeMapSkyData, onLoad());
 		loadTable("data/ba_frostjoke.txt", "	", 1, setJokeRow, onLoad(), true);
 		loadTable("data/dc_scream.txt", "	", 1, setScreamRow, onLoad(), true);
 		loadXMLFile("data/pettalktable.xml", function(json) {
@@ -287981,6 +291342,7 @@ function createDBLoadPlan(DB, context) {
 	return { loadLazy };
 }
 var init_DBLoadPlan = __esmMin((() => {
+	init_ViewPointTable();
 	init_preload_helper();
 }));
 // src/DB/Bootstrap/DBBootstrap.js
@@ -314163,6 +317525,7 @@ function createMapDatabase(DB, getUserCharpage) {
 				(255 & int_color >> 8) / 255,
 				(255 & int_color >> 0) / 255
 			],
+			alpha: (255 & int_color >>> 24) / 255,
 			factor: parseFloat(factor)
 		};
 	}
@@ -324107,6 +327470,7 @@ function createDBServices(DB) {
 			resetClientData: () => {
 				itemDatabase.resetItemData();
 				resetSystemData();
+				resetMapSkyData();
 			},
 			setMapAlias,
 			MemoryManager,
@@ -324166,6 +327530,7 @@ function createDBServices(DB) {
 			loadWorldMapInfo,
 			loadXMLFile,
 			mergeEz2Effects,
+			mergeMapSkyData,
 			ownerNames,
 			parseFogEntry,
 			parseIndoorEntry,
@@ -324203,6 +327568,7 @@ var init_DBServices = __esmMin((() => {
 	init_Ez2EffectMerge();
 	init_Ez2EffectData();
 	init_HatEffectLoader();
+	init_WeatherEffect();
 	init_PrivateAirship$3();
 	init_StatusInfoLoader();
 	init_TableLoader();
@@ -352358,9 +355724,9 @@ function onEffect(pkt) {
 				SakuraWeatherEffect.stop(pkt.AID, Renderer.tick);
 				return;
 			}
-		} else if (pkt.effectID === EffectConst_default.EF_CLOUD || pkt.effectID === EffectConst_default.EF_CLOUD2) {
+		} else if (CloudWeatherEffect.supportsEffect(pkt.effectID)) {
 			if (pkt.numdata <= 0) {
-				CloudWeatherEffect.stop(pkt.AID, Renderer.tick);
+				CloudWeatherEffect.stop(pkt.AID, Renderer.tick, pkt.effectID);
 				return;
 			}
 		}
