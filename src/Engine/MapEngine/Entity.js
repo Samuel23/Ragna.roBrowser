@@ -1209,17 +1209,23 @@ function onEntityQuestNotifyEffect(pkt) {
 	const entity = EntityManager.get(pkt.npcID);
 	let color = 0;
 
-	if (pkt.effect !== 9999) {
-		const emotionId = pkt.effect + 81;
-
-		if (entity && pkt.effect in Emotions.indexes) {
+	// CNpc::UpdateMinimapMarker (SoundMaker.cpp): one marker an NPC, replaced by the next; quest
+	// type n is MAKETYPE_QUEST_MARKER_n, emotion.act action 80 + n (types 0-5) or 93 + n - 6 (6-10)
+	if (entity) {
+		entity.attachments.remove('quest-marker');
+	}
+	if (pkt.effect !== 9999 && pkt.effect >= 0 && pkt.effect <= 10) {
+		if (entity) {
 			entity.attachments.add({
-				frame: Emotions.indexes[emotionId],
+				uid: 'quest-marker',
+				frame: pkt.effect < 6 ? 80 + pkt.effect : 93 + pkt.effect - 6,
 				file: 'emotion',
 				play: true,
-				head: true,
 				repeat: true,
-				depth: 5.0
+				depth: 5.0,
+				// CMsgEffect::OnProcess (MET_QUEST_MARKER_*): the owner's position, x - 3 and
+				// 20 client units up (a cell is 5 units)
+				worldOffset: [-0.6, 0, 4]
 			});
 		}
 	}
