@@ -16,7 +16,8 @@ import StatusConst from 'DB/Status/StatusConst.js';
 import StatusState from 'DB/Status/StatusState.js';
 import Emotions from 'DB/Emotions.js';
 import SkillEffect from 'DB/Skills/SkillEffect.js';
-import { hasElementCastAura } from 'DB/Skills/CastAuraRule.js';
+import { castAuraId } from 'DB/Skills/CastAuraTable.js';
+import { serviceOption } from 'Renderer/Effects/RagEffect/ServiceOptions.js';
 import SkillActionTable from 'DB/Skills/SkillAction.js';
 import EffectConst from 'DB/Effects/EffectConst.js';
 import PetMessageConst from 'DB/Pets/PetMessageConst.js';
@@ -55,6 +56,10 @@ import CartItems from 'UI/Components/CartItems/CartItems.js';
 import ScreenEffectManager from 'Renderer/ScreenEffectManager.js';
 import { updateStatusEffects } from 'Engine/MapEngine/StatusEffects.js';
 import { bowAttackTiming } from 'Renderer/Effects/ArrowFlight.js';
+import { bindRagEffects } from 'Renderer/Effects/RagEffect/RagEffectEngine.js';
+import * as SkillActions from 'Renderer/Effects/RagEffect/SkillActions.js';
+import * as SkillDamage from 'Renderer/Effects/RagEffect/SkillDamage.js';
+import { statePose } from 'DB/Skills/StatePose.js';
 
 // Excludes for skill name display
 const SkillNameDisplayExclude = [
@@ -393,7 +398,12 @@ function onEntityVanish(pkt) {
 		// lookup entry and keeps the entity in the render list, so the death /
 		// fade-out animation continues independently. Deferring removeGID would
 		// leave the GID mapped to a dying entity and let a reused GID collide.
-		EntityManager.removeGID(pkt.GID);
+		// CGameMode::ReceiveActorDisappear(CLR_DEAD) only sends a player AM_WILL_BE_DEAD: its corpse
+		// stays an actor (its account id is its own), which ZC_RESURRECTION and the skills cast on it
+		// still find, until it goes out of sight.
+		if (!(pkt.type === Entity.VT.DEAD && entity.objecttype === Entity.TYPE_PC)) {
+			EntityManager.removeGID(pkt.GID);
+		}
 
 		const playDeath = () => {
 			entity.remove(pkt.type);
@@ -539,7 +549,8 @@ function onEntityEmotion(pkt) {
 			frame: Emotions.indexes[pkt.type],
 			file: 'emotion',
 			play: true,
-			head: true,
+			// CMsgEffect::OnProcess (MET_EMOTION): 20 client units over the owner
+			worldOffset: [0, 0, 4],
 			depth: 5.0
 		});
 	}
@@ -587,6 +598,19 @@ function onEntityResurect(pkt) {
  *
  * @param {object} pkt - PACKET.ZC.NOTIFY_ACT
  */
+/**
+ * CGameActor entering ST_DAMAGE (its attack or skill motion): AM_DELETE_MAGIC_TARGET to the actor its cast
+ * aimed at (hitTargetAid, set by LaunchSkillCastEffect), so the lock-on circle goes as the skill is released
+ *
+ * @param {Entity} srcEntity
+ */
+function deleteMagicTarget(srcEntity) {
+	if (srcEntity && srcEntity._hitTargetAid) {
+		EffectManager.remove(null, srcEntity._hitTargetAid, SkillActions.MAGIC_TARGET_IDS);
+		srcEntity._hitTargetAid = 0;
+	}
+}
+
 function onEntityAction(pkt) {
 	const srcEntity = EntityManager.get(pkt.GID);
 	// Entity out of the screen ?
@@ -616,6 +640,7 @@ function onEntityAction(pkt) {
 		case 10: // critital [DMG_CRITICAL]
 		case 11: // lucky
 		case 13: {
+			deleteMagicTarget(srcEntity);
 			const attackMT =
 				typeof pkt.attackMT === 'number' && pkt.attackMT > 0
 					? pkt.attackMT
@@ -640,6 +665,10 @@ function onEntityAction(pkt) {
 			/*var weaponSoundLeft = WSndL ? WSndL[0] : false;
 				let weaponSoundReleaseLeft = WSndL ? WSndL[1] : false;*/ // UNUSED
 
+			// CPc::SetState(ST_ATTACK): attackMotion is the attack's own again
+			srcEntity.attackMotionState = null;
+			srcEntity.attackMotionSpeed = undefined;
+			srcEntity.attackMotionUntil = undefined;
 			if (srcEntity.objecttype === Entity.TYPE_PC) {
 				const factorOfmotionSpeed = pkt.attackMT / AVG_ATTACK_SPEED;
 				const isDualWeapon = DB.isDualWeapon(srcEntity._job, srcEntity._sex, srcEntity.weapon);
@@ -732,20 +761,23 @@ function onEntityAction(pkt) {
 				}
 
 				let type = null;
+				// ZC_NOTIFY_ACT3's IsSPDamage: every number of the hit in 0xFF1E90FF (GameObject.cpp)
+				const spColor = pkt.isSPDamage ? 0xff1e90ff : undefined;
 				switch (pkt.action) {
 					// Single damage
 					case 10: // critical
 						type = Damage.TYPE.CRIT;
 					case 0: // regular damage
 					case 4: // regular damage (endure)
-						Damage.add(pkt.damage, target, Renderer.tick + pkt.attackMT, srcWeapon, type);
+						Damage.add(pkt.damage, target, Renderer.tick + pkt.attackMT, srcWeapon, type, spColor);
 						if (pkt.leftDamage) {
 							Damage.add(
 								pkt.leftDamage,
 								target,
 								Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * 1.75,
 								srcWeapon,
-								type
+								type,
+								spColor
 							);
 						}
 						break;
@@ -756,6 +788,35 @@ function onEntityAction(pkt) {
 					case 8: // multi-hit damage
 					case 9: {
 						// multi-hit damage (endure)
+						const isMobTarget =
+							dstEntity.objecttype === Entity.TYPE_MOB ||
+							dstEntity.objecttype === Entity.TYPE_NPC_ABR ||
+							dstEntity.objecttype === Entity.TYPE_NPC_BIONIC;
+
+						// CGameActor's DMG_MULTI_HIT* (RenderObject.cpp): count hits (1..36) of damage / count
+						// each, g_multiHitInterval (200 ms) apart. On a monster each hit after the first is
+						// AM_ATTACKED_MANYTIMES: its own number (MET_NUMBER_HALF) and the running total
+						// (MET_NUMBER_TOTAL, the hits so far times the per-hit damage).
+						const hits = pkt.count > 0 && pkt.count <= 36 ? pkt.count : 1;
+						const perHit = Math.trunc(pkt.damage / hits);
+						if (!pkt.leftDamage && perHit > 0) {
+							for (let hit = 0; hit < hits; ++hit) {
+								const tick = Renderer.tick + pkt.attackMT + hit * C_MULTIHIT_DELAY;
+								if (isMobTarget && hits > 1) {
+									Damage.add(
+										perHit * (hit + 1),
+										dstEntity,
+										tick,
+										srcWeapon,
+										Damage.TYPE.COMBO | (hit + 1 === hits ? Damage.TYPE.COMBO_FINAL : 0),
+										spColor
+									);
+								}
+								Damage.add(perHit, target, tick, srcWeapon, type, spColor);
+							}
+							break;
+						}
+
 						// Display combo only if entity is mob and the attack don't miss
 						if (
 							(dstEntity.objecttype === Entity.TYPE_MOB ||
@@ -770,7 +831,8 @@ function onEntityAction(pkt) {
 									dstEntity,
 									Renderer.tick + pkt.attackMT,
 									srcWeapon,
-									Damage.TYPE.COMBO
+									Damage.TYPE.COMBO,
+									spColor
 								);
 							}
 							if (pkt.leftDamage) {
@@ -779,14 +841,16 @@ function onEntityAction(pkt) {
 									dstEntity,
 									Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY / 2,
 									srcWeapon,
-									Damage.TYPE.COMBO
+									Damage.TYPE.COMBO,
+									spColor
 								);
 								Damage.add(
 									pkt.damage + pkt.leftDamage,
 									dstEntity,
 									Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * 1.75,
 									srcWeapon,
-									Damage.TYPE.COMBO | Damage.TYPE.COMBO_FINAL
+									Damage.TYPE.COMBO | Damage.TYPE.COMBO_FINAL,
+									spColor
 								);
 							} else {
 								Damage.add(
@@ -794,7 +858,8 @@ function onEntityAction(pkt) {
 									dstEntity,
 									Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY,
 									srcWeapon,
-									Damage.TYPE.COMBO | Damage.TYPE.COMBO_FINAL
+									Damage.TYPE.COMBO | Damage.TYPE.COMBO_FINAL,
+									spColor
 								);
 							}
 						}
@@ -803,7 +868,14 @@ function onEntityAction(pkt) {
 						if (pkt.damage > 1) {
 							// Can't divide 1 damage
 							div = 2;
-							Damage.add(pkt.damage / div, target, Renderer.tick + pkt.attackMT, srcWeapon, type);
+							Damage.add(
+								pkt.damage / div,
+								target,
+								Renderer.tick + pkt.attackMT,
+								srcWeapon,
+								type,
+								spColor
+							);
 						}
 						if (pkt.leftDamage) {
 							Damage.add(
@@ -811,14 +883,16 @@ function onEntityAction(pkt) {
 								target,
 								Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY / 2,
 								srcWeapon,
-								type
+								type,
+								spColor
 							);
 							Damage.add(
 								pkt.leftDamage,
 								target,
 								Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * 1.75,
 								srcWeapon,
-								type
+								type,
+								spColor
 							);
 						} else {
 							Damage.add(
@@ -826,7 +900,8 @@ function onEntityAction(pkt) {
 								target,
 								Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY,
 								srcWeapon,
-								type
+								type,
+								spColor
 							);
 						}
 						break;
@@ -1264,6 +1339,8 @@ function onEntityDirectionChange(pkt) {
 	const entity = EntityManager.get(pkt.AID);
 	if (entity) {
 		entity.direction = [4, 3, 2, 1, 0, 7, 6, 5][pkt.dir];
+		// the client's render.angle, 45 * (dir + 4), not wrapped (Damage.numberDrift)
+		entity._facingFromPacket = true;
 		entity.headDir = pkt.headDir;
 	}
 }
@@ -1458,7 +1535,22 @@ function onEntityUseSkill(pkt) {
 
 	//Action handling
 	if (srcEntity) {
-		if (srcEntity.action !== srcEntity.ACTION.DIE && srcEntity.action !== srcEntity.ACTION.SIT) {
+		// the skill's motion: the cast's lock-on circle goes (deleteMagicTarget)
+		deleteMagicTarget(srcEntity);
+		// ReceiveSkillUse's SetState: the hits that follow (a self skill's splash) wait for its motion
+		SkillDamage.skillUseMotion(pkt.SKID, srcEntity);
+		// a player's state from it: ST_STAND (0) stands the caster (Reflect Shield, Defender, Steel Body...), -1
+		// leaves its action alone; the others play roBrowser's skill actions
+		const useState = srcEntity.objecttype === Entity.TYPE_PC ? SkillDamage.skillUseState(pkt.SKID) : undefined;
+		if (srcEntity.action === srcEntity.ACTION.DIE || srcEntity.action === srcEntity.ACTION.SIT || useState === -1) {
+			// nothing
+		} else if (useState === 0) {
+			// CPc::SetState(ST_STAND): out of an attack, a hit or a cast, JobActionBase's ready-to-fight action; a
+			// standing caster stays as it is (CGameActor::SetState's stand) and a walking one walks on
+			if (srcEntity.action !== srcEntity.ACTION.WALK && srcEntity.action !== srcEntity.ACTION.IDLE) {
+				srcEntity.setAction({ action: srcEntity.ACTION.READYFIGHT, frame: 0, repeat: true, play: true });
+			}
+		} else {
 			if (pkt.SKID in SkillActionTable) {
 				const action = SkillActionTable[pkt.SKID];
 				if (action) {
@@ -1484,7 +1576,10 @@ function onEntityUseSkill(pkt) {
 		// In healing skill, the level parameter stored the healed value
 		if (pkt.SKID === SkillId.AL_HEAL || pkt.SKID === SkillId.AB_HIGHNESSHEAL || pkt.SKID === SkillId.AB_CHEAL) {
 			Damage.add(pkt.level, dstEntity, Renderer.tick, null, Damage.TYPE.HEAL);
-			Sound.playPosition('_heal_effect.wav', dstEntity.position); // healing on neutral targets got another effect than undeads
+			// the client's heal effect plays its own wave (RagEffect's HealBurst); this one is the SkillEffect rows'
+			if (!SkillDamage.handlesSkill(pkt.SKID)) {
+				Sound.playPosition('_heal_effect.wav', dstEntity.position);
+			}
 		}
 
 		// Steal Coin zeny
@@ -1503,7 +1598,8 @@ function onEntityUseSkill(pkt) {
 			}
 		}
 
-		if (pkt.SKID === SkillId.TK_SEVENWIND) {
+		// ReceiveSkillUse's TK_SEVENWIND case draws it when the client's code does (SkillDamage.handlesSkill)
+		if (pkt.SKID === SkillId.TK_SEVENWIND && !SkillDamage.handlesSkill(pkt.SKID)) {
 			if (pkt.level) {
 				const EF_Init_Par = {
 					effectId: EffectConst.EF_BEGINASURA1 + pkt.level - 1,
@@ -1514,11 +1610,25 @@ function onEntityUseSkill(pkt) {
 			}
 		}
 
-		EffectManager.spamSkill(pkt.SKID, pkt.targetAID, null, null, pkt.srcAID);
+		// a skill whose effects are the client's own code (SkillDamage.handlesSkill): ReceiveSkillUse's case or
+		// CSkillAction draws them below, not the SkillEffect rows
+		if (!SkillDamage.handlesSkill(pkt.SKID)) {
+			EffectManager.spamSkill(pkt.SKID, pkt.targetAID, null, null, pkt.srcAID);
 
-		if (pkt.result == 1) {
-			EffectManager.spamSkillSuccess(pkt.SKID, pkt.targetAID, null, pkt.srcAID, pkt.level);
+			if (pkt.result == 1) {
+				EffectManager.spamSkillSuccess(pkt.SKID, pkt.targetAID, null, pkt.srcAID, pkt.level);
+			}
 		}
+	}
+
+	// CGameMode::ReceiveSkillUse's effect switch: its own cases, else LaunchLuaSkillEffect and
+	// CSkillActionMgr::OnSkillEffect, the effects the client turns toward the target on screen (Sonic Claw's wave,
+	// Dragonic Pierce's stroke; SkillActions.receiveSkillUse). The whole switch
+	// follows ReceiveSkillUse's `if (!result) return;`: a failed use (Strip Shadow on a target with nothing to
+	// strip) draws nothing
+	if (pkt.result) {
+		bindRagEffects(EffectManager);
+		SkillActions.receiveSkillUse(pkt.SKID, pkt.level, srcEntity, dstEntity || null, pkt.targetAID);
 	}
 }
 
@@ -1538,6 +1648,7 @@ function onSkillAppear(pkt) {
  */
 function onSkillDisapear(pkt) {
 	EffectManager.spamSkillZoneEnd(pkt.AID);
+	EffectManager.releaseClientEffects(pkt.AID);
 	EffectManager.remove(null, pkt.AID);
 	const entity = EntityManager.get(pkt.AID);
 	if (entity) {
@@ -1567,10 +1678,16 @@ function onEntityUseSkillToAttack(pkt) {
 	SkillAction.TOUCH = 12; /// (touch skill?)
 	SkillAction.MULTI_HIT_CRITICAL = 13; /// multi-hit critical
 
-	const srcEntity = EntityManager.get(pkt.AID);
+	// a skill unit's entity (EffectManager.spamSkillZone) is no actor: the client finds no source actor for it
+	// (GetGameActorByAID) and sends the unit its AM_SKILL (GetSkillByAID, SkillDamage.unitSkillMessage)
+	const sourceEntity = EntityManager.get(pkt.AID);
+	const srcEntity = sourceEntity && sourceEntity.skillUnitId === undefined ? sourceEntity : null;
 	const dstEntity = EntityManager.get(pkt.targetID);
 	let srcWeapon;
 
+	// the packet's own attackMT for the client's ProcessSkillMessage: 0 leaves the caster's motion unscaled
+	// (CRenderObject::SetAction skips a 0 product), where the clamp below would make it 1, an instant hit
+	const packetAttackMT = pkt.attackMT;
 	if (srcEntity) {
 		pkt.attackMT = Math.min(9999, pkt.attackMT); // FIXME: cap value ?
 		pkt.attackMT = Math.max(1, pkt.attackMT);
@@ -1602,7 +1719,8 @@ function onEntityUseSkillToAttack(pkt) {
 			srcEntity.dialog.set(((SkillInfo[pkt.SKID] && SkillInfo[pkt.SKID].SkillName) || 'Unknown Skill') + ' !!');
 		}
 
-		//Action handling
+		//Action handling (the skill's motion: the cast's lock-on circle goes, deleteMagicTarget)
+		deleteMagicTarget(srcEntity);
 		if (srcEntity.action !== srcEntity.ACTION.DIE && srcEntity.action !== srcEntity.ACTION.SIT) {
 			if (pkt.SKID in SkillActionTable) {
 				const action = SkillActionTable[pkt.SKID];
@@ -1639,19 +1757,15 @@ function onEntityUseSkillToAttack(pkt) {
 		}
 
 		if (srcEntity.falcon) {
-			if (pkt.SKID == SkillId.HT_BLITZBEAT || pkt.SKID == SkillId.SN_FALCONASSAULT) {
-				srcEntity.falcon.action = srcEntity.action;
-				srcEntity.falcon.walk.speed = 35;
-
-				srcEntity.falcon.walkToNonWalkableGround(
-					srcEntity.falcon.position[0],
-					srcEntity.falcon.position[1],
-					dstEntity.position[0],
-					dstEntity.position[1],
-					0,
-					true,
-					true
-				);
+			// the client's IsFalconAttackSkill (GameActor.cpp): the bird flies at the target (CMsgEffect MET_BIRD, AM_REQ_ATTACK)
+			if (
+				pkt.SKID == SkillId.HT_BLITZBEAT ||
+				pkt.SKID == SkillId.SN_FALCONASSAULT ||
+				pkt.SKID == SkillId.WH_HAWKRUSH ||
+				pkt.SKID == SkillId.WH_HAWKBOOMERANG ||
+				pkt.SKID == SkillId.WH_WILD_WALK
+			) {
+				srcEntity.falcon.birdAttack(dstEntity.position);
 			}
 		}
 
@@ -1673,6 +1787,11 @@ function onEntityUseSkillToAttack(pkt) {
 		}
 	}
 
+	// the damage numbers of a skill the client's own code plays: shown as its damage messages land (below)
+	let clientDamage = null;
+	// the hits the client sends as AM_WILL_BE_ATTACKED2 (ProcessSkillMessage: Knuckle Arrow...): the blue burst, below
+	let clientBlue = false;
+
 	if (dstEntity) {
 		const target = pkt.damage ? dstEntity : srcEntity;
 
@@ -1680,16 +1799,22 @@ function onEntityUseSkillToAttack(pkt) {
 			// Will be hit actions
 			onEntityWillBeHitSub(pkt, dstEntity);
 
-			const isCombo = target.objecttype !== Entity.TYPE_PC && pkt.count > 1;
+			// a skill unit's hits (no actor has the source's AID: the client's CSkill::SendMsg) always carry the running
+			// total (AM_WILL_BE_ATTACKED with it: AM_ATTACKED_MANYTIMES), one hit included; an actor's only past one hit
+			const isCombo = target.objecttype !== Entity.TYPE_PC && (pkt.count > 1 || (!srcEntity && SkillDamage.handlesSkill(pkt.SKID)));
 			const isBlueCombo = SkillBlueCombo.includes(pkt.SKID);
 
+			// the client's own code draws the skill's hits (CGameActor::ProcessSkillMessage, or a skill unit's
+			// CSkill::SendMsg when no actor has the source's AID, below)
+			const clientHits = SkillDamage.handlesSkill(pkt.SKID);
+
 			const addDamage = function (i, startTick) {
-				if (pkt.damage) {
+				if (pkt.damage && !clientHits) {
 					// Only if hits
 					EffectManager.spamSkillHit(pkt.SKID, pkt.targetID, startTick, pkt.AID, i);
 				}
 
-				if (!isCombo && isBlueCombo) {
+				if (!isCombo && (isBlueCombo || clientBlue)) {
 					// Blue 'crit' non-combo EG: Rampage Blaster that hits
 					Damage.add(
 						pkt.damage / pkt.count,
@@ -1698,7 +1823,9 @@ function onEntityUseSkillToAttack(pkt) {
 						srcWeapon,
 						Damage.TYPE.COMBO_B | (i + 1 === pkt.count ? Damage.TYPE.COMBO_FINAL : 0)
 					);
-				} else {
+				} else if (!(isCombo && clientBlue)) {
+					// AM_ATTACKED_MANYTIMES2 over a monster-class target (GameObject.cpp) is the blue burst and the running
+					// total only: no number of its own for each hit (Solar Burst)
 					Damage.add(pkt.damage / pkt.count, target, startTick, srcWeapon); // Normal
 				}
 
@@ -1710,15 +1837,36 @@ function onEntityUseSkillToAttack(pkt) {
 						target,
 						startTick,
 						srcWeapon,
-						(isBlueCombo ? Damage.TYPE.COMBO_B : Damage.TYPE.COMBO) |
+						(isBlueCombo || clientBlue ? Damage.TYPE.COMBO_B : Damage.TYPE.COMBO) |
 							(i + 1 === pkt.count ? Damage.TYPE.COMBO_FINAL : 0)
 					);
 				}
 			};
 
 			for (let i = 0; i < pkt.count; ++i) {
-				EffectManager.spamSkillBeforeHit(pkt.SKID, pkt.targetID, Renderer.tick + C_MULTIHIT_DELAY * i, pkt.AID);
-				addDamage(i, Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * i);
+				if (!clientHits) {
+					EffectManager.spamSkillBeforeHit(pkt.SKID, pkt.targetID, Renderer.tick + C_MULTIHIT_DELAY * i, pkt.AID);
+				}
+			}
+			if (clientHits) {
+				clientDamage = addDamage;
+			} else {
+				for (let i = 0; i < pkt.count; ++i) {
+					addDamage(i, Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * i);
+				}
+			}
+
+			// CGameActor's AM_ATTACKED: CSkillActionMgr::OnSkillDamage as each hit lands
+			if (srcEntity && !clientHits && SkillActions.HANDLED.damage.includes(pkt.SKID)) {
+				for (let i = 0; i < pkt.count; ++i) {
+					Events.setTimeout(
+						() => {
+							bindRagEffects(EffectManager);
+							SkillActions.onSkillDamage(pkt.SKID, srcEntity, dstEntity, i);
+						},
+						pkt.attackMT + C_MULTIHIT_DELAY * i
+					);
+				}
 			}
 		}
 
@@ -1730,11 +1878,62 @@ function onEntityUseSkillToAttack(pkt) {
 		}
 	}
 
-	// Effects the official client plays as each damage packet arrives
-	EffectManager.spamSkillDamage(pkt.SKID, pkt.targetID, Renderer.tick, pkt.AID, undefined, pkt.count);
-	EffectManager.spamSkillMotion(pkt.SKID, pkt.AID, pkt.targetID, Renderer.tick, pkt.action, pkt.level, !!dstEntity);
+	// CGameMode::ReceiveNotifySkill: CSkillActionMgr::OnSkillHit as the packet arrives
+	if (srcEntity && SkillActions.HANDLED.hit.includes(pkt.SKID)) {
+		bindRagEffects(EffectManager);
+		SkillActions.onSkillHit(pkt.SKID, srcEntity, dstEntity || null);
+	}
+	// then its own switch, for a target in view
+	if (dstEntity && SkillActions.HANDLED.notify.includes(pkt.SKID)) {
+		bindRagEffects(EffectManager);
+		SkillActions.onNotifySkill(pkt.SKID, pkt.level, srcEntity || null, dstEntity);
+	}
 
-	if (srcEntity && dstEntity && pkt.action != SkillAction.SPLASH) {
+	// CGameActor::ProcessSkillMessage (the caster's AM_SKILL), converted: the effect launched toward the target and
+	// each hit's effects as it lands (OnSkillDamage included), in place of the rows below
+	const clientSkill = SkillDamage.handlesSkill(pkt.SKID);
+	if (clientSkill) {
+		bindRagEffects(EffectManager);
+		const schedule = (callback, delay) => Events.setTimeout(callback, delay);
+		let hitDelays = null;
+		if (srcEntity) {
+			hitDelays = SkillDamage.processSkillMessage(
+				{ ...pkt, attackMT: packetAttackMT },
+				srcEntity,
+				dstEntity || null,
+				schedule
+			);
+			// AM_ATTACKED_MANYTIMES2's blue burst: a monster-class target only (a player's is a plain number)
+			if (hitDelays && hitDelays.blue && dstEntity && dstEntity.objecttype !== Entity.TYPE_PC) {
+				clientBlue = true;
+			}
+		} else {
+			// the source is a skill unit (the client's CSkill, GetSkillByAID): its AM_SKILL
+			SkillDamage.unitSkillMessage(pkt, dstEntity || null, schedule);
+			// ... which plays the unit's trap model once (m_model->playback = MODEL_PLAYBACK_ONCE)
+			EffectManager.playUnitModel(pkt.AID, Renderer.tick);
+		}
+		// CGameActor shows a hit's number as its damage message lands (attackMotion × render.speed × 24 ms after,
+		// not the packet's attackMT); hits past the messages keep roBrowser's spacing
+		if (clientDamage) {
+			const first = hitDelays && hitDelays.length ? hitDelays : [pkt.attackMT];
+			for (let i = 0; i < pkt.count; ++i) {
+				const delay = i < first.length ? first[i] : first[first.length - 1] + C_MULTIHIT_DELAY * (i - first.length + 1);
+				clientDamage(i, Renderer.tick + delay);
+			}
+		}
+	}
+
+	// Effects the official client plays as each damage packet arrives
+	if (!clientSkill) {
+		EffectManager.spamSkillDamage(pkt.SKID, pkt.targetID, Renderer.tick, pkt.AID, undefined, pkt.count);
+	}
+	// the caster's own effect (GetSkillActionInfo2): an actor's AM_SKILL, none for a skill unit's (CSkill)
+	if (srcEntity) {
+		EffectManager.spamSkillMotion(pkt.SKID, pkt.AID, pkt.targetID, Renderer.tick, pkt.action, pkt.level, !!dstEntity);
+	}
+
+	if (srcEntity && dstEntity && pkt.action != SkillAction.SPLASH && !clientSkill) {
 		// && pkt.action != SkillAction.MULTI_HIT
 		EffectManager.spamSkillRelease(pkt.SKID, pkt.targetID, Renderer.tick, pkt.AID);
 		EffectManager.spamSkill(pkt.SKID, pkt.targetID, null, Renderer.tick + pkt.attackMT, pkt.AID);
@@ -1780,6 +1979,15 @@ function onEntityCastSkill(pkt) {
 	};
 
 	if (pkt.delayTime) {
+		// the cast's CPc::SetState: ST_BEGIN_SKILL plays it with SetAction, which leaves attackMotion -1, so a skill
+		// whose state only sets a frame sequence (Thundering Cannon's 57) then hits at once; a class's own cast motion
+		// (the Shinkiro casts' 55) keeps the one before (SkillDamage.playerSkillMotion)
+		const castMotion = SkillDamage.castAttackMotion(pkt.SKID);
+		if (castMotion !== undefined) {
+			srcEntity.attackMotionState = castMotion;
+			srcEntity.attackMotionSpeed = undefined;
+			srcEntity.attackMotionUntil = undefined;
+		}
 		// Check if cast bar needs to be hidden
 		hideCastBar = pkt.SKID in SkillEffect && SkillEffect[pkt.SKID].hideCastBar;
 
@@ -1790,18 +1998,55 @@ function onEntityCastSkill(pkt) {
 		next = false;
 	}
 
-	if (srcEntity.objecttype === Entity.TYPE_PC) {
+	// the cast's state (CGameMode::NotifySkillCasting: SetState(GetSkillActionInfo's motion)): ST_STAND (0) keeps the
+	// caster standing (Chase Walk, Preserve, Blessing...), -1 leaves its action alone (CPc::SetState returns)
+	const castState = pkt.delayTime ? SkillDamage.castState(pkt.SKID) : 8;
+
+	if (srcEntity.objecttype === Entity.TYPE_PC && castState !== -1) {
 		//monsters don't use ACTION.SKILL animation
 
-		const action = (SkillInfo[pkt.SKID] && SkillInfo[pkt.SKID].ActionType) || 'SKILL';
+		// the other states' pose (CGameActor::SetState: ST_ATTACK, ST_PICKUP, ST_THROW2's crouch, ST_READYSHOT's
+		// drawn bow, ST_DANCE...): their sprite action and frame schedule (StatePose)
+		const pose = castState !== 0 && castState !== 8 ? statePose(castState, srcEntity._job) : undefined;
 
-		srcEntity.setAction({
-			action: srcEntity.ACTION[action],
-			frame: 0,
-			repeat: false,
-			play: isPlay,
-			next: next
-		});
+		if (pose) {
+			srcEntity.setAction({
+				action: srcEntity.ACTION[pose.action],
+				frame: pose.frames ? pose.frames[0] : 0,
+				repeat: false,
+				play: true,
+				next: false,
+				sequence: pose.frames ? { frames: pose.frames, interval: pose.interval, loop: pose.loop } : false
+			});
+		} else {
+			const action =
+				castState === 0 ? 'READYFIGHT' : (SkillInfo[pkt.SKID] && SkillInfo[pkt.SKID].ActionType) || 'SKILL';
+
+			srcEntity.setAction({
+				action: srcEntity.ACTION[action],
+				frame: 0,
+				repeat: castState === 0,
+				play: castState === 0 ? true : isPlay,
+				next: castState === 0 ? false : next
+			});
+		}
+
+		// ST_BEGIN_SKILL ends in ST_STAND when the cast gauge runs out or the cast is dispelled with no result to
+		// take over (CGameActor::Render after AM_DELETE_SKILL_RECHARGEGAGE, CGameMode::ReceiveDispel): a cast the
+		// server answers with nothing (a failed Tarot Card) does not hold the pose
+		const cast = srcEntity.cast;
+		if (castState === 8 && pkt.delayTime && !hideCastBar && (!cast.onComplete || cast.onComplete.castStand)) {
+			const castAction = srcEntity.action;
+			const castTick = srcEntity.animation.tick;
+			const castStand = function () {
+				if (srcEntity.action === castAction && srcEntity.animation.tick === castTick) {
+					// CPc::SetState(ST_STAND) out of ST_BEGIN_SKILL: JobActionBase's stand, the ready-to-fight action
+					srcEntity.setAction({ action: srcEntity.ACTION.READYFIGHT, frame: 0, repeat: true, play: true });
+				}
+			};
+			castStand.castStand = true;
+			cast.onComplete = castStand;
+		}
 	}
 
 	Session.Entity.isCastingSkill = true;
@@ -1851,25 +2096,52 @@ function onEntityCastSkill(pkt) {
 	//Spells like Bash, Hide, Double Strafe etc. has special casting effect
 	EffectManager.spamSkillCast(pkt.SKID, pkt.AID, null, pkt.targetID, pkt.delayTime);
 
+	// LaunchSkillActorEffect: the skill's own effects on the caster (or the target cell) for the cast time
+	if (pkt.delayTime && SkillActions.HANDLED.cast.includes(pkt.SKID)) {
+		bindRagEffects(EffectManager);
+		const cell = pkt.xPos || pkt.yPos ? [pkt.xPos, pkt.yPos, Altitude.getCellHeight(pkt.xPos, pkt.yPos)] : null;
+		SkillActions.onSkillCast(pkt.SKID, pkt.delayTime, srcEntity, cell);
+	}
+
+	// LaunchSkillCastEffect's first call, for any cast with a cast time: CSkillActionMgr::OnGroundSkillCast with the
+	// target actor (Glacier Shard's mark on it); on a cell there is none and it draws nothing
+	if (pkt.delayTime && SkillActions.HANDLED.groundCast.includes(pkt.SKID)) {
+		bindRagEffects(EffectManager);
+		SkillActions.onGroundSkillCast(pkt.SKID, pkt.delayTime, dstEntity || null, [
+			pkt.xPos,
+			pkt.yPos,
+			Altitude.getCellHeight(pkt.xPos, pkt.yPos)
+		]);
+	}
+
 	if (dstEntity && dstEntity !== srcEntity) {
 		srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+		// LaunchSkillCastEffect: source->hitTargetAid = targetAid
+		srcEntity._hitTargetAid = dstEntity.GID;
 		if (pkt.delayTime) {
-			const EF_Init_Par = {
-				effectId: EffectConst.EF_LOCKON,
-				ownerAID: dstEntity.GID,
-				position: dstEntity.position,
-				duration: pkt.delayTime
-			};
-
-			EffectManager.spam(EF_Init_Par);
+			// the skill's own effects on the target, and its magic target (EF_LOCKON unless the skill has its own)
+			bindRagEffects(EffectManager);
+			const magicTarget = SkillActions.onTargetSkillCast(pkt.SKID, pkt.delayTime, srcEntity, dstEntity);
+			if (magicTarget) {
+				EffectManager.spam({
+					effectId: magicTarget,
+					ownerAID: dstEntity.GID,
+					position: dstEntity.position,
+					duration: pkt.delayTime,
+					// AM_MAKE_MAGIC_TARGET: AM_SET_DURATION delay / 16, so the circle lasts the cast
+					castDuration: pkt.delayTime
+				});
+			}
 		}
 	} else if (pkt.xPos && pkt.yPos) {
 		srcEntity.lookTo(pkt.xPos, pkt.yPos);
 		if (pkt.delayTime) {
 			const EF_Init_Par = {
-				effectId: EffectConst.EF_GROUNDSAMPLE,
+				// CGroundScope, ended at the cast's end (AM_SETTIME timeGetTime() + delay) or with the cast
+				effectId: 'ground_scope',
+				ownerAID: srcEntity.GID,
 				skillId: pkt.SKID,
-				position: [pkt.xPos, pkt.yPos, Altitude.getCellHeight(pkt.yPos, pkt.yPos)],
+				position: [pkt.xPos, pkt.yPos, Altitude.getCellHeight(pkt.xPos, pkt.yPos)],
 				duration: pkt.delayTime,
 				otherAID: srcEntity.GID
 			};
@@ -1878,59 +2150,35 @@ function onEntityCastSkill(pkt) {
 		}
 	}
 
-	// Check if cast aura needs to be hidden. Skills the official client gives
-	// no element aura (DB/Skills/CastAuraRule.js) show only their own cast aura, if any.
+	// The cast aura: CSession::GetSkillActionInfo's effect id (DB/Skills/CastAuraTable.js: by skill, EF_BEGINSPELL
+	// turned by the cast's element for most spells, none for some), launched on the caster for the cast time
+	// (LaunchSkillActorEffect: AM_MAKE_BEGIN_SPELL). A SkillEffect castAuraEffectId row still takes its place.
 	const castSkill = pkt.SKID in SkillEffect ? SkillEffect[pkt.SKID] : null;
-	hideCastAura =
-		(castSkill && castSkill.hideCastAura) ||
-		(!hasElementCastAura(pkt.SKID) && !(castSkill && castSkill.castAuraEffectId));
+	const auraId = castAuraId(pkt.SKID, pkt.property, srcEntity._job, !!serviceOption(229));
+	// roBrowser's own cast aura row, unless the client's cast effects are drawn instead (SkillActions.onSkillCast)
+	const auraRow =
+		castSkill && castSkill.castAuraEffectId && !SkillActions.drawsCastEffects(pkt.SKID)
+			? castSkill.castAuraEffectId
+			: null;
+	hideCastAura = (castSkill && castSkill.hideCastAura) || (auraId < 0 && !auraRow);
 
 	// Cast aura
 	if (pkt.delayTime && !hideCastAura) {
 		const EF_Init_Par = {
-			effectId: EffectConst.EF_BEGINSPELL, // Default
+			effectId: auraId,
 			ownerAID: srcEntity.GID,
 			position: srcEntity.position,
-			duration: pkt.delayTime
+			duration: pkt.delayTime,
+			// AM_MAKE_BEGIN_SPELL: AM_SET_DURATION delay / 16, so the aura lasts the cast
+			castDuration: pkt.delayTime
 		};
-
-		switch (pkt.property) {
-			case 0:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL;
-				break;
-			case 1:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL2;
-				break;
-			case 2:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL5;
-				break;
-			case 3:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL3;
-				break;
-			case 4:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL4;
-				break;
-			case 5:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL7;
-				break;
-			case 6:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL6;
-				break;
-			case 7:
-				EF_Init_Par.effectId = EffectConst.EF_DARKCASTING;
-				break;
-			case 8:
-				EF_Init_Par.effectId = EffectConst.EF_BEGINSPELL6;
-				break;
-			case 9:
-				EF_Init_Par.effectId = EffectConst.EF_DARKCASTING;
-				break;
-		}
+		// AM_DELETE_BEGIN_SPELL takes it away with the cast
+		srcEntity._castAuraIds = auraRow ? [auraRow].flat() : [auraId];
 
 		// Some skills always use the same cast aura, whatever the packet's element.
 		// A list plays each of its effects for the cast time.
-		if (castSkill && castSkill.castAuraEffectId) {
-			[castSkill.castAuraEffectId].flat().forEach(effectId => {
+		if (auraRow) {
+			[auraRow].flat().forEach(effectId => {
 				EffectManager.spam({ ...EF_Init_Par, effectId });
 			});
 		} else {
@@ -1956,6 +2204,10 @@ function onEntityCastCancel(pkt) {
 			[12, 1709, 54, 55, 56, 57, 58, 59, 830, 2368, 454, 60, 513, 831, 840, 841, 842, 843, 845]
 		);
 		EffectManager.removeCastLoops(entity.GID);
+		if (entity._castAuraIds) {
+			EffectManager.remove(null, entity.GID, entity._castAuraIds);
+			entity._castAuraIds = null;
+		}
 		EffectManager.remove(LockOnTarget, entity.GID);
 		EffectManager.remove(MagicTarget, entity.GID);
 		EffectManager.remove(MagicRing, entity.GID);
