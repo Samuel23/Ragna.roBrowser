@@ -19,6 +19,7 @@ import GraphicsSettings from 'Preferences/Graphics.js';
 import Altitude from 'Renderer/Map/Altitude.js';
 import GR2ModelRenderer from 'Renderer/GR2/GR2ModelRenderer.js';
 import EntityComposer from 'Renderer/Entity/EntityComposer.js';
+import StatusState from 'DB/Status/StatusState.js';
 const _list = [];
 
 /**
@@ -35,6 +36,46 @@ function releaseGr2(entity) {
 
 // O(1) GID lookup map
 const _gidMap = new Map();
+
+// Stationary actor cell registry (matches CGameMode::actorPosList / IsRegisterCell)
+const _actorPosMap = new Map();
+
+function registerPos(gid, x, y) {
+	if (gid === undefined || gid === null || gid < 0) {
+		return;
+	}
+	const entry = _actorPosMap.get(gid);
+	if (entry) {
+		entry[0] = x | 0;
+		entry[1] = y | 0;
+	} else {
+		_actorPosMap.set(gid, [x | 0, y | 0]);
+	}
+}
+
+function unregisterPos(gid) {
+	_actorPosMap.delete(gid);
+}
+
+function isRegisterCell(x, y) {
+	const cx = x | 0;
+	const cy = y | 0;
+	for (const [gid, pos] of _actorPosMap.entries()) {
+		if (pos[0] === cx && pos[1] === cy) {
+			if (Session.Entity && gid === Session.Entity.GID) {
+				continue;
+			}
+			const actor = getEntity(gid);
+			if (!actor) {
+				return true;
+			}
+			if (actor.action !== actor.ACTION.DIE && !(actor._effectState & StatusState.EffectState.HIDE)) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
 
 // Sort optimization flags
 let _renderSortDirty = true;
@@ -157,6 +198,15 @@ function addEntity(entity) {
 	if (!existing) {
 		_list.push(entity);
 		_gidMap.set(entity.GID, entity);
+		if (
+			entity.action !== entity.ACTION.WALK &&
+			entity.action !== entity.ACTION.DIE &&
+			!entity.isFastMoving &&
+			(entity.position[0] !== 0 || entity.position[1] !== 0) &&
+			typeof entity.registerPos === 'function'
+		) {
+			entity.registerPos();
+		}
 		_renderSortDirty = true;
 		_pickSortDirty = true;
 		return entity;
@@ -188,6 +238,7 @@ function free() {
 
 	_list.length = 0;
 	_gidMap.clear();
+	_actorPosMap.clear();
 	_over = null;
 	_pickList.length = 0;
 	_renderSortDirty = true;
@@ -202,6 +253,7 @@ function free() {
  */
 function removeGID(gid) {
 	_gidMap.delete(gid);
+	_actorPosMap.delete(gid);
 }
 
 /**
@@ -228,6 +280,7 @@ function removeEntity(gid) {
 		EntityComposer.remove(entity);
 		entity.clean();
 		_gidMap.delete(gid);
+		_actorPosMap.delete(gid);
 		const index = _list.indexOf(entity);
 		if (index > -1) {
 			_list.splice(index, 1);
@@ -406,9 +459,48 @@ function setCulled(entity, culled) {
  */
 function cull() {
 	const culling = getCulling();
+	let culledToProcess = null;
 
 	for (let i = 0, count = _list.length; i < count; ++i) {
-		setCulled(_list[i], isCulled(culling, _list[i]));
+		const entity = _list[i];
+		setCulled(entity, isCulled(culling, entity));
+
+		if (entity.culled) {
+			const isPlayerCompanion =
+				entity.GID > 0 && (entity.GID === Session.homunId || entity.GID === Session.mercId);
+			const hasPendingDamage = entity.willBeDead || (entity.damageQueue && entity.damageQueue.length > 0);
+			const isHurt = entity.action === entity.ACTION.HURT;
+
+			if (isPlayerCompanion || hasPendingDamage || isHurt) {
+				if (!culledToProcess) {
+					culledToProcess = [];
+				}
+				culledToProcess.push(entity);
+			}
+		}
+	}
+
+	// Advance pending damage queues / deferred deaths (willBeDead), hurt recovery, and
+	// player companion movement even while sprites and overlays are culled so offscreen kills
+	// finish dying and are removed on schedule.
+	if (culledToProcess) {
+		for (let i = 0, count = culledToProcess.length; i < count; ++i) {
+			const entity = culledToProcess[i];
+			if (
+				(entity.willBeDead || (entity.damageQueue && entity.damageQueue.length > 0)) &&
+				typeof entity.processDamageMessages === 'function'
+			) {
+				entity.processDamageMessages();
+			}
+			const isPlayerCompanion =
+				entity.GID > 0 && (entity.GID === Session.homunId || entity.GID === Session.mercId);
+			if (
+				(isPlayerCompanion || entity.action === entity.ACTION.HURT) &&
+				typeof entity.walkProcess === 'function'
+			) {
+				entity.walkProcess();
+			}
+		}
 	}
 }
 
@@ -732,6 +824,10 @@ const EntityManager = {
 	getLife: getLife,
 	removeLife: removeLife,
 	clearLifeCache: clearLifeCache,
+
+	registerPos: registerPos,
+	unregisterPos: unregisterPos,
+	isRegisterCell: isRegisterCell,
 
 	cull: cull,
 	render: render,

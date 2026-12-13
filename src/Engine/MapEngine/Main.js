@@ -43,6 +43,7 @@ import RankingTypes from 'DB/Jobs/RankingTypes.js';
  * @param {object} pkt - PACKET.ZC.NOTIFY_PLAYERMOVE
  */
 function onPlayerMove(pkt) {
+	Session.syncServerTime(pkt.moveStartTime);
 	Session.Entity.walkTo(
 		pkt.MoveData[0],
 		pkt.MoveData[1],
@@ -50,7 +51,12 @@ function onPlayerMove(pkt) {
 		pkt.MoveData[3],
 		undefined,
 		pkt.moveStartTime,
-		pkt.moveEndTime || pkt.moveServerEndTime
+		pkt.moveEndTime || pkt.moveServerEndTime,
+		false,
+		undefined,
+		pkt.MoveData[4],
+		pkt.MoveData[5],
+		false
 	);
 }
 
@@ -118,7 +124,7 @@ function onStatusParameterChange(pkt) {
 	WinStats.update('int3', pkt.standardInt);
 	WinStats.update('dex3', pkt.standardDex);
 	WinStats.update('luk3', pkt.standardLuk);
-	WinStats.update('aspd', (pkt.ASPD + pkt.plusASPD) / 4);
+	WinStats.update('aspd', pkt.ASPD);
 	WinStats.update('atak', pkt.attPower);
 	WinStats.update('atak2', pkt.refiningPower);
 	WinStats.update('matak', pkt.min_mattPower);

@@ -24,8 +24,8 @@ import JobId from 'DB/Jobs/JobConst.js';
 import { resolveEntityWeapons } from 'Engine/MapEngine/OffhandWeapon.js';
 import AttackEffect from 'DB/Monsters/AttackEffectTable.js';
 import Sound from 'Audio/SoundManager.js';
-import Events from 'Core/Events.js';
 import Guild from 'Engine/MapEngine/Guild.js';
+import MovementController from 'Engine/MapEngine/MovementController.js';
 import Session from 'Engine/SessionStorage.js';
 import Network from 'Network/NetworkManager.js';
 import PACKETVER from 'Network/PacketVerManager.js';
@@ -121,11 +121,52 @@ const SkillBlueCombo = [
 	SkillId.SR_RAMPAGEBLASTER
 ];
 
-const C_MULTIHIT_DELAY = 200; // PLUSATTACKED_MOTIONTIME
-const C_DEATH_SYNC_OFFSET = 200; // extra ms after the hit before the death animation
+const C_MULTIHIT_DELAY = 200; // PLUSATTACKED_MOTIONTIME (g_multiHitInterval in RenderObject.cpp:106)
+
+// Skills that keep their base ACT speed instead of scaling by attackMT
+// (matches CGameActor::ProcessSkillMessage in RenderObject.cpp:5547 + CSkillActionMgr::KeepSkillAttackSpeed)
+const KEEP_SKILL_ATTACK_SPEED = new Set(
+	[
+		SkillId.NC_BOOSTKNUCKLE,
+		SkillId.NC_PILEBUNKER,
+		SkillId.CR_ACIDDEMONSTRATION,
+		SkillId.KO_HUUMARANKA,
+		SkillId.MT_MIGHTY_SMASH,
+		SkillId.SKE_TWINKLING_GALAXY,
+		SkillId.SKE_STAR_CANNON,
+		SkillId.BO_EXPLOSIVE_POWDER
+	].filter(id => typeof id === 'number')
+);
 const AVG_ATTACK_SPEED = 432;
 const AVG_ATTACKED_SPEED = 288;
-const MAX_ATTACKMT = AVG_ATTACK_SPEED * 2;
+const DEFAULT_ZERO_MT = 0x5a0; // 1440 (ReceiveActorAction fallback in GameModePackets.cpp:11759-11764)
+const ACT_TICK_MS = 24.0;
+
+/**
+ * Monster-specific attack impact delay bonuses in ms
+ * (matches CGameActor::ProcessHitMessage / ProcessSkillMessage in RenderObject.cpp:3808-3814, 5618-5620).
+ *
+ * @param {number} job
+ * @param {boolean} [isSkill=false]
+ * @returns {number}
+ */
+function getMonsterAttackDelayBonus(job, isSkill = false) {
+	// JT_ARCHER_SKELETON (1016), JT_G_ARCHER_SKELETON (1420)
+	if (job === 1016 || job === 1420) {
+		return 0xc0; // 192ms
+	}
+	if (!isSkill) {
+		// JT_ARCHER_GUARDIAN (1285), JT_BOW_GUARDIAN (1830)
+		if (job === 1285 || job === 1830) {
+			return 0x390; // 912ms
+		}
+		// JT_KNIGHT_GUARDIAN (1286), JT_SOLDIER_GUARDIAN (1287), JT_SWORD_GUARDIAN (1829)
+		if (job === 1286 || job === 1287 || job === 1829) {
+			return 0x198; // 408ms
+		}
+	}
+	return 0;
+}
 
 /**
  * List of players and the respective clan emblem
@@ -133,17 +174,64 @@ const MAX_ATTACKMT = AVG_ATTACK_SPEED * 2;
 const clanEmblems = {};
 
 /**
+ * Spawn or update an entity's companion (Falcon/Owl/Hawk or Wug/Wolf),
+ * placing newly created companions 1.0 cell behind owner (matches MsgEffect.cpp:1693-1694).
+ */
+function ensureCompanionEntity(entity, kind) {
+	const isFalcon = kind === 'falcon';
+	const prop = isFalcon ? 'falcon' : 'wug';
+	const suffix = isFalcon ? '_FALCON' : '_WUG';
+	const objType = isFalcon ? Entity.TYPE_FALCON : Entity.TYPE_WUG;
+	const existed = !!entity[prop];
+	const jobKey = (entity.body || entity._job) + suffix;
+	const walkSpeed = Math.max(entity.walk.speed - 50, 1);
+
+	if (existed) {
+		if (entity[prop].job !== jobKey) {
+			entity[prop].job = jobKey;
+		}
+		entity[prop].walk.speed = walkSpeed;
+		entity[prop].owner = entity;
+		return;
+	}
+
+	entity[prop] = new Entity();
+
+	const angle = (6 - entity.direction) * (Math.PI / 4);
+	const spawnX = entity.position[0] - Math.cos(angle);
+	const spawnY = entity.position[1] - Math.sin(angle);
+
+	entity[prop].set({
+		objecttype: objType,
+		GID: entity.GID + suffix,
+		PosDir: [spawnX, spawnY, 0],
+		job: jobKey,
+		speed: walkSpeed,
+		name: '',
+		hp: -1,
+		maxhp: -1,
+		...(isFalcon ? { hideShadow: true } : {})
+	});
+	entity[prop].owner = entity;
+	EntityManager.add(entity[prop]);
+}
+
+/**
  * Spam an entity on the map
  * Generic packet handler
  */
 function onEntitySpam(pkt) {
+	if (pkt.MoveData && pkt.moveStartTime) {
+		Session.syncServerTime(pkt.moveStartTime);
+	}
+
 	let entity = EntityManager.get(pkt.GID);
 
 	if (entity) {
-		entity.set(pkt);
+		entity.set(pkt, true);
 	} else {
 		entity = new Entity();
-		entity.set(pkt);
+		entity.set(pkt, false);
 		if (pkt.job == 45) {
 			const EF_Init_Par = {
 				ownerAID: entity.GID,
@@ -175,43 +263,10 @@ function onEntitySpam(pkt) {
 	}
 
 	if (pkt.effectState & StatusState.EffectState.FALCON && DB.isHunter(pkt.job)) {
-		if (!entity.falcon) {
-			entity.falcon = new Entity();
-		}
-
-		entity.falcon.set({
-			objecttype: entity.falcon.constructor.TYPE_FALCON,
-			GID: entity.GID + '_FALCON',
-			PosDir: [entity.position[0], entity.position[1], 0],
-			job: entity._job + '_FALCON',
-			speed: Math.max(entity.walk.speed - 50, 1),
-			name: '',
-			hp: -1,
-			maxhp: -1,
-			hideShadow: true,
-			_followTargetX: entity.position[0],
-			_followTargetY: entity.position[1]
-		});
-		EntityManager.add(entity.falcon);
+		ensureCompanionEntity(entity, 'falcon');
 	}
 	if (pkt.effectState & StatusState.EffectState.WUG) {
-		if (!entity.wug) {
-			entity.wug = new Entity();
-		}
-
-		entity.wug.set({
-			objecttype: entity.wug.constructor.TYPE_WUG,
-			GID: entity.GID + '_WUG',
-			PosDir: [entity.position[0], entity.position[1], 0],
-			job: entity._job + '_WUG',
-			speed: Math.max(entity.walk.speed - 50, 1),
-			name: '',
-			hp: -1,
-			maxhp: -1,
-			_followTargetX: entity.position[0],
-			_followTargetY: entity.position[1]
-		});
-		EntityManager.add(entity.wug);
+		ensureCompanionEntity(entity, 'wug');
 	}
 
 	let cartNum = 0;
@@ -406,33 +461,25 @@ function onEntityVanish(pkt) {
 			}
 		}
 
-		// Sync the death animation to the killer attack's impact tick so it
-		// lands with the hit instead of playing instantly. Only applies to a
-		// VT.DEAD vanish for a non-PC entity whose death is driven by a recent
-		// damaging attack; all other vanish types (exit/teleport/out-of-sight)
-		// and stale/zero sync ticks fall through to an immediate removal.
-		const isSyncedDeath =
-			pkt.type === Entity.VT.DEAD &&
-			entity.objecttype !== Entity.TYPE_PC &&
-			entity._deathSyncTick > Renderer.tick;
-
-		const deathDelay = isSyncedDeath ? entity._deathSyncTick - Renderer.tick + C_DEATH_SYNC_OFFSET : 0;
-
 		// Free the GID immediately so it can be reused; removeGID only drops the
 		// lookup entry and keeps the entity in the render list, so the death /
 		// fade-out animation continues independently. Deferring removeGID would
 		// leave the GID mapped to a dying entity and let a reused GID collide.
 		EntityManager.removeGID(pkt.GID);
+		MovementController.clearCompanionMoveAction(pkt.GID);
 
-		const playDeath = () => {
-			entity.remove(pkt.type);
-		};
-
-		if (deathDelay > 0) {
-			entity._deathSyncTick = 0;
-			Events.setTimeout(playDeath, deathDelay);
+		// Matches GameObject.cpp:1701-1706 & 2021-2023:
+		// For non-PC death while queued damage impacts are still pending, defer ST_DEAD
+		// until the last queued hit lands (0ms extra offset).
+		if (
+			pkt.type === Entity.VT.DEAD &&
+			entity.objecttype !== Entity.TYPE_PC &&
+			entity.damageQueue &&
+			entity.damageQueue.length > 0
+		) {
+			entity.willBeDead = true;
 		} else {
-			playDeath();
+			entity.remove(pkt.type);
 		}
 	}
 }
@@ -443,6 +490,7 @@ function onEntityVanish(pkt) {
  * @param {object} pkt - PACKET.ZC.NOTIFY_MOVE
  */
 function onEntityMove(pkt) {
+	Session.syncServerTime(pkt.moveStartTime);
 	const entity = EntityManager.get(pkt.GID);
 	if (entity) {
 		entity.walkTo(
@@ -452,8 +500,28 @@ function onEntityMove(pkt) {
 			pkt.MoveData[3],
 			undefined,
 			pkt.moveStartTime,
-			pkt.moveServerEndTime || pkt.moveEndTime
+			pkt.moveServerEndTime || pkt.moveEndTime,
+			false,
+			undefined,
+			pkt.MoveData[4],
+			pkt.MoveData[5],
+			false
 		);
+	}
+}
+
+/**
+ * Stop actor move helper (matches CGameMode::StopActorMove in GameModeNotices.cpp:569-575)
+ *
+ * @param {number} aid
+ * @param {number} xPos
+ * @param {number} yPos
+ * @param {boolean} isForce True for ID_ZC_STOPMOVE_FORCE (0x8cd), false for ID_ZC_STOPMOVE (0x88)
+ */
+function stopActorMove(aid, xPos, yPos, isForce) {
+	const entity = EntityManager.get(aid);
+	if (entity) {
+		entity.stopMove(xPos, yPos, 0, isForce);
 	}
 }
 
@@ -463,92 +531,69 @@ function onEntityMove(pkt) {
  * @param {object} pkt - PACKET.ZC.STOPMOVE
  */
 function onEntityStopMove(pkt) {
-	const entity = EntityManager.get(pkt.AID);
-	if (entity) {
-		if (entity.action === entity.ACTION.WALK) {
-			entity.setAction({
-				action: entity.ACTION.IDLE,
-				frame: 0,
-				repeat: true,
-				play: true
-			});
-		}
-
-		entity.resetRoute();
-		entity.position[0] = pkt.xPos;
-		entity.position[1] = pkt.yPos;
-		entity.position[2] = Altitude.getCellHeight(pkt.xPos, pkt.yPos);
-	}
+	stopActorMove(pkt.AID, pkt.xPos, pkt.yPos, false);
 }
 
 /**
- * Move entity to a point
+ * Entity forced stop walking (does not snap ST_DAMAGE damageDest)
+ *
+ * @param {object} pkt - PACKET.ZC.STOPMOVE_FORCE
+ */
+function onEntityStopMoveForce(pkt) {
+	stopActorMove(pkt.AID, pkt.xPos, pkt.yPos, true);
+}
+
+/**
+ * Move entity to a point (matches ID_ZC_HIGHJUMP in GameModePackets.cpp:25348-25366)
  *
  * @param {object} pkt - PACKET_ZC_HIGHJUMP
  */
 function onEntityJump(pkt) {
 	const entity = EntityManager.get(pkt.AID);
 	if (entity) {
-		entity.resetRoute();
+		const height = Altitude.getCellHeight(pkt.xPos, pkt.yPos);
+		entity.damageDestX = pkt.xPos;
+		entity.damageDestY = pkt.yPos;
+		entity._knockbackDestX = null;
+		entity._knockbackDestY = null;
 		entity.position[0] = pkt.xPos;
 		entity.position[1] = pkt.yPos;
-		entity.position[2] = Altitude.getCellHeight(pkt.xPos, pkt.yPos);
+		entity.position[2] = height;
+		if (entity.walk && entity.walk.count > 0) {
+			entity.resetRoute();
+		}
+		if (entity.action !== entity.ACTION.WALK && entity.action !== entity.ACTION.DIE) {
+			entity.registerPos();
+		}
 	}
 }
 
 /**
- * Fast relocation packet support (e.g. Body Relocation, Fallen Angel)
+ * Fast relocation packet support (matches CGameMode::ReceiveFastMove -> AM_FASTMOVE)
  *
  * @param {object} pkt - PACKET.ZC.FASTMOVE
  */
 function onEntityFastMove(pkt) {
 	const entity = EntityManager.get(pkt.AID);
-	if (entity && entity.fastMoveTo(pkt.targetXpos, pkt.targetYpos, 15, null, false)) {
-		if (entity.objecttype === entity.constructor.TYPE_PC) {
-			if (DB.isMonk(entity.job)) {
-				entity._fastMoveTrail = true;
-				entity.setAction({
-					action: entity.ACTION.ATTACK,
-					frame: 0,
-					repeat: false,
-					play: false
-				});
-			} else if (DB.isGunslinger(entity.job)) {
-				entity._fastMoveTrail = true;
-				entity.setAction({
-					action: entity.ACTION.SKILL,
-					frame: 0,
-					repeat: false,
-					play: false
-				});
-			}
-		}
+	if (entity) {
+		entity.fastMove(pkt.targetXpos, pkt.targetYpos);
 	}
 }
 
 /**
  * Perform Entity Action with forced position relocation (knockback / slide)
+ * Matches ID_ZC_NOTIFY_ACT_POSITION (GameModePackets.cpp:26828-26854):
+ * passes target cell into the queued damage message so knockback runs at hit impact via ST_DAMAGE.
  *
  * @param {object} pkt - PACKET.ZC.NOTIFY_ACT_POSITION
  */
 function onEntityActionPosition(pkt) {
-	if (typeof pkt.xPos === 'number' && typeof pkt.yPos === 'number' && (pkt.xPos !== 0 || pkt.yPos !== 0)) {
-		const targetEntity = EntityManager.get(pkt.targetGID);
-		if (targetEntity) {
-			targetEntity.fastMoveTo(pkt.xPos, pkt.yPos, 20, null, true);
-		}
-	}
-
-	const srcEntity = EntityManager.get(pkt.GID);
-	const attackSpeed =
-		srcEntity && typeof srcEntity.attack_speed === 'number' && srcEntity.attack_speed > 0
-			? srcEntity.attack_speed
-			: AVG_ATTACK_SPEED;
-
+	// Matches ID_ZC_NOTIFY_ACT_POSITION (GameModePackets.cpp:26843-26844):
+	// Desktop hardcodes attackMT = 432 and attackedMT = 288 while cellX/cellY come from packet.
 	const normalizedPkt = {
 		...pkt,
-		attackMT: typeof pkt.attackMT === 'number' && pkt.attackMT > 0 ? pkt.attackMT : attackSpeed,
-		attackedMT: typeof pkt.attackedMT === 'number' && pkt.attackedMT > 0 ? pkt.attackedMT : AVG_ATTACKED_SPEED,
+		attackMT: AVG_ATTACK_SPEED,
+		attackedMT: AVG_ATTACKED_SPEED,
 		leftDamage: typeof pkt.leftDamage === 'number' ? pkt.leftDamage : 0,
 		count: typeof pkt.count === 'number' && pkt.count > 0 ? pkt.count : 1
 	};
@@ -595,6 +640,7 @@ function onEntityResurect(pkt) {
 		repeat: true,
 		play: true
 	});
+	entity.registerPos();
 
 	if (entity.wug) {
 		entity.wug.setAction({
@@ -617,6 +663,10 @@ function onEntityResurect(pkt) {
  * @param {object} pkt - PACKET.ZC.NOTIFY_ACT
  */
 function onEntityAction(pkt) {
+	// Matches CGameMode::ReceiveActorAction & ID_ZC_NOTIFY_ACT_POSITION (GameModePackets.cpp:11743, 26830)
+	if (pkt.damage === -30000) {
+		return;
+	}
 	const srcEntity = EntityManager.get(pkt.GID);
 	// Entity out of the screen ?
 	if (!srcEntity) {
@@ -645,21 +695,23 @@ function onEntityAction(pkt) {
 		case 10: // critital [DMG_CRITICAL]
 		case 11: // lucky
 		case 13: {
-			const attackMT =
-				typeof pkt.attackMT === 'number' && pkt.attackMT > 0
-					? pkt.attackMT
-					: (srcEntity && srcEntity.attack_speed) || AVG_ATTACK_SPEED;
-			const baseAttackMT = Math.min(attackMT, MAX_ATTACKMT);
-			pkt.attackMT = baseAttackMT;
-			pkt.attackedMT =
-				typeof pkt.attackedMT === 'number' && pkt.attackedMT > 0 ? pkt.attackedMT : AVG_ATTACKED_SPEED;
+			// Matches CGameMode::ReceiveActorAction (GameModePackets.cpp:11756-11764):
+			// attackMT == 0 -> 0x5A0 (1440); attackedMT == 0 && !IsType0Or4(type) -> 0x5A0 (1440).
+			const rawAttackMT = typeof pkt.attackMT === 'number' && pkt.attackMT !== 0 ? pkt.attackMT : DEFAULT_ZERO_MT;
+			const isType0Or4 = pkt.action === 0 || pkt.action === 4;
+			const rawAttackedMT =
+				typeof pkt.attackedMT === 'number' && pkt.attackedMT !== 0
+					? pkt.attackedMT
+					: isType0Or4
+						? 0
+						: DEFAULT_ZERO_MT;
+			pkt.attackedMT = rawAttackedMT;
 			pkt.leftDamage = typeof pkt.leftDamage === 'number' ? pkt.leftDamage : 0;
-			pkt.count = typeof pkt.count === 'number' && pkt.count > 0 ? pkt.count : 1;
+			const isMultiHit = pkt.action === 8 || pkt.action === 9 || pkt.action === 13;
+			const clampedCount = typeof pkt.count === 'number' && pkt.count > 0 && pkt.count <= 36 ? pkt.count : 1;
+			pkt.count = isMultiHit ? clampedCount : 1;
 
-			srcEntity.attack_speed = baseAttackMT;
-
-			let animSpeed = 0;
-			let delayTime = pkt.attackMT;
+			srcEntity.attack_speed = rawAttackMT;
 
 			const _WSnd = DB.getWeaponSound(srcWeapon);
 			/*var weaponSound = WSnd ? WSnd[0] : false;
@@ -669,64 +721,137 @@ function onEntityAction(pkt) {
 			/*var weaponSoundLeft = WSndL ? WSndL[0] : false;
 				let weaponSoundReleaseLeft = WSndL ? WSndL[1] : false;*/ // UNUSED
 
-			if (srcEntity.objecttype === Entity.TYPE_PC) {
-				const factorOfmotionSpeed = pkt.attackMT / AVG_ATTACK_SPEED;
-				const isDualWeapon = DB.isDualWeapon(srcEntity._job, srcEntity._sex, srcEntity.weapon);
-				const m_attackMotion = DB.getPCAttackMotion(
-					srcEntity._job,
-					srcEntity._sex,
-					srcEntity.weapon,
-					isDualWeapon
-				);
-				let m_motionSpeed = 1; // need to find out where is it come from? maybe from act delay with some calculate //actRes->GetDelay(action); [MrUnzO]
-				m_motionSpeed *= factorOfmotionSpeed;
+			// Matches CGameActor::ProcessHitMessage (RenderObject.cpp:3801-3814):
+			// 1) SetModifyFactorOfmotionSpeed(attackSpeed)
+			// 2) SetState(ST_ATTACK, 1) -> consumes motionSpeedScale into render.speed
+			// 3) delay = floor(attackMotion * render.speed * 24.0) + monster bonuses
+			const isPC = srcEntity.objecttype === Entity.TYPE_PC;
+			const isSecondary = isPC
+				? DB.isSecondaryAttackMode(srcEntity._job, srcEntity._sex, srcEntity.weapon)
+				: false;
 
-				const _soundTime = (delayTime = m_attackMotion * m_motionSpeed * 24.0);
-				animSpeed = pkt.attackMT / m_attackMotion;
+			// Guard against self-target or dead actor so motionSpeedScale never leaks into a later action
+			let startedAttackAction = false;
+			if (pkt.targetGID !== srcEntity.GID && srcEntity.action !== srcEntity.ACTION.DIE) {
+				if (typeof srcEntity.setModifyFactorOfMotionSpeed === 'function') {
+					srcEntity.setModifyFactorOfMotionSpeed(rawAttackMT);
+				}
+				const standNextAction =
+					isPC && srcEntity.ACTION.READYFIGHT !== -1 ? srcEntity.ACTION.READYFIGHT : srcEntity.ACTION.IDLE;
+				let attackAction = srcEntity.ACTION.ATTACK;
+				if (pkt.leftDamage) {
+					// KAGEROU, OBORO does not use ATTACK3 for left
+					const useATTACK =
+						srcEntity.job == JobId.KAGEROU ||
+						srcEntity.job == JobId.KAGEROU_B ||
+						srcEntity.job == JobId.OBORO ||
+						srcEntity.job == JobId.OBORO_B;
+					attackAction = useATTACK ? srcEntity.ACTION.ATTACK : srcEntity.ACTION.ATTACK3;
+				}
+				srcEntity.setAction({
+					action: attackAction,
+					frame: 0,
+					repeat: false,
+					play: true,
+					next: {
+						action: standNextAction,
+						frame: 0,
+						repeat: true,
+						play: true,
+						next: false
+					}
+				});
+				startedAttackAction = true;
+			}
 
-				// Bows: as in the official client, the arrow leaves at the attack motion's hit frame
-				// and the hit lands 8 arrow frames later (ArrowFlight.js).
+			const renderSpeed =
+				typeof srcEntity.getActiveRenderSpeed === 'function'
+					? srcEntity.getActiveRenderSpeed()
+					: Math.min(rawAttackMT, AVG_ATTACK_SPEED) / AVG_ATTACK_SPEED;
+			let hitDelayMs = rawAttackMT;
+
+			if (isPC) {
+				let attackMotion = DB.getPCAttackMotion(srcEntity._job, srcEntity._sex, srcEntity.weapon, isSecondary);
+				const sliceLength =
+					srcEntity.animation &&
+					typeof srcEntity.animation.length === 'number' &&
+					srcEntity.animation.length > 0
+						? srcEntity.animation.length
+						: 0;
+				if (sliceLength > 0) {
+					attackMotion = Math.min(attackMotion, Math.max(sliceLength - 1, 0));
+				}
+				hitDelayMs = Math.floor(attackMotion * renderSpeed * ACT_TICK_MS);
+
+				// Bows: as in the official client (Player.cpp:4638-4646), the arrow leaves at
+				// attackMotion * render.speed * 24ms and the hit lands 8 arrow frames (192ms) later.
 				if (DB.isBow(DB.getWeaponType(srcEntity.weapon, true))) {
-					const bow = bowAttackTiming(m_attackMotion, m_motionSpeed);
-					delayTime = bow.hitMs;
-					pkt.attackMT = bow.hitMs;
+					const bow = bowAttackTiming(attackMotion, renderSpeed);
+					hitDelayMs = Math.floor(bow.hitMs);
+					if (dstEntity) {
+						const EF_Init_Par = {
+							effectId: 'ef_arrow_projectile',
+							ownerAID: dstEntity.GID,
+							otherAID: srcEntity.GID,
+							startTick: Renderer.tick + bow.releaseMs,
+							otherPosition: srcEntity.position
+						};
+						EffectManager.spam(EF_Init_Par);
+					}
+				}
+			} else {
+				const A = srcEntity.ACTION;
+				const isSupportedAttack =
+					startedAttackAction &&
+					srcEntity.action !== -1 &&
+					(srcEntity.action === A.ATTACK ||
+						srcEntity.action === A.ATTACK1 ||
+						srcEntity.action === A.ATTACK2 ||
+						srcEntity.action === A.ATTACK3);
+				const mobAttackMotion =
+					isSupportedAttack && typeof srcEntity.getAttackMotionFrame === 'function'
+						? srcEntity.getAttackMotionFrame()
+						: -1;
+				if (mobAttackMotion >= 0) {
+					hitDelayMs =
+						Math.floor(mobAttackMotion * renderSpeed * ACT_TICK_MS) +
+						getMonsterAttackDelayBonus(srcEntity.job, false);
+				} else {
+					hitDelayMs =
+						Math.min(rawAttackMT, AVG_ATTACK_SPEED) + getMonsterAttackDelayBonus(srcEntity.job, false);
+				}
+
+				if (dstEntity && srcEntity.job in AttackEffect.PROJECTILE) {
+					// Non player projectiles
 					const EF_Init_Par = {
-						effectId: 'ef_arrow_projectile',
+						effectId: AttackEffect.PROJECTILE[srcEntity.job],
 						ownerAID: dstEntity.GID,
 						otherAID: srcEntity.GID,
-						startTick: Renderer.tick + bow.releaseMs,
+						startTick: Renderer.tick + hitDelayMs,
+						otherPosition: srcEntity.position
+					};
+					EffectManager.spam(EF_Init_Par);
+				} else if (dstEntity && srcEntity.job in AttackEffect.SPAWN) {
+					// Non player special ranged attack
+					const EF_Init_Par = {
+						effectId: AttackEffect.SPAWN[srcEntity.job],
+						ownerAID: dstEntity.GID,
+						otherAID: srcEntity.GID,
+						startTick: Renderer.tick + hitDelayMs,
 						otherPosition: srcEntity.position
 					};
 					EffectManager.spam(EF_Init_Par);
 				}
-			} else if (srcEntity.job in AttackEffect.PROJECTILE) {
-				// Non player projectiles
-				const EF_Init_Par = {
-					effectId: AttackEffect.PROJECTILE[srcEntity.job],
-					ownerAID: dstEntity.GID,
-					otherAID: srcEntity.GID,
-					startTick: Renderer.tick + pkt.attackMT,
-					otherPosition: srcEntity.position
-				};
-				EffectManager.spam(EF_Init_Par);
-			} else if (srcEntity.job in AttackEffect.SPAWN) {
-				// Non player special ranged attack
-				const EF_Init_Par = {
-					effectId: AttackEffect.SPAWN[srcEntity.job],
-					ownerAID: dstEntity.GID,
-					otherAID: srcEntity.GID,
-					startTick: Renderer.tick + pkt.attackMT,
-					otherPosition: srcEntity.position
-				};
-				EffectManager.spam(EF_Init_Par);
 			}
+
+			pkt.attackMT = hitDelayMs;
 
 			if (dstEntity) {
 				// only if damage and do not have endure
 				// and damage isn't absorbed (healing)
 
-				// Update entity position
-				srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+				// Update entity direction directly toward target (matches CRenderObject::Face)
+				srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
 
 				// Will be hit actions
 				onEntityWillBeHitSub(pkt, dstEntity);
@@ -874,45 +999,6 @@ function onEntityAction(pkt) {
 				}
 			}
 
-			if (pkt.leftDamage) {
-				// KAGEROU, OBORO does not use ATTCK3 for left
-				const useATTACK =
-					srcEntity.job == JobId.KAGEROU ||
-					srcEntity.job == JobId.KAGEROU_B ||
-					srcEntity.job == JobId.OBORO ||
-					srcEntity.job == JobId.OBORO_B;
-				srcEntity.setAction({
-					action: useATTACK ? srcEntity.ACTION.ATTACK : srcEntity.ACTION.ATTACK3,
-					frame: 0,
-					repeat: false,
-					play: true,
-					next: {
-						delay: Renderer.tick + pkt.attackMT + delayTime,
-						action: srcEntity.ACTION.READYFIGHT,
-						frame: 0,
-						repeat: true,
-						play: true,
-						next: false
-					}
-				});
-			} else {
-				srcEntity.setAction({
-					action: srcEntity.ACTION.ATTACK,
-					speed: animSpeed,
-					frame: 0,
-					repeat: false,
-					play: true,
-					next: {
-						delay: Renderer.tick + pkt.attackMT,
-						action: srcEntity.ACTION.READYFIGHT,
-						frame: 0,
-						repeat: true,
-						play: true,
-						next: false
-					}
-				});
-			}
-
 			// Talk sometime
 			maybeTriggerPetHuntingTalk(srcEntity);
 
@@ -934,7 +1020,7 @@ function onEntityAction(pkt) {
 				}
 			});
 			if (dstEntity) {
-				srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+				srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
 			}
 			break;
 
@@ -1363,16 +1449,10 @@ function onEntityViewChange(pkt) {
 			entity.aura.load(EffectManager);
 
 			if (entity.falcon) {
-				entity.falcon.set({
-					PosDir: [entity.position[0], entity.position[1], 0],
-					job: entity._job + '_FALCON'
-				});
+				ensureCompanionEntity(entity, 'falcon');
 			}
 			if (entity.wug) {
-				entity.wug.set({
-					PosDir: [entity.position[0], entity.position[1], 0],
-					job: entity._job + '_WUG'
-				});
+				ensureCompanionEntity(entity, 'wug');
 			}
 			break;
 
@@ -1416,6 +1496,13 @@ function onEntityViewChange(pkt) {
 			break;
 		case 13:
 			entity.body = pkt.value;
+			// Refresh bird/wolf sprites on costume body change (matches GameModeNotices.cpp:4870-4880)
+			if (entity.falcon && entity.effectState & StatusState.EffectState.FALCON) {
+				ensureCompanionEntity(entity, 'falcon');
+			}
+			if (entity.wug && entity.effectState & StatusState.EffectState.WUG) {
+				ensureCompanionEntity(entity, 'wug');
+			}
 			break; // LOOK_BODY2
 		case 14:
 			break; // LOOK_FLOOR ??
@@ -1485,7 +1572,16 @@ function onEntityUseSkill(pkt) {
 
 	if (dstEntity) {
 		if (srcEntity && dstEntity !== srcEntity) {
-			srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+			srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
+		}
+
+		// Matches HT_SPRINGTRAP in GameModePackets.cpp:21578-21588
+		if (pkt.SKID === SkillId.HT_SPRINGTRAP && srcEntity && srcEntity.falcon) {
+			srcEntity.falcon.triggerCompanionAttack(
+				dstEntity.position[0],
+				dstEntity.position[1],
+				dstEntity.position[2]
+			);
 		}
 
 		// In healing skill, the level parameter stored the healed value
@@ -1578,12 +1674,14 @@ function onEntityUseSkillToAttack(pkt) {
 	const dstEntity = EntityManager.get(pkt.targetID);
 	let srcWeapon;
 
-	if (srcEntity) {
-		pkt.attackMT = Math.min(9999, pkt.attackMT); // FIXME: cap value ?
-		pkt.attackMT = Math.max(1, pkt.attackMT);
-		srcEntity.attack_speed = pkt.attackMT;
+	// Matches CGameActor::ProcessSkillMessage (RenderObject.cpp:5385-5389)
+	if (typeof pkt.count !== 'number' || pkt.count <= 0 || pkt.count > 36) {
+		pkt.count = 1;
+	}
 
-		srcEntity.amotionTick = Renderer.tick + pkt.attackMT * 2; // Add amotion delay
+	if (srcEntity) {
+		const rawAttackMT = typeof pkt.attackMT === 'number' && pkt.attackMT > 0 ? pkt.attackMT : AVG_ATTACK_SPEED;
+		srcEntity.attack_speed = rawAttackMT;
 
 		srcWeapon = 0;
 		if (srcEntity.weapon) {
@@ -1610,57 +1708,136 @@ function onEntityUseSkillToAttack(pkt) {
 		}
 
 		//Action handling
+		if (dstEntity && dstEntity !== srcEntity) {
+			srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
+		} else if (typeof pkt.xPos === 'number' && typeof pkt.yPos === 'number' && (pkt.xPos || pkt.yPos)) {
+			srcEntity.faceTo(pkt.xPos, pkt.yPos);
+		}
+
+		// Matches CGameActor::ProcessSkillMessage (RenderObject.cpp:5457-5577):
+		// Apply attackMT motion scaling only when we actually invoke setAction (avoiding leaks on DIE/SIT/null action).
+		const isSplashStartMark =
+			pkt.action === SkillAction.SPLASH &&
+			(pkt.SKID === SkillId.SC_STARTMARK || pkt.SKID === SkillId.NPC_FATALMENACE);
+
+		let startedSkillAction = false;
 		if (srcEntity.action !== srcEntity.ACTION.DIE && srcEntity.action !== srcEntity.ACTION.SIT) {
+			let actionOption = null;
 			if (pkt.SKID in SkillActionTable) {
 				const action = SkillActionTable[pkt.SKID];
 				if (action) {
-					srcEntity.setAction(action(srcEntity, Renderer.tick, pkt));
+					actionOption = action(srcEntity, Renderer.tick, pkt);
 				}
+			} else if (DB.isDoram(srcEntity.job)) {
+				actionOption = SkillActionTable['DEFAULT_DORAM'](srcEntity, Renderer.tick, pkt);
+			} else if (DB.isMonk(srcEntity.job)) {
+				actionOption = SkillActionTable['DEFAULT_MONK'](srcEntity, Renderer.tick, pkt);
 			} else {
-				if (DB.isDoram(srcEntity.job)) {
-					srcEntity.setAction(SkillActionTable['DEFAULT_DORAM'](srcEntity, Renderer.tick, pkt));
-				} else if (DB.isMonk(srcEntity.job)) {
-					srcEntity.setAction(SkillActionTable['DEFAULT_MONK'](srcEntity, Renderer.tick, pkt));
-				} else {
-					srcEntity.setAction(SkillActionTable['DEFAULT'](srcEntity, Renderer.tick, pkt));
+				actionOption = SkillActionTable['DEFAULT'](srcEntity, Renderer.tick, pkt);
+			}
+
+			if (actionOption) {
+				if (!isSplashStartMark && !KEEP_SKILL_ATTACK_SPEED.has(pkt.SKID) && !actionOption.delay) {
+					if (typeof srcEntity.setModifyFactorOfMotionSpeed === 'function') {
+						srcEntity.setModifyFactorOfMotionSpeed(rawAttackMT);
+					}
 				}
+				srcEntity.setAction(actionOption);
+				startedSkillAction = true;
+			}
+
+			if (isSplashStartMark && typeof srcEntity.setAnimationSpeed === 'function') {
+				srcEntity.setAnimationSpeed((rawAttackMT / AVG_ATTACK_SPEED) * 4.0);
 			}
 
 			//Pet Talk
 			maybeTriggerPetHuntingTalk(srcEntity);
 		}
 
-		if (srcEntity.falcon) {
-			if (pkt.SKID == SkillId.HT_BLITZBEAT || pkt.SKID == SkillId.SN_FALCONASSAULT) {
-				srcEntity.falcon.action = srcEntity.action;
-				srcEntity.falcon.walk.speed = 35;
+		// Compute hit impact delay matching desktop ProcessSkillMessage (RenderObject.cpp:5466, 5520, 5617-5620):
+		// delay = floor(attackMotion * render.speed * 24.0) + arrow flight (for bow attack-pose skills) + monster bonus
+		const renderSpeed =
+			typeof srcEntity.getActiveRenderSpeed === 'function'
+				? srcEntity.getActiveRenderSpeed()
+				: Math.min(rawAttackMT, AVG_ATTACK_SPEED) / AVG_ATTACK_SPEED;
+		if (srcEntity.objecttype === Entity.TYPE_PC) {
+			const isAttackPose =
+				srcEntity.action === srcEntity.ACTION.ATTACK ||
+				srcEntity.action === srcEntity.ACTION.ATTACK1 ||
+				srcEntity.action === srcEntity.ACTION.ATTACK2 ||
+				srcEntity.action === srcEntity.ACTION.ATTACK3;
+			let attackMotion = isAttackPose
+				? DB.getPCAttackMotion(
+						srcEntity._job,
+						srcEntity._sex,
+						srcEntity.weapon,
+						DB.isSecondaryAttackMode(srcEntity._job, srcEntity._sex, srcEntity.weapon)
+					)
+				: 6.0; // ST_SKILL sets attackMotion = 6.0f (Player.cpp:4585)
+			if (isAttackPose) {
+				// Clamp impact frame within sliced attack poses (e.g. Monk/Champion/Sura/Doram combos)
+				// so the first hit always lands before the slice finishes and returns to READYFIGHT.
+				const sliceLength =
+					srcEntity.animation &&
+					typeof srcEntity.animation.length === 'number' &&
+					srcEntity.animation.length > 0
+						? srcEntity.animation.length
+						: 0;
+				if (sliceLength > 0) {
+					attackMotion = Math.min(attackMotion, Math.max(sliceLength - 1, 0));
+				}
+			}
+			if (isAttackPose && DB.isBow(DB.getWeaponType(srcEntity.weapon, true))) {
+				// Matches CPc::SetState(ST_ATTACK) (Player.cpp:4638-4646): adds 8.0f / render.speed (+192ms)
+				// even when arrow visual is suppressed (e.g. SC_TRIANGLESHOT).
+				pkt.attackMT = Math.floor(bowAttackTiming(attackMotion, renderSpeed).hitMs);
+			} else {
+				pkt.attackMT = Math.floor(attackMotion * renderSpeed * ACT_TICK_MS);
+			}
+		} else {
+			// Only derive ACT hit timing when the packet actually started a supported attack/skill action;
+			// unmapped monster skills whose ACTION.SKILL === -1 fall back to IDLE must preserve rawAttackMT.
+			const A = srcEntity.ACTION;
+			const isSupportedAttackOrSkill =
+				startedSkillAction &&
+				srcEntity.action !== -1 &&
+				(srcEntity.action === A.ATTACK ||
+					srcEntity.action === A.ATTACK1 ||
+					srcEntity.action === A.ATTACK2 ||
+					srcEntity.action === A.ATTACK3 ||
+					srcEntity.action === A.SKILL);
+			const mobMotion =
+				isSupportedAttackOrSkill && typeof srcEntity.getAttackMotionFrame === 'function'
+					? srcEntity.getAttackMotionFrame()
+					: -1;
+			pkt.attackMT =
+				mobMotion >= 0
+					? Math.floor(mobMotion * renderSpeed * ACT_TICK_MS) +
+						getMonsterAttackDelayBonus(srcEntity.job, true)
+					: rawAttackMT + getMonsterAttackDelayBonus(srcEntity.job, true);
+		}
 
-				srcEntity.falcon.walkToNonWalkableGround(
-					srcEntity.falcon.position[0],
-					srcEntity.falcon.position[1],
+		if (srcEntity.falcon && dstEntity) {
+			// Matches IsFalconAttackSkill in GameActor.cpp:893-903
+			if (
+				pkt.SKID == SkillId.HT_BLITZBEAT ||
+				pkt.SKID == SkillId.SN_FALCONASSAULT ||
+				pkt.SKID == SkillId.WH_HAWKRUSH ||
+				pkt.SKID == SkillId.WH_HAWKBOOMERANG ||
+				pkt.SKID == SkillId.WH_WILD_WALK
+			) {
+				srcEntity.falcon.triggerCompanionAttack(
 					dstEntity.position[0],
 					dstEntity.position[1],
-					0,
-					true,
-					true
+					dstEntity.position[2]
 				);
 			}
 		}
 
-		if (srcEntity.wug) {
+		if (srcEntity.wug && dstEntity) {
+			// Matches IsWugAttackSkill in GameActor.cpp:907-914
 			if (pkt.SKID == SkillId.RA_WUGSTRIKE || pkt.SKID == SkillId.RA_WUGBITE) {
-				srcEntity.wug.action = srcEntity.action;
-				srcEntity.wug.walk.speed = 35;
-
-				srcEntity.wug.walkToNonWalkableGround(
-					srcEntity.wug.position[0],
-					srcEntity.wug.position[1],
-					dstEntity.position[0],
-					dstEntity.position[1],
-					1,
-					false,
-					true
-				);
+				srcEntity.wug.triggerCompanionAttack(dstEntity.position[0], dstEntity.position[1]);
 			}
 		}
 	}
@@ -1712,12 +1889,17 @@ function onEntityUseSkillToAttack(pkt) {
 				EffectManager.spamSkillBeforeHit(pkt.SKID, pkt.targetID, Renderer.tick + C_MULTIHIT_DELAY * i, pkt.AID);
 				addDamage(i, Renderer.tick + pkt.attackMT + C_MULTIHIT_DELAY * i);
 			}
-		}
-
-		if (typeof pkt.xPos === 'number' && typeof pkt.yPos === 'number' && (pkt.xPos !== 0 || pkt.yPos !== 0)) {
+		} else if (typeof pkt.xPos === 'number' && typeof pkt.yPos === 'number' && (pkt.xPos !== 0 || pkt.yPos !== 0)) {
+			// Knockback with 0 damage: still queue position destination on impact
 			const pushedEntity = dstEntity || srcEntity;
 			if (pushedEntity) {
-				pushedEntity.fastMoveTo(pkt.xPos, pkt.yPos, 20, null, true);
+				pushedEntity.queueDamage({
+					time: Date.now() + (pkt.attackMT || 0),
+					damage: 0,
+					isEndure: true,
+					cellX: pkt.xPos,
+					cellY: pkt.yPos
+				});
 			}
 		}
 	}
@@ -1796,8 +1978,10 @@ function onEntityCastSkill(pkt) {
 		});
 	}
 
-	Session.Entity.isCastingSkill = true;
-	Session.Entity.lastSKID = pkt.SKID;
+	if (srcEntity === Session.Entity) {
+		Session.Entity.isCastingSkill = true;
+		Session.Entity.lastSKID = pkt.SKID;
+	}
 
 	// Hardcoded version of Auto Counter casting bar
 	// It's dont gey any delayTime so we need to handle it diffrent:
@@ -1808,19 +1992,6 @@ function onEntityCastSkill(pkt) {
 		if (srcEntity === Session.Entity) {
 			Session.underAutoCounter = true;
 		}
-	}
-
-	if (pkt.SKID == SkillId.HT_DETECTING && srcEntity.falcon) {
-		srcEntity.falcon.walk.speed = 35;
-		srcEntity.falcon.walkToNonWalkableGround(
-			srcEntity.falcon.position[0],
-			srcEntity.falcon.position[1],
-			pkt.xPos,
-			pkt.yPos,
-			0,
-			true,
-			true
-		);
 	}
 
 	// Only mob to don't display skill name ?
@@ -1844,7 +2015,7 @@ function onEntityCastSkill(pkt) {
 	EffectManager.spamSkillCast(pkt.SKID, pkt.AID, null, pkt.targetID, pkt.delayTime);
 
 	if (dstEntity && dstEntity !== srcEntity) {
-		srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+		srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
 		if (pkt.delayTime) {
 			const EF_Init_Par = {
 				effectId: EffectConst.EF_LOCKON,
@@ -1856,7 +2027,7 @@ function onEntityCastSkill(pkt) {
 			EffectManager.spam(EF_Init_Par);
 		}
 	} else if (pkt.xPos && pkt.yPos) {
-		srcEntity.lookTo(pkt.xPos, pkt.yPos);
+		srcEntity.faceTo(pkt.xPos, pkt.yPos);
 		if (pkt.delayTime) {
 			const EF_Init_Par = {
 				effectId: EffectConst.EF_GROUNDSAMPLE,
@@ -1940,6 +2111,11 @@ function onEntityCastCancel(pkt) {
 	const entity = EntityManager.get(pkt.AID);
 	if (entity) {
 		entity.cast.clean();
+		entity.isCastingSkill = false;
+		entity.isMotionFreezed = false;
+		if (entity.action === entity.ACTION.SKILL && !entity.animation.play) {
+			entity.setState(entity.ACTION.IDLE, false);
+		}
 
 		// Cancel effects
 		EffectManager.remove(
@@ -2074,24 +2250,7 @@ function onEntityStatusChange(pkt) {
 
 		case StatusConst.FALCON:
 			if (pkt.state || !pkt.hasOwnProperty('state')) {
-				if (!entity.falcon) {
-					entity.falcon = new Entity();
-				}
-
-				entity.falcon.set({
-					objecttype: entity.falcon.constructor.TYPE_FALCON,
-					GID: entity.GID + '_FALCON',
-					PosDir: [entity.position[0], entity.position[1], 0],
-					job: entity._job + '_FALCON',
-					speed: Math.max(entity.walk.speed - 50, 1),
-					name: '',
-					hp: -1,
-					maxhp: -1,
-					hideShadow: true,
-					_followTargetX: entity.position[0],
-					_followTargetY: entity.position[1]
-				});
-				EntityManager.add(entity.falcon);
+				ensureCompanionEntity(entity, 'falcon');
 			}
 
 			break;
@@ -2448,8 +2607,12 @@ function onEntityStatusChange(pkt) {
 		// Cast a skill, TODO: add progressbar in shortcut
 		case StatusConst.GROUNDMAGIC:
 		case StatusConst.POSTDELAY:
-			if (pkt.RemainMS && entity == Session.Entity) {
-				ShortCut.setGlobalSkillDelay(pkt.RemainMS);
+			if (entity == Session.Entity) {
+				if (pkt.hasOwnProperty('state') && !pkt.state) {
+					Session.clearGlobalSkillDelay();
+				} else if (pkt.RemainMS) {
+					ShortCut.setGlobalSkillDelay(pkt.RemainMS);
+				}
 			}
 			break;
 
@@ -2554,41 +2717,14 @@ function onEntityOptionChange(pkt) {
 	entity.aura.load(EffectManager);
 
 	if (!entity.falcon && entity.effectState & StatusState.EffectState.FALCON) {
-		entity.falcon = new Entity();
-		entity.falcon.set({
-			objecttype: entity.falcon.constructor.TYPE_FALCON,
-			GID: entity.GID + '_FALCON',
-			PosDir: [entity.position[0], entity.position[1], 0],
-			job: entity._job + '_FALCON',
-			speed: Math.max(entity.walk.speed - 50, 1),
-			name: '',
-			hp: -1,
-			maxhp: -1,
-			hideShadow: true,
-			_followTargetX: entity.position[0],
-			_followTargetY: entity.position[1]
-		});
-		EntityManager.add(entity.falcon);
+		ensureCompanionEntity(entity, 'falcon');
 	} else if (entity.falcon && !(entity.effectState & StatusState.EffectState.FALCON)) {
 		EntityManager.remove(entity.falcon.GID);
 		entity.falcon = null;
 	}
 
 	if (!entity.wug && entity.effectState & StatusState.EffectState.WUG) {
-		entity.wug = new Entity();
-		entity.wug.set({
-			objecttype: entity.wug.constructor.TYPE_WUG,
-			GID: entity.GID + '_WUG',
-			PosDir: [entity.position[0], entity.position[1], 0],
-			job: entity._job + '_WUG',
-			speed: Math.max(entity.walk.speed - 50, 1),
-			name: '',
-			hp: -1,
-			maxhp: -1,
-			_followTargetX: entity.position[0],
-			_followTargetY: entity.position[1]
-		});
-		EntityManager.add(entity.wug);
+		ensureCompanionEntity(entity, 'wug');
 	} else if (entity.wug && !(entity.effectState & StatusState.EffectState.WUG)) {
 		EntityManager.remove(entity.wug.GID);
 		entity.wug = null;
@@ -2699,7 +2835,7 @@ function onEntityDestroyRoom(pkt) {
  */
 
 function onBladeStopVisual(srcEntity, dstEntity, state) {
-	srcEntity.lookTo(dstEntity.position[0], dstEntity.position[1]);
+	srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
 	srcEntity.toggleOpt3(StatusConst.BLADESTOP, state);
 	if (state == 1) {
 		srcEntity.setAction({
@@ -2817,63 +2953,67 @@ function onEntityMvpRewardItemMessage(pkt) {
  * @param dstEntity - Reveiver entity
  */
 function onEntityWillBeHitSub(pkt, dstEntity) {
-	// only if has damage > 0 and type is not endure and not lucky
-	if ((pkt.damage > 0 || pkt.leftDamage > 0) && pkt.action !== 4 && pkt.action !== 9 && pkt.action !== 11) {
+	const hasDamage = pkt.damage > 0 || pkt.leftDamage > 0;
+	const isEndure = pkt.action === 4 || pkt.action === 9;
+	const isLucky = pkt.action === 11;
+	const hasKnockback =
+		typeof pkt.xPos === 'number' && typeof pkt.yPos === 'number' && (pkt.xPos !== 0 || pkt.yPos !== 0);
+
+	if ((hasDamage || hasKnockback) && !isLucky) {
 		const count = pkt.count || 1;
+		const baseNow = Date.now();
+		const attackMT = pkt.attackMT || 0;
+		const attackedMT = typeof pkt.attackedMT === 'number' ? pkt.attackedMT : AVG_ATTACKED_SPEED;
+		const cellX = hasKnockback ? pkt.xPos : -1;
+		const cellY = hasKnockback ? pkt.yPos : -1;
 
-		// Remember the impact tick of the (last) hit so a death triggered by
-		// this attack can be synced to land with the hit instead of instantly.
-		const lastHitDelay = pkt.attackMT + C_MULTIHIT_DELAY * (pkt.leftDamage ? 1.75 : 1) * (count - 1);
-		dstEntity._deathSyncTick = Math.max(dstEntity._deathSyncTick || 0, Renderer.tick + lastHitDelay);
-
-		function impendingAttack() {
-			// Get hurt when attack happens
-			if (dstEntity.action !== dstEntity.ACTION.DIE) {
-				dstEntity.setAction({
-					action: dstEntity.ACTION.HURT,
-					frame: 0,
-					repeat: false,
-					play: true,
-					next: {
-						action: dstEntity.ACTION.READYFIGHT, // Wiggle-wiggle
-						delay: pkt.attackedMT + 0,
-						frame: 0,
-						repeat: true,
-						play: true
-					}
+		// Matches CGameActor::ProcessHitMessage (RenderObject.cpp:3896-3938):
+		// - Without leftDamage: hits at delay + 200 * i
+		// - With leftDamage: main-hand hit 0 at delay, remaining main-hand hits at delay + 100,
+		//   off-hand (leftDamage) hit at delay + 350 (C_MULTIHIT_DELAY * 1.75)
+		if (pkt.leftDamage) {
+			if (pkt.damage || hasKnockback) {
+				dstEntity.queueDamage({
+					time: baseNow + attackMT,
+					damage: pkt.damage || 0,
+					attackedMT: attackedMT,
+					isEndure: isEndure,
+					cellX: cellX,
+					cellY: cellY
 				});
+				for (let i = 1; i < count; i++) {
+					dstEntity.queueDamage({
+						time: baseNow + attackMT + C_MULTIHIT_DELAY / 2,
+						damage: pkt.damage || 0,
+						attackedMT: attackedMT,
+						isEndure: isEndure,
+						cellX: cellX,
+						cellY: cellY
+					});
+				}
+			}
+			dstEntity.queueDamage({
+				time: baseNow + attackMT + C_MULTIHIT_DELAY * 1.75,
+				damage: pkt.leftDamage,
+				attackedMT: attackedMT,
+				isEndure: isEndure,
+				cellX: cellX,
+				cellY: cellY
+			});
+		} else {
+			for (let i = 0; i < count; i++) {
+				if (pkt.damage || (i === 0 && hasKnockback)) {
+					dstEntity.queueDamage({
+						time: baseNow + attackMT + C_MULTIHIT_DELAY * i,
+						damage: pkt.damage || 0,
+						attackedMT: attackedMT,
+						isEndure: isEndure,
+						cellX: cellX,
+						cellY: cellY
+					});
+				}
 			}
 		}
-
-		function resumeWalk() {
-			// Try resuming walk when targeting something.
-			if (
-				dstEntity.action !== dstEntity.ACTION.DIE &&
-				EntityManager.getFocusEntity() &&
-				dstEntity.walk.index < dstEntity.walk.total
-			) {
-				dstEntity.setAction({
-					action: dstEntity.ACTION.WALK,
-					frame: 0,
-					repeat: false,
-					play: true
-				});
-			}
-		}
-
-		for (let i = 0; i < count; i++) {
-			if (pkt.damage) {
-				Events.setTimeout(impendingAttack, pkt.attackMT + C_MULTIHIT_DELAY * i);
-			}
-			if (pkt.leftDamage) {
-				Events.setTimeout(impendingAttack, pkt.attackMT + C_MULTIHIT_DELAY * 1.75 * i);
-			}
-		}
-
-		Events.setTimeout(
-			resumeWalk,
-			pkt.attackMT + C_MULTIHIT_DELAY * (pkt.leftDamage ? 1.75 : 1) * (count - 1) + pkt.attackedMT
-		);
 	}
 }
 
@@ -3027,6 +3167,7 @@ export default function EntityEngine() {
 	Network.hookPacket(PACKET.ZC.STORE_ASSISTANT_DISAPPEAR, onEntityVanish);
 	Network.hookPacket(PACKET.ZC.NOTIFY_MOVE, onEntityMove);
 	Network.hookPacket(PACKET.ZC.STOPMOVE, onEntityStopMove);
+	Network.hookPacket(PACKET.ZC.STOPMOVE_FORCE, onEntityStopMoveForce);
 	Network.hookPacket(PACKET.ZC.NOTIFY_ACT, onEntityAction);
 	Network.hookPacket(PACKET.ZC.NOTIFY_ACT2, onEntityAction);
 	Network.hookPacket(PACKET.ZC.NOTIFY_ACT3, onEntityAction);
@@ -3087,4 +3228,14 @@ export default function EntityEngine() {
 	Network.hookPacket(PACKET.ZC.HAT_EFFECT, onHatEffects);
 }
 
-export { onEntityActionPosition, onEntityAction, onEntitySpam, onEntityViewChange };
+export {
+	onEntityActionPosition,
+	onEntityAction,
+	onEntitySpam,
+	onEntityViewChange,
+	onEntityMove,
+	onEntityStopMove,
+	onEntityStopMoveForce,
+	onEntityJump,
+	onEntityFastMove
+};

@@ -27,6 +27,7 @@ import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
 import SkillTargetSelection from 'UI/Components/SkillTargetSelection/SkillTargetSelection.js';
 import Guild from 'UI/Components/Guild/Guild.js';
 import SkillListMH from 'UI/Components/SkillListMH/SkillListMH.js';
+import MovementController from 'Engine/MapEngine/MovementController.js';
 import ItemSelection from 'UI/Components/ItemSelection/ItemSelection.js';
 import MakeArrowSelection from 'UI/Components/MakeArrowSelection/MakeArrowSelection.js';
 import RefineWeaponSelection from 'UI/Components/RefineWeaponSelection/RefineWeaponSelection.js';
@@ -141,9 +142,22 @@ function onSkillToGround(pkt) {
 
 	EffectManager.spamSkill(pkt.SKID, pkt.AID, position, null, pkt.AID, pkt.level);
 
+	// Matches RenderObject.cpp:1060: caster faces ground skill target cell
+	const caster = EntityManager.get(pkt.AID);
+	if (caster) {
+		caster.faceTo(pkt.xPos, pkt.yPos);
+	}
+
 	// Ground Truth / Canonical C++ (GameActorMsgHandler.cpp line 1069):
 	// Relocation skills on ground: SKID_MO_BODYRELOCATION, SKID_NJ_SHADOWJUMP, SKID_RL_FALLEN_ANGEL, SKID_SU_LOPE
 	switch (pkt.SKID) {
+		case SkillId.HT_DETECTING: {
+			const entity = EntityManager.get(pkt.AID);
+			if (entity && entity.falcon) {
+				entity.falcon.triggerCompanionAttack(pkt.xPos, pkt.yPos, position[2]);
+			}
+			break;
+		}
 		case SkillId.MO_BODYRELOCATION: {
 			const entity = EntityManager.get(pkt.AID);
 			if (entity && entity.fastMoveTo(pkt.xPos, pkt.yPos, 15, null, false)) {
@@ -206,9 +220,25 @@ function onSkillToGround(pkt) {
  * @param {object} pkt - PACKET.ZC.ACK_TOUSESKILL
  */
 function onSkillResult(pkt) {
+	// Matches CGameMode::ReceiveSkillFailure (GameModePackets.cpp:10729)
+	if (Session.Entity) {
+		Session.Entity.isMotionFreezed = false;
+	}
+
 	// Yeah success !
 	if (pkt.result) {
 		return;
+	}
+
+	if (Session.Entity) {
+		Session.Entity.isCastingSkill = false;
+		if (Session.Entity.cast) {
+			Session.Entity.cast.clean();
+		}
+		EffectManager.removeCastLoops(Session.Entity.GID);
+		if (Session.Entity.action === Session.Entity.ACTION.SKILL && !Session.Entity.animation.play) {
+			Session.Entity.setState(Session.Entity.ACTION.IDLE, false);
+		}
 	}
 
 	let error = 0;
@@ -352,12 +382,17 @@ function onSkillAdded(pkt) {
 	SkillWindow.addSkill(pkt.data);
 }
 
+// Skill ID currently triggered by ZC_AUTORUN_SKILL (item/scroll/flywing),
+// matching desktop CGameMode::ignoreSkillInterval (GameMode.cpp:3930, 4038, 4118).
+let _autoCastBypassSkillId = 0;
+
 /**
  * Server notify use that we need to cast a skill
  *
  * @param {object} pkt - PACKET.ZC.AUTORUN_SKILL
  */
 function onAutoCastSkill(pkt) {
+	_autoCastBypassSkillId = pkt && pkt.data ? pkt.data.SKID || 0 : 0;
 	SkillWindow.useSkill(pkt.data);
 }
 
@@ -650,6 +685,16 @@ function onSetSkillDelay(pkt) {
 	ShortCut.setSkillDelay(pkt.SKID, pkt.DelayTM);
 }
 
+function onSetSkillDelayList(pkt) {
+	if (!pkt || !Array.isArray(pkt.delayList)) {
+		return;
+	}
+	for (let i = 0; i < pkt.delayList.length; ++i) {
+		const entry = pkt.delayList[i];
+		ShortCut.setSkillDelay(entry.SKID, entry.DelayTM);
+	}
+}
+
 /**
  * User want to level up a skill
  *
@@ -665,6 +710,24 @@ Guild.onIncreaseSkill =
 	SkillListMH.homunculus.onIncreaseSkill =
 	SkillListMH.mercenary.onIncreaseSkill =
 		onIncreaseSkill;
+
+/**
+ * Clear a pending moveAction only for the matching caster.
+ * Player casts clear the player's queued approach; companion casts only clear
+ * that companion's own queued skill without affecting the player's walk action.
+ *
+ * @param {boolean} isHomun
+ * @param {boolean} isMerc
+ */
+function clearPendingMoveActionForCaster(isHomun, isMerc) {
+	if (isHomun) {
+		MovementController.clearCompanionMoveAction(Session.homunId);
+	} else if (isMerc) {
+		MovementController.clearCompanionMoveAction(Session.mercId);
+	} else {
+		MovementController.clearPlayerMoveAction();
+	}
+}
 
 /**
  * Cast a skill on someone
@@ -696,9 +759,13 @@ function onUseSkill(id, level, targetID) {
 			}*/
 	}
 
-	// Client side minimum delay
-	if (entity && entity.amotionTick > Renderer.tick) {
-		// Can't spam skills faster than amotion
+	// Server-driven cooldown & global post-delay gate with 100ms early-send tolerance
+	// (matches CGameMode + CSession::IsRequestReady in GameMode.cpp:4038/4118, Session.cpp:2419-2427).
+	// Bypass when triggered by ZC_AUTORUN_SKILL (ignoreSkillInterval: Fly Wing, scrolls, item skills).
+	const bypassInterval = _autoCastBypassSkillId !== 0 && _autoCastBypassSkillId === id;
+	if (bypassInterval) {
+		_autoCastBypassSkillId = 0;
+	} else if (!isHomun && !isMerc && !Session.isRequestReady(id)) {
 		return;
 	}
 
@@ -746,30 +813,31 @@ function onUseSkill(id, level, targetID) {
 
 	// In range
 	if (count < 2 || target === entity) {
+		clearPendingMoveActionForCaster(isHomun, isMerc);
 		Network.sendPacket(pkt);
 		return;
 	}
 
-	// Save the packet
-	Session.moveAction = pkt;
-
 	// Move to position
+	const destX = out[(count - 1) * 2 + 0];
+	const destY = out[(count - 1) * 2 + 1];
 	if (isHomun) {
+		MovementController.setCompanionMoveAction(entity, Session.homunId, destX, destY, pkt);
 		pkt = new PACKET.CZ.REQUEST_MOVENPC();
 		pkt.GID = Session.homunId;
+		pkt.dest[0] = destX;
+		pkt.dest[1] = destY;
+		Network.sendPacket(pkt);
 	} else if (isMerc) {
+		MovementController.setCompanionMoveAction(entity, Session.mercId, destX, destY, pkt);
 		pkt = new PACKET.CZ.REQUEST_MOVENPC();
 		pkt.GID = Session.mercId;
+		pkt.dest[0] = destX;
+		pkt.dest[1] = destY;
+		Network.sendPacket(pkt);
 	} else {
-		if (PACKETVER.value >= 20180307) {
-			pkt = new PACKET.CZ.REQUEST_MOVE2();
-		} else {
-			pkt = new PACKET.CZ.REQUEST_MOVE();
-		}
+		MovementController.requestMoveWithAction(destX, destY, pkt);
 	}
-	pkt.dest[0] = out[(count - 1) * 2 + 0];
-	pkt.dest[1] = out[(count - 1) * 2 + 1];
-	Network.sendPacket(pkt);
 }
 Guild.onUseSkill =
 	SkillListMH.homunculus.onUseSkill =
@@ -804,9 +872,13 @@ SkillTargetSelection.onUseSkillToPos = function onUseSkillToPos(id, level, x, y)
 		}
 	}
 
-	// Client side minimum delay
-	if (entity && entity.amotionTick > Renderer.tick) {
-		// Can't spam skills faster than amotion
+	// Server-driven cooldown & global post-delay gate with 100ms early-send tolerance
+	// (matches CGameMode + CSession::IsRequestReady in GameMode.cpp:4038/4118, Session.cpp:2419-2427).
+	// Bypass when triggered by ZC_AUTORUN_SKILL (ignoreSkillInterval: Fly Wing, scrolls, item skills).
+	const bypassInterval = _autoCastBypassSkillId !== 0 && _autoCastBypassSkillId === id;
+	if (bypassInterval) {
+		_autoCastBypassSkillId = 0;
+	} else if (!isHomun && !isMerc && !Session.isRequestReady(id)) {
 		return;
 	}
 
@@ -847,30 +919,31 @@ SkillTargetSelection.onUseSkillToPos = function onUseSkillToPos(id, level, x, y)
 
 	// In range
 	if (count < 2) {
+		clearPendingMoveActionForCaster(isHomun, isMerc);
 		Network.sendPacket(pkt);
 		return;
 	}
 
-	// Save the packet
-	Session.moveAction = pkt;
-
 	// Move to the position
+	const destX = out[(count - 1) * 2 + 0];
+	const destY = out[(count - 1) * 2 + 1];
 	if (isHomun) {
+		MovementController.setCompanionMoveAction(entity, Session.homunId, destX, destY, pkt);
 		pkt = new PACKET.CZ.REQUEST_MOVENPC();
 		pkt.GID = Session.homunId;
+		pkt.dest[0] = destX;
+		pkt.dest[1] = destY;
+		Network.sendPacket(pkt);
 	} else if (isMerc) {
+		MovementController.setCompanionMoveAction(entity, Session.mercId, destX, destY, pkt);
 		pkt = new PACKET.CZ.REQUEST_MOVENPC();
 		pkt.GID = Session.mercId;
+		pkt.dest[0] = destX;
+		pkt.dest[1] = destY;
+		Network.sendPacket(pkt);
 	} else {
-		if (PACKETVER.value >= 20180307) {
-			pkt = new PACKET.CZ.REQUEST_MOVE2();
-		} else {
-			pkt = new PACKET.CZ.REQUEST_MOVE();
-		}
+		MovementController.requestMoveWithAction(destX, destY, pkt);
 	}
-	pkt.dest[0] = out[(count - 1) * 2 + 0];
-	pkt.dest[1] = out[(count - 1) * 2 + 1];
-	Network.sendPacket(pkt);
 };
 
 function onSpiritSphere(pkt) {
@@ -996,6 +1069,7 @@ export default function SkillEngine() {
 	Network.hookPacket(PACKET.ZC.SPIRITS2, onSpiritSphere);
 	Network.hookPacket(PACKET.ZC.MILLENNIUMSHIELD, onMillenniumShield);
 	Network.hookPacket(PACKET.ZC.SKILL_POSTDELAY, onSetSkillDelay);
+	Network.hookPacket(PACKET.ZC.SKILL_POSTDELAY_LIST, onSetSkillDelayList);
 	Network.hookPacket(PACKET.ZC.STARSKILL, onTaekwonMission);
 	Network.hookPacket(PACKET.ZC.MSG_SKILL, onMessageSkill);
 	Network.hookPacket(PACKET.ZC.MONSTER_INFO, onSense);
