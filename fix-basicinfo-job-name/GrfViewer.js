@@ -391036,6 +391036,21 @@ var init_PalNameTable = __esmMin((() => {
 	PalNameTable[JobConst_default.HYPER_NOVICE] = JobNameTable[JobConst_default.HYPER_NOVICE];
 	PalNameTable[JobConst_default.SPIRIT_HANDLER] = JobNameTable[JobConst_default.SPIRIT_HANDLER];
 	PalNameTable[JobConst_default.SKY_EMPEROR2] = JobNameTable[JobConst_default.SKY_EMPEROR2];
+	PalNameTable[JobConst_default.SKY_EMPEROR_RIDING] = JobNameTable[JobConst_default.SKY_EMPEROR_RIDING];
+	PalNameTable[JobConst_default.SOUL_ASCETIC_RIDING] = JobNameTable[JobConst_default.SOUL_ASCETIC_RIDING];
+	PalNameTable[JobConst_default.SHINKIRO_RIDING] = JobNameTable[JobConst_default.SHINKIRO_RIDING];
+	PalNameTable[JobConst_default.SHIRANUI_RIDING] = JobNameTable[JobConst_default.SHIRANUI_RIDING];
+	PalNameTable[JobConst_default.NIGHT_WATCH_RIDING] = JobNameTable[JobConst_default.NIGHT_WATCH_RIDING];
+	PalNameTable[JobConst_default.HYPER_NOVICE_RIDING] = JobNameTable[JobConst_default.HYPER_NOVICE_RIDING];
+	PalNameTable[JobConst_default.SPIRIT_HANDLER_RIDING1] = JobNameTable[JobConst_default.SPIRIT_HANDLER_RIDING1];
+	PalNameTable[JobConst_default.DRUID] = JobNameTable[JobConst_default.DRUID];
+	PalNameTable[JobConst_default.DRUID_B] = JobNameTable[JobConst_default.DRUID];
+	PalNameTable[JobConst_default.KARNOS] = JobNameTable[JobConst_default.KARNOS];
+	PalNameTable[JobConst_default.KARNOS_B] = JobNameTable[JobConst_default.KARNOS];
+	PalNameTable[JobConst_default.ALITEA] = JobNameTable[JobConst_default.ALITEA];
+	PalNameTable[JobConst_default.DRUID_RIDING] = JobNameTable[JobConst_default.DRUID_RIDING];
+	PalNameTable[JobConst_default.KARNOS_RIDING] = JobNameTable[JobConst_default.KARNOS_RIDING];
+	PalNameTable[JobConst_default.ALITEA_RIDING] = JobNameTable[JobConst_default.ALITEA_RIDING];
 	duplicateEntry$4(JobConst_default.NOVICE, JobConst_default.NOVICE_H, JobConst_default.NOVICE_B);
 	duplicateEntry$4(JobConst_default.SWORDMAN, JobConst_default.SWORDMAN_H, JobConst_default.SWORDMAN_B);
 	duplicateEntry$4(JobConst_default.MAGICIAN, JobConst_default.MAGICIAN_H, JobConst_default.MAGICIAN_B);
@@ -428073,6 +428088,19 @@ function madogearArmorPath(path) {
 	const name = path.slice(cut).replace(/^meister_madogear1/i, "meister_madogear2").replace(/^\xb8\xb6\xb5\xb5\xb1\xe2\xbe\xee_/, "¸¶µµ¾Æ¸Ó_");
 	return path.slice(0, cut) + name;
 }
+/**
+* Whether a loaded body is still the one to draw: the effective job's, or the mount's. A Werewolf or
+* Wereraptor on a cash mount draws the Druid's riding body (CPc::LoadEquip swaps in GetRidingJob of the
+* form) while its effective job stays the form.
+*
+* @param {number} job the job the body was loaded for
+* @param {number} effectiveJob getEffectiveJob now
+* @param {number} costume the entity's costume (a mount's look) now
+* @returns {boolean}
+*/
+function isBodyToDraw(job, effectiveJob, costume) {
+	return job === effectiveJob || !!costume && job === costume;
+}
 function UpdateBody(job) {
 	let baseJob;
 	const transformationSeq = this._transformationSeq || 0;
@@ -428164,7 +428192,7 @@ function UpdateBody(job) {
 	Client.loadFile(path + ".spr", function() {
 		const isStaleCallback = this._transformationSeq && this._transformationSeq > transformationSeq;
 		const currentJob = getEffectiveJob.call(this);
-		if (!isStaleCallback && job === currentJob) {
+		if (!isStaleCallback && isBodyToDraw(job, currentJob, this.costume)) {
 			this.files.body.spr = path + ".spr";
 			this.files.body.act = actPath + ".act";
 			refreshHeadState.call(this);
