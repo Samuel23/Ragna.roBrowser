@@ -427769,6 +427769,17 @@ function duplicateEntry(origin) {
 	const value = AllMountTable[origin];
 	for (let i = 1, count = arguments.length; i < count; ++i) AllMountTable[arguments[i]] = value;
 }
+/**
+* The cash mount a rider is drawn on (CSession::GetRidingJob of CPc::GetEffectiveJob): a Werewolf or
+* Wereraptor form rides the Druid's mount, whatever the rider's own job.
+*
+* @param {number} job the rider's job
+* @param {number} [form] the job of the form the rider is in, if any
+* @returns {number} the mount's job, 0 for none
+*/
+function getAllRidingJob(job, form) {
+	return AllMountTable[form] || AllMountTable[job] || 0;
+}
 var AllMountTable;
 var init_AllMountTable = __esmMin((() => {
 	init_JobConst();
@@ -428331,11 +428342,10 @@ function UpdateBodyStyle(look) {
 		if (PacketVerManager_default.value <= 20231220) {
 			if (look > 0) look = getBodyVal.call(this);
 		}
-		if (!this.costume && hasTransformation.call(this)) {
-			job = this._effectiveJob;
+		if (hasTransformation.call(this)) {
+			job = this.costume || this._effectiveJob;
 			look = 0;
-		}
-		if (this.costume) {
+		} else if (this.costume) {
 			const mountValue = this._allRidingState ? AllMountTable[look] : MountTable[look];
 			if (look > JobConst_default.COSTUME_SECOND_JOB_START && look < JobConst_default.COSTUME_SECOND_JOB_END && this._allRidingState) {
 				job = mountValue;
@@ -428567,6 +428577,7 @@ function UpdateGeneric(type, func, fallback) {
 */
 function onTransformationChange() {
 	this._transformationSeq++;
+	if (this._allRidingState && AllMountJobs[this.costume]) this.costume = getAllRidingJob(this._job, this._job_transform) || this.costume;
 	const oldEffectiveJob = this._effectiveJob;
 	this._effectiveJob = getEffectiveJob.call(this);
 	if (this._effectiveJob && (this._effectiveJob !== oldEffectiveJob || !this.files.body.spr)) UpdateBody.call(this, this._effectiveJob);
@@ -429227,9 +429238,7 @@ function updateEffectState(value) {
 function updateAllRidingState(value) {
 	let costume = 0;
 	const EFFECT = StatusState_default.EffectState.RIDING | StatusState_default.EffectState.DRAGON1 | StatusState_default.EffectState.DRAGON2 | StatusState_default.EffectState.DRAGON3 | StatusState_default.EffectState.DRAGON4 | StatusState_default.EffectState.DRAGON5 | StatusState_default.EffectState.WUGRIDER | StatusState_default.EffectState.MADOGEAR | StatusState_default.EffectState.WEDDING | StatusState_default.EffectState.XMAS | StatusState_default.EffectState.SUMMER;
-	if (value && !(this._effectState & EFFECT)) {
-		if (this._job in AllMountTable) costume = AllMountTable[this._job];
-	}
+	if (value && !(this._effectState & EFFECT)) costume = getAllRidingJob(this._job, this._job_transform) || costume;
 	this._allRidingState = value;
 	if (costume !== this.costume) {
 		this.costume = costume;
