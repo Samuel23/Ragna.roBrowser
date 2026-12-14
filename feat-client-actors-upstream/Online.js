@@ -104882,12 +104882,25 @@ async function createVm$2() {
 	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
 }
 /**
+* Forget the last server's lua: no placement (the caller's own guess) and no robe alpha
+*/
+function reset$3() {
+	state$1.robeAlpha.clear();
+	state$1.drawOnTop = null;
+	state$1.isTopLayer = null;
+	state$1.isHelmRobe = null;
+	state$1.onTopCache.clear();
+	state$1.topCache.clear();
+	state$1.helmCache.clear();
+}
+/**
 * Load the robe layer lua, in the client's order
 *
 * @param {string} luaPath - DB.LUA_PATH
 * @param {object} [vm] - lua engine, a new one by default
 */
 async function load$4(luaPath, vm) {
+	reset$3();
 	vm = vm || await createVm$2();
 	for (const file of DATA_FILES) await runFile$1(vm, luaPath + file);
 	const useNew = await runFile$1(vm, luaPath + "spreditinfo/_new_2dlayerdir_f.lub");
@@ -105040,6 +105053,7 @@ var init_RobeLayer = __esmMin((() => {
 	};
 	RobeLayer_default = {
 		load: load$4,
+		reset: reset$3,
 		bind: bind$2,
 		drawOnTop,
 		isTopLayer,
@@ -105067,6 +105081,12 @@ async function createVm$1() {
 	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
 }
 /**
+* Forget the last server's offsets
+*/
+function reset$2() {
+	offsets.clear();
+}
+/**
 * @param {string} list "view,direction,sex,x,y" records separated by spaces
 */
 function setOffsets(list) {
@@ -105084,6 +105104,7 @@ function setOffsets(list) {
 * @return {Promise<number>} the offsets read
 */
 async function load$3(luaPath, vm) {
+	reset$2();
 	vm = vm || await createVm$1();
 	for (const file of FILES$2) {
 		const data = await fetchFile$1(luaPath + file);
@@ -105129,6 +105150,7 @@ var init_DoramItemOffset = __esmMin((() => {
 	offsets = /* @__PURE__ */ new Map();
 	DoramItemOffset_default = {
 		load: load$3,
+		reset: reset$2,
 		offset,
 		itemDirection,
 		setOffsets
@@ -105540,12 +105562,21 @@ function apply$1(dump) {
 	loaded = true;
 }
 /**
+* Forget the last server's tables: back to the built-in ShadowTable
+*/
+function reset$1() {
+	for (const job in factors) delete factors[job];
+	for (const job in radii) delete radii[job];
+	loaded = false;
+}
+/**
 * Load the tables
 *
 * @param {string} luaPath - DB.LUA_PATH
 * @param {object} [vm] - lua engine, a new one by default
 */
 async function load$2(luaPath, vm) {
+	reset$1();
 	const files = await Promise.all(FILES$1.map((name) => fetchFile(luaPath + name)));
 	if (!files[4] || !files[5]) return false;
 	vm = vm || await createVm();
@@ -105611,6 +105642,7 @@ return table.concat(f, ',') .. '|' .. table.concat(r, ',')
 	loaded = false;
 	ShadowFactor_default = {
 		load: load$2,
+		reset: reset$1,
 		get: get$2,
 		parseDump,
 		apply: apply$1
@@ -308267,7 +308299,7 @@ function StatusChange(b, c, d, e, f, g) {
 	if (on) skillActionMgr.OnEfstBegin(b | 0, d | 0, e | 0, g | 0, this, f !== 0 ? 1 : 0);
 	else skillActionMgr.OnEfstEnd(b | 0, d | 0, e | 0, g | 0, this);
 }
-var ST_STAND$1, ST_DEAD, ST_R_DODGE$1, ST_SU_STOOP, ST_SU_HIDE, MONSTER_SPRITE_ACTION_DEAD, SCREEN_SHAKE_DARKNESS, SCREEN_SHAKE_ILLUSION, MADOGEAR_TYPE_NONE, MADOGEAR_TYPE_GEAR, MADOGEAR_TYPE_ARMOR, WID_DEBUFFREMOVEWND, STEEL_BODY_LOOK, SOUND_BLIND, SOUND_TING, SOUND_MANHOLE, SOUND_POISON_BUSTER, HANDLERS, STATUS_CHANGE_IDS, StatusChangeMethods;
+var ST_STAND$1, ST_DEAD, ST_R_DODGE$1, ST_SU_STOOP, ST_SU_HIDE, MONSTER_SPRITE_ACTION_DEAD, SCREEN_SHAKE_DARKNESS, SCREEN_SHAKE_ILLUSION, MADOGEAR_TYPE_NONE, MADOGEAR_TYPE_GEAR, MADOGEAR_TYPE_ARMOR$1, WID_DEBUFFREMOVEWND, STEEL_BODY_LOOK, SOUND_BLIND, SOUND_TING, SOUND_MANHOLE, SOUND_POISON_BUSTER, HANDLERS, STATUS_CHANGE_IDS, StatusChangeMethods;
 var init_StatusChangeEffects = __esmMin((() => {
 	init_CppRuntime();
 	init_RagEffectData();
@@ -308286,7 +308318,7 @@ var init_StatusChangeEffects = __esmMin((() => {
 	SCREEN_SHAKE_ILLUSION = 2;
 	MADOGEAR_TYPE_NONE = 0;
 	MADOGEAR_TYPE_GEAR = 1;
-	MADOGEAR_TYPE_ARMOR = 2;
+	MADOGEAR_TYPE_ARMOR$1 = 2;
 	WID_DEBUFFREMOVEWND = 10032;
 	STEEL_BODY_LOOK = 16;
 	SOUND_BLIND = "effect\\_blind.wav";
@@ -308686,7 +308718,7 @@ var init_StatusChangeEffects = __esmMin((() => {
 		const target = sceneActor(actor);
 		if (!target) return;
 		let type = MADOGEAR_TYPE_NONE;
-		if (status.c === 1) type = status.d === MADOGEAR_TYPE_ARMOR ? MADOGEAR_TYPE_ARMOR : MADOGEAR_TYPE_GEAR;
+		if (status.c === 1) type = status.d === MADOGEAR_TYPE_ARMOR$1 ? MADOGEAR_TYPE_ARMOR$1 : MADOGEAR_TYPE_GEAR;
 		target.SetMadogearType(type);
 		if (isPlayer$1(actor)) g_session.madogearType = type;
 		target.SendMsg(null, status.c === 1 ? 105 : 106, 0, 0, 0, 0, 0, 0);
@@ -310836,7 +310868,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 		},
 		/**
 		* CGameActor::SetMadogearType (EFST_MADOGEAR_TYPE): the entity draws its Madogear under the armour's
-		* names for MADOGEAR_TYPE_ARMOR (DB/Jobs/MadogearArmor.js), so it loads its body again
+		* names for MADOGEAR_TYPE_ARMOR (EntityView's madogearArmorPath), so it loads its body again
 		*/
 		SetMadogearType(type) {
 			this.madogearType = type;
@@ -337210,10 +337242,11 @@ function imfJob(entity) {
 * The client asks its lua with the body's action and frame (SpriteLayerRenderer::DrawRobe); the
 * body records them as it draws, so this reads the last frame's.
 *
-* @returns {string} 'none', 'first', 'afterBody', 'afterHats' or 'last'
+* @returns {string} 'none', 'first', 'afterBody', 'afterHats', 'last' or 'helm'
 */
 function robePlacement(entity, direction) {
 	if (!(entity.robe > 0)) return "none";
+	if (entity._robeIsHelm) return entity.action === entity.ACTION.DIE ? "none" : "helm";
 	const job = entity.job;
 	if (entity._sex === 0 && MADOGEAR_JOBS.has(job)) return "none";
 	const motion = entity._bodyMotion;
@@ -337987,7 +338020,10 @@ var init_EntityRender = __esmMin((() => {
 								renderElement(self, self.files.weapon_effect, "weapon_effect", _position, true);
 								if (self.weapon > 0) renderElement(self, self.files.weapon_trail, "weapon_trail", _position, true);
 								break;
-							case LAYER.SHIELD: if (self.shield > 0) renderElement(self, self.files.shield, "shield", _position, true);
+							case LAYER.SHIELD:
+								if (self.shield > 0) renderElement(self, self.files.shield, "shield", _position, true);
+								break;
+							case LAYER.ROBE: if (robeAt === "helm") renderElement(self, self.files.robe, "head", _position, false);
 						}
 						if (robeAt === "last") renderElement(self, self.files.robe, "robe", _position, true);
 						EntityComposer.end();
@@ -338116,34 +338152,6 @@ var init_EntityRender = __esmMin((() => {
 			};
 			if (addedBody && EntityComposer.active) EntityComposer.suspend(renderLayers);
 			else renderLayers();
-			if (pulseGlow) {
-				const copies = layers.map((layer) => ({
-					...layer,
-					scale: [layer.scale[0], layer.scale[1]],
-					pos: [layer.pos[0], layer.pos[1]]
-				}));
-				const at = [_position[0], _position[1]];
-				EntityComposer.defer(() => SpriteRenderer.runWithDepth(true, false, false, () => {
-					const zIndex = SpriteRenderer.zIndex;
-					SpriteRenderer.zIndex = zIndex + 100;
-					renderPulseGlow(entity, copies, spr, pal, files, at, isPc);
-					SpriteRenderer.zIndex = zIndex;
-				}));
-			}
-			if (entity._asuraStart != null && type !== "shadow" && type !== "cartshadow") {
-				const copies = layers.map((layer) => ({
-					...layer,
-					scale: [layer.scale[0], layer.scale[1]],
-					pos: [layer.pos[0], layer.pos[1]]
-				}));
-				const at = [_position[0], _position[1]];
-				EntityComposer.defer(() => SpriteRenderer.runWithDepth(true, false, false, () => {
-					const zIndex = SpriteRenderer.zIndex;
-					SpriteRenderer.zIndex = zIndex + 100;
-					renderAsuraOutline(entity, copies, spr, pal, files, at);
-					SpriteRenderer.zIndex = zIndex;
-				}));
-			}
 			if (pulseGlow) {
 				const copies = layers.map((layer) => ({
 					...layer,
@@ -390105,6 +390113,9 @@ function createDBLoadPlan(DB, context) {
 			setMapAlias(_index, key, val);
 		}, onLoad());
 		if (PACKETVER.value >= 20230302) loadCSV("data/simplemsg/msg_emotion.csv", MsgEmotionCSV, 0, 2, onLoad());
+		RobeLayer_default.reset();
+		DoramItemOffset_default.reset();
+		ShadowFactor_default.reset();
 		if (Configs.get("loadLua")) {
 			let iteminfoNames = [];
 			const customII = Configs.get("customItemInfo", []);
@@ -426969,6 +426980,14 @@ function cssColor(color) {
 	return _colorCtx.getImageData(0, 0, 1, 1).data;
 }
 /**
+* @param {string} text
+* @returns {string[]} the text's grapheme clusters (its code points where Intl.Segmenter is missing)
+*/
+function graphemes(text) {
+	if (!_segmenter) return Array.from(text);
+	return Array.from(_segmenter.segment(text), (part) => part.segment);
+}
+/**
 * @param {CanvasRenderingContext2D} ctx target, its font set
 * @param {string} text
 * @param {number} x left
@@ -426981,7 +427000,7 @@ function drawCrispOutlinedText(ctx, text, x, y, color, outline) {
 	const pad = 2;
 	_crispCtx.font = ctx.font;
 	const size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(ctx.font) || [0, 12])[1]);
-	const chars = Array.from(text);
+	const chars = graphemes(text);
 	const advances = chars.map((ch) => Math.round(_crispCtx.measureText(ch).width));
 	const w = advances.reduce((a, b) => a + b, 0) + 4;
 	const h = Math.ceil(size * 1.4) + 4;
@@ -427019,7 +427038,7 @@ function drawCrispOutlinedText(ctx, text, x, y, color, outline) {
 function Init$5() {
 	this.display = new Display();
 }
-var vec4$3, _pos$3, _size$3, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _isUglyShadow, Display;
+var vec4$3, _pos$3, _size$3, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _segmenter, _isUglyShadow, Display;
 var init_EntityDisplay = __esmMin((() => {
 	init_gl_matrix();
 	init_Map();
@@ -427041,6 +427060,7 @@ var init_EntityDisplay = __esmMin((() => {
 	_crispCanvas = document.createElement("canvas");
 	_crispCtx = _crispCanvas.getContext("2d", { willReadFrequently: true });
 	_colorCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+	_segmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null;
 	_isUglyShadow = (function isUglyGPUShadow() {
 		const fontSize = 12 * dpr;
 		const text = "Testing";
@@ -427813,10 +427833,17 @@ function refreshHeadState() {
 	else if (!this.costume) restoreHeadSprites.call(this);
 }
 /**
-* Updating job
+* CPlayer::LoadEquip: with the Mado armour the Madogear's body is the armour's, the sprite name's
+* MEISTER_MADOGEAR1 made MEISTER_MADOGEAR2 (the Meister) and 마도기어_ made 마도아머_ (the Mechanic)
 *
-* @param {number} job id
+* @param {string} path body path
+* @returns {string} the armour's body path, or the same path for any other body
 */
+function madogearArmorPath(path) {
+	const cut = path.lastIndexOf("/") + 1;
+	const name = path.slice(cut).replace(/^meister_madogear1/i, "meister_madogear2").replace(/^\xb8\xb6\xb5\xb5\xb1\xe2\xbe\xee_/, "¸¶µµ¾Æ¸Ó_");
+	return path.slice(0, cut) + name;
+}
 function UpdateBody(job) {
 	let baseJob;
 	const transformationSeq = this._transformationSeq || 0;
@@ -427840,6 +427867,7 @@ function UpdateBody(job) {
 	this.xSize = this.ySize = 5 * this._jobSpriteScale;
 	this.files.shadow.size = ShadowFactor_default.get(job);
 	let path = this.isAdmin && !shouldSuppressHead.call(this) ? DB.getAdminPath(this._sex) : DB.getBodyPath(job, this._sex);
+	if (path && (this._madogearType | 0) === MADOGEAR_TYPE_ARMOR) path = madogearArmorPath(path);
 	const Entity = this.constructor;
 	if (this.objecttype === Entity.TYPE_UNKNOWN) {
 		let objecttype;
@@ -428174,8 +428202,11 @@ function UpdateGeneric(type, func, fallback) {
 		}
 		switch (type) {
 			case "weapon":
-			case "robe":
 				path = DB[func](val, this.job, this._sex);
+				break;
+			case "robe":
+				this._robeIsHelm = RobeLayer_default.isHelmRobe(val);
+				path = this._robeIsHelm ? DB.getHatPath(val, this._sex) : DB[func](val, this.job, this._sex);
 				break;
 			case "shield":
 				path = DB[func](val, this.job, this._sex, MOUNTED_SPRITE_JOBS.has(this.costume));
@@ -428253,7 +428284,7 @@ function UpdateGeneric(type, func, fallback) {
 						keepLook = true;
 					}
 					if (filepath) LoadView(filepath, true);
-				} else if (type === "robe" && !final) {
+				} else if (type === "robe" && !final && !_this._robeIsHelm) {
 					const fallbackPath = DB.getRobePathNoSex(val, _this.job, _this._sex);
 					if (fallbackPath) Client.loadFile(fallbackPath + ".spr", function() {
 						_this["_" + type] = _val;
@@ -428379,11 +428410,12 @@ function Init$3() {
 	createTransformationProperty("active_monster_transform");
 	createTransformationProperty("job_transform");
 }
-var GR2_MODEL_ROOT, GR2_FALLBACK_JOB, MOUNTED_SPRITE_JOBS, CLASS_EQUIPMENT_EFFECTS, HeadParts, AllMountJobs;
+var GR2_MODEL_ROOT, GR2_FALLBACK_JOB, MOUNTED_SPRITE_JOBS, CLASS_EQUIPMENT_EFFECTS, HeadParts, MADOGEAR_TYPE_ARMOR, AllMountJobs;
 var init_EntityView = __esmMin((() => {
 	init_Client();
 	init_DBManager();
 	init_ShadowFactor();
+	init_RobeLayer();
 	init_JobClassification();
 	init_MountTable();
 	init_AllMountTable();
@@ -428424,6 +428456,7 @@ var init_EntityView = __esmMin((() => {
 		"accessory2",
 		"accessory3"
 	];
+	MADOGEAR_TYPE_ARMOR = 2;
 	AllMountJobs = {};
 	for (const baseJob in AllMountTable) AllMountJobs[AllMountTable[baseJob]] = true;
 }));
@@ -430226,7 +430259,7 @@ var init_Entity$1 = __esmMin((() => {
 			this.hasCart = !!enabled;
 			if (typeof cartNum === "number") this.CartNum = cartNum;
 			if (this.hasCart) {
-				const cartJob = "CART_" + (DB.isSuperNovice(this._job) ? 0 : this.CartNum || 1);
+				const cartJob = "CART_" + (DB.isSuperNovice(this._job) ? 0 : this.CartNum || 1) + (DB.isBaby(this._job) ? "_BABY" : "");
 				if (!this.cart) {
 					const cart = new Entity();
 					cart.set({
