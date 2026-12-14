@@ -262498,6 +262498,7 @@ function assignStruct(target, source) {
 		return target;
 	}
 	for (const key of Object.keys(source)) {
+		if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
 		const value = source[key];
 		const current = target[key];
 		if (current !== null && typeof current === "object" && value !== null && typeof value === "object") {
