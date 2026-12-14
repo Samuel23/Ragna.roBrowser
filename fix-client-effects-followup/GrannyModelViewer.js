@@ -452003,7 +452003,7 @@ function onEntityStatusChange(pkt) {
 				g_effectMgr.Retire(entity.GID, EF_NEW_ROLLINGCUTTER_COUNT_01 + i);
 				g_effectMgr.Retire(entity.GID, EF_MINEFFECT_ROLLINGCUTTER_01 + i);
 			}
-			if (count > 0) {
+			if (count > 0 && Map_default.effect) {
 				const first = serviceOption(229) ? EF_MINEFFECT_ROLLINGCUTTER_01 : EF_NEW_ROLLINGCUTTER_COUNT_01;
 				g_effectMgr.Spawn(entity.GID, first + count - 1, 0, 0, 0, 0, -1, 0, 0);
 			}
@@ -452651,6 +452651,7 @@ var init_Entity = __esmMin((() => {
 	init_EfstActions();
 	init_RagEffectEngine();
 	init_CppRuntime();
+	init_Map();
 	init_RagEffectRenderer();
 	init_HatEffectLoader();
 	init_SkillActions();
