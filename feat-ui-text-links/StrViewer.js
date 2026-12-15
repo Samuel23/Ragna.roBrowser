@@ -234266,6 +234266,11 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.uid = -1;
 	/**
+	* Kept open by a right-click while descriptions follow the mouse (the skill
+	* list's View Skill Info): cleared when it closes or shows another skill
+	*/
+	SkillDescription$1.pinned = false;
+	/**
 	* Possible to exit using ESCAPE
 	*/
 	SkillDescription$1.onKeyDown = function onKeyDown(event) {
@@ -234276,6 +234281,7 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.onRemove = function onRemove() {
 		this.uid = -1;
+		this.pinned = false;
 	};
 	/**
 	* Initialize UI
@@ -234304,6 +234310,7 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.setSkill = function setSkill(id) {
 		if (this.uid !== id && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
+		if (this.uid !== id) this.pinned = false;
 		this.uid = id;
 		const root = this.getRoot();
 		updateDelayButton(root, id);
@@ -238325,11 +238332,9 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 	let rememberChoice = /* @__PURE__ */ new Map();
 	const hasSkills = [];
 	let _justDragged = false;
-	/** The skill whose description a right-click opened (or kept open) */
-	let _pinnedSkill = -1;
 	/** Descriptions follow the mouse: View Skill Info, or the mini list's hover */
 	const isHoverMode = () => _preferences.skillInfo || showDescOnMiniHover && _preferences.mini;
-	const isDescriptionPinned = () => _pinnedSkill !== -1 && SkillDescription_default.uid === _pinnedSkill;
+	const isDescriptionPinned = () => SkillDescription_default.__active && SkillDescription_default.pinned;
 	/**
 	* Closing the character's skill window closes its casting info too
 	* (UIWindowMgr::CloseWindow, WID_SKILLLISTWND), however it is closed
@@ -238416,16 +238421,15 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 				const skillID = _resolveSkillID(target);
 				if (SkillDescription_default.uid === skillID) {
 					if (isHoverMode() && !isDescriptionPinned()) {
-						_pinnedSkill = skillID;
+						SkillDescription_default.pinned = true;
 						return;
 					}
-					_pinnedSkill = -1;
 					SkillDescription_default.remove();
 					return;
 				}
 				SkillDescription_default.append();
 				SkillDescription_default.setSkill(skillID);
-				_pinnedSkill = skillID;
+				SkillDescription_default.pinned = true;
 			}
 		});
 		container.addEventListener("mousedown", (e) => {
