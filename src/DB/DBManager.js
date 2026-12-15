@@ -17,8 +17,6 @@ import { getMonsterName } from 'DB/Monsters/MonsterDatabase.js';
 
 import { getSkillName, getSkillDescription } from 'DB/Skills/SkillDescriptions.js';
 
-import { getHatResource } from 'DB/Effects/HatEffectLoader.js';
-
 import { createItemLink, parseItemLink, getItemNameFromLink } from 'DB/Items/ItemLink.js';
 import { formatUnixDate, formatMsgToHtml } from 'DB/System/Formatting.js';
 import ExternalSettings from 'DB/System/ExternalSettings.js';
@@ -481,8 +479,18 @@ class DB {
 	/**
 	 * @param {number} cart id
 	 */
-	static getCartPath(num) {
+	static getCartPath(num, baby = false) {
 		return EquipmentRules.getCartPath(...arguments);
+	}
+
+	/** Cart .act base path (baby carts of rows 0-5 differ from the sprite). */
+	static getCartActPath(num, baby = false) {
+		return EquipmentRules.getCartActPath(...arguments);
+	}
+
+	/** Body .act base path when it differs from getBodyPath (baby companions). */
+	static getBodyActPath(id, sex, alternative = -1, cashMountCostume = false) {
+		return ActorResourcePaths.getBodyActPath(...arguments);
 	}
 
 	/**
@@ -1230,15 +1238,6 @@ class DB {
 	 */
 	static getReputeData(repute_id) {
 		return systemDatabase.SystemDatabase.getReputeData(...arguments);
-	}
-
-	/**
-	 * Get a Hateffect Info by ID
-	 * @param {number} id - Hateffect ID
-	 * @returns {Object|null} Hateffect info or null if not found
-	 */
-	static getHatResource(id) {
-		return getHatResource(id);
 	}
 
 	/**
