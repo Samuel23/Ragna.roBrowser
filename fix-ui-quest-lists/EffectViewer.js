@@ -77737,6 +77737,11 @@ function init$16(packetver) {
 	length_list[3138] = 19;
 	length_list[3139] = 18;
 	length_list[3140] = -1;
+	length_list[3107] = 9;
+	length_list[3110] = 94;
+	length_list[3122] = -1;
+	length_list[3077] = 30;
+	length_list[3017] = 10;
 	length_list[9900] = 23;
 	return length_list;
 }
@@ -77789,6 +77794,8 @@ function init$15(packetver) {
 		packets_len = Lengths.init(packetver);
 		packets_len[2431] = packets_len[2431] || -1;
 		packets_len[2432] = packets_len[2432] || 7;
+		packets_len[2787] = packets_len[2787] || -1;
+		packets_len[3122] = packets_len[3122] || -1;
 		console.log("%c[Network] Packet Length initialized ", "color:#007000", packetver);
 	} else console.error(`[Network] Failed to load packet lengths for year ${selectedYear} (path: ${modulePath})`);
 }
@@ -127043,18 +127050,24 @@ var init_PacketStructure = __esmMin((() => {
 		this.AuthCode = 0;
 		this.clientTime = 0;
 		this.unknown = 0;
+		this.unknownFirst = false;
 		this.Sex = 0;
 	};
 	PACKET.CZ.ENTER2.prototype.build = function() {
 		let pkt_len = 19;
-		if (PacketVerManager_default.value >= 20210630) pkt_len += 4;
+		if (PacketVerManager_default.value >= 20210630 || this.unknownFirst) pkt_len += 4;
 		const pkt_buf = new BinaryWriter(pkt_len);
 		pkt_buf.writeShort(1078);
 		pkt_buf.writeULong(this.AID);
 		pkt_buf.writeULong(this.GID);
 		pkt_buf.writeULong(this.AuthCode);
-		pkt_buf.writeULong(this.clientTime);
-		if (PacketVerManager_default.value >= 20210630) pkt_buf.writeULong(this.unknown);
+		if (this.unknownFirst) {
+			pkt_buf.writeULong(this.unknown);
+			pkt_buf.writeULong(this.clientTime);
+		} else {
+			pkt_buf.writeULong(this.clientTime);
+			if (PacketVerManager_default.value >= 20210630) pkt_buf.writeULong(this.unknown);
+		}
 		pkt_buf.writeUChar(this.Sex);
 		return pkt_buf;
 	};
@@ -127594,6 +127607,7 @@ var init_PacketStructure = __esmMin((() => {
 		this.clienttype = 0;
 		this.ID = "";
 		this.Passwd = "";
+		this.useExtendedID = false;
 		this.MacAdress = "";
 		this.IP = "";
 		this.t1 = "";
@@ -127605,8 +127619,11 @@ var init_PacketStructure = __esmMin((() => {
 		pkt_buf.writeShort(pkt_len);
 		pkt_buf.writeULong(this.Version);
 		pkt_buf.writeUChar(this.clienttype);
-		pkt_buf.writeString(this.ID, 24);
-		pkt_buf.writeString(this.Passwd, 27);
+		if (this.useExtendedID || !this.Passwd && this.ID.length > 24) pkt_buf.writeString(this.ID, 51);
+		else {
+			pkt_buf.writeString(this.ID, 24);
+			pkt_buf.writeString(this.Passwd, 27);
+		}
 		pkt_buf.writeBinaryString(this.MacAdress, 17);
 		pkt_buf.writeBinaryString(this.IP, 15);
 		pkt_buf.writeBinaryString(this.t1);
@@ -132465,6 +132482,12 @@ var init_PacketStructure = __esmMin((() => {
 	PACKET.ZC.REASSEMBLY_AUTH09.size = 2;
 	PACKET.ZC.REASSEMBLY_AUTH10 = function PACKET_ZC_REASSEMBLY_AUTH10(fp, end) {};
 	PACKET.ZC.REASSEMBLY_AUTH10.size = 2;
+	PACKET.ZC.CSAUTH3 = function PACKET_ZC_CSAUTH3(fp, end) {
+		const len = end - fp.tell();
+		const payload = new Uint8Array(len);
+		for (let i = 0; i < len; i++) payload[i] = fp.readUByte();
+		this.payload = payload;
+	};
 	PACKET.ZC.REASSEMBLY_AUTH11 = function PACKET_ZC_REASSEMBLY_AUTH11(fp, end) {};
 	PACKET.ZC.REASSEMBLY_AUTH11.size = 2;
 	PACKET.ZC.REASSEMBLY_AUTH12 = function PACKET_ZC_REASSEMBLY_AUTH12(fp, end) {};
@@ -132581,6 +132604,17 @@ var init_PacketStructure = __esmMin((() => {
 	PACKET.CZ.REASSEMBLY_AUTH09.prototype.build = function() {
 		const pkt_buf = new BinaryWriter(2);
 		pkt_buf.writeShort(this.constructor.id);
+		return pkt_buf;
+	};
+	PACKET.CZ.CSAUTH3 = function PACKET_CZ_CSAUTH3(response) {
+		this.response = response;
+	};
+	PACKET.CZ.CSAUTH3.prototype.build = function() {
+		const pkt_len = 4 + this.response.length;
+		const pkt_buf = new BinaryWriter(pkt_len);
+		pkt_buf.writeShort(this.constructor.id);
+		pkt_buf.writeShort(pkt_len);
+		for (let i = 0; i < this.response.length; i++) pkt_buf.writeUByte(this.response[i]);
 		return pkt_buf;
 	};
 	PACKET.CZ.REASSEMBLY_AUTH10 = function PACKET_CZ_REASSEMBLY_AUTH10() {};
@@ -135361,9 +135395,11 @@ var init_PacketStructure = __esmMin((() => {
 		if (PacketVerManager_default.value >= 20170315) {
 			this.serverAddress = fp.readBinaryString(128);
 			if (this.serverAddress && this.serverAddress.includes(":")) {
-				[this.addr.ip, this.addr.port] = this.serverAddress.split(":");
-				this.addr.ip = this.addr.ip.split(".").reduceRight((ip, octet, i) => ip + (parseInt(octet, 10) << 8 * i), 0) >>> 0;
-				this.addr.port = parseInt(this.addr.port, 10);
+				const [host, portStr] = this.serverAddress.split(":");
+				const trimmedHost = host.trim();
+				if (/^\d+\.\d+\.\d+\.\d+$/.test(trimmedHost)) this.addr.ip = trimmedHost.split(".").reduceRight((ip, octet, i) => ip + (parseInt(octet, 10) << 8 * i), 0) >>> 0;
+				else this.addr.ip = trimmedHost;
+				this.addr.port = parseInt(portStr, 10);
 			}
 		}
 	};
@@ -135378,9 +135414,11 @@ var init_PacketStructure = __esmMin((() => {
 		if (PacketVerManager_default.value >= 20170315) {
 			this.serverAddress = fp.readBinaryString(128);
 			if (this.serverAddress && this.serverAddress.includes(":")) {
-				[this.addr.ip, this.addr.port] = this.serverAddress.split(":");
-				this.addr.ip = this.addr.ip.split(".").reduceRight((ip, octet, i) => ip + (parseInt(octet, 10) << 8 * i), 0) >>> 0;
-				this.addr.port = parseInt(this.addr.port, 10);
+				const [host, portStr] = this.serverAddress.split(":");
+				const trimmedHost = host.trim();
+				if (/^\d+\.\d+\.\d+\.\d+$/.test(trimmedHost)) this.addr.ip = trimmedHost.split(".").reduceRight((ip, octet, i) => ip + (parseInt(octet, 10) << 8 * i), 0) >>> 0;
+				else this.addr.ip = trimmedHost;
+				this.addr.port = parseInt(portStr, 10);
 			}
 		}
 	};
@@ -136958,6 +136996,99 @@ var init_PacketStructure = __esmMin((() => {
 		pkt_buf.writeUChar(this.type);
 		return pkt_buf;
 	};
+	PACKET.CA.LOGIN_OTP = function PACKET_CA_LOGIN_OTP() {
+		this.game_code = "\0\0\0\0";
+		this.ID = "";
+		this.Passwd = "";
+		this.flag = "\0\0\0\0\0";
+	};
+	PACKET.CA.LOGIN_OTP.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(94);
+		pkt_buf.writeShort(3110);
+		pkt_buf.writeBinaryString(this.game_code, 4);
+		pkt_buf.writeString(this.ID, 51);
+		pkt_buf.writeBinaryString(this.Passwd, 32);
+		pkt_buf.writeBinaryString(this.flag, 5);
+		return pkt_buf;
+	};
+	PACKET.AC.OTP_TOKEN = function PACKET_AC_OTP_TOKEN(fp, end) {
+		this.login_type = fp.readLong();
+		this.flag = fp.readBinaryString(20);
+		const remaining = Math.max(0, end - fp.tell());
+		this.login_token = remaining > 0 ? fp.readBinaryString(remaining) : "";
+	};
+	PACKET.AC.OTP_TOKEN.size = -1;
+	PACKET.CA.OTP_AUTH = function PACKET_CA_OTP_AUTH() {
+		this.otp = "";
+		this.padding = 0;
+	};
+	PACKET.CA.OTP_AUTH.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(9);
+		pkt_buf.writeShort(3107);
+		pkt_buf.writeBinaryString(this.otp, 6);
+		pkt_buf.writeUChar(this.padding);
+		return pkt_buf;
+	};
+	PACKET.AC.ACCEPT_LOGIN4 = function PACKET_AC_ACCEPT_LOGIN4(fp, end) {
+		this.AuthCode = fp.readLong();
+		this.AID = fp.readULong();
+		this.userLevel = fp.readULong();
+		this.lastLoginIP = fp.readULong();
+		this.lastLoginTime = fp.readBinaryString(26);
+		this.Sex = fp.readUChar();
+		this.webAuthToken = fp.readBinaryString(17);
+		const count = Math.floor((end - fp.tell()) / 165);
+		this.ServerList = new Array(count);
+		for (let i = 0; i < count; i++) {
+			const rawIp = fp.readULong();
+			const rawPort = fp.readUShort();
+			const name = fp.readString(20);
+			const usercount = fp.readUShort();
+			const state = fp.readUShort();
+			const property = fp.readUShort();
+			const ip_port = fp.readBinaryString(128);
+			const entryUnknown = fp.readBinaryString(5);
+			let ip = rawIp;
+			let port = rawPort;
+			if (ip_port && ip_port.includes(":")) {
+				const [host, portStr] = ip_port.split(":");
+				const trimmedHost = host.trim();
+				const parsedPort = parseInt(portStr.replace(/\D/g, ""), 10);
+				if (trimmedHost) ip = trimmedHost;
+				if (!isNaN(parsedPort)) port = parsedPort;
+			}
+			this.ServerList[i] = {
+				ip,
+				port,
+				name,
+				usercount,
+				state,
+				property,
+				ip_port,
+				unknown: entryUnknown
+			};
+		}
+	};
+	PACKET.AC.ACCEPT_LOGIN4.size = -1;
+	PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER2 = function PACKET_HC_ACCEPT_ENTER_NEO_UNION_HEADER2(fp, end) {
+		this.PacketLength = fp.readUShort();
+		this.TotalSlotNum = fp.readUChar();
+		this.PremiumStartSlot = fp.readUChar();
+		this.PremiumEndSlot = fp.readUChar();
+		this.dummy1_beginbilling = fp.readChar();
+		this.code = fp.readChar();
+		this.extra = fp.readUChar();
+		fp.seek(20, SEEK_CUR);
+	};
+	PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER2.size = 30;
+	PACKET.ZC.CONFIG_INFO_ALL = function PACKET_ZC_CONFIG_INFO_ALL(fp, end) {
+		this.open_equip = fp.readUChar();
+		this.call_deny = fp.readUChar();
+		this.pet_autofeed = fp.readUChar();
+		this.homun_autofeed = fp.readUChar();
+		this.costume = fp.readULong();
+	};
+	PACKET.ZC.CONFIG_INFO_ALL.size = 10;
 }));
 // src/Network/PacketVersions.js
 var PacketVersions_default;
@@ -171133,11 +171264,17 @@ var init_PacketRegister = __esmMin((() => {
 		648: PACKET.CZ.PC_BUY_CASH_POINT_ITEM,
 		2122: PACKET.CZ.CASH_SHOP_CLOSE,
 		2516: PACKET.CZ.NPC_TRADE_QUIT,
+		2511: PACKET.ZC.CSAUTH3,
+		2512: PACKET.CZ.CSAUTH3,
 		2970: PACKET.ZC.UI_OPEN_V3,
 		2975: PACKET.ZC.RESPONSE_ENCHANT,
 		2786: PACKET.ZC.UI_OPEN,
 		2509: PACKET.ZC.MSG_COLOR,
-		2842: PACKET.ZC.USESKILL_ACK3
+		2842: PACKET.ZC.USESKILL_ACK3,
+		2787: PACKET.AC.OTP_TOKEN,
+		3122: PACKET.AC.ACCEPT_LOGIN4,
+		3077: PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER2,
+		3017: PACKET.ZC.CONFIG_INFO_ALL
 	};
 }));
 // src/Network/PacketCrypt.js
@@ -310463,6 +310600,295 @@ var init_Damage = __esmMin((() => {
 		COMBO_B: 1024
 	};
 }));
+// src/DB/Skills/StatePose.js
+/**
+* CPc::JobActionBase(ST_SKILL): the skill state's sprite action, which SetAction plays (and whose speed sets
+* render.speed): the attack-wait action for some jobs, the attack for others, else the skill action
+*
+* @param {number} job
+* @returns {string} Entity.ACTION's name
+*/
+function skillActionBase(job) {
+	if (SKILL_ATTACKWAIT_JOBS.has(job)) return "READYFIGHT";
+	return SKILL_ATTACK_JOBS.has(job) ? "ATTACK2" : "SKILL";
+}
+/**
+* @param {number} interval ticks a frame (sequenceInterval)
+* @param {number[]} frames
+* @param {boolean} [loop]
+*/
+function sequence(action, interval, frames, loop = false) {
+	return {
+		action,
+		frames,
+		interval: interval * 16,
+		loop
+	};
+}
+/** SetFrameSequence(action, first, last, ...): frames first..last */
+function range(first, last) {
+	const frames = [];
+	for (let f = first; f <= last; f++) frames.push(f);
+	return frames;
+}
+/**
+* The pose CPc::SetState(state) gives a player (no monster transform).
+*
+* @param {number} state ST_* (ActorEnums.h)
+* @param {number} job the player's job
+* @param {function} [random] rand() % 2 for ST_NINJAREADY / ST_GUNREADY: 0 or 1
+* @return {{action: string, frames?: number[], interval?: number, loop?: boolean}|undefined} the Entity.ACTION
+*   name, with a frame schedule (interval in ms); undefined for a state this table does not cover (ST_BEGIN_SKILL,
+*   ST_STAND and -1 are onEntityCastSkill's own)
+*/
+function statePose(state, job, random = () => Math.random() < .5 ? 0 : 1) {
+	switch (state) {
+		case 2: return { action: "ATTACK" };
+		case 5: return { action: "PICKUP" };
+		case 7:
+			if (SKILL_HOLD_JOBS.has(job)) return sequence("SKILL", 4, [0]);
+			if (NINJA_JOBS.has(job)) return sequence("SKILL", 4, range(2, 5));
+			if (GUNSLINGER_JOBS.has(job)) return sequence("SKILL", 4, range(0, 3));
+			return { action: skillActionBase(job) };
+		case 11: return { action: "READYFIGHT" };
+		case 12: return { action: "ATTACK1" };
+		case 16: return sequence("SKILL", 10, [
+			1,
+			2,
+			3,
+			2
+		], true);
+		case 17: return sequence("SKILL", 10, [
+			1,
+			2,
+			3
+		], true);
+		case 18: return sequence("ATTACK3", 10, [0]);
+		case 19: return sequence("ATTACK1", 10, [
+			0,
+			0,
+			0,
+			1,
+			1
+		]);
+		case 28: return sequence("ATTACK1", 10, [
+			0,
+			1,
+			2,
+			3,
+			4
+		]);
+		case 35: return sequence("SKILL", 6, range(0, 1));
+		case 36: return sequence("SKILL", 6, range(2, 5));
+		case 37: return sequence("SKILL", 10, [random() ? 3 : 2]);
+		case 41: return sequence("SKILL", 10, [random() ? 2 : 1]);
+		case 42: return sequence("ATTACK1", 10, [0]);
+		case 46: return sequence("IDLE", 20, [
+			0,
+			0,
+			0,
+			1,
+			1
+		]);
+		case 49: return sequence("ATTACK3", 6, range(0, 7));
+		case 50: return sequence("ATTACK1", 10, [0]);
+		case 51: return sequence("ATTACK1", 4, [
+			2,
+			3,
+			4,
+			4,
+			4
+		]);
+		default: return skillClassPose(state);
+	}
+}
+/**
+* The pose of a skill class's state (60-81), with the sequence's deadline
+*
+* @param {number} state
+* @return {{action: string|number, frames: number[], interval: number, loop: boolean, duration: number}|undefined}
+*   action: Entity.ACTION's name, or the action's index for SPRITE_ACTION 104
+*/
+function skillClassPose(state) {
+	const entry = SKILL_CLASS_SEQUENCES[state];
+	if (!entry) return;
+	const [spriteAction, first, last, loop = false] = entry;
+	return {
+		...sequence(SPRITE_ACTION_NAMES[spriteAction] || spriteAction / 8, 6, range(first, last), loop),
+		duration: state === 81 ? 1e400 : 500
+	};
+}
+var SKILL_ATTACKWAIT_JOBS, SKILL_ATTACK_JOBS, SKILL_HOLD_JOBS, NINJA_JOBS, GUNSLINGER_JOBS, SKILL_CLASS_SEQUENCES, SPRITE_ACTION_NAMES;
+var init_StatePose = __esmMin((() => {
+	init_JobConst();
+	SKILL_ATTACKWAIT_JOBS = /* @__PURE__ */ new Set([
+		JobConst_default.CRUSADER,
+		JobConst_default.BARD,
+		JobConst_default.DANCER,
+		JobConst_default.GUNSLINGER,
+		JobConst_default.CRUSADER_B,
+		JobConst_default.BARD_B,
+		JobConst_default.DANCER_B,
+		JobConst_default.TAEKWON,
+		JobConst_default.STAR,
+		JobConst_default.STAR2,
+		JobConst_default.TAEKWON_B,
+		JobConst_default.STAR_B,
+		JobConst_default.GUNSLINGER_B,
+		JobConst_default.STAR2_B,
+		JobConst_default.STAR_EMPEROR,
+		JobConst_default.STAR_EMPEROR_B,
+		JobConst_default.STAR_EMPEROR2,
+		JobConst_default.STAR_EMPEROR2_B,
+		JobConst_default.SKY_EMPEROR,
+		JobConst_default.SKY_EMPEROR2
+	]);
+	SKILL_ATTACK_JOBS = /* @__PURE__ */ new Set([
+		JobConst_default.DO_SUMMONER,
+		JobConst_default.DO_CART_SUMMONER1,
+		JobConst_default.DO_SUMMONER_B,
+		4221,
+		JobConst_default.SPIRIT_HANDLER,
+		JobConst_default.SPIRIT_HANDLER_RIDING1,
+		JobConst_default.DRUID,
+		JobConst_default.DRUID_B,
+		JobConst_default.KARNOS,
+		JobConst_default.KARNOS_B,
+		JobConst_default.ALITEA
+	]);
+	SKILL_HOLD_JOBS = /* @__PURE__ */ new Set([
+		JobConst_default.BARD_H,
+		JobConst_default.DANCER_H,
+		JobConst_default.CRUSADER_H,
+		JobConst_default.ROYAL_GUARD,
+		JobConst_default.ROYAL_GUARD_H,
+		JobConst_default.MONK,
+		JobConst_default.MONK_H,
+		JobConst_default.MONK_B,
+		JobConst_default.SURA,
+		JobConst_default.SURA_H,
+		JobConst_default.SURA_B,
+		JobConst_default.INQUISITOR
+	]);
+	NINJA_JOBS = /* @__PURE__ */ new Set([JobConst_default.NINJA, JobConst_default.NINJA_B]);
+	GUNSLINGER_JOBS = /* @__PURE__ */ new Set([JobConst_default.GUNSLINGER, JobConst_default.GUNSLINGER_B]);
+	SKILL_CLASS_SEQUENCES = {
+		60: [
+			80,
+			0,
+			0
+		],
+		61: [
+			96,
+			0,
+			0
+		],
+		62: [
+			80,
+			1,
+			7
+		],
+		63: [
+			80,
+			1,
+			7
+		],
+		64: [
+			96,
+			1,
+			4
+		],
+		65: [
+			96,
+			1,
+			4
+		],
+		66: [
+			96,
+			0,
+			0
+		],
+		67: [
+			96,
+			1,
+			5
+		],
+		68: [
+			96,
+			1,
+			5
+		],
+		69: [
+			80,
+			0,
+			8
+		],
+		70: [
+			88,
+			0,
+			7
+		],
+		71: [
+			80,
+			4,
+			8
+		],
+		72: [
+			80,
+			0,
+			4
+		],
+		73: [
+			88,
+			3,
+			7
+		],
+		75: [
+			104,
+			2,
+			5,
+			true
+		],
+		76: [
+			88,
+			0,
+			7
+		],
+		77: [
+			88,
+			3,
+			7
+		],
+		78: [
+			80,
+			1,
+			4,
+			true
+		],
+		79: [
+			80,
+			1,
+			8,
+			true
+		],
+		80: [
+			96,
+			0,
+			5,
+			true
+		],
+		81: [
+			96,
+			5,
+			5
+		]
+	};
+	SPRITE_ACTION_NAMES = {
+		80: "ATTACK2",
+		88: "ATTACK3",
+		96: "SKILL"
+	};
+}));
 // src/Renderer/Effects/RagEffect/RagEffectRenderer.js
 /**
 * A roBrowser position (cells, z up) in the client's world units: 5 to a cell,
@@ -310647,7 +311073,7 @@ function syncActor(actor) {
 		if (actor.entity._effectLift) actor.render.position.y -= actor.entity._effectLift * 5;
 	}
 }
-var STATUS_TEXTS, RIDING_STATES, SPRITE_SETTERS, MAX_CATCH_UP$4, _failed$3, _fog$1, AM_MASTER_DEAD, AM_SETCOUNT$3, AM_SETPOS$6, AM_SET_DURATION$1, SPIRIT_IDS, AM_DELETE_EFFECT$3, AM_MAKE_LASSITUDE_EFFECT, AM_DELETE_LASSITUDE_EFFECT, AM_MAKE_MISFORTUNE_EFFECT, AM_DELETE_MISFORTUNE_EFFECT, AM_MAKE_DEEPSILENCE_EFFECT, AM_DELETE_DEEPSILENCE_EFFECT, AM_MAKE_NUMBER$2, MET_NUMBER_HEAL$2, AM_MAKE_SLEEP_EFFECT$1, AM_DELETE_SLEEP_EFFECT$1, MSG_ICONS, AM_CHANGE_COLOR, AM_RETURN_COLOR$1, ACTOR_PROTOTYPE, _onTint, _actors, RagEffectRenderer;
+var STATUS_TEXTS, ST_NATURE_PROTECTION, RIDING_STATES, SPRITE_SETTERS, MAX_CATCH_UP$4, _failed$3, _fog$1, AM_MASTER_DEAD, AM_SETCOUNT$3, AM_SETPOS$6, AM_SET_DURATION$1, SPIRIT_IDS, AM_DELETE_EFFECT$3, AM_MAKE_LASSITUDE_EFFECT, AM_DELETE_LASSITUDE_EFFECT, AM_MAKE_MISFORTUNE_EFFECT, AM_DELETE_MISFORTUNE_EFFECT, AM_MAKE_DEEPSILENCE_EFFECT, AM_DELETE_DEEPSILENCE_EFFECT, AM_MAKE_NUMBER$2, MET_NUMBER_HEAL$2, AM_MAKE_SLEEP_EFFECT$1, AM_DELETE_SLEEP_EFFECT$1, MSG_ICONS, AM_CHANGE_COLOR, AM_RETURN_COLOR$1, ACTOR_PROTOTYPE, _onTint, _actors, RagEffectRenderer;
 var init_RagEffectRenderer = __esmMin((() => {
 	init_Effect();
 	init_ActorMark();
@@ -310799,6 +311225,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 	init_StatusState();
 	init_Damage();
 	init_Renderer();
+	init_StatePose();
 	STATUS_TEXTS = [
 		"C_rate_Down",
 		"C_rate_Up",
@@ -310814,6 +311241,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 		"S_matk_Down",
 		"S_matk_Up"
 	].map((name) => "effect\\status_effect\\" + name + ".bmp");
+	ST_NATURE_PROTECTION = 81;
 	RIDING_STATES = StatusState_default.EffectState.RIDING | StatusState_default.EffectState.DRAGON1 | StatusState_default.EffectState.DRAGON2 | StatusState_default.EffectState.DRAGON3 | StatusState_default.EffectState.DRAGON4 | StatusState_default.EffectState.DRAGON5 | StatusState_default.EffectState.WUGRIDER | StatusState_default.EffectState.MADOGEAR;
 	SPRITE_SETTERS = Object.fromEntries([
 		"SetState",
@@ -310828,9 +311256,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 		"SetInstantValue",
 		"UpdateMaxLevelAura",
 		"SetShapeShift",
-		"GetShapeShiftJob",
-		"ApplySavedShapeShift",
-		"ApplyNatureProtection"
+		"GetShapeShiftJob"
 	].map((name) => [name, () => {}]));
 	MAX_CATCH_UP$4 = 30;
 	_failed$3 = /* @__PURE__ */ new Set();
@@ -310921,6 +311347,43 @@ var init_RagEffectRenderer = __esmMin((() => {
 				entity.job = entity.costume || entity._job;
 				entity.bodypalette = entity._bodypalette;
 			}
+		},
+		/**
+		* CGameActor::ApplyNatureProtection (EFST_NATURE_PROTECTION): the actor held in ST_NATURE_PROTECTION, the
+		* tree (the skill action's frame 5, StatePose's state 81), its motion locked (CPc::SetState leaves the state
+		* only to die: Entity's natureProtection lock)
+		*/
+		ApplyNatureProtection() {
+			const entity = this.entity;
+			if (!entity || entity.natureProtection || !entity.ACTION) return;
+			const pose = skillClassPose(ST_NATURE_PROTECTION);
+			entity.natureProtection = false;
+			entity.setAction({
+				action: entity.ACTION[pose.action],
+				frame: pose.frames[0],
+				repeat: false,
+				play: true,
+				next: false,
+				sequence: {
+					frames: pose.frames,
+					interval: pose.interval,
+					loop: false
+				}
+			});
+			entity.natureProtection = true;
+		},
+		/** CGameActor::ApplySavedShapeShift (its end): unlocked, standing again unless dead */
+		ApplySavedShapeShift() {
+			const entity = this.entity;
+			if (!entity || !entity.natureProtection) return;
+			entity.natureProtection = false;
+			if (entity.ACTION && entity.action !== entity.ACTION.DIE) entity.setAction({
+				action: entity.ACTION.IDLE,
+				frame: 0,
+				repeat: true,
+				play: true,
+				next: false
+			});
 		},
 		/** CGameActor::HasShapeShift / GetShapeShift: the Druid's animal form (SkillActions' applyAnimalForm) */
 		HasShapeShift() {
@@ -313329,25 +313792,35 @@ var init_ClientEffect = __esmMin((() => {
 			return loaded;
 		}
 		Process(x, y, z) {
+			if (this.m_delay > 0) {
+				this.Prepare();
+				this.m_delay -= 16;
+				return true;
+			}
+			if (!this.Prepare()) return true;
+			return this.playFrame(x, y, z);
+		}
+		/** whether the .str and its textures are in, asking for what is not (roBrowser's loads, the client's are at once) */
+		Prepare() {
 			if (this._resolving) {
 				const path = this.ResolvePath(this._resolving);
-				if (path === null) return true;
+				if (path === null) return false;
 				this._resolving = null;
 				this.Open(path);
 			}
 			if (!this.m_res && this._pending) {
 				this.m_res = ResourceMgrInstance().Load(this._pending);
-				if (!this.m_res) return true;
+				if (!this.m_res) return false;
 				this._pending = null;
 				this.Restart();
 			}
 			if (this.m_res && !this._texturesReady) {
 				const now = performance.now();
 				if (!this._texturesSince) this._texturesSince = now;
-				if (!this.texturesLoaded() && now - this._texturesSince < TEXTURE_WAIT_MS) return true;
+				if (!this.texturesLoaded() && now - this._texturesSince < TEXTURE_WAIT_MS) return false;
 				this._texturesReady = true;
 			}
-			return this.playFrame(x, y, z);
+			return true;
 		}
 		/** CEZ2STRParticle::Load: the min_ .str with the "minimum effects" option (229) */
 		Load(name) {
@@ -318221,6 +318694,74 @@ var init_ShowEffect = __esmMin((() => {
 		}
 	};
 	registerAllocator(EF.EF_SHOW_EFFECT, ShowEffect);
+}));
+// src/Renderer/Effects/Client/ResourceSwitcher.js
+/** CEZ2STREffectMgr::EffectId: a named effect's id, -1 when ez2streffect.bson has none */
+function effectId$3(name) {
+	return g_state.g_ez2strEffectMgr.EffectId(name);
+}
+var ResourceSwitcher;
+var init_ResourceSwitcher = __esmMin((() => {
+	init_ClientEffect();
+	init_RagEffectData();
+	init_CppRuntime();
+	ResourceSwitcher = class extends CEffect {
+		constructor() {
+			super(EF.EF_NONE);
+			this.active = 0;
+			this.effect = null;
+			this.spawnPosition = vec3$3(0, 0, 0);
+			this.sourceName = "";
+			this.targetName = "";
+		}
+		/** the named effects taken off its actor (the destructor's) */
+		RetireEffects() {
+			const actor = FindRenderObject(this.actor);
+			if (!actor) return;
+			if (this.sourceName) g_effectMgr.Retire(actor.render.accountId, effectId$3(this.sourceName));
+			if (this.targetName) g_effectMgr.Retire(actor.render.accountId, effectId$3(this.targetName));
+		}
+		Close() {
+			this.RetireEffects();
+		}
+		/** the held effect's loop ends; its end follows once it has played out (OnProcess) */
+		Start() {
+			if (this.effect) {
+				this.active = 1;
+				this.effect.EndLoop(1);
+			}
+		}
+		/** the first effect spawned on the actor, which the second follows; where the actor stands is kept */
+		SetNames(source, target) {
+			if (!source || !target) return;
+			this.sourceName = source;
+			this.targetName = target;
+			const actor = FindRenderObject(this.actor);
+			if (!actor) return;
+			this.effect = g_effectMgr.Spawn(actor.render.accountId, effectId$3(this.sourceName), vec3$3(0, 0, 0), 0, -1, 0, 0);
+			this.spawnPosition = vcopy(actor.render.position);
+		}
+		IsAlive() {
+			if (!this.effect) return false;
+			if (this.effect.retained) return true;
+			return !this.effect.IsFinished();
+		}
+		/** once started and the held effect has played out: the second effect where the actor stood */
+		OnProcess() {
+			if (!this.effect || !this.active || !this.effect.IsFinished()) return;
+			const previous = this.effect;
+			this.sourceName = this.targetName;
+			this.targetName = "";
+			this.effect = g_effectMgr.Spawn(0, effectId$3(this.sourceName), this.spawnPosition, 0, -1, 0, 0);
+			this.active = 0;
+			if (previous) previous.EndLoop(0);
+		}
+		SetDelay(delay) {
+			if (this.effect) this.effect.SetDelay(delay);
+		}
+	};
+	registerAllocator(EF.EF_KR_ICE_PILLAR_LOOP, ResourceSwitcher);
+	registerAllocator(EF.EF_KR_ICE_PILLAR_LOOP_BOTTOM, ResourceSwitcher);
 }));
 // src/Renderer/Effects/Client/StrStrikeEffects.js
 /** a particle lives while its life (seconds, 0: for ever) is not over */
@@ -331296,6 +331837,7 @@ var init_AllClientEffects = __esmMin((() => {
 	init_RingEffects();
 	init_SpriteEffects();
 	init_ShowEffect();
+	init_ResourceSwitcher();
 	init_StrStrikeEffects();
 	init_StrFieldEffects();
 	init_StrAttackEffects();
@@ -337400,6 +337942,60 @@ function renderPulseGlow(entity, layers, spr, pal, files, _position, isPc) {
 	color[3] = saved[3];
 }
 /**
+* The outline of an actor's outline colour (CPc::outlineColor, the Insane statuses of Pulse of Madness:
+* yellow, orange, red), drawn before its layers as the client does (SpriteLayerDrawing.cpp):
+*  - in a form (HasAppearanceOverride, DrawBodyOutline): the body's cells seven times, shifted left, up-left,
+*    up-right, down-left, down-right, right and left again, at half the alpha with the minimal effects option;
+*  - else (DrawLayerOutlines): the body and the head, shifted up, up-left, down-left, up-right, down-right, down
+*    and up again.
+* Each copy is the sprite in that colour added to what is under it (DrawQuad blend 5: source alpha, one), behind
+* the sprite (the client draws it a little farther), so the sprite covers it and a rim shows around it.
+* The shift is rhw x 1000 + 2 screen pixels, rhw the reciprocal of the actor's depth (the camera distance), and
+* a sprite pixel is scaleX / (7 x distance) of them (ScaleDistance; scaleX = rows / 2 / tan 7.5°): 7 x (1000 +
+* 2 x distance) / scaleX sprite pixels, about 4.3 at the outdoor distance 400 in a 768 rows window.
+*
+* @param {Entity} entity
+* @param {Array} layers
+* @param {object} spr
+* @param {object} pal
+* @param {object} files
+* @param {number[]} _position
+* @param {number} outline the colour, 0xAARRGGBB
+* @param {boolean} form drawn as a form's body
+*/
+function renderOutline(entity, layers, spr, pal, files, _position, outline, form) {
+	const canvas = SpriteRenderer.gl && SpriteRenderer.gl.canvas;
+	const scaleX = (canvas && (canvas.clientHeight || canvas.height) || 768) / 2 / Math.tan(7.5 * Math.PI / 180);
+	const shift = 7 * (1e3 + 2 * (Camera.zoom * 2.5)) / scaleX;
+	const shifts = form ? OUTLINE_FORM_SHIFTS : OUTLINE_LAYER_SHIFTS;
+	const color = entity.effectColor;
+	const saved = [
+		color[0],
+		color[1],
+		color[2],
+		color[3]
+	];
+	color[0] = (outline >>> 16 & 255) / 255;
+	color[1] = (outline >>> 8 & 255) / 255;
+	color[2] = (outline & 255) / 255;
+	color[3] = (form && Map_default.mineffect ? 70 : outline >>> 24) / 255;
+	const x = _position[0];
+	const y = _position[1];
+	SpriteRenderer.runWithDepth(true, false, false, () => {
+		for (let k = 0; k < shifts.length; k += 2) {
+			_position[0] = x + shifts[k] * shift;
+			_position[1] = y + shifts[k + 1] * shift;
+			for (let i = 0; i < layers.length; ++i) entity.renderLayer(layers[i], spr, pal, files.size, _position, "outline", true);
+		}
+	});
+	_position[0] = x;
+	_position[1] = y;
+	color[0] = saved[0];
+	color[1] = saved[1];
+	color[2] = saved[2];
+	color[3] = saved[3];
+}
+/**
 * EF_ASURABODY's outline (CPlayer's sprite drawing, render flag 0x800): each layer drawn twice more, 1% and 2%
 * larger about the actor's point, in colour 0x3737FF with the effect's age in frames as alpha (up to 200),
 * added to what is under it (DrawQuad blend 5: source alpha, one)
@@ -337828,7 +338424,7 @@ function Init$11() {
 	this.renderLayer = renderLayer;
 	this.renderEntity = renderEntity;
 }
-var WALK_CELL_SIZE, WALK_DIST_TO_MOTION, CART_DIST_TO_MOTION, ACT_TICK_MS$2, MSGEFFECT_TICK_MS, _snapshotPool, _scratchPosition, _scratchColor, _footprints, renderGUI, SPRITE_LIFT, calculateBoundingRect, MADOGEAR_JOBS, renderEntity, renderElement;
+var WALK_CELL_SIZE, WALK_DIST_TO_MOTION, CART_DIST_TO_MOTION, ACT_TICK_MS$2, MSGEFFECT_TICK_MS, _snapshotPool, _scratchPosition, _scratchColor, _footprints, renderGUI, SPRITE_LIFT, calculateBoundingRect, MADOGEAR_JOBS, renderEntity, OUTLINE_FORM_SHIFTS, OUTLINE_LAYER_SHIFTS, renderElement;
 var init_EntityRender = __esmMin((() => {
 	init_gl_matrix();
 	init_Camera();
@@ -337839,6 +338435,7 @@ var init_EntityRender = __esmMin((() => {
 	init_Altitude$1();
 	init_DBManager();
 	init_Graphics();
+	init_Map();
 	init_GR2ModelRenderer();
 	init_EntityComposer();
 	init_RobeLayer();
@@ -338120,6 +338717,38 @@ var init_EntityRender = __esmMin((() => {
 			}
 		};
 	})();
+	OUTLINE_FORM_SHIFTS = [
+		-1,
+		0,
+		-1,
+		-1,
+		1,
+		-1,
+		-1,
+		1,
+		1,
+		1,
+		1,
+		0,
+		-1,
+		0
+	];
+	OUTLINE_LAYER_SHIFTS = [
+		0,
+		-1,
+		-1,
+		-1,
+		-1,
+		1,
+		1,
+		-1,
+		1,
+		1,
+		0,
+		1,
+		0,
+		-1
+	];
 	renderElement = (function renderElementClosure() {
 		const _position = /* @__PURE__ */ new Int32Array(2);
 		return function _renderElement(entity, files, type, position, is_main) {
@@ -338198,6 +338827,15 @@ var init_EntityRender = __esmMin((() => {
 			const actorFlags = flagged && entity._effectActor ? entity._effectActor.render.flags | 0 : 0;
 			const addedBody = flagged && ((actorFlags & 1) !== 0 || entity._additiveBody > 0);
 			const pulseGlow = flagged && ((actorFlags & 8) !== 0 || entity._castGlow > 0) && (!isPc || (actorFlags & 196608) === 0);
+			const outline = isPc && entity._effectActor ? entity._effectActor.outlineColor | 0 : 0;
+			if (outline && (type === "body" || type === "head")) {
+				const form = !!(entity._active_monster_transform || entity._monster_transform || entity._job_transform);
+				if (form && type === "body" || !form && (actorFlags & 196608) === 0) {
+					const drawOutline = () => renderOutline(entity, layers, spr, pal, files, _position, outline, form);
+					if (EntityComposer.active) EntityComposer.suspend(drawOutline);
+					else drawOutline();
+				}
+			}
 			const renderLayers = () => {
 				for (let i = 0, count = layers.length; i < count; ++i) entity.renderLayer(layers[i], spr, pal, files.size, _position, type, isBlendModeOne || addedBody);
 			};
@@ -349441,7 +350079,7 @@ function writeVertex$2(out, offset, x, y, z, u, v) {
 	out[offset + 4] = v;
 	return offset + 5;
 }
-var DEG_TO_RAD$3, TICK_MS$2, UNITS_PER_CELL$3, BUBBLE_FRAMES$2, BUBBLE_SEGMENTS, BAND_VERTS, SHOCK_VERTS, SHOCK_LIFT, SIN_80, COS_80, TIER_PALETTES, _program$26, LevelAuraEffect;
+var DEG_TO_RAD$3, TICK_MS$1, UNITS_PER_CELL$3, BUBBLE_FRAMES$2, BUBBLE_SEGMENTS, BAND_VERTS, SHOCK_VERTS, SHOCK_LIFT, SIN_80, COS_80, TIER_PALETTES, _program$26, LevelAuraEffect;
 var init_LevelAuraEffect = __esmMin((() => {
 	init_WebGL();
 	init_Altitude$1();
@@ -349452,7 +350090,7 @@ var init_LevelAuraEffect = __esmMin((() => {
 	init_EffectPrim$2();
 	init_LevelAura();
 	DEG_TO_RAD$3 = Math.PI / 180;
-	TICK_MS$2 = 1e3 / 60;
+	TICK_MS$1 = 1e3 / 60;
 	UNITS_PER_CELL$3 = 5;
 	BUBBLE_FRAMES$2 = 27;
 	BUBBLE_SEGMENTS = 21;
@@ -349740,7 +350378,7 @@ var init_LevelAuraEffect = __esmMin((() => {
 		}
 		render(gl, tick) {
 			if (!this.ready || !this.buffer) return;
-			const targetTicks = Math.max(1, Math.floor((tick - this.startTick) / TICK_MS$2) + 1);
+			const targetTicks = Math.max(1, Math.floor((tick - this.startTick) / TICK_MS$1) + 1);
 			if (targetTicks - this._ticks > 60) this._ticks = targetTicks - 1;
 			while (this._ticks < targetTicks) {
 				this.stepTick();
@@ -349833,7 +350471,7 @@ function writeVertex$1(out, offset, x, y, z, u, v) {
 	out[offset + 4] = v;
 	return offset + 5;
 }
-var DEG_TO_RAD$2, TICK_MS$1, UNITS_PER_CELL$2, QUAD_VERTS, RING_COLORS, _program$25, LevelAuraSubEffect;
+var DEG_TO_RAD$2, TICK_MS, UNITS_PER_CELL$2, QUAD_VERTS, RING_COLORS, _program$25, LevelAuraSubEffect;
 var init_LevelAuraSubEffect = __esmMin((() => {
 	init_WebGL();
 	init_Altitude$1();
@@ -349843,7 +350481,7 @@ var init_LevelAuraSubEffect = __esmMin((() => {
 	init_EffectPrim$2();
 	init_LevelAura();
 	DEG_TO_RAD$2 = Math.PI / 180;
-	TICK_MS$1 = 1e3 / 60;
+	TICK_MS = 1e3 / 60;
 	UNITS_PER_CELL$2 = 5;
 	QUAD_VERTS = 6;
 	RING_COLORS = {
@@ -350036,7 +350674,7 @@ var init_LevelAuraSubEffect = __esmMin((() => {
 		}
 		render(gl, tick) {
 			if (!this.ready || !this.texture || !this.buffer) return;
-			const targetTicks = Math.max(1, Math.floor((tick - this.startTick) / TICK_MS$1) + 1);
+			const targetTicks = Math.max(1, Math.floor((tick - this.startTick) / TICK_MS) + 1);
 			if (targetTicks - this._ticks > 60) this._ticks = targetTicks - 1;
 			while (this._ticks < targetTicks) {
 				this.stepTick();
@@ -365060,6 +365698,8 @@ var init_MagicTargetSim = __esmMin((() => {
 			"HN_JACK_FROST_NOVA"
 		]
 	})) for (const name of names) if (name in SkillConst_default) CAST_AREA[SkillConst_default[name]] = Number(area);
+	CAST_AREA[6561] = 7;
+	CAST_AREA[6592] = 9;
 }));
 // src/Renderer/Effects/MagicTarget.vs?raw
 var MagicTarget_default$1;
@@ -426464,6 +427104,7 @@ function flushPreengageMove(entity, previousAction) {
 */
 function setAction(option) {
 	const anim = this.animation;
+	if (this.natureProtection && option.action !== this.ACTION.DIE) return;
 	if (option.delay) {
 		const targetDelay = option.delay < 1e9 ? Date.now() + option.delay : option.delay;
 		if (targetDelay > Date.now()) {
@@ -428209,6 +428850,7 @@ function UpdateBodyStyle(look) {
 	if (look < 0) return;
 	setTimeout(function() {
 		this._body = look;
+		if (hasTransformation.call(this)) return;
 		let job = this._job;
 		let cashMountCostume = false;
 		if (PacketVerManager_default.value <= 20231220) {
@@ -428234,6 +428876,7 @@ function UpdateBodyStyle(look) {
 		Entity = this.constructor;
 		Client.loadFile(path + ".act");
 		Client.loadFile(path + ".spr", function() {
+			if (hasTransformation.call(this)) return;
 			this.files.body.spr = path + ".spr";
 			this.files.body.act = path + ".act";
 			this.bodypalette = this._bodypalette;
@@ -429899,6 +430542,7 @@ var init_EntityAura = __esmMin((() => {
 		*/
 		free() {
 			this.effects = null;
+			this.effectManager = null;
 		}
 	};
 }));
@@ -430362,6 +431006,7 @@ var init_Entity$1 = __esmMin((() => {
 			this.preengageY = -1;
 			this.isMotionFreezed = false;
 			this.isNeverAnimation = false;
+			this.natureProtection = false;
 			this.remove_tick = 0;
 			this.remove_delay = 0;
 			if (this.cart) {
@@ -450087,7 +450732,7 @@ PlaySkillEffect(skillId, level, source, target) {
 	} };
 }));
 // src/Renderer/Effects/Skill/SkillActionInfo.js
-var NO_STATE, ST_STAND, ST_MOVE$1, ST_ATTACK$1, ST_PICKUP, ST_SKILL$1, ST_ATTACK2$1, ST_ATTACKWAIT, ST_THROW, ST_DANCE, ST_SING, ST_READYSHOT, ST_LANDJUMP, ST_R_STORM, ST_R_DOWN, ST_R_TURN, ST_R_COUNTER, ST_R_DODGE, ST_A_COUNTER, ST_A_JUMPKICK, ST_A_STORM, ST_A_DOWN, ST_A_TURN, ST_SG_DOWN, ST_SG_TURN, ST_NINJASKILL1, ST_NINJASKILL2, ST_NINJAREADY, ST_GUNSKILL1, ST_GUNSKILL2, ST_GUNSKILL3, ST_MADOSKILL, ST_MADOSKILL2, ST_SU_SCRATCH, ST_SJ_FLASHKICK, NINJA_STATES, ACTION_INFO_GROUPS, ACTION_INFO, NO_CAST_EFFECT_RANGES, SkillActionInfoMethods;
+var NO_STATE, ST_STAND, ST_MOVE$1, ST_ATTACK$1, ST_PICKUP, ST_SKILL$1, ST_ATTACK2$1, ST_ATTACKWAIT, ST_THROW, ST_DANCE$1, ST_SING$1, ST_READYSHOT, ST_LANDJUMP, ST_R_STORM, ST_R_DOWN, ST_R_TURN, ST_R_COUNTER, ST_R_DODGE, ST_A_COUNTER, ST_A_JUMPKICK, ST_A_STORM, ST_A_DOWN, ST_A_TURN, ST_SG_DOWN, ST_SG_TURN, ST_NINJASKILL1, ST_NINJASKILL2, ST_NINJAREADY, ST_GUNSKILL1, ST_GUNSKILL2, ST_GUNSKILL3, ST_MADOSKILL, ST_MADOSKILL2, ST_SU_SCRATCH, ST_SJ_FLASHKICK, NINJA_STATES, ACTION_INFO_GROUPS, ACTION_INFO, NO_CAST_EFFECT_RANGES, SkillActionInfoMethods;
 var init_SkillActionInfo = __esmMin((() => {
 	init_RagEffectData();
 	init_CppRuntime();
@@ -450101,8 +450746,8 @@ var init_SkillActionInfo = __esmMin((() => {
 	ST_ATTACK2$1 = 9;
 	ST_ATTACKWAIT = 11;
 	ST_THROW = 12;
-	ST_DANCE = 16;
-	ST_SING = 17;
+	ST_DANCE$1 = 16;
+	ST_SING$1 = 17;
 	ST_READYSHOT = 18;
 	ST_LANDJUMP = 20;
 	ST_R_STORM = 21;
@@ -450280,7 +450925,7 @@ var init_SkillActionInfo = __esmMin((() => {
 			[SkillConst_default.NPC_UNDEADATTACK]
 		],
 		[
-			ST_SING,
+			ST_SING$1,
 			EF.EF_NONE,
 			[
 				SkillConst_default.BA_DISSONANCE,
@@ -450357,7 +451002,7 @@ var init_SkillActionInfo = __esmMin((() => {
 			[SkillConst_default.HW_SOULDRAIN]
 		],
 		[
-			ST_DANCE,
+			ST_DANCE$1,
 			EF.EF_NONE,
 			[
 				SkillConst_default.BD_LULLABY,
@@ -451293,163 +451938,6 @@ GetSkillActionInfo2(skillId, effectId, motion) {
 		if (action.first == true) motion.v = toInt(action.second);
 	} };
 }));
-// src/DB/Skills/StatePose.js
-/**
-* CPc::JobActionBase(ST_SKILL): the skill state's sprite action, which SetAction plays (and whose speed sets
-* render.speed): the attack-wait action for some jobs, the attack for others, else the skill action
-*
-* @param {number} job
-* @returns {string} Entity.ACTION's name
-*/
-function skillActionBase(job) {
-	if (SKILL_ATTACKWAIT_JOBS.has(job)) return "READYFIGHT";
-	return SKILL_ATTACK_JOBS.has(job) ? "ATTACK2" : "SKILL";
-}
-/**
-* @param {number} interval ticks a frame (sequenceInterval)
-* @param {number[]} frames
-* @param {boolean} [loop]
-*/
-function sequence(action, interval, frames, loop = false) {
-	return {
-		action,
-		frames,
-		interval: interval * 24,
-		loop
-	};
-}
-/** SetFrameSequence(action, first, last, ...): frames first..last */
-function range(first, last) {
-	const frames = [];
-	for (let f = first; f <= last; f++) frames.push(f);
-	return frames;
-}
-/**
-* The pose CPc::SetState(state) gives a player (no monster transform).
-*
-* @param {number} state ST_* (ActorEnums.h)
-* @param {number} job the player's job
-* @param {function} [random] rand() % 2 for ST_NINJAREADY / ST_GUNREADY: 0 or 1
-* @return {{action: string, frames?: number[], interval?: number, loop?: boolean}|undefined} the Entity.ACTION
-*   name, with a frame schedule (interval in ms); undefined for a state this table does not cover (ST_BEGIN_SKILL,
-*   ST_STAND and -1 are onEntityCastSkill's own)
-*/
-function statePose(state, job, random = () => Math.random() < .5 ? 0 : 1) {
-	switch (state) {
-		case 2: return { action: "ATTACK" };
-		case 5: return { action: "PICKUP" };
-		case 7:
-			if (SKILL_HOLD_JOBS.has(job)) return sequence("SKILL", 4, [0]);
-			if (NINJA_JOBS.has(job)) return sequence("SKILL", 4, range(2, 5));
-			if (GUNSLINGER_JOBS.has(job)) return sequence("SKILL", 4, range(0, 3));
-			return { action: skillActionBase(job) };
-		case 11: return { action: "READYFIGHT" };
-		case 12: return { action: "ATTACK1" };
-		case 16: return sequence("SKILL", 10, [
-			1,
-			2,
-			3,
-			2
-		], true);
-		case 17: return sequence("SKILL", 10, [
-			1,
-			2,
-			3
-		], true);
-		case 18: return sequence("ATTACK3", 10, [0]);
-		case 19: return sequence("ATTACK1", 10, [
-			0,
-			0,
-			0,
-			1,
-			1
-		]);
-		case 28: return sequence("ATTACK1", 10, [
-			0,
-			1,
-			2,
-			3,
-			4
-		]);
-		case 35: return sequence("SKILL", 6, range(0, 1));
-		case 36: return sequence("SKILL", 6, range(2, 5));
-		case 37: return sequence("SKILL", 10, [random() ? 3 : 2]);
-		case 41: return sequence("SKILL", 10, [random() ? 2 : 1]);
-		case 42: return sequence("ATTACK1", 10, [0]);
-		case 46: return sequence("IDLE", 20, [
-			0,
-			0,
-			0,
-			1,
-			1
-		]);
-		case 49: return sequence("ATTACK3", 6, range(0, 7));
-		case 50: return sequence("ATTACK1", 10, [0]);
-		case 51: return sequence("ATTACK1", 4, [
-			2,
-			3,
-			4,
-			4,
-			4
-		]);
-		default: return;
-	}
-}
-var SKILL_ATTACKWAIT_JOBS, SKILL_ATTACK_JOBS, SKILL_HOLD_JOBS, NINJA_JOBS, GUNSLINGER_JOBS;
-var init_StatePose = __esmMin((() => {
-	init_JobConst();
-	SKILL_ATTACKWAIT_JOBS = /* @__PURE__ */ new Set([
-		JobConst_default.CRUSADER,
-		JobConst_default.BARD,
-		JobConst_default.DANCER,
-		JobConst_default.GUNSLINGER,
-		JobConst_default.CRUSADER_B,
-		JobConst_default.BARD_B,
-		JobConst_default.DANCER_B,
-		JobConst_default.TAEKWON,
-		JobConst_default.STAR,
-		JobConst_default.STAR2,
-		JobConst_default.TAEKWON_B,
-		JobConst_default.STAR_B,
-		JobConst_default.GUNSLINGER_B,
-		JobConst_default.STAR2_B,
-		JobConst_default.STAR_EMPEROR,
-		JobConst_default.STAR_EMPEROR_B,
-		JobConst_default.STAR_EMPEROR2,
-		JobConst_default.STAR_EMPEROR2_B,
-		JobConst_default.SKY_EMPEROR,
-		JobConst_default.SKY_EMPEROR2
-	]);
-	SKILL_ATTACK_JOBS = /* @__PURE__ */ new Set([
-		JobConst_default.DO_SUMMONER,
-		JobConst_default.DO_CART_SUMMONER1,
-		JobConst_default.DO_SUMMONER_B,
-		4221,
-		JobConst_default.SPIRIT_HANDLER,
-		JobConst_default.SPIRIT_HANDLER_RIDING1,
-		JobConst_default.DRUID,
-		JobConst_default.DRUID_B,
-		JobConst_default.KARNOS,
-		JobConst_default.KARNOS_B,
-		JobConst_default.ALITEA
-	]);
-	SKILL_HOLD_JOBS = /* @__PURE__ */ new Set([
-		JobConst_default.BARD_H,
-		JobConst_default.DANCER_H,
-		JobConst_default.CRUSADER_H,
-		JobConst_default.ROYAL_GUARD,
-		JobConst_default.ROYAL_GUARD_H,
-		JobConst_default.MONK,
-		JobConst_default.MONK_H,
-		JobConst_default.MONK_B,
-		JobConst_default.SURA,
-		JobConst_default.SURA_H,
-		JobConst_default.SURA_B,
-		JobConst_default.INQUISITOR
-	]);
-	NINJA_JOBS = /* @__PURE__ */ new Set([JobConst_default.NINJA, JobConst_default.NINJA_B]);
-	GUNSLINGER_JOBS = /* @__PURE__ */ new Set([JobConst_default.GUNSLINGER, JobConst_default.GUNSLINGER_B]);
-}));
 // src/Renderer/Effects/RagEffect/SkillDamage.js
 /**
 * The attackMotion CPc::SetState(state) leaves on a player: -1 for a state that calls SetAction, 6 for ST_SKILL and
@@ -451534,8 +452022,10 @@ function skillUseMotion(skillId, srcEntity) {
 *   CActRes::Speed, attackMotion 6, scaled by SetModifyFactorOfmotionSpeed's attackMT / 432. rAthena sends attackMT 0
 *   for some skills' hits (Fire Dance, Hasty Fire in the Hole), which SetAction skips: those land a full attack motion
 *   later. Solar Burst at 200 AGI (attackMT 70) lands its hits ~180 ms after the packet, plus its 300 (2026-12-07).
-*   ST_ATTACK/ST_ATTACK2 (Savage Impact, Eternal Slash…) and the states that set 6 are timed the same way: the
-*   attack's AttackMotionLength is 6 frames for nearly every job.
+*   ST_ATTACK/ST_ATTACK2 (Savage Impact, Eternal Slash…) are timed the same way: the attack's AttackMotionLength
+*   is 6 frames for nearly every job.
+* - the skill classes' states that set 6 with a frame sequence (SIX_FRAME_STATES: Ice Totem, Cruel Bite...): no
+*   SetAction, so the speed is the actor's own action's, not scaled by attackMT (Ragexe 2026-12-15).
 * - a state that calls SetAction (ST_THROW: Acidified Zone…): attackMotion -1, so the delay wraps and the hit lands
 *   at once, as Ragexe shows.
 * - -1 (CPc::SetState returns) and the states that only set a frame sequence: attackMotion as it was.
@@ -451593,10 +452083,13 @@ function playerSkillMotion(source, entity) {
 			stateUntil = now + lengthOf(animation, source.render.speed);
 			const weaponType = getWeaponType(entity.weapon, true);
 			if (state === ST_ATTACK ? BOW_TYPES.has(weaponType) : STRING_TYPES.has(weaponType)) stateMotion += 8 / source.render.speed;
-		} else if (state === ST_SKILL || SIX_FRAME_STATES.has(state)) {
+		} else if (state === ST_SKILL) {
 			stateMotion = 6;
 			source.render.speed = scaled(actSpeed);
 			stateUntil = now + lengthOf(index * 8, source.render.speed);
+		} else if (SIX_FRAME_STATES.has(state)) {
+			stateMotion = 6;
+			stateUntil = now + FRAME_SEQUENCE_MS;
 		} else if (SET_ACTION_STATES.has(state)) {
 			stateMotion = -1;
 			source.render.speed = scaled(speedOf(SET_ACTION_STATES.get(state)));
@@ -451807,7 +452300,7 @@ function attacked(actor, message, value, srcEntity, dstEntity) {
 	if (follow === 122) return;
 	if (!onSkillDamage(message.skillId, srcEntity, dstEntity, message.skillTarget | 0)) spawnOrLaunch(actor, follow, attacker);
 }
-var ST_MOVE, ST_ATTACK, ST_SKILL, ST_ATTACK2, BOW_TYPES, STRING_TYPES, SIX_FRAME_STATES, SET_ACTION_STATES, SKILL_USE_KEEPS_STATE, AM_WILL_BE_ATTACKED, AM_WILL_BE_ATTACKED2, AM_WILL_BE_ATTACKED2DASH, AM_SETCOUNT, AM_SETPOS, UNIT_HIT_EFFECT, UNIT_FOLLOW_HIT, MULTI_HIT_INTERVAL;
+var ST_MOVE, ST_ATTACK, ST_SKILL, ST_ATTACK2, BOW_TYPES, STRING_TYPES, SIX_FRAME_STATES, FRAME_SEQUENCE_MS, SET_ACTION_STATES, SKILL_USE_KEEPS_STATE, AM_WILL_BE_ATTACKED, AM_WILL_BE_ATTACKED2, AM_WILL_BE_ATTACKED2DASH, AM_SETCOUNT, AM_SETPOS, UNIT_HIT_EFFECT, UNIT_FOLLOW_HIT, MULTI_HIT_INTERVAL;
 var init_SkillDamage = __esmMin((() => {
 	init_CppRuntime();
 	init_SkillMessage();
@@ -451842,8 +452335,12 @@ var init_SkillDamage = __esmMin((() => {
 		62,
 		64,
 		67,
-		70
+		70,
+		73,
+		78,
+		79
 	]);
+	FRAME_SEQUENCE_MS = 500;
 	g_session.GetSkillActionInfo2 = function(skillId, effectId, motion) {
 		return SkillActionInfoMethods.GetSkillActionInfo2.call(this, skillId, effectId, motion);
 	};
@@ -452296,6 +452793,77 @@ function deleteMagicTarget(srcEntity) {
 		EffectManager.remove(null, srcEntity._hitTargetAid, MAGIC_TARGET_IDS);
 		srcEntity._hitTargetAid = 0;
 	}
+}
+/**
+* CPc::SetState(GetSkillActionInfo2's motion) for a skill class's state 60-81 (the Druids', the Alitea's...): its
+* frame sequence (StatePose's skillClassPose), no SetAction, then the ready-to-fight stand when the sequence's
+* deadline passes (isMotionFinished; Ragexe cycles ATTACKWAIT after Flip Flap, 2026-12-15)
+*
+* @param {Entity} entity a player
+* @param {number} skillId
+* @return {boolean} the skill's state is one of those, its pose set
+*/
+function playSkillClassPose(entity, skillId) {
+	if (entity.objecttype !== Entity.TYPE_PC) return false;
+	const state = skillUseState(skillId);
+	const pose = typeof state === "number" ? skillClassPose(state) : void 0;
+	if (!pose) return false;
+	entity.setAction({
+		action: poseAction(entity, pose),
+		frame: pose.frames[0],
+		repeat: false,
+		play: true,
+		next: false,
+		sequence: {
+			frames: pose.frames,
+			interval: pose.interval,
+			loop: pose.loop
+		}
+	});
+	readyAtDeadline(entity, pose);
+	return true;
+}
+/**
+* A pose's sprite action: Entity.ACTION's name, or the action's index (StatePose's SPRITE_ACTION 104)
+*
+* @param {Entity} entity
+* @param {{action: string|number}} pose
+* @return {number}
+*/
+function poseAction(entity, pose) {
+	return typeof pose.action === "number" ? pose.action : entity.ACTION[pose.action];
+}
+/**
+* A skill class's frame sequence ends at its deadline (CRenderObject::ProcessMotion: frameSequenceActive 0,
+* isMotionFinished), cast or use alike: the actor then stands ready to fight. A pose without a deadline, or with
+* none (the tree's), keeps its last frame. setAction drops this follow-up when another action comes first.
+*
+* @param {Entity} entity
+* @param {{duration?: number}} pose
+*/
+function readyAtDeadline(entity, pose) {
+	if (!Number.isFinite(pose.duration)) return;
+	entity.setAction({
+		delay: pose.duration,
+		action: entity.ACTION.READYFIGHT,
+		frame: 0,
+		repeat: true,
+		play: true,
+		next: false
+	});
+}
+/**
+* The skill's default action: CPc::JobActionBase(ST_SKILL)'s attack action for the Doram and the Druids, the
+* Monk's stand, else the skill action
+*
+* @param {Entity} entity
+* @param {object} pkt
+* @return {object} the action option
+*/
+function defaultSkillAction(entity, pkt) {
+	if (DB.isDoram(entity.job) || skillActionBase(entity._job) === "ATTACK2") return SkillAction["DEFAULT_DORAM"](entity, Renderer.tick, pkt);
+	if (DB.isMonk(entity.job)) return SkillAction["DEFAULT_MONK"](entity, Renderer.tick, pkt);
+	return SkillAction["DEFAULT"](entity, Renderer.tick, pkt);
 }
 function onEntityAction(pkt) {
 	if (pkt.damage === -3e4) return;
@@ -452828,12 +453396,24 @@ function onEntityUseSkill(pkt) {
 				repeat: true,
 				play: true
 			});
+		} else if (useState === ST_DANCE || useState === ST_SING) {
+			const pose = statePose(useState, srcEntity._job);
+			srcEntity.setAction({
+				action: srcEntity.ACTION[pose.action],
+				frame: pose.frames[0],
+				repeat: false,
+				play: true,
+				next: false,
+				sequence: {
+					frames: pose.frames,
+					interval: pose.interval,
+					loop: pose.loop
+				}
+			});
 		} else if (pkt.SKID in SkillAction) {
 			const action = SkillAction[pkt.SKID];
 			if (action) srcEntity.setAction(action(srcEntity, Renderer.tick, pkt));
-		} else if (DB.isDoram(srcEntity.job)) srcEntity.setAction(SkillAction["DEFAULT_DORAM"](srcEntity, Renderer.tick, pkt));
-		else if (DB.isMonk(srcEntity.job)) srcEntity.setAction(SkillAction["DEFAULT_MONK"](srcEntity, Renderer.tick, pkt));
-		else srcEntity.setAction(SkillAction["DEFAULT"](srcEntity, Renderer.tick, pkt));
+		} else if (!playSkillClassPose(srcEntity, pkt.SKID)) srcEntity.setAction(defaultSkillAction(srcEntity, pkt));
 	}
 	if (dstEntity) {
 		if (srcEntity && dstEntity !== srcEntity) srcEntity.faceTo(dstEntity.position[0], dstEntity.position[1]);
@@ -452925,9 +453505,8 @@ function onEntityUseSkillToAttack(pkt) {
 			if (pkt.SKID in SkillAction) {
 				const action = SkillAction[pkt.SKID];
 				if (action) actionOption = action(srcEntity, Renderer.tick, pkt);
-			} else if (DB.isDoram(srcEntity.job)) actionOption = SkillAction["DEFAULT_DORAM"](srcEntity, Renderer.tick, pkt);
-			else if (DB.isMonk(srcEntity.job)) actionOption = SkillAction["DEFAULT_MONK"](srcEntity, Renderer.tick, pkt);
-			else actionOption = SkillAction["DEFAULT"](srcEntity, Renderer.tick, pkt);
+			} else if (playSkillClassPose(srcEntity, pkt.SKID)) startedSkillAction = true;
+			else actionOption = defaultSkillAction(srcEntity, pkt);
 			if (actionOption) {
 				if (!isSplashStartMark && !KEEP_SKILL_ATTACK_SPEED.has(pkt.SKID) && !actionOption.delay) {
 					if (typeof srcEntity.setModifyFactorOfMotionSpeed === "function") srcEntity.setModifyFactorOfMotionSpeed(rawAttackMT);
@@ -453067,7 +453646,7 @@ function onEntityCastSkill(pkt) {
 		const freeze = pkt.delayTime > 0 && FREEZE_ON_CAST.has(pkt.SKID);
 		if (pose) {
 			srcEntity.setAction({
-				action: srcEntity.ACTION[pose.action],
+				action: poseAction(srcEntity, pose),
 				frame: pose.frames ? pose.frames[0] : 0,
 				repeat: false,
 				play: !freeze,
@@ -453078,6 +453657,7 @@ function onEntityCastSkill(pkt) {
 					loop: pose.loop
 				} : false
 			});
+			readyAtDeadline(srcEntity, pose);
 			if (freeze) {
 				const frozenAction = srcEntity.action;
 				const frozenTick = srcEntity.animation.tick;
@@ -454042,7 +454622,7 @@ function EntityEngine() {
 	Network.hookPacket(PACKET.ZC.ACK_CHANGE_TITLE, onTitleChangeAck);
 	Network.hookPacket(PACKET.ZC.HAT_EFFECT, onHatEffects);
 }
-var MER_TALK_STATUS, EF_NEW_ROLLINGCUTTER_COUNT_01, EF_MINEFFECT_ROLLINGCUTTER_01, FREEZE_ON_CAST, CAST_FRAME_SEQUENCE, SkillNameDisplayExclude, SkillBlueCombo, C_MULTIHIT_DELAY, KEEP_SKILL_ATTACK_SPEED, AVG_ATTACK_SPEED, AVG_ATTACKED_SPEED, DEFAULT_ZERO_MT, ACT_TICK_MS, clanEmblems;
+var MER_TALK_STATUS, EF_NEW_ROLLINGCUTTER_COUNT_01, EF_MINEFFECT_ROLLINGCUTTER_01, FREEZE_ON_CAST, CAST_FRAME_SEQUENCE, SkillNameDisplayExclude, SkillBlueCombo, C_MULTIHIT_DELAY, KEEP_SKILL_ATTACK_SPEED, AVG_ATTACK_SPEED, AVG_ATTACKED_SPEED, DEFAULT_ZERO_MT, ACT_TICK_MS, ST_DANCE, ST_SING, clanEmblems;
 var init_Entity = __esmMin((() => {
 	init_DBManager();
 	init_SkillConst();
@@ -454168,6 +454748,8 @@ var init_Entity = __esmMin((() => {
 	AVG_ATTACKED_SPEED = 288;
 	DEFAULT_ZERO_MT = 1440;
 	ACT_TICK_MS = 24;
+	ST_DANCE = 16;
+	ST_SING = 17;
 	clanEmblems = {};
 	/**
 	* Update Player status
@@ -462637,7 +463219,7 @@ var init_MapEngine = __esmMin((() => {
 		/**
 		* Connect to Map Server
 		*
-		* @param {number} IP
+		* @param {number|string} ip
 		* @param {number} port
 		* @param {string} mapName
 		*/
@@ -462647,7 +463229,7 @@ var init_MapEngine = __esmMin((() => {
 			_exitTimer = null;
 			const forceAddress = Configs.get("forceUseAddress");
 			const server_info = Configs.getServer();
-			const current_ip = forceAddress ? server_info.address : Network.utils.longToIP(ip);
+			const current_ip = forceAddress ? server_info.address : typeof ip === "string" ? ip : Network.utils.longToIP(ip);
 			Network.connect(current_ip, port, (success) => {
 				MapRenderer.currentMap = "";
 				if (!success) {
@@ -465926,7 +466508,7 @@ var init_CharEngine = __esmMin((() => {
 			_server$1 = server;
 			const forceAddress = Configs.get("forceUseAddress");
 			const server_info = Configs.getServer();
-			const ip = forceAddress ? server_info.address : Network.utils.longToIP(server.ip);
+			const ip = forceAddress ? server_info.address : typeof server.ip === "string" ? server.ip : Network.utils.longToIP(server.ip);
 			Network.connect(ip, server.port, (success) => {
 				if (!success) {
 					UIManager.showErrorBox(DB.getMessage(1));
@@ -465956,6 +466538,7 @@ var init_CharEngine = __esmMin((() => {
 			Network.hookPacket(PACKET.HC.NOTIFY_ZONESVR, onReceiveMapInfo);
 			Network.hookPacket(PACKET.HC.NOTIFY_ZONESVR2, onReceiveMapInfo);
 			Network.hookPacket(PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER, onConnectionAccepted$1);
+			Network.hookPacket(PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER2, onConnectionAccepted$1);
 			Network.hookPacket(PACKET.HC.ACCEPT_ENTER_NEO_UNION_LIST, onCharacterListChunk);
 			Network.hookPacket(PACKET.HC.ACCEPT_ENTER_NEO_UNION_LIST2, onCharacterListChunk);
 			Network.hookPacket(PACKET.HC.NOTIFY_ACCESSIBLE_MAPNAME, onMapUnavailable);
@@ -468853,6 +469436,71 @@ var init_Rijndael = __esmMin((() => {
 		}
 	};
 }));
+// src/Utils/TOTP.js
+/**
+* Decode an RFC 4648 Base32 string into a Uint8Array.
+*
+* @param {string} input
+* @return {Uint8Array}
+*/
+function base32Decode(input) {
+	const cleaned = String(input).toUpperCase().replace(/[\s=-]+/g, "");
+	let bits = 0;
+	let value = 0;
+	const out = [];
+	for (let i = 0; i < cleaned.length; i++) {
+		const idx = BASE32_ALPHABET.indexOf(cleaned[i]);
+		if (idx === -1) throw new Error(`Invalid Base32 character: ${cleaned[i]}`);
+		value = value << 5 | idx;
+		bits += 5;
+		if (bits >= 8) {
+			out.push(value >>> bits - 8 & 255);
+			bits -= 8;
+		}
+	}
+	return new Uint8Array(out);
+}
+/**
+* Generate an RFC 6238 TOTP code.
+*
+* @param {string|Uint8Array} secret - Base32-encoded secret string or raw key bytes
+* @param {object} [options]
+* @param {number} [options.period=30] - Time step in seconds
+* @param {number} [options.digits=6] - Number of OTP digits
+* @param {number} [options.timestamp=Date.now()] - Unix timestamp in milliseconds
+* @return {Promise<string>} Zero-padded OTP string
+*/
+async function generate(secret, options = {}) {
+	const period = options.period ?? 30;
+	const digits = options.digits ?? 6;
+	const timestamp = options.timestamp ?? Date.now();
+	const keyBytes = secret instanceof Uint8Array ? secret : base32Decode(secret);
+	const counter = Math.floor(timestamp / 1e3 / period);
+	const counterBuf = /* @__PURE__ */ new ArrayBuffer(8);
+	const view = new DataView(counterBuf);
+	view.setUint32(0, Math.floor(counter / 4294967296), false);
+	view.setUint32(4, counter >>> 0, false);
+	const subtle = globalThis.crypto?.subtle;
+	if (!subtle) throw new Error("Web Crypto API (crypto.subtle) is not available");
+	const cryptoKey = await subtle.importKey("raw", keyBytes, {
+		name: "HMAC",
+		hash: "SHA-1"
+	}, false, ["sign"]);
+	const hmacBuf = await subtle.sign("HMAC", cryptoKey, counterBuf);
+	const hmac = new Uint8Array(hmacBuf);
+	const offset = hmac[hmac.length - 1] & 15;
+	const binary = (hmac[offset] & 127) << 24 | (hmac[offset + 1] & 255) << 16 | (hmac[offset + 2] & 255) << 8 | hmac[offset + 3] & 255;
+	const mod = 10 ** digits;
+	return String(binary % mod).padStart(digits, "0");
+}
+var BASE32_ALPHABET, TOTP_default;
+var init_TOTP = __esmMin((() => {
+	BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+	TOTP_default = {
+		base32Decode,
+		generate
+	};
+}));
 // src/UI/Components/WinLogin/WinLogin/WinLogin.html?raw
 var WinLogin_default$2;
 var init_WinLogin$3 = __esmMin((() => {
@@ -471432,7 +472080,10 @@ function onConnectionRequest(username, password) {
 	Controller.remove();
 	WinLoading.append();
 	_loginID = username;
-	Network.connect(_server.address, _server.port, (success) => {
+	const isTokenMode = Configs.get("loginMode") === "token";
+	const connectHost = isTokenMode ? Configs.get("otpAddress", _server.address) : _server.address;
+	const connectPort = isTokenMode ? Configs.get("otpPort", 6951) : _server.port;
+	Network.connect(connectHost, connectPort, (success) => {
 		if (!success) {
 			UIManager.showMessageBox(DB.getMessage(1), "ok", () => {
 				UIManager.removeComponents();
@@ -471479,7 +472130,21 @@ function onConnectionRequest(username, password) {
 				pkt.HashValue = hash;
 				Network.sendPacket(pkt);
 			}
-			if (Configs.get("loginMode") == "han") {
+			if (Configs.get("loginMode") == "token") {
+				const paddedPassword = /* @__PURE__ */ new Uint8Array(32);
+				for (let i = 0; i < Math.min(password.length, 32); i++) paddedPassword[i] = password.charCodeAt(i);
+				const encryptedPassword = Rijndael.encrypt(paddedPassword, Configs.get("rijndaelKey"), Configs.get("rijndaelChain"), 32, "ecb");
+				if (!encryptedPassword) {
+					UIManager.showErrorBox("Rijndael encryption failed. Check rijndaelKey and rijndaelChain config.");
+					return;
+				}
+				pkt = new PACKET.CA.LOGIN_OTP();
+				pkt.game_code = Configs.get("otpGameCode", "\0\0\0\0");
+				pkt.ID = username;
+				pkt.Passwd = String.fromCharCode(...encryptedPassword);
+				pkt.flag = Configs.get("otpFlag", "\0\0\0\0\0");
+				Network.sendPacket(pkt);
+			} else if (Configs.get("loginMode") == "han") {
 				const paddedPassword = /* @__PURE__ */ new Uint8Array(24);
 				for (let i = 0; i < password.length; i++) paddedPassword[i] = password.charCodeAt(i);
 				const encryptedPassword = Rijndael.encrypt(paddedPassword, Configs.get("rijndaelKey"), Configs.get("rijndaelChain"), 24, "ecb");
@@ -471506,6 +472171,89 @@ function onConnectionRequest(username, password) {
 			}
 		}
 	});
+}
+/**
+* Send 6-digit TOTP code to OTP server (0x0C23)
+*
+* @param {string} otp
+*/
+function sendOtpCode(otp) {
+	const pkt = new PACKET.CA.OTP_AUTH();
+	pkt.otp = String(otp).trim().slice(0, 6);
+	pkt.padding = 0;
+	Network.sendPacket(pkt);
+}
+/**
+* Prompt user for 6-digit TOTP code via InputBox
+*/
+function promptOtpCode() {
+	WinLoading.remove();
+	InputBox_default.append();
+	InputBox_default.setType("text", true);
+	InputBox_default.onSubmitRequest = (value) => {
+		InputBox_default.remove();
+		WinLoading.append();
+		sendOtpCode(value);
+	};
+}
+/**
+* Handle ROLA OTP Token / Challenge packet (0x0AE3)
+*
+* @param {object} pkt - PACKET.AC.OTP_TOKEN
+*/
+function onOtpTokenReceived(pkt) {
+	if (Configs.get("loginMode") !== "token") {
+		console.warn("[LOGIN] Ignoring unexpected 0x0AE3 OTP packet outside token login mode");
+		return;
+	}
+	const loginType = pkt.login_type;
+	if (loginType === 0) {
+		Network.expectClose();
+		Network.close();
+		Network.connect(_server.address, _server.port, (success) => {
+			if (!success) {
+				UIManager.showMessageBox(DB.getMessage(1), "ok", () => {
+					UIManager.removeComponents();
+					Controller.append();
+				}, true);
+				return;
+			}
+			const mac = Configs.get("macAddress", "E0-31-1E-00-00-01");
+			const ip = Configs.get("clientIP", "192.168.0.1");
+			const tokenPkt = new PACKET.CA.SSO_LOGIN_REQ();
+			tokenPkt.Version = parseInt(_server.version, 10) || 0;
+			tokenPkt.clienttype = parseInt(_server.langtype, 10) || 0;
+			tokenPkt.ID = _loginID;
+			tokenPkt.useExtendedID = true;
+			tokenPkt.MacAdress = mac;
+			tokenPkt.IP = ip;
+			tokenPkt.t1 = pkt.login_token;
+			Network.sendPacket(tokenPkt);
+		});
+	} else if (loginType === 400 || loginType === 1e3) {
+		const otpSeed = Configs.get("otpSeed");
+		if (otpSeed) TOTP_default.generate(otpSeed).then((code) => sendOtpCode(code)).catch((err) => {
+			console.error("[LOGIN] TOTP generation failed:", err);
+			promptOtpCode();
+		});
+		else promptOtpCode();
+	} else if (loginType === 300 || loginType === 500) UIManager.showMessageBox(loginType === 300 ? "OTP token malformed. Please try again." : "Wrong OTP code. Please try again.", "ok", () => promptOtpCode(), true);
+	else if (loginType === 600 || loginType === 900) {
+		const msg = loginType === 600 ? "Invalid username or password." : "You need to set up OTP (2FA) for this account before logging in.";
+		Network.expectClose();
+		Network.close();
+		UIManager.showMessageBox(msg, "ok", () => {
+			UIManager.removeComponents();
+			Controller.append();
+		}, true);
+	} else {
+		Network.expectClose();
+		Network.close();
+		UIManager.showMessageBox(`Unknown OTP login response (${loginType}).`, "ok", () => {
+			UIManager.removeComponents();
+			Controller.append();
+		}, true);
+	}
 }
 /**
 * Go back to intro window
@@ -471538,7 +472286,7 @@ function onConnectionAccepted(pkt) {
 	SessionStorage_default.AuthCode = pkt.AuthCode;
 	SessionStorage_default.AID = pkt.AID;
 	SessionStorage_default.UserLevel = pkt.userLevel;
-	SessionStorage_default.Sex = pkt.Sex;
+	SessionStorage_default.Sex = pkt.Sex % 2;
 	if (PacketVerManager_default.value >= 20170315) SessionStorage_default.WebToken = pkt.webAuthToken;
 	_charServers = pkt.ServerList;
 	let i;
@@ -472050,6 +472798,8 @@ var init_LoginEngine = __esmMin((() => {
 	init_Background();
 	init_spark_md5_min();
 	init_Rijndael();
+	init_TOTP();
+	init_InputBox();
 	init_WinLogin();
 	init_preload_helper();
 	WinLoading = WinPopup_default.clone("WinLoading");
@@ -472131,6 +472881,8 @@ var init_LoginEngine = __esmMin((() => {
 			});
 			if (PacketVerManager_default.value < 20170315) Network.hookPacket(PACKET.AC.ACCEPT_LOGIN, onConnectionAccepted);
 			else Network.hookPacket(PACKET.AC.ACCEPT_LOGIN3, onConnectionAccepted);
+			Network.hookPacket(PACKET.AC.ACCEPT_LOGIN4, onConnectionAccepted);
+			Network.hookPacket(PACKET.AC.OTP_TOKEN, onOtpTokenReceived);
 			Network.hookPacket(PACKET.AC.REFUSE_LOGIN, onConnectionRefused);
 			Network.hookPacket(PACKET.AC.REFUSE_LOGIN_R2, onConnectionRefused);
 			Network.hookPacket(PACKET.AC.REFUSE_LOGIN3, onConnectionRefused);
