@@ -234827,10 +234827,10 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.uid = -1;
 	/**
-	* Kept open by a right-click while descriptions follow the mouse (the skill
-	* list's View Skill Info): cleared when it closes or shows another skill
+	* The skill list whose right-click keeps it open while descriptions follow
+	* the mouse (View Skill Info): cleared when it closes or shows another skill
 	*/
-	SkillDescription$1.pinned = false;
+	SkillDescription$1.pinned = null;
 	/**
 	* Possible to exit using ESCAPE
 	*/
@@ -234842,7 +234842,7 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.onRemove = function onRemove() {
 		this.uid = -1;
-		this.pinned = false;
+		this.pinned = null;
 	};
 	/**
 	* Initialize UI
@@ -234871,7 +234871,7 @@ var init_SkillDescription = __esmMin((() => {
 	*/
 	SkillDescription$1.setSkill = function setSkill(id) {
 		if (this.uid !== id && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
-		if (this.uid !== id) this.pinned = false;
+		if (this.uid !== id) this.pinned = null;
 		this.uid = id;
 		const root = this.getRoot();
 		updateDelayButton(root, id);
@@ -238895,7 +238895,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 	let _justDragged = false;
 	/** Descriptions follow the mouse: View Skill Info, or the mini list's hover */
 	const isHoverMode = () => _preferences.skillInfo || showDescOnMiniHover && _preferences.mini;
-	const isDescriptionPinned = () => SkillDescription_default.__active && SkillDescription_default.pinned;
+	const isDescriptionPinned = () => SkillDescription_default.__active && SkillDescription_default.pinned === Component;
 	/**
 	* Closing the character's skill window closes its casting info too
 	* (UIWindowMgr::CloseWindow, WID_SKILLLISTWND), however it is closed
@@ -238982,7 +238982,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 				const skillID = _resolveSkillID(target);
 				if (SkillDescription_default.uid === skillID) {
 					if (isHoverMode() && !isDescriptionPinned()) {
-						SkillDescription_default.pinned = true;
+						SkillDescription_default.pinned = Component;
 						return;
 					}
 					SkillDescription_default.remove();
@@ -238990,7 +238990,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 				}
 				SkillDescription_default.append();
 				SkillDescription_default.setSkill(skillID);
-				SkillDescription_default.pinned = true;
+				SkillDescription_default.pinned = Component;
 			}
 		});
 		container.addEventListener("mousedown", (e) => {
