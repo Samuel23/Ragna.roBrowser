@@ -137406,6 +137406,14 @@ function setSkillDelayList(json) {
 	_list$6 = json && typeof json === "object" ? json : null;
 }
 /**
+* Whether the client data has a delay list at all.
+*
+* @returns {boolean}
+*/
+function hasSkillDelayList() {
+	return _list$6 !== null;
+}
+/**
 * Lua tables keyed 1..n come back as arrays, others as objects: give
 * [level, value] pairs either way, level counted from 1.
 */
@@ -207791,7 +207799,37 @@ var init_Announce = __esmMin((() => {
 	Announce_default = UIManager.addComponent(Announce);
 }));
 // src/Preferences/ShortCutControls.js
-var ShortCuts$2, ShortCutControls, ShortCutControls_default;
+/**
+* Give a saved table the shortcuts added since it was saved, keeping the
+* player's keys. A new shortcut whose key the player already uses elsewhere
+* is added unbound.
+*
+* @param {object} saved - the stored ShortCuts table
+* @param {object} defaults - this file's ShortCuts
+*/
+function addMissingShortCuts(saved, defaults) {
+	if (!saved || saved === defaults) return;
+	const comboOf = (sc) => {
+		const key = sc?.cust || sc?.init;
+		return key?.key ? `${key.key}-${!!key.alt}-${!!key.ctrl}-${!!key.shift}` : null;
+	};
+	const used = new Set(Object.values(saved).map(comboOf).filter(Boolean));
+	for (const [name, sc] of Object.entries(defaults)) {
+		if (name in saved) continue;
+		const combo = comboOf(sc);
+		saved[name] = used.has(combo) ? {
+			...sc,
+			cust: {
+				key: 0,
+				alt: false,
+				ctrl: false,
+				shift: false
+			}
+		} : { ...sc };
+		if (combo && !used.has(combo)) used.add(combo);
+	}
+}
+var ShortCuts$2, ShortCutControls, ShortCutPreferences;
 var init_ShortCutControls = __esmMin((() => {
 	init_Preferences$1();
 	init_KeyEventHandler();
@@ -208688,7 +208726,8 @@ var init_ShortCutControls = __esmMin((() => {
 		cmd: "EXECUTE_FLAG_9"
 	};
 	ShortCutControls = { ShortCuts: ShortCuts$2 };
-	ShortCutControls_default = Preferences.get("ShortCutControls", ShortCutControls, 1.2);
+	ShortCutPreferences = Preferences.get("ShortCutControls", ShortCutControls, 1.2);
+	addMissingShortCuts(ShortCutPreferences.ShortCuts, ShortCuts$2);
 }));
 // src/Controls/BattleMode.js
 /**
@@ -208696,7 +208735,7 @@ var init_ShortCutControls = __esmMin((() => {
 */
 function getKeyTable() {
 	const keySettings = {};
-	const ShortCuts = ShortCutControls_default.ShortCuts;
+	const ShortCuts = ShortCutPreferences.ShortCuts;
 	if (ShortCuts) Object.keys(ShortCuts).forEach((SC) => {
 		let key = ShortCuts[SC].init.key;
 		let shift = ShortCuts[SC].init.shift;
@@ -232072,7 +232111,20 @@ function showButtonTooltip(text, x, y) {
 	return el;
 }
 function hideButtonTooltip() {
+	_owner = null;
 	if (_box) _box.style.display = "none";
+}
+/**
+* A window removed or hidden under the mouse sends its button no mouseleave:
+* while a tooltip shows, drop it once its button is gone from the screen
+*/
+function watchOwner() {
+	if (!_owner) return;
+	if (!_owner.isConnected || _owner.getClientRects().length === 0) {
+		hideButtonTooltip();
+		return;
+	}
+	requestAnimationFrame(watchOwner);
 }
 /**
 * Show a tooltip over a button while the mouse is on it
@@ -232086,12 +232138,16 @@ function attachButtonTooltip(button, text) {
 	button.addEventListener("mouseenter", () => {
 		const value = typeof text === "function" ? text() : text;
 		const rect = button.getBoundingClientRect();
-		showButtonTooltip(value, rect.left, rect.top - LIFT$2);
+		if (showButtonTooltip(value, rect.left, rect.top - LIFT$2)) {
+			const watching = _owner !== null;
+			_owner = button;
+			if (!watching) requestAnimationFrame(watchOwner);
+		}
 	});
 	button.addEventListener("mouseleave", hideButtonTooltip);
 	button.addEventListener("mousedown", hideButtonTooltip);
 }
-var BOX_STYLE, LIFT$2, EDGE$2, _box;
+var BOX_STYLE, LIFT$2, EDGE$2, _box, _owner;
 var init_ButtonTooltip = __esmMin((() => {
 	BOX_STYLE = {
 		position: "fixed",
@@ -232112,6 +232168,7 @@ var init_ButtonTooltip = __esmMin((() => {
 	LIFT$2 = 20;
 	EDGE$2 = 3;
 	_box = null;
+	_owner = null;
 }));
 // src/DB/Skills/SkillTreeView.js
 function duplicateEntry$6(origin) {
@@ -234177,7 +234234,7 @@ function updateDelayButton(root, id) {
 		delayBtn.style.display = "none";
 		return;
 	}
-	delayBtn.style.display = SkillInfo[id]?.IsPassive ? "none" : "";
+	delayBtn.style.display = SkillInfo[id]?.IsPassive || !hasSkillDelayList() ? "none" : "";
 }
 var _allowedTags, _jobLineReg, SkillDescription$1, SkillDescription_default;
 var init_SkillDescription = __esmMin((() => {
@@ -234187,6 +234244,7 @@ var init_SkillDescription = __esmMin((() => {
 	init_SkillInfo();
 	init_PacketVerManager();
 	init_SkillDelayInfo();
+	init_SkillDelayList();
 	init_ButtonTooltip();
 	init_SkillTreeView();
 	init_SkillRequirements();
@@ -237438,7 +237496,7 @@ function applySettings() {
 			ShortCuts$1[SC].cust.shift = ShortCutsTemp[SC].cust.shift;
 		} else ShortCuts$1[SC].cust = false;
 	});
-	ShortCutControls_default.save();
+	ShortCutPreferences.save();
 	BattleMode.reload();
 	ShortCutsTemp = {};
 	updateKeyList();
@@ -237531,7 +237589,7 @@ var init_ShortCutOption = __esmMin((() => {
 	init_ShortCutOption$1();
 	init_Controls();
 	ShortCutOption = new GUIComponent("ShortCutOption", ShortCutOption_default$1);
-	ShortCuts$1 = ShortCutControls_default.ShortCuts;
+	ShortCuts$1 = ShortCutPreferences.ShortCuts;
 	ShortCutsTemp = {};
 	ShortCutOption.isCapturing = false;
 	_preferences$31 = Preferences.get("ShortCutOption", {
@@ -238267,6 +238325,18 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 	let rememberChoice = /* @__PURE__ */ new Map();
 	const hasSkills = [];
 	let _justDragged = false;
+	/** The skill whose description a right-click opened (or kept open) */
+	let _pinnedSkill = -1;
+	/** Descriptions follow the mouse: View Skill Info, or the mini list's hover */
+	const isHoverMode = () => _preferences.skillInfo || showDescOnMiniHover && _preferences.mini;
+	const isDescriptionPinned = () => _pinnedSkill !== -1 && SkillDescription_default.uid === _pinnedSkill;
+	/**
+	* Closing the character's skill window closes its casting info too
+	* (UIWindowMgr::CloseWindow, WID_SKILLLISTWND), however it is closed
+	*/
+	function closeCastingInfo() {
+		if (!listOnly && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
+	}
 	Component.init = function init() {
 		const root = this.getRoot();
 		if (titlebarText) {
@@ -238282,6 +238352,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		root.querySelector(".titlebar .close")?.addEventListener("click", () => {
 			onResetChoice(this);
 			this.ui.hide();
+			closeCastingInfo();
 		});
 		root.querySelector(".titlebar .mini")?.addEventListener("click", () => {
 			onMini(this);
@@ -238344,11 +238415,17 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			if (target) {
 				const skillID = _resolveSkillID(target);
 				if (SkillDescription_default.uid === skillID) {
+					if (isHoverMode() && !isDescriptionPinned()) {
+						_pinnedSkill = skillID;
+						return;
+					}
+					_pinnedSkill = -1;
 					SkillDescription_default.remove();
 					return;
 				}
 				SkillDescription_default.append();
 				SkillDescription_default.setSkill(skillID);
+				_pinnedSkill = skillID;
 			}
 		});
 		container.addEventListener("mousedown", (e) => {
@@ -238364,7 +238441,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			container.addEventListener("mouseover", (e) => {
 				const target = e.target.closest(".skillCol .skill .icon, .skill .name");
 				if (target) {
-					if (_preferences.skillInfo || showDescOnMiniHover && _preferences.mini) {
+					if (isHoverMode() && !isDescriptionPinned()) {
 						const skillID = _resolveSkillID(target);
 						if (SkillDescription_default.uid !== skillID) {
 							SkillDescription_default.append();
@@ -238376,7 +238453,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			});
 			container.addEventListener("mouseout", (e) => {
 				if (e.target.closest(".skillCol .skill .icon, .skill .name")) {
-					if (_preferences.skillInfo || showDescOnMiniHover && _preferences.mini) SkillDescription_default.remove();
+					if (isHoverMode() && !isDescriptionPinned()) SkillDescription_default.remove();
 					root.querySelectorAll(".needleSkill").forEach((el) => el.classList.remove("needleSkill"));
 					root.querySelectorAll(".counterSkill").forEach((el) => el.remove());
 				}
@@ -238441,7 +238518,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		if (cb) cb.checked = _preferences.skillInfo;
 	};
 	Component.onRemove = function onRemove() {
-		if (!listOnly && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
+		closeCastingInfo();
 		if (_btnLevelUp && _btnLevelUp.parentNode) _btnLevelUp.remove();
 		_preferences.show = this.ui.is(":visible");
 		_preferences.y = parseInt(this._host.style.top, 10) || 0;
@@ -238457,6 +238534,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		if (this.ui.is(":visible")) {
 			onResetChoice(this);
 			this.ui.hide();
+			closeCastingInfo();
 			if (_btnLevelUp && _btnLevelUp.parentNode) _btnLevelUp.remove();
 		} else {
 			this.ui.show();
@@ -251496,7 +251574,7 @@ function getHotKeyString(index) {
 	];
 	if (index < 0 || index >= shortcutKeys.length) return "";
 	const scKey = shortcutKeys[index];
-	const shortcut = ShortCutControls_default.ShortCuts[scKey];
+	const shortcut = ShortCutPreferences.ShortCuts[scKey];
 	if (!shortcut) return "";
 	const key = shortcut.cust ? shortcut.cust.key : shortcut.init.key;
 	const alt = shortcut.cust ? shortcut.cust.alt : shortcut.init.alt;
@@ -251788,7 +251866,7 @@ function convertHotkeysToServerFormat() {
 		"Macro9",
 		"Macro10"
 	].forEach((key, index) => {
-		const shortcut = ShortCutControls_default.ShortCuts[key];
+		const shortcut = ShortCutPreferences.ShortCuts[key];
 		if (shortcut && shortcut.cust && shortcut.cust.emotion) serverData.data.EmotionHotkey[index] = shortcut.cust.emotion;
 	});
 	[
@@ -251829,7 +251907,7 @@ function convertHotkeysToServerFormat() {
 		"F4_8",
 		"F4_9"
 	].forEach((key, index) => {
-		const shortcut = ShortCutControls_default.ShortCuts[key];
+		const shortcut = ShortCutPreferences.ShortCuts[key];
 		if (shortcut) {
 			const keyData = shortcut.cust || shortcut.init;
 			serverData.data.UserHotkey_V2.SkillBar_1Tab.push({
@@ -251859,8 +251937,8 @@ function convertHotkeysFromServerFormat(serverData) {
 		];
 		serverData.data.EmotionHotkey.forEach((emotion, index) => {
 			if (emotion && emotionKeys[index]) {
-				if (!ShortCutControls_default.ShortCuts[emotionKeys[index]].cust) ShortCutControls_default.ShortCuts[emotionKeys[index]].cust = {};
-				ShortCutControls_default.ShortCuts[emotionKeys[index]].cust.emotion = emotion;
+				if (!ShortCutPreferences.ShortCuts[emotionKeys[index]].cust) ShortCutPreferences.ShortCuts[emotionKeys[index]].cust = {};
+				ShortCutPreferences.ShortCuts[emotionKeys[index]].cust.emotion = emotion;
 			}
 		});
 	}
@@ -251907,8 +251985,8 @@ function convertHotkeysFromServerFormat(serverData) {
 			if (skillData && skillData.index < shortcutKeys.length) {
 				const key = shortcutKeys[skillData.index];
 				if (key && skillData.key1) {
-					if (!ShortCutControls_default.ShortCuts[key].cust) ShortCutControls_default.ShortCuts[key].cust = {};
-					ShortCutControls_default.ShortCuts[key].cust.key = skillData.key1;
+					if (!ShortCutPreferences.ShortCuts[key].cust) ShortCutPreferences.ShortCuts[key].cust = {};
+					ShortCutPreferences.ShortCuts[key].cust.key = skillData.key1;
 				}
 			}
 		});
@@ -391350,6 +391428,7 @@ function createDBLoadPlan(DB, context) {
 		RobeLayer_default.reset();
 		DoramItemOffset_default.reset();
 		ShadowFactor_default.reset();
+		setSkillDelayList(null);
 		if (Configs.get("loadLua")) {
 			let iteminfoNames = [];
 			const customII = Configs.get("customItemInfo", []);
@@ -460479,6 +460558,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 			this.append();
 			this._host.style.left = `${x}px`;
 			this._host.style.top = `${y}px`;
+			this._fixPositionOverflow();
 		} else if (!this.__active) this.append();
 		this.windowOpen = true;
 		return this;
@@ -460493,9 +460573,10 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 	};
 	/**
 	* CloseWindow(WID_MEMORIALDUNWND): destroyed, its dungeon forgotten
-	* (ResetDungeonInfo)
+	* (ResetDungeonInfo), and not made again on the next map
 	*/
 	MemorialDungeon.close = function close() {
+		this.windowOpen = false;
 		this.info.name = "";
 		this.info.queue = 0;
 		this.info.destroyTime = 0;
@@ -463900,6 +463981,7 @@ function clearNavigationForMapExit() {
 function cleanGameUI() {
 	clearNavigationForMapExit();
 	WhisperBox.clearAll();
+	MemorialDungeon_default.close();
 	const tasks = [
 		[BasicInfoController, "remove"],
 		[PlayerViewEquipController, "remove"],
