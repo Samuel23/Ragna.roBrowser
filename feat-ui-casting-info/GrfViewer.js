@@ -137406,6 +137406,14 @@ function setSkillDelayList(json) {
 	_list$6 = json && typeof json === "object" ? json : null;
 }
 /**
+* Whether the client data has a delay list at all.
+*
+* @returns {boolean}
+*/
+function hasSkillDelayList() {
+	return _list$6 !== null;
+}
+/**
 * Lua tables keyed 1..n come back as arrays, others as objects: give
 * [level, value] pairs either way, level counted from 1.
 */
@@ -232020,7 +232028,20 @@ function showButtonTooltip(text, x, y) {
 	return el;
 }
 function hideButtonTooltip() {
+	_owner = null;
 	if (_box) _box.style.display = "none";
+}
+/**
+* A window removed or hidden under the mouse sends its button no mouseleave:
+* while a tooltip shows, drop it once its button is gone from the screen
+*/
+function watchOwner() {
+	if (!_owner) return;
+	if (!_owner.isConnected || _owner.getClientRects().length === 0) {
+		hideButtonTooltip();
+		return;
+	}
+	requestAnimationFrame(watchOwner);
 }
 /**
 * Show a tooltip over a button while the mouse is on it
@@ -232034,12 +232055,16 @@ function attachButtonTooltip(button, text) {
 	button.addEventListener("mouseenter", () => {
 		const value = typeof text === "function" ? text() : text;
 		const rect = button.getBoundingClientRect();
-		showButtonTooltip(value, rect.left, rect.top - LIFT$2);
+		if (showButtonTooltip(value, rect.left, rect.top - LIFT$2)) {
+			const watching = _owner !== null;
+			_owner = button;
+			if (!watching) requestAnimationFrame(watchOwner);
+		}
 	});
 	button.addEventListener("mouseleave", hideButtonTooltip);
 	button.addEventListener("mousedown", hideButtonTooltip);
 }
-var BOX_STYLE, LIFT$2, EDGE$1, _box;
+var BOX_STYLE, LIFT$2, EDGE$1, _box, _owner;
 var init_ButtonTooltip = __esmMin((() => {
 	BOX_STYLE = {
 		position: "fixed",
@@ -232060,6 +232085,7 @@ var init_ButtonTooltip = __esmMin((() => {
 	LIFT$2 = 20;
 	EDGE$1 = 3;
 	_box = null;
+	_owner = null;
 }));
 // src/DB/Skills/SkillTreeView.js
 function duplicateEntry$6(origin) {
@@ -234125,7 +234151,7 @@ function updateDelayButton(root, id) {
 		delayBtn.style.display = "none";
 		return;
 	}
-	delayBtn.style.display = SkillInfo[id]?.IsPassive ? "none" : "";
+	delayBtn.style.display = SkillInfo[id]?.IsPassive || !hasSkillDelayList() ? "none" : "";
 }
 var _allowedTags, _jobLineReg, SkillDescription$1, SkillDescription_default;
 var init_SkillDescription = __esmMin((() => {
@@ -234135,6 +234161,7 @@ var init_SkillDescription = __esmMin((() => {
 	init_SkillInfo();
 	init_PacketVerManager();
 	init_SkillDelayInfo();
+	init_SkillDelayList();
 	init_ButtonTooltip();
 	init_SkillTreeView();
 	init_SkillRequirements();
@@ -238217,6 +238244,18 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 	let rememberChoice = /* @__PURE__ */ new Map();
 	const hasSkills = [];
 	let _justDragged = false;
+	/** The skill whose description a right-click opened (or kept open) */
+	let _pinnedSkill = -1;
+	/** Descriptions follow the mouse: View Skill Info, or the mini list's hover */
+	const isHoverMode = () => _preferences.skillInfo || showDescOnMiniHover && _preferences.mini;
+	const isDescriptionPinned = () => _pinnedSkill !== -1 && SkillDescription_default.uid === _pinnedSkill;
+	/**
+	* Closing the character's skill window closes its casting info too
+	* (UIWindowMgr::CloseWindow, WID_SKILLLISTWND), however it is closed
+	*/
+	function closeCastingInfo() {
+		if (!listOnly && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
+	}
 	Component.init = function init() {
 		const root = this.getRoot();
 		if (titlebarText) {
@@ -238232,6 +238271,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		root.querySelector(".titlebar .close")?.addEventListener("click", () => {
 			onResetChoice(this);
 			this.ui.hide();
+			closeCastingInfo();
 		});
 		root.querySelector(".titlebar .mini")?.addEventListener("click", () => {
 			onMini(this);
@@ -238294,11 +238334,17 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			if (target) {
 				const skillID = _resolveSkillID(target);
 				if (SkillDescription_default.uid === skillID) {
+					if (isHoverMode() && !isDescriptionPinned()) {
+						_pinnedSkill = skillID;
+						return;
+					}
+					_pinnedSkill = -1;
 					SkillDescription_default.remove();
 					return;
 				}
 				SkillDescription_default.append();
 				SkillDescription_default.setSkill(skillID);
+				_pinnedSkill = skillID;
 			}
 		});
 		container.addEventListener("mousedown", (e) => {
@@ -238314,7 +238360,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			container.addEventListener("mouseover", (e) => {
 				const target = e.target.closest(".skillCol .skill .icon, .skill .name");
 				if (target) {
-					if (_preferences.skillInfo || showDescOnMiniHover && _preferences.mini) {
+					if (isHoverMode() && !isDescriptionPinned()) {
 						const skillID = _resolveSkillID(target);
 						if (SkillDescription_default.uid !== skillID) {
 							SkillDescription_default.append();
@@ -238326,7 +238372,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			});
 			container.addEventListener("mouseout", (e) => {
 				if (e.target.closest(".skillCol .skill .icon, .skill .name")) {
-					if (_preferences.skillInfo || showDescOnMiniHover && _preferences.mini) SkillDescription_default.remove();
+					if (isHoverMode() && !isDescriptionPinned()) SkillDescription_default.remove();
 					root.querySelectorAll(".needleSkill").forEach((el) => el.classList.remove("needleSkill"));
 					root.querySelectorAll(".counterSkill").forEach((el) => el.remove());
 				}
@@ -238391,7 +238437,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		if (cb) cb.checked = _preferences.skillInfo;
 	};
 	Component.onRemove = function onRemove() {
-		if (!listOnly && SkillDelayInfo_default.__active) SkillDelayInfo_default.remove();
+		closeCastingInfo();
 		if (_btnLevelUp && _btnLevelUp.parentNode) _btnLevelUp.remove();
 		_preferences.show = this.ui.is(":visible");
 		_preferences.y = parseInt(this._host.style.top, 10) || 0;
@@ -238407,6 +238453,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 		if (this.ui.is(":visible")) {
 			onResetChoice(this);
 			this.ui.hide();
+			closeCastingInfo();
 			if (_btnLevelUp && _btnLevelUp.parentNode) _btnLevelUp.remove();
 		} else {
 			this.ui.show();
@@ -391300,6 +391347,7 @@ function createDBLoadPlan(DB, context) {
 		RobeLayer_default.reset();
 		DoramItemOffset_default.reset();
 		ShadowFactor_default.reset();
+		setSkillDelayList(null);
 		if (Configs.get("loadLua")) {
 			let iteminfoNames = [];
 			const customII = Configs.get("customItemInfo", []);
