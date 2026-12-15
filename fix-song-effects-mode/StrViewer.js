@@ -308163,7 +308163,10 @@ function noteSkillUnit(unitId) {
 	if (!isSongUnit(unitId) || serverSendsSongUnits()) return;
 	songUnitServer = Configs.getServer();
 	if (!drawsSongGlow()) {
-		for (const glow of glows) if (glow.actor.deref()) glow.end();
+		for (const glow of glows) {
+			const actor = glow.actor.deref();
+			if (actor && lists(actor, glow.effect)) endInstance(actor, glow.effect);
+		}
 		glows.clear();
 	}
 }
@@ -308182,32 +308185,70 @@ function drawsSongGlow() {
 		default: return true;
 	}
 }
+/** CGameActor's effect list holds that very instance (RagEffectRenderer: effectList, one renderer an effect) */
+function lists(actor, effect) {
+	return (actor.effectList || []).some((renderer) => renderer.effect === effect);
+}
+/** that very instance ends, not the first of its id: AM_MASTER_DEAD to it, out of the actor's list */
+function endInstance(actor, effect) {
+	const list = actor.effectList || [];
+	const index = list.findIndex((renderer) => renderer.effect === effect);
+	if (index !== -1) {
+		list[index].effect.SendMsg(actor, AM_MASTER_DEAD$1, 0, 0, 0, 0, 0, 0);
+		list.splice(index, 1);
+	}
+}
+/** the glows whose effect has gone from their actor, or whose actor has gone */
+function prune() {
+	for (const glow of glows) {
+		const actor = glow.actor.deref();
+		if (!actor || !lists(actor, glow.effect)) glows.delete(glow);
+	}
+}
 /**
-* A song status (one whose song has a ground mark) on or off on an actor: its glow ends, and starts again
-* while on if the glow is drawn.
+* A song status (one whose song has a ground mark) on or off on an actor.
+*
+* While the glow is drawn this is the client's case: one delete of the id if there, launched again while on.
+* While it isn't, only the glow this song launched ends: never another of the same id (EF_CIRCLEPOWER3 is also
+* Song of Mana's, which keeps its glow).
 *
 * @param {object} actor
 * @param {number} effectId the glow
 * @param {boolean} on
-* @param {function} start draws the glow
-* @param {function} end ends it
+* @param {function} launch draws the glow, returns the instance
+* @param {function} deleteOne the client's delete of the first effect of the id
 */
-function setSongGlow(actor, effectId, on, start, end) {
-	end();
-	for (const glow of glows) if (glow.effectId === effectId && glow.actor.deref() === actor) glows.delete(glow);
-	if (on && drawsSongGlow()) {
-		start();
-		glows.add({
+function setSongGlow(actor, effectId, on, launch, deleteOne) {
+	prune();
+	let own = null;
+	for (const glow of glows) if (glow.effectId === effectId && glow.actor.deref() === actor) own = glow;
+	if (!drawsSongGlow()) {
+		if (own) {
+			endInstance(actor, own.effect);
+			glows.delete(own);
+		}
+		return;
+	}
+	deleteOne();
+	if (own && !lists(actor, own.effect)) glows.delete(own);
+	if (on) {
+		const effect = launch();
+		if (effect) glows.add({
 			actor: new WeakRef(actor),
 			effectId,
-			end
+			effect
 		});
 	}
 }
-var SONG_EFFECT_MODES, songUnitServer, glows;
+/** a map change: the actors and their effects are gone */
+function forgetSongGlows() {
+	glows.clear();
+}
+var AM_MASTER_DEAD$1, SONG_EFFECT_MODES, songUnitServer, glows;
 var init_SongEffectMode = __esmMin((() => {
 	init_Configs();
 	init_SkillUnitConst();
+	AM_MASTER_DEAD$1 = 24;
 	SONG_EFFECT_MODES = [
 		"auto",
 		"new",
@@ -351278,6 +351319,7 @@ var init_EffectManager = __esmMin((() => {
 		* Destroy all effects
 		*/
 		static free(gl) {
+			forgetSongGlows();
 			Object.keys(_list$2).forEach((key) => {
 				const list = _list$2[key];
 				const constructor = list[0]?.constructor;
