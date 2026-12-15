@@ -428360,6 +428360,22 @@ function UpdateBodyStyle(look) {
 	}.bind(this), 50);
 }
 /**
+* The palette of a Werewolf or Wereraptor form (CPc::SetBodyPaletteName, ShapeShiftName): palette/몸/<form>_<n>.pal,
+* without the sex, the form's name numbered for a Karnos (2) or an Alitea (3).
+*
+* @param {number} form the form's job (JobConst.WEREWOLF / WERERAPTOR), if any
+* @param {number} job the rider's own job
+* @param {number} pal the body palette
+* @returns {string|null|undefined} the path, null for the form's own colours, undefined when not in a form
+*/
+function shapeShiftPalPath(form, job, pal) {
+	const name = form === JobConst_default.WEREWOLF ? "WEREWOLF" : form === JobConst_default.WERERAPTOR ? "WERERAPTOR" : null;
+	if (!name) return;
+	if (!(pal > 0)) return null;
+	const n = job === JobConst_default.KARNOS || job === JobConst_default.KARNOS_B ? "2" : job === JobConst_default.ALITEA ? "3" : "";
+	return "data/palette/¸ö/" + name + n + "_" + pal + ".pal";
+}
+/**
 * Update body palette
 *
 * @param {number} body palette number
@@ -428367,6 +428383,11 @@ function UpdateBodyStyle(look) {
 */
 function UpdateBodyPalette(pal) {
 	this._bodypalette = pal;
+	const formPal = this._active_monster_transform || this._monster_transform ? null : shapeShiftPalPath(this._job_transform, this._job, pal);
+	if (formPal !== void 0) {
+		this.files.body.pal = formPal;
+		return;
+	}
 	pal = clientBodyPalette(this._job, pal, this._bodyStyleJob);
 	if (pal <= 0) {
 		this.files.body.pal = null;
