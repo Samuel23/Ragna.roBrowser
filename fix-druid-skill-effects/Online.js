@@ -453244,7 +453244,7 @@ function playSkillClassPose(entity, skillId) {
 	const pose = typeof state === "number" ? skillClassPose(state) : void 0;
 	if (!pose) return false;
 	entity.setAction({
-		action: typeof pose.action === "number" ? pose.action : entity.ACTION[pose.action],
+		action: poseAction(entity, pose),
 		frame: pose.frames[0],
 		repeat: false,
 		play: true,
@@ -453255,7 +453255,30 @@ function playSkillClassPose(entity, skillId) {
 			loop: pose.loop
 		}
 	});
-	if (pose.duration !== 1e400) entity.setAction({
+	readyAtDeadline(entity, pose);
+	return true;
+}
+/**
+* A pose's sprite action: Entity.ACTION's name, or the action's index (StatePose's SPRITE_ACTION 104)
+*
+* @param {Entity} entity
+* @param {{action: string|number}} pose
+* @return {number}
+*/
+function poseAction(entity, pose) {
+	return typeof pose.action === "number" ? pose.action : entity.ACTION[pose.action];
+}
+/**
+* A skill class's frame sequence ends at its deadline (CRenderObject::ProcessMotion: frameSequenceActive 0,
+* isMotionFinished), cast or use alike: the actor then stands ready to fight. A pose without a deadline, or with
+* none (the tree's), keeps its last frame. setAction drops this follow-up when another action comes first.
+*
+* @param {Entity} entity
+* @param {{duration?: number}} pose
+*/
+function readyAtDeadline(entity, pose) {
+	if (!Number.isFinite(pose.duration)) return;
+	entity.setAction({
 		delay: pose.duration,
 		action: entity.ACTION.READYFIGHT,
 		frame: 0,
@@ -453263,7 +453286,6 @@ function playSkillClassPose(entity, skillId) {
 		play: true,
 		next: false
 	});
-	return true;
 }
 /**
 * The skill's default action: CPc::JobActionBase(ST_SKILL)'s attack action for the Doram and the Druids, the
@@ -454059,7 +454081,7 @@ function onEntityCastSkill(pkt) {
 		const freeze = pkt.delayTime > 0 && FREEZE_ON_CAST.has(pkt.SKID);
 		if (pose) {
 			srcEntity.setAction({
-				action: srcEntity.ACTION[pose.action],
+				action: poseAction(srcEntity, pose),
 				frame: pose.frames ? pose.frames[0] : 0,
 				repeat: false,
 				play: !freeze,
@@ -454070,6 +454092,7 @@ function onEntityCastSkill(pkt) {
 					loop: pose.loop
 				} : false
 			});
+			readyAtDeadline(srcEntity, pose);
 			if (freeze) {
 				const frozenAction = srcEntity.action;
 				const frozenTick = srcEntity.animation.tick;
