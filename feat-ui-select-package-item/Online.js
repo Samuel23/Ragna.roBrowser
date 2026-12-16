@@ -105777,9 +105777,10 @@ var init_SelectPackageItemTable = __esmMin((() => {
 			if (!data || typeof data !== "object") return;
 			const names = data.TabNameTbl || {};
 			for (const [packageId, tabs] of sortedEntries(data.PackageTbl)) {
+				const tabNames = new Map(sortedEntries(names[packageId]));
 				const list = sortedEntries(tabs).map(([id, items]) => ({
 					id,
-					name: String(names[packageId] && names[packageId][id] || ""),
+					name: String(tabNames.get(id) || ""),
 					items: sortedEntries(items).map(([, item]) => ({
 						ITID: Number(item.item) || 0,
 						count: Number(item.cnt) || 0,
@@ -442993,6 +442994,13 @@ function setupButton(button, label, onClick) {
 	});
 }
 /**
+* Close the confirmation if it is still open
+*/
+function closePrompt() {
+	if (_prompt && _prompt.__active) _prompt.remove();
+	_prompt = null;
+}
+/**
 * A set's entry as an identified item (CSelectPackageItemMgr::AddItem)
 *
 * @param {object} entry
@@ -443027,7 +443035,7 @@ function plainText(html) {
 	template.innerHTML = html;
 	return template.content.textContent;
 }
-var MSI, BUTTON_FACES, SelectPackageItemBox, _box, _tabs, _selected, _images, SelectPackageItemBox_default;
+var MSI, BUTTON_FACES, SelectPackageItemBox, _box, _tabs, _selected, _prompt, _images, SelectPackageItemBox_default;
 var init_SelectPackageItemBox = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -443068,6 +443076,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	_box = null;
 	_tabs = [];
 	_selected = -1;
+	_prompt = null;
 	_images = {};
 	SelectPackageItemBox.init = function init() {
 		const root = this.getRoot();
@@ -443113,10 +443122,10 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	* @param {object} item - the box
 	*/
 	SelectPackageItemBox.open = function open(item) {
+		if (this.__active) this.remove();
 		_box = item;
 		_tabs = SelectPackageItemTable.get(item.ITID);
 		_selected = -1;
-		if (this.__active) this.remove();
 		this.append();
 		const root = this.getRoot();
 		const it = DB.getItemInfo(item.ITID);
@@ -443256,7 +443265,13 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		if (!tab || !_box) return;
 		const box = _box;
 		const text = DB.getMessage(MSI.PACKAGEITEM_SELECT).replace("%s", tab.name);
-		UIManager.showPromptBox(text, "ok", "cancel", () => this.use(box, tab.id));
+		closePrompt();
+		_prompt = UIManager.showPromptBox(text, "ok", "cancel", () => {
+			_prompt = null;
+			if (this.__active && _box === box) this.use(box, tab.id);
+		}, () => {
+			_prompt = null;
+		});
 	};
 	/**
 	* CGameMode MM_USE_PACKAGEITEM: refused while trading, dead, hidden,
@@ -443299,6 +443314,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		return true;
 	};
 	SelectPackageItemBox.onRemove = function onRemove() {
+		closePrompt();
 		_box = null;
 		_tabs = [];
 		_selected = -1;
