@@ -133091,6 +133091,12 @@ var init_PacketStructure = __esmMin((() => {
 		return pkt_buf;
 	};
 	PACKET.ZC.ACK_MERGE_ITEM = function PACKET_ZC_ACK_MERGE_ITEM(fp, end) {
+		if (end - fp.tell() < 5) {
+			this.index = 0;
+			this.count = 0;
+			this.result = fp.readUChar();
+			return;
+		}
 		this.index = fp.readUShort();
 		this.count = fp.readUShort();
 		this.result = fp.readUChar();
@@ -456168,21 +456174,24 @@ function scrollMax(itemCount, columns, rows) {
 	return Math.max(0, Math.ceil(itemCount / columns) - rows);
 }
 /**
-* ItemAt: the item whose icon circle is under (x, y), in the window
+* ItemAt: the item whose icon circle is under (x, y), in the window. Only
+* the rows shown count: below them, the client's test would find the next
+* row scrolled out of sight.
 *
 * @param {number} x
 * @param {number} y
 * @param {number} columns
+* @param {number} rows - shown at once
 * @param {number} scrollRow
 * @param {number} itemCount
 * @return {number} position in the list, or -1
 */
-function itemAt(x, y, columns, scrollRow, itemCount) {
+function itemAt(x, y, columns, rows, scrollRow, itemCount) {
 	const { CELL, TOP, LEFT, SLOT_X, SLOT_Y, RADIUS } = GRID;
 	const column = Math.trunc((x - LEFT) / CELL);
 	const row = Math.trunc((y - TOP) / CELL);
 	const position = (scrollRow + row) * columns + column;
-	if (x < LEFT || y < TOP || column >= columns || position >= itemCount) return -1;
+	if (x < LEFT || y < TOP || column >= columns || row >= rows || position >= itemCount) return -1;
 	const dx = x - CELL * column - SLOT_X - RADIUS - LEFT;
 	const dy = y - CELL * row - SLOT_Y - RADIUS - TOP;
 	return Math.sqrt(dx * dx + dy * dy) < RADIUS ? position : -1;
@@ -456324,6 +456333,7 @@ var init_MergeItem = __esmMin((() => {
 		root.querySelector(".btn.ok").addEventListener("click", () => this.requestMerge());
 		base.addEventListener("mousedown", (event) => {
 			event.stopPropagation();
+			if (event.button !== 0 || event.target.closest("ui-button")) return;
 			const { x, y } = localPoint(base, event);
 			if (y >= 17) this.onClick(x, y, event.ctrlKey);
 		});
@@ -456333,9 +456343,13 @@ var init_MergeItem = __esmMin((() => {
 		});
 		base.addEventListener("wheel", (event) => {
 			event.preventDefault();
+			event.stopPropagation();
 			const step = Math.min(_rows - 1, 3);
 			this.scrollTo(_scrollRow + (event.deltaY > 0 ? step : -step));
-		}, { passive: false });
+		}, {
+			passive: false,
+			capture: true
+		});
 		const scroll = root.querySelector(".scroll");
 		scroll.addEventListener("scroll", () => {
 			const max = scrollMax(_entries.length, _columns, _rows);
@@ -456370,6 +456384,7 @@ var init_MergeItem = __esmMin((() => {
 			this.resize(1, 1);
 			this._host.style.left = Math.floor(Renderer.width * .5) + "px";
 			this._host.style.top = Math.floor(Renderer.height * .5) + "px";
+			this._fixPositionOverflow();
 		} else this.resize(_size.width, _size.height);
 	};
 	/**
@@ -456417,7 +456432,7 @@ var init_MergeItem = __esmMin((() => {
 		switch (pkt.result) {
 			case MERGE_ITEM_ACK.SUCCESS:
 				ChatBox_default.addText(DB.getMessage(MSI.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
-				if (this.__active) InventoryController.updateItem(pkt.index, pkt.count);
+				if (this.__active && pkt.count > 0) InventoryController.updateItem(pkt.index, pkt.count);
 				break;
 			case MERGE_ITEM_ACK.FAILED_NOT_MERGE:
 				ChatBox_default.addText(DB.getMessage(MSI.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
@@ -456435,7 +456450,7 @@ var init_MergeItem = __esmMin((() => {
 	* @param {boolean} ctrl
 	*/
 	MergeItem.onClick = function onClick(x, y, ctrl) {
-		let position = itemAt(x, y, _columns, _scrollRow, _entries.length);
+		let position = itemAt(x, y, _columns, _rows, _scrollRow, _entries.length);
 		if (position < 0) position = checkAt(x, y);
 		if (position >= 0) _entries[position].checked = !_entries[position].checked;
 		if (ctrl) selectSameItems(_entries, position);
@@ -456450,7 +456465,7 @@ var init_MergeItem = __esmMin((() => {
 		const root = this.getRoot();
 		const tooltip = root.querySelector(".tooltip");
 		const { x, y } = localPoint(root.querySelector("#MergeItem"), event);
-		const position = y >= 17 ? itemAt(x, y, _columns, _scrollRow, _entries.length) : -1;
+		const position = y >= 17 ? itemAt(x, y, _columns, _rows, _scrollRow, _entries.length) : -1;
 		const item = position >= 0 ? InventoryController.getItemByIndex(_entries[position].index) : null;
 		if (!item) {
 			tooltip.style.display = "none";
@@ -457043,6 +457058,7 @@ function onSwitchEquipRemove(pkt) {
 * @param {object} pkt - PACKET.ZC.MERGE_ITEM_OPEN
 */
 function onMergeItemOpen(pkt) {
+	if (PacketVerManager_default.value < 20120228) return;
 	if (!pkt.indexes.length) {
 		Network.sendPacket(new PACKET.CZ.CANCEL_MERGE_ITEM());
 		return;
