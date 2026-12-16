@@ -238884,7 +238884,8 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 	let _justDragged = false;
 	/** Descriptions follow the mouse: View Skill Info, or the mini list's hover */
 	const isHoverMode = () => _preferences.skillInfo || showDescOnMiniHover && _preferences.mini;
-	const isDescriptionPinned = () => SkillDescription_default.__active && SkillDescription_default.pinned === Component;
+	const isDescriptionPinned = () => SkillDescription_default.__active && SkillDescription_default.pinned !== null;
+	const isPinnedHere = () => SkillDescription_default.__active && SkillDescription_default.pinned === Component;
 	/**
 	* Closing the character's skill window closes its casting info too
 	* (UIWindowMgr::CloseWindow, WID_SKILLLISTWND), however it is closed
@@ -238970,7 +238971,7 @@ function createSkillList({ name, htmlText, cssText, hasTabs = false, showDescOnM
 			if (target) {
 				const skillID = _resolveSkillID(target);
 				if (SkillDescription_default.uid === skillID) {
-					if (isHoverMode() && !isDescriptionPinned()) {
+					if (isHoverMode() && !isPinnedHere()) {
 						SkillDescription_default.pinned = Component;
 						return;
 					}
