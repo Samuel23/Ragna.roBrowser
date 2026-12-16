@@ -133594,10 +133594,15 @@ var init_PacketStructure = __esmMin((() => {
 	PACKET.ZC.USE_SKILL2.size = 17;
 	PACKET.ZC.ACK_GUILDSTORAGE_LOG = function PACKET_ZC_ACK_GUILDSTORAGE_LOG(fp, end) {
 		const ids4 = PacketVerManager_default.value >= 20181121;
+		const size = ids4 ? 93 : 83;
+		this.logs = [];
+		if (end - fp.tell() < 4) {
+			this.result = -1;
+			return;
+		}
 		this.result = fp.readUShort();
 		const count = fp.readUShort();
-		this.logs = [];
-		for (let i = 0; i < count && fp.tell() < end; ++i) {
+		for (let i = 0; i < count && end - fp.tell() >= size; ++i) {
 			const log = {};
 			log.id = fp.readULong();
 			log.ITID = ids4 ? fp.readULong() : fp.readUShort();
@@ -249671,6 +249676,18 @@ var init_GuildStorageLog$1 = __esmMin((() => {
 	GuildStorageLog_default$1 = "/*\r\n * UIGuild_Storage_Log: a 400x250 UIFrameWnd, its tabs and texts placed by\r\n * OnCreate and Paint.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#GuildStorageLog {\r\n	position: relative;\r\n	width: 400px;\r\n	height: 250px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#GuildStorageLog .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#GuildStorageLog .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#GuildStorageLog .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#GuildStorageLog .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#GuildStorageLog .titlebar .left {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#GuildStorageLog .titlebar .right {\r\n	right: 0;\r\n}\r\n#GuildStorageLog .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#GuildStorageLog .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 4px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UITabControl at (0, 17): three tabs of the same width, 20 high, the chosen\r\n   one filled with 0x2396C8 and open at the bottom */\r\n#GuildStorageLog .tab {\r\n	position: absolute;\r\n	top: 18px;\r\n	width: 67px;\r\n	height: 18px;\r\n	border: 1px solid #c6c6c6;\r\n	border-radius: 2px 2px 0 0;\r\n	background: white;\r\n	text-align: center;\r\n	line-height: 23px;\r\n	cursor: pointer;\r\n}\r\n#GuildStorageLog .tab[data-category='0'] {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .tab[data-category='1'] {\r\n	left: 68px;\r\n}\r\n#GuildStorageLog .tab[data-category='2'] {\r\n	left: 136px;\r\n}\r\n#GuildStorageLog .tab.on {\r\n	background: #2194ce;\r\n	border-bottom-color: #2194ce;\r\n}\r\n\r\n/* MSI_GUILD_STORAGE_LOG_CAUTION at (234, 23), red, 11px */\r\n#GuildStorageLog .caution {\r\n	position: absolute;\r\n	left: 234px;\r\n	top: 23px;\r\n	font-size: 11px;\r\n	color: red;\r\n	white-space: nowrap;\r\n}\r\n\r\n/* The column headings at y 47 */\r\n#GuildStorageLog .head {\r\n	position: absolute;\r\n	top: 48px;\r\n	white-space: nowrap;\r\n}\r\n#GuildStorageLog .head.inout {\r\n	left: 6px;\r\n}\r\n#GuildStorageLog .head.item {\r\n	left: 70px;\r\n}\r\n#GuildStorageLog .head.count {\r\n	left: 150px;\r\n}\r\n#GuildStorageLog .head.name {\r\n	left: 200px;\r\n}\r\n#GuildStorageLog .head.time {\r\n	left: 320px;\r\n}\r\n\r\n/* Ten rows from y 60, 15 apart: in.bmp or out.bmp at x 6, then the item\r\n   (x 50), the amount (x 150), who (x 190) and when (x 280), each cut to its\r\n   width */\r\n#GuildStorageLog .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 60px;\r\n	right: 0;\r\n	height: 150px;\r\n}\r\n#GuildStorageLog .row {\r\n	position: relative;\r\n	height: 15px;\r\n	line-height: 15px;\r\n}\r\n#GuildStorageLog .row.broken {\r\n	color: red;\r\n}\r\n#GuildStorageLog .row .icon {\r\n	position: absolute;\r\n	left: 6px;\r\n	top: 0;\r\n	width: 32px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n#GuildStorageLog .row .icon.out {\r\n	height: 10px;\r\n}\r\n#GuildStorageLog .row .cell {\r\n	position: absolute;\r\n	top: 1px;\r\n	overflow: hidden;\r\n	white-space: nowrap;\r\n	text-overflow: ellipsis;\r\n}\r\n#GuildStorageLog .row .item {\r\n	left: 50px;\r\n	width: 100px;\r\n}\r\n/* The client gives the amount 20px, which cuts \"120\" to \"1...\"; it gets\r\n   the room up to the next column here */\r\n#GuildStorageLog .row .count {\r\n	left: 150px;\r\n	width: 40px;\r\n}\r\n#GuildStorageLog .row .name {\r\n	left: 190px;\r\n	width: 80px;\r\n}\r\n#GuildStorageLog .row .time {\r\n	left: 280px;\r\n	width: 120px;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#GuildStorageLog .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#GuildStorageLog .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#GuildStorageLog .btnbar .left {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n#GuildStorageLog .btnbar .right {\r\n	right: 0;\r\n}\r\n\r\n/* Previous at (160, 229), the page at (175, 228), next at (215, 229),\r\n   close at (350, 225) */\r\n#GuildStorageLog .btn {\r\n	position: absolute;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#GuildStorageLog .btn.prev {\r\n	left: 160px;\r\n	top: 229px;\r\n	width: 14px;\r\n	height: 9px;\r\n}\r\n#GuildStorageLog .btn.next {\r\n	left: 215px;\r\n	top: 229px;\r\n	width: 14px;\r\n	height: 9px;\r\n}\r\n#GuildStorageLog .btn.close {\r\n	left: 350px;\r\n	top: 225px;\r\n	width: 42px;\r\n	height: 20px;\r\n}\r\n#GuildStorageLog .page {\r\n	position: absolute;\r\n	left: 175px;\r\n	top: 229px;\r\n	white-space: nowrap;\r\n}\r\n";
 }));
 // src/UI/Components/GuildStorageLog/GuildStorageLog.js
+/**
+* getItemName marks up a forged weapon's maker (<font color>); the client
+* draws the whole row in one colour, so only its text is kept
+*
+* @param {string} html
+* @return {string}
+*/
+function plainText(html) {
+	const template = document.createElement("template");
+	template.innerHTML = html;
+	return template.content.textContent;
+}
 var MSI, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists, _category, _page$1, GuildStorageLog_default;
 var init_GuildStorageLog = __esmMin((() => {
 	init_DBManager();
@@ -249679,6 +249696,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	init_GUIComponent();
 	init_KeyEventHandler();
 	init_ChatBox();
+	init_PacketVerManager();
 	init_GuildStorageLogPages();
 	init_Elements();
 	init_GuildStorageLog$2();
@@ -249726,6 +249744,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	* @param {object} pkt - PACKET.ZC.ACK_GUILDSTORAGE_LOG
 	*/
 	GuildStorageLog.onLog = function onLog(pkt) {
+		if (PacketVerManager_default.value < 20131002) return;
 		switch (pkt.result) {
 			case GUILDSTORAGE_LOG.SUCCESS:
 				_received.push(...pkt.logs);
@@ -249813,7 +249832,7 @@ var init_GuildStorageLog = __esmMin((() => {
 			icon.appendChild(image);
 			row.appendChild(icon);
 			[
-				["item", DB.getItemName(log)],
+				["item", plainText(DB.getItemName(log))],
 				["count", String(Math.abs(log.count))],
 				["name", log.name],
 				["time", log.time]
