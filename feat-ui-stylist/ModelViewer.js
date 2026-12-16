@@ -462575,6 +462575,7 @@ var init_StylingShop = __esmMin((() => {
 	init_StylingShop$1();
 	StylingShop = new GUIComponent("StylingShop", StylingShop_default$1);
 	StylingShop.render = () => StylingShop_default$2;
+	StylingShop.captureKeyEvents = true;
 	TAB = Object.freeze({
 		BASE: "base",
 		ACCESSORY: "accessory",
@@ -462702,10 +462703,15 @@ var init_StylingShop = __esmMin((() => {
 		});
 	};
 	/**
-	* ID_CLOSE: the window goes, the server is not told (CZ_REQ_STYLE_CLOSE follows a purchase only)
+	* ID_CLOSE. The 2026 client sends CZ_REQ_STYLE_CLOSE only after a purchase, but the server keeps
+	* the character busy (no NPC, skill or item) until it gets it, as Ragexe is left after closing
+	* without buying: it is sent whenever the window closes
 	*/
 	StylingShop.close = function close() {
-		if (this.__active) this.remove();
+		if (this.__active) {
+			Network.sendPacket(new PACKET.CZ.REQ_STYLE_CLOSE());
+			this.remove();
+		}
 	};
 	StylingShop.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE && this.__active) {
@@ -462720,7 +462726,6 @@ var init_StylingShop = __esmMin((() => {
 	*/
 	StylingShop.onResult = function onResult(flag) {
 		if (flag === 0) {
-			Network.sendPacket(new PACKET.CZ.REQ_STYLE_CLOSE());
 			const bought = _purchase && _purchase.slot ? _slots.indexOf(_purchase.slot) : -1;
 			_purchase = null;
 			if (bought >= 0) removeSlot(bought);
@@ -462789,6 +462794,8 @@ var init_StylingShop = __esmMin((() => {
 			_prompt.remove();
 			_prompt = null;
 		}
+		const ui = this.getRoot() && this.getRoot().querySelector("#StylingShop");
+		if (ui) ui.classList.remove("busy");
 		_purchase = null;
 		_session = null;
 	};
