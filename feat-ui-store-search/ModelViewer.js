@@ -124568,18 +124568,8 @@ function readTrailingName(fp, end) {
 	return fp.readString(NAME_LENGTH);
 }
 /**
-* Whether the store search packets carry 4-byte item ids: from 2018-11-21,
-* or 2018-07-04 for a renewal client (rAthena's PACKET_CZ_SEARCH_STORE_INFO_item,
-* PACKET_CZ_SSILIST_ITEM_CLICK and PACKET_ZC_SEARCH_STORE_INFO_ACK_sub)
-*
-* @return {boolean}
-*/
-function searchStoreWideIds() {
-	return CLASSIC && PacketVerManager_default.value >= 20181121 || RENEWAL && PacketVerManager_default.value >= 20180704;
-}
-/**
 * One store search result (PACKET_ZC_SEARCH_STORE_INFO_ACK_sub): item ids and
-* cards are 4 bytes from 2018-11-21 (renewal 2018-07-04), the five random options follow from
+* cards are 4 bytes from 2018-11-21, the five random options follow from
 * 2015-02-26; ZC_SEARCH_STORE_INFO_ACK2 moves the refine after the options
 * and adds the grade.
 *
@@ -124588,7 +124578,7 @@ function searchStoreWideIds() {
 * @return {object}
 */
 function readSearchStoreItem(fp, second) {
-	const wide = searchStoreWideIds();
+	const wide = PacketVerManager_default.value >= 20181121;
 	const readId = () => wide ? fp.readULong() : fp.readUShort();
 	const item = {};
 	item.SSI_ID = fp.readULong();
@@ -124623,7 +124613,7 @@ function readSearchStoreItem(fp, second) {
 * @return {number}
 */
 function searchStoreItemSize(second) {
-	const idSize = searchStoreWideIds() ? 4 : 2;
+	const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
 	const options = second || PacketVerManager_default.value >= 20150226 ? 25 : 0;
 	return 88 + idSize + 1 + 4 + 2 + 1 + idSize * 4 + options + (second ? 1 : 0);
 }
@@ -127810,7 +127800,7 @@ var init_PacketStructure = __esmMin((() => {
 	};
 	PACKET.CZ.SEARCH_STORE_INFO.prototype.build = function() {
 		const ver = this.getPacketVersion();
-		const idSize = searchStoreWideIds() ? 4 : 2;
+		const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
 		const ids = this.ItemIDList.concat(this.CardIDList);
 		const pkt = new BinaryWriter(15 + ids.length * idSize);
 		pkt.writeShort(ver[1]);
@@ -127845,7 +127835,7 @@ var init_PacketStructure = __esmMin((() => {
 	};
 	PACKET.CZ.SSILIST_ITEM_CLICK.prototype.build = function() {
 		const ver = this.getPacketVersion();
-		const idSize = searchStoreWideIds() ? 4 : 2;
+		const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
 		const pkt = new BinaryWriter(10 + idSize);
 		pkt.writeShort(ver[1]);
 		pkt.writeULong(this.AID);
