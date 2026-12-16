@@ -11413,7 +11413,7 @@ var init_MemoryManager = __esmMin((() => {
 }));
 // src/Network/Packets/packets2003_len_main.js
 var packets2003_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2003_len_main_default });
-function init$38(packetver) {
+function init$39(packetver) {
 	length_list$22[100] = 55;
 	length_list$22[101] = 17;
 	length_list$22[102] = 3;
@@ -11821,11 +11821,11 @@ function init$38(packetver) {
 var length_list$22, packets2003_len_main_default;
 var init_packets2003_len_main = __esmMin((() => {
 	length_list$22 = new Array();
-	packets2003_len_main_default = { init: init$38 };
+	packets2003_len_main_default = { init: init$39 };
 }));
 // src/Network/Packets/packets2004_len_main.js
 var packets2004_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2004_len_main_default });
-function init$37(packetver) {
+function init$38(packetver) {
 	length_list$21[100] = 55;
 	length_list$21[101] = 17;
 	length_list$21[102] = 3;
@@ -12433,11 +12433,11 @@ function init$37(packetver) {
 var length_list$21, packets2004_len_main_default;
 var init_packets2004_len_main = __esmMin((() => {
 	length_list$21 = new Array();
-	packets2004_len_main_default = { init: init$37 };
+	packets2004_len_main_default = { init: init$38 };
 }));
 // src/Network/Packets/packets2005_len_main.js
 var packets2005_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2005_len_main_default });
-function init$36(packetver) {
+function init$37(packetver) {
 	length_list$20[100] = 55;
 	length_list$20[101] = 17;
 	length_list$20[102] = 3;
@@ -13062,11 +13062,11 @@ function init$36(packetver) {
 var length_list$20, packets2005_len_main_default;
 var init_packets2005_len_main = __esmMin((() => {
 	length_list$20 = new Array();
-	packets2005_len_main_default = { init: init$36 };
+	packets2005_len_main_default = { init: init$37 };
 }));
 // src/Network/Packets/packets2006_len_main.js
 var packets2006_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2006_len_main_default });
-function init$35(packetver) {
+function init$36(packetver) {
 	length_list$19[100] = 55;
 	length_list$19[101] = 17;
 	length_list$19[102] = 3;
@@ -13660,11 +13660,11 @@ function init$35(packetver) {
 var length_list$19, packets2006_len_main_default;
 var init_packets2006_len_main = __esmMin((() => {
 	length_list$19 = new Array();
-	packets2006_len_main_default = { init: init$35 };
+	packets2006_len_main_default = { init: init$36 };
 }));
 // src/Network/Packets/packets2007_len_main.js
 var packets2007_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2007_len_main_default });
-function init$34(packetver) {
+function init$35(packetver) {
 	length_list$18[100] = 55;
 	length_list$18[101] = 17;
 	length_list$18[102] = 3;
@@ -14351,11 +14351,11 @@ function init$34(packetver) {
 var length_list$18, packets2007_len_main_default;
 var init_packets2007_len_main = __esmMin((() => {
 	length_list$18 = new Array();
-	packets2007_len_main_default = { init: init$34 };
+	packets2007_len_main_default = { init: init$35 };
 }));
 // src/Network/Packets/packets2008_len_main.js
 var packets2008_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2008_len_main_default });
-function init$33(packetver) {
+function init$34(packetver) {
 	length_list$17[100] = 55;
 	length_list$17[101] = 17;
 	length_list$17[102] = 3;
@@ -32539,11 +32539,11 @@ function init$33(packetver) {
 var length_list$17, packets2008_len_main_default;
 var init_packets2008_len_main = __esmMin((() => {
 	length_list$17 = new Array();
-	packets2008_len_main_default = { init: init$33 };
+	packets2008_len_main_default = { init: init$34 };
 }));
 // src/Network/Packets/packets2009_len_main.js
 var packets2009_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2009_len_main_default });
-function init$32(packetver) {
+function init$33(packetver) {
 	length_list$16[100] = 55;
 	length_list$16[101] = 17;
 	length_list$16[102] = 3;
@@ -38780,11 +38780,11 @@ function init$32(packetver) {
 var length_list$16, packets2009_len_main_default;
 var init_packets2009_len_main = __esmMin((() => {
 	length_list$16 = new Array();
-	packets2009_len_main_default = { init: init$32 };
+	packets2009_len_main_default = { init: init$33 };
 }));
 // src/Network/Packets/packets2010_len_main.js
 var packets2010_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2010_len_main_default });
-function init$31(packetver) {
+function init$32(packetver) {
 	length_list$15[100] = 55;
 	length_list$15[101] = 17;
 	length_list$15[102] = 3;
@@ -40258,11 +40258,11 @@ function init$31(packetver) {
 var length_list$15, packets2010_len_main_default;
 var init_packets2010_len_main = __esmMin((() => {
 	length_list$15 = new Array();
-	packets2010_len_main_default = { init: init$31 };
+	packets2010_len_main_default = { init: init$32 };
 }));
 // src/Network/Packets/packets2011_len_main.js
 var packets2011_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2011_len_main_default });
-function init$30(packetver) {
+function init$31(packetver) {
 	length_list$14[100] = 55;
 	length_list$14[101] = 17;
 	length_list$14[102] = 3;
@@ -43192,11 +43192,11 @@ function init$30(packetver) {
 var length_list$14, packets2011_len_main_default;
 var init_packets2011_len_main = __esmMin((() => {
 	length_list$14 = new Array();
-	packets2011_len_main_default = { init: init$30 };
+	packets2011_len_main_default = { init: init$31 };
 }));
 // src/Network/Packets/packets2012_len_main.js
 var packets2012_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2012_len_main_default });
-function init$29(packetver) {
+function init$30(packetver) {
 	length_list$13[100] = 55;
 	length_list$13[101] = 17;
 	length_list$13[102] = 3;
@@ -46611,11 +46611,11 @@ function init$29(packetver) {
 var length_list$13, packets2012_len_main_default;
 var init_packets2012_len_main = __esmMin((() => {
 	length_list$13 = new Array();
-	packets2012_len_main_default = { init: init$29 };
+	packets2012_len_main_default = { init: init$30 };
 }));
 // src/Network/Packets/packets2013_len_main.js
 var packets2013_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2013_len_main_default });
-function init$28(packetver) {
+function init$29(packetver) {
 	length_list$12[100] = 55;
 	length_list$12[101] = 17;
 	length_list$12[102] = 3;
@@ -50104,11 +50104,11 @@ function init$28(packetver) {
 var length_list$12, packets2013_len_main_default;
 var init_packets2013_len_main = __esmMin((() => {
 	length_list$12 = new Array();
-	packets2013_len_main_default = { init: init$28 };
+	packets2013_len_main_default = { init: init$29 };
 }));
 // src/Network/Packets/packets2014_len_main.js
 var packets2014_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2014_len_main_default });
-function init$27(packetver) {
+function init$28(packetver) {
 	length_list$11[100] = 55;
 	length_list$11[101] = 17;
 	length_list$11[102] = 3;
@@ -53688,11 +53688,11 @@ function init$27(packetver) {
 var length_list$11, packets2014_len_main_default;
 var init_packets2014_len_main = __esmMin((() => {
 	length_list$11 = new Array();
-	packets2014_len_main_default = { init: init$27 };
+	packets2014_len_main_default = { init: init$28 };
 }));
 // src/Network/Packets/packets2015_len_main.js
 var packets2015_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2015_len_main_default });
-function init$26(packetver) {
+function init$27(packetver) {
 	length_list$10[100] = 55;
 	length_list$10[101] = 17;
 	length_list$10[102] = 3;
@@ -57124,11 +57124,11 @@ function init$26(packetver) {
 var length_list$10, packets2015_len_main_default;
 var init_packets2015_len_main = __esmMin((() => {
 	length_list$10 = new Array();
-	packets2015_len_main_default = { init: init$26 };
+	packets2015_len_main_default = { init: init$27 };
 }));
 // src/Network/Packets/packets2016_len_main.js
 var packets2016_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2016_len_main_default });
-function init$25(packetver) {
+function init$26(packetver) {
 	length_list$9[100] = 55;
 	length_list$9[101] = 17;
 	length_list$9[102] = 3;
@@ -60726,11 +60726,11 @@ function init$25(packetver) {
 var length_list$9, packets2016_len_main_default;
 var init_packets2016_len_main = __esmMin((() => {
 	length_list$9 = new Array();
-	packets2016_len_main_default = { init: init$25 };
+	packets2016_len_main_default = { init: init$26 };
 }));
 // src/Network/Packets/packets2017_len_main.js
 var packets2017_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2017_len_main_default });
-function init$24(packetver) {
+function init$25(packetver) {
 	length_list$8[100] = 55;
 	length_list$8[101] = 17;
 	length_list$8[102] = 3;
@@ -64308,11 +64308,11 @@ function init$24(packetver) {
 var length_list$8, packets2017_len_main_default;
 var init_packets2017_len_main = __esmMin((() => {
 	length_list$8 = new Array();
-	packets2017_len_main_default = { init: init$24 };
+	packets2017_len_main_default = { init: init$25 };
 }));
 // src/Network/Packets/packets2018_len_main.js
 var packets2018_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2018_len_main_default });
-function init$23(packetver) {
+function init$24(packetver) {
 	length_list$7[100] = 55;
 	length_list$7[101] = 17;
 	length_list$7[102] = 3;
@@ -66216,11 +66216,11 @@ function init$23(packetver) {
 var length_list$7, packets2018_len_main_default;
 var init_packets2018_len_main = __esmMin((() => {
 	length_list$7 = new Array();
-	packets2018_len_main_default = { init: init$23 };
+	packets2018_len_main_default = { init: init$24 };
 }));
 // src/Network/Packets/packets2019_len_main.js
 var packets2019_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2019_len_main_default });
-function init$22(packetver) {
+function init$23(packetver) {
 	length_list$6[100] = 55;
 	length_list$6[101] = 17;
 	length_list$6[102] = 3;
@@ -67798,11 +67798,11 @@ function init$22(packetver) {
 var length_list$6, packets2019_len_main_default;
 var init_packets2019_len_main = __esmMin((() => {
 	length_list$6 = new Array();
-	packets2019_len_main_default = { init: init$22 };
+	packets2019_len_main_default = { init: init$23 };
 }));
 // src/Network/Packets/packets2020_len_main.js
 var packets2020_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2020_len_main_default });
-function init$21(packetver) {
+function init$22(packetver) {
 	length_list$5[100] = 55;
 	length_list$5[101] = 17;
 	length_list$5[102] = 3;
@@ -69387,11 +69387,11 @@ function init$21(packetver) {
 var length_list$5, packets2020_len_main_default;
 var init_packets2020_len_main = __esmMin((() => {
 	length_list$5 = new Array();
-	packets2020_len_main_default = { init: init$21 };
+	packets2020_len_main_default = { init: init$22 };
 }));
 // src/Network/Packets/packets2021_len_main.js
 var packets2021_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2021_len_main_default });
-function init$20(packetver) {
+function init$21(packetver) {
 	length_list$4[100] = 55;
 	length_list$4[101] = 17;
 	length_list$4[102] = 3;
@@ -70997,11 +70997,11 @@ function init$20(packetver) {
 var length_list$4, packets2021_len_main_default;
 var init_packets2021_len_main = __esmMin((() => {
 	length_list$4 = new Array();
-	packets2021_len_main_default = { init: init$20 };
+	packets2021_len_main_default = { init: init$21 };
 }));
 // src/Network/Packets/packets2022_len_main.js
 var packets2022_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2022_len_main_default });
-function init$19(packetver) {
+function init$20(packetver) {
 	length_list$3[100] = 55;
 	length_list$3[101] = 17;
 	length_list$3[102] = 3;
@@ -72613,11 +72613,11 @@ function init$19(packetver) {
 var length_list$3, packets2022_len_main_default;
 var init_packets2022_len_main = __esmMin((() => {
 	length_list$3 = new Array();
-	packets2022_len_main_default = { init: init$19 };
+	packets2022_len_main_default = { init: init$20 };
 }));
 // src/Network/Packets/packets2023_len_main.js
 var packets2023_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2023_len_main_default });
-function init$18(packetver) {
+function init$19(packetver) {
 	length_list$2[100] = 55;
 	length_list$2[101] = 17;
 	length_list$2[102] = 3;
@@ -74283,11 +74283,11 @@ function init$18(packetver) {
 var length_list$2, packets2023_len_main_default;
 var init_packets2023_len_main = __esmMin((() => {
 	length_list$2 = new Array();
-	packets2023_len_main_default = { init: init$18 };
+	packets2023_len_main_default = { init: init$19 };
 }));
 // src/Network/Packets/packets2024_len_main.js
 var packets2024_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2024_len_main_default });
-function init$17(packetver) {
+function init$18(packetver) {
 	length_list$1[100] = 55;
 	length_list$1[101] = 17;
 	length_list$1[102] = 3;
@@ -75993,11 +75993,11 @@ function init$17(packetver) {
 var length_list$1, packets2024_len_main_default;
 var init_packets2024_len_main = __esmMin((() => {
 	length_list$1 = new Array();
-	packets2024_len_main_default = { init: init$17 };
+	packets2024_len_main_default = { init: init$18 };
 }));
 // src/Network/Packets/packets2025_len_main.js
 var packets2025_len_main_exports = /* @__PURE__ */ __exportAll({ default: () => packets2025_len_main_default });
-function init$16(packetver) {
+function init$17(packetver) {
 	length_list[100] = 55;
 	length_list[101] = 17;
 	length_list[102] = 3;
@@ -77748,7 +77748,7 @@ function init$16(packetver) {
 var length_list, packets2025_len_main_default;
 var init_packets2025_len_main = __esmMin((() => {
 	length_list = new Array();
-	packets2025_len_main_default = { init: init$16 };
+	packets2025_len_main_default = { init: init$17 };
 }));
 // src/Network/PacketLength.js
 /**
@@ -77756,7 +77756,7 @@ var init_packets2025_len_main = __esmMin((() => {
 *
 * @param {number} packetver - packet version (clientdate)
 */
-function init$15(packetver) {
+function init$16(packetver) {
 	packetver = parseInt(packetver);
 	const years = [
 		2025,
@@ -77859,7 +77859,7 @@ var init_PacketLength = __esmMin((() => {
 	};
 	packets_len = new Array();
 	PacketLength_default = {
-		init: init$15,
+		init: init$16,
 		getPacketLength
 	};
 }));
@@ -79518,6 +79518,8 @@ var init_SessionStorage = __esmMin((() => {
 		set zeny(value) {
 			if (this.Entity) this.Entity.money = value;
 		},
+		/** @type {number} The bank's balance, as ZC_BANKING_CHECK and the deposits/withdrawals last told it */
+		bankMoney: 0,
 		petId: 0,
 		pet: {},
 		elementalId: -1,
@@ -86718,9 +86720,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 		/** Used to ensure capturing order of template delimiters. */
 		var reNoMatch = /($^)/;
 		/** Used to match unescaped characters in compiled string literals. */
-		var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
-		/** Used to compose unicode character classes. */
-		var rsAstralRange = "\\ud800-\\udfff", rsComboRange = "\\u0300-\\u036f\\ufe20-\\ufe2f\\u20d0-\\u20ff", rsDingbatRange = "\\u2700-\\u27bf", rsLowerRange = "a-z\\xdf-\\xf6\\xf8-\\xff", rsMathOpRange = "\\xac\\xb1\\xd7\\xf7", rsNonCharRange = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", rsPunctuationRange = "\\u2000-\\u206f", rsSpaceRange = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", rsUpperRange = "A-Z\\xc0-\\xd6\\xd8-\\xde", rsVarRange = "\\ufe0e\\ufe0f", rsBreakRange = rsMathOpRange + rsNonCharRange + rsPunctuationRange + rsSpaceRange;
+		var reUnescapedString = /['\n\r\u2028\u2029\\]/g, rsAstralRange = "\\ud800-\\udfff", rsComboRange = "\\u0300-\\u036f\\ufe20-\\ufe2f\\u20d0-\\u20ff", rsDingbatRange = "\\u2700-\\u27bf", rsLowerRange = "a-z\\xdf-\\xf6\\xf8-\\xff", rsUpperRange = "A-Z\\xc0-\\xd6\\xd8-\\xde", rsVarRange = "\\ufe0e\\ufe0f", rsBreakRange = "\\xac\\xb1\\xd7\\xf7\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf\\u2000-\\u206f \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000";
 		/** Used to compose unicode capture groups. */
 		var rsApos = "['’]", rsAstral = "[" + rsAstralRange + "]", rsBreak = "[" + rsBreakRange + "]", rsCombo = "[" + rsComboRange + "]", rsDigits = "\\d+", rsDingbat = "[" + rsDingbatRange + "]", rsLower = "[" + rsLowerRange + "]", rsMisc = "[^" + rsAstralRange + rsBreakRange + rsDigits + rsDingbatRange + rsLowerRange + rsUpperRange + "]", rsFitz = "\\ud83c[\\udffb-\\udfff]", rsModifier = "(?:" + rsCombo + "|" + rsFitz + ")", rsNonAstral = "[^" + rsAstralRange + "]", rsRegional = "(?:\\ud83c[\\udde6-\\uddff]){2}", rsSurrPair = "[\\ud800-\\udbff][\\udc00-\\udfff]", rsUpper = "[" + rsUpperRange + "]", rsZWJ = "\\u200d";
 		/** Used to compose unicode regexes. */
@@ -90585,7 +90585,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 					while (++index < length) {
 						func = funcs[index];
 						var funcName = getFuncName(func), data = funcName == "wrapper" ? getData(func) : undefined;
-						if (data && isLaziable(data[0]) && data[1] == (WRAP_ARY_FLAG | WRAP_CURRY_FLAG | WRAP_PARTIAL_FLAG | WRAP_REARG_FLAG) && !data[4].length && data[9] == 1) wrapper = wrapper[getFuncName(data[0])].apply(wrapper, data[3]);
+						if (data && isLaziable(data[0]) && data[1] == 424 && !data[4].length && data[9] == 1) wrapper = wrapper[getFuncName(data[0])].apply(wrapper, data[3]);
 						else wrapper = func.length == 1 && isLaziable(func) ? wrapper[funcName]() : wrapper.thru(func);
 					}
 					return function() {
@@ -90617,7 +90617,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 			* @returns {Function} Returns the new wrapped function.
 			*/
 			function createHybrid(func, bitmask, thisArg, partials, holders, partialsRight, holdersRight, argPos, ary, arity) {
-				var isAry = bitmask & WRAP_ARY_FLAG, isBind = bitmask & WRAP_BIND_FLAG, isBindKey = bitmask & WRAP_BIND_KEY_FLAG, isCurried = bitmask & (WRAP_CURRY_FLAG | WRAP_CURRY_RIGHT_FLAG), isFlip = bitmask & WRAP_FLIP_FLAG, Ctor = isBindKey ? undefined : createCtor(func);
+				var isAry = bitmask & WRAP_ARY_FLAG, isBind = bitmask & WRAP_BIND_FLAG, isBindKey = bitmask & WRAP_BIND_KEY_FLAG, isCurried = bitmask & 24, isFlip = bitmask & WRAP_FLIP_FLAG, Ctor = isBindKey ? undefined : createCtor(func);
 				function wrapper() {
 					var length = arguments.length, args = Array(length), index = length;
 					while (index--) args[index] = arguments[index];
@@ -90791,7 +90791,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 				var isCurry = bitmask & WRAP_CURRY_FLAG, newHolders = isCurry ? holders : undefined, newHoldersRight = isCurry ? undefined : holders, newPartials = isCurry ? partials : undefined, newPartialsRight = isCurry ? undefined : partials;
 				bitmask |= isCurry ? WRAP_PARTIAL_FLAG : WRAP_PARTIAL_RIGHT_FLAG;
 				bitmask &= ~(isCurry ? WRAP_PARTIAL_RIGHT_FLAG : WRAP_PARTIAL_FLAG);
-				if (!(bitmask & WRAP_CURRY_BOUND_FLAG)) bitmask &= ~(WRAP_BIND_FLAG | WRAP_BIND_KEY_FLAG);
+				if (!(bitmask & WRAP_CURRY_BOUND_FLAG)) bitmask &= -4;
 				var newData = [
 					func,
 					bitmask,
@@ -90884,7 +90884,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 				if (!isBindKey && typeof func != "function") throw new TypeError(FUNC_ERROR_TEXT);
 				var length = partials ? partials.length : 0;
 				if (!length) {
-					bitmask &= ~(WRAP_PARTIAL_FLAG | WRAP_PARTIAL_RIGHT_FLAG);
+					bitmask &= -97;
 					partials = holders = undefined;
 				}
 				ary = ary === undefined ? ary : nativeMax(toInteger(ary), 0);
@@ -90914,10 +90914,10 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 				partials = newData[3];
 				holders = newData[4];
 				arity = newData[9] = newData[9] === undefined ? isBindKey ? 0 : func.length : nativeMax(newData[9] - length, 0);
-				if (!arity && bitmask & (WRAP_CURRY_FLAG | WRAP_CURRY_RIGHT_FLAG)) bitmask &= ~(WRAP_CURRY_FLAG | WRAP_CURRY_RIGHT_FLAG);
+				if (!arity && bitmask & 24) bitmask &= -25;
 				if (!bitmask || bitmask == WRAP_BIND_FLAG) var result = createBind(func, bitmask, thisArg);
 				else if (bitmask == WRAP_CURRY_FLAG || bitmask == WRAP_CURRY_RIGHT_FLAG) result = createCurry(func, bitmask, arity);
-				else if ((bitmask == WRAP_PARTIAL_FLAG || bitmask == (WRAP_BIND_FLAG | WRAP_PARTIAL_FLAG)) && !holders.length) result = createPartial(func, bitmask, thisArg, partials);
+				else if ((bitmask == WRAP_PARTIAL_FLAG || bitmask == 33) && !holders.length) result = createPartial(func, bitmask, thisArg, partials);
 				else result = createHybrid.apply(undefined, newData);
 				return setWrapToString((data ? baseSetData : setData)(result, newData), func, bitmask);
 			}
@@ -91612,8 +91612,8 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 			* @returns {Array} Returns `data`.
 			*/
 			function mergeData(data, source) {
-				var bitmask = data[1], srcBitmask = source[1], newBitmask = bitmask | srcBitmask, isCommon = newBitmask < (WRAP_BIND_FLAG | WRAP_BIND_KEY_FLAG | WRAP_ARY_FLAG);
-				var isCombo = srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_CURRY_FLAG || srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_REARG_FLAG && data[7].length <= source[8] || srcBitmask == (WRAP_ARY_FLAG | WRAP_REARG_FLAG) && source[7].length <= source[8] && bitmask == WRAP_CURRY_FLAG;
+				var bitmask = data[1], srcBitmask = source[1], newBitmask = bitmask | srcBitmask, isCommon = newBitmask < 131;
+				var isCombo = srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_CURRY_FLAG || srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_REARG_FLAG && data[7].length <= source[8] || srcBitmask == 384 && source[7].length <= source[8] && bitmask == WRAP_CURRY_FLAG;
 				if (!(isCommon || isCombo)) return data;
 				if (srcBitmask & WRAP_BIND_FLAG) {
 					data[2] = source[2];
@@ -94906,7 +94906,7 @@ var require_lodash = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 			* // => 'hiya fred!'
 			*/
 			var bindKey = baseRest(function(object, key, partials) {
-				var bitmask = WRAP_BIND_FLAG | WRAP_BIND_KEY_FLAG;
+				var bitmask = 3;
 				if (partials.length) {
 					var holders = replaceHolders(partials, getHolder(bindKey));
 					bitmask |= WRAP_PARTIAL_FLAG;
@@ -101353,7 +101353,7 @@ function formatProperty(ctx, value, recurseTimes, visibleKeys, key, array) {
 }
 function reduceToSingleString(output, base, braces) {
 	if (output.reduce(function(prev, cur) {
-		if (cur.indexOf("\n") >= 0);
+		cur.indexOf("\n");
 		return prev + cur.replace(/\u001b\[\d\d?m/g, "").length + 1;
 	}, 0) > 60) return braces[0] + (base === "" ? "" : base + "\n ") + " " + output.join(",\n  ") + " " + braces[1];
 	return braces[0] + base + " " + output.join(", ") + " " + braces[1];
@@ -106045,12 +106045,12 @@ var init_wasmoon_lua5_1 = __esmMin((() => {
 	};
 }));
 // src/DB/Effects/MapSkyData.js
-function fetchFile$3(path) {
+function fetchFile$4(path) {
 	return new Promise((resolve) => {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$3() {
+async function createVm$4() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -106093,11 +106093,11 @@ function parseDump$1(text) {
 * @param {string} luaPath - DB.LUA_PATH
 * @param {object} [vm] - lua engine, a new one by default
 */
-async function load$5(luaPath, vm) {
+async function load$6(luaPath, vm) {
 	const path = luaPath + "mapskydata/mapskydata.lub";
-	const data = await fetchFile$3(path);
+	const data = await fetchFile$4(path);
 	if (!data) return false;
-	vm = vm || await createVm$3();
+	vm = vm || await createVm$4();
 	vm.mountFile(path, data);
 	try {
 		await vm.doFile(path);
@@ -106182,14 +106182,14 @@ end
 return table.concat(lines, '\\n')
 `;
 	MapSkyData_default = {
-		load: load$5,
+		load: load$6,
 		get: get$3,
 		parseDump: parseDump$1,
 		names: names$1
 	};
 }));
 // src/DB/Items/RobeLayer.js
-function fetchFile$2(path) {
+function fetchFile$3(path) {
 	return new Promise((resolve) => {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
@@ -106200,7 +106200,7 @@ function fetchFile$2(path) {
 * @returns {Promise<boolean>} whether it ran
 */
 async function runFile$1(vm, path) {
-	const data = await fetchFile$2(path);
+	const data = await fetchFile$3(path);
 	if (!data) return false;
 	vm.mountFile(path, data);
 	try {
@@ -106235,7 +106235,7 @@ function bind$2(vm, useNew) {
 	state$1.topCache.clear();
 	state$1.helmCache.clear();
 }
-async function createVm$2() {
+async function createVm$3() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -106263,9 +106263,9 @@ function reset$3() {
 * @param {string} luaPath - DB.LUA_PATH
 * @param {object} [vm] - lua engine, a new one by default
 */
-async function load$4(luaPath, vm) {
+async function load$5(luaPath, vm) {
 	reset$3();
-	vm = vm || await createVm$2();
+	vm = vm || await createVm$3();
 	for (const file of DATA_FILES) await runFile$1(vm, luaPath + file);
 	const useNew = await runFile$1(vm, luaPath + "spreditinfo/_new_2dlayerdir_f.lub");
 	if (useNew) for (const file of NEW_FILES) await runFile$1(vm, luaPath + file);
@@ -106327,7 +106327,7 @@ function robeAlpha(robe, now) {
 	const value = Math.trunc(f(f(f(phase / half) * range) + base));
 	return Math.min(Math.max(value, 0), 255);
 }
-function call(fn, cache, key, args, fallback) {
+function call$2(fn, cache, key, args, fallback) {
 	let value = cache.get(key);
 	if (value === void 0) {
 		try {
@@ -106347,7 +106347,7 @@ function call(fn, cache, key, args, fallback) {
 function drawOnTop(robe, sex, job, action, frame) {
 	if (!state$1.drawOnTop) return null;
 	const key = `${robe}:${sex}:${job}:${action}:${frame}`;
-	return call(state$1.drawOnTop, state$1.onTopCache, key, [
+	return call$2(state$1.drawOnTop, state$1.onTopCache, key, [
 		robe,
 		sex,
 		job,
@@ -106360,14 +106360,14 @@ function drawOnTop(robe, sex, job, action, frame) {
 */
 function isTopLayer(robe) {
 	if (!state$1.isTopLayer) return false;
-	return call(state$1.isTopLayer, state$1.topCache, robe, [robe], false);
+	return call$2(state$1.isTopLayer, state$1.topCache, robe, [robe], false);
 }
 /**
 * @returns {boolean} the robe is drawn as a headgear
 */
 function isHelmRobe(robe) {
 	if (!state$1.isHelmRobe) return false;
-	return call(state$1.isHelmRobe, state$1.helmCache, robe, [robe], false);
+	return call$2(state$1.isHelmRobe, state$1.helmCache, robe, [robe], false);
 }
 /**
 * Where the robe goes this frame, as the client's SpriteLayerRenderer puts it
@@ -106416,7 +106416,7 @@ var init_RobeLayer = __esmMin((() => {
 		helmCache: /* @__PURE__ */ new Map()
 	};
 	RobeLayer_default = {
-		load: load$4,
+		load: load$5,
 		reset: reset$3,
 		bind: bind$2,
 		drawOnTop,
@@ -106429,12 +106429,12 @@ var init_RobeLayer = __esmMin((() => {
 	};
 }));
 // src/DB/Items/DoramItemOffset.js
-function fetchFile$1(path) {
+function fetchFile$2(path) {
 	return new Promise((resolve) => {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$1() {
+async function createVm$2() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -106467,11 +106467,11 @@ function setOffsets(list) {
 * @param {object} [vm] - lua engine, a new one by default
 * @return {Promise<number>} the offsets read
 */
-async function load$3(luaPath, vm) {
+async function load$4(luaPath, vm) {
 	reset$2();
-	vm = vm || await createVm$1();
-	for (const file of FILES$2) {
-		const data = await fetchFile$1(luaPath + file);
+	vm = vm || await createVm$2();
+	for (const file of FILES$3) {
+		const data = await fetchFile$2(luaPath + file);
 		if (!data) return 0;
 		vm.mountFile(file, data);
 		try {
@@ -106506,14 +106506,14 @@ function itemDirection(direction, headDir) {
 function offset(view, direction, sex) {
 	return offsets.get(`${view}:${direction}:${sex}`) || null;
 }
-var FILES$2, offsets, DoramItemOffset_default;
+var FILES$3, offsets, DoramItemOffset_default;
 var init_DoramItemOffset = __esmMin((() => {
 	init_Client();
 	init_preload_helper();
-	FILES$2 = ["offsetitempos/offsetitempos_f.lub", "offsetitempos/offsetitempos.lub"];
+	FILES$3 = ["offsetitempos/offsetitempos_f.lub", "offsetitempos/offsetitempos.lub"];
 	offsets = /* @__PURE__ */ new Map();
 	DoramItemOffset_default = {
-		load: load$3,
+		load: load$4,
 		reset: reset$2,
 		offset,
 		itemDirection,
@@ -106878,12 +106878,12 @@ var init_ShadowTable = __esmMin((() => {
 	};
 }));
 // src/DB/Monsters/ShadowFactor.js
-function fetchFile(path) {
+function fetchFile$1(path) {
 	return new Promise((resolve) => {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm() {
+async function createVm$1() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -106939,22 +106939,22 @@ function reset$1() {
 * @param {string} luaPath - DB.LUA_PATH
 * @param {object} [vm] - lua engine, a new one by default
 */
-async function load$2(luaPath, vm) {
+async function load$3(luaPath, vm) {
 	reset$1();
-	const files = await Promise.all(FILES$1.map((name) => fetchFile(luaPath + name)));
+	const files = await Promise.all(FILES$2.map((name) => fetchFile$1(luaPath + name)));
 	if (!files[4] || !files[5]) return false;
-	vm = vm || await createVm();
+	vm = vm || await createVm$1();
 	const mounted = [];
 	try {
-		for (let i = 0; i < FILES$1.length; i++) {
+		for (let i = 0; i < FILES$2.length; i++) {
 			if (!files[i]) continue;
-			const path = luaPath + FILES$1[i];
+			const path = luaPath + FILES$2[i];
 			vm.mountFile(path, files[i]);
 			mounted.push(path);
 			try {
 				await vm.doFile(path);
 			} catch (error) {
-				console.warn("[ShadowFactor] " + FILES$1[i], error);
+				console.warn("[ShadowFactor] " + FILES$2[i], error);
 			}
 		}
 		let text = await vm.doString(DUMP);
@@ -106978,12 +106978,12 @@ function get$2(job) {
 	if (radii[job]) return radii[job] * 2 + 1;
 	return job in factors ? factors[job] : 1;
 }
-var FILES$1, DUMP, factors, radii, loaded, ShadowFactor_default;
+var FILES$2, DUMP, factors, radii, loaded, ShadowFactor_default;
 var init_ShadowFactor = __esmMin((() => {
 	init_Client();
 	init_ShadowTable();
 	init_preload_helper();
-	FILES$1 = [
+	FILES$2 = [
 		"datainfo/npcidentity.lub",
 		"datainfo/jobidentity.lub",
 		"datainfo/npclocationradius.lub",
@@ -107005,7 +107005,7 @@ return table.concat(f, ',') .. '|' .. table.concat(r, ',')
 	radii = {};
 	loaded = false;
 	ShadowFactor_default = {
-		load: load$2,
+		load: load$3,
 		reset: reset$1,
 		get: get$2,
 		parseDump,
@@ -107091,7 +107091,7 @@ function get$1(mapname) {
 *
 * @returns {Promise<boolean>}
 */
-function load$1() {
+function load$2() {
 	table$2.clear();
 	return new Promise((resolve) => {
 		Client.loadFile("data/viewpointtable.txt", (data) => {
@@ -107109,7 +107109,7 @@ var init_ViewPointTable = __esmMin((() => {
 		parse: parse$1,
 		key,
 		get: get$1,
-		load: load$1
+		load: load$2
 	};
 }));
 // src/DB/Skills/SkillConst.js
@@ -138861,7 +138861,7 @@ var init_SkillDelayList = __esmMin((() => {
 	_list$6 = null;
 }));
 // src/Core/LuaModuleLoader.js
-var DEFAULT_SEARCH_PATHS, OPTIONAL_RUNTIME_PATTERNS, _bufferCache, _inflight, _failureReasons, _vfsGeneration, _remoteGeneration, _lastClientLoadFile, _vmState, _config$1, LUA_BOOTSTRAP_SCRIPT, LuaModuleLoader;
+var DEFAULT_SEARCH_PATHS, OPTIONAL_RUNTIME_PATTERNS, _bufferCache, _inflight, _failureReasons, _vfsGeneration, _remoteGeneration, _lastClientLoadFile, _vmState, _dependencyTrackers, _vmProvenance, _requireStacks, BUILTIN_LUA_MODULES, _config$1, LUA_BOOTSTRAP_SCRIPT, LuaModuleLoader;
 var init_LuaModuleLoader = __esmMin((() => {
 	init_Client();
 	init_Configs();
@@ -138891,6 +138891,22 @@ var init_LuaModuleLoader = __esmMin((() => {
 	_remoteGeneration = 0;
 	_lastClientLoadFile = Client.loadFile;
 	_vmState = /* @__PURE__ */ new WeakMap();
+	_dependencyTrackers = /* @__PURE__ */ new WeakMap();
+	_vmProvenance = /* @__PURE__ */ new WeakMap();
+	_requireStacks = /* @__PURE__ */ new WeakMap();
+	BUILTIN_LUA_MODULES = /* @__PURE__ */ new Set([
+		"_G",
+		"base",
+		"package",
+		"coroutine",
+		"string",
+		"table",
+		"math",
+		"io",
+		"os",
+		"debug",
+		"bit"
+	]);
 	_config$1 = {
 		searchPaths: [...DEFAULT_SEARCH_PATHS],
 		vfsLoader: null,
@@ -138936,7 +138952,13 @@ do
 				return callable(...)
 			end
 		end
-		local co = coroutine.create(fn)
+		local ok_co, co = _raw_pcall(coroutine.create, fn)
+		if not ok_co then
+			local native_fn = fn
+			co = coroutine.create(function(...)
+				return native_fn(...)
+			end)
+		end
 		local args = pack_vararg(...)
 		while true do
 			local res = pack_vararg(coroutine.resume(co, unpack(args, 1, args.n)))
@@ -139047,6 +139069,9 @@ do
 			error("loop or previous error loading module '" .. modname .. "'", 2)
 		end
 		if current ~= nil and current ~= false then
+			if type(__ro_on_require_cached) == 'function' then
+				__ro_on_require_cached(modname)
+			end
 			return current
 		end
 
@@ -139055,14 +139080,28 @@ do
 			error("'package.loaders' must be a table", 2)
 		end
 
+		if type(__ro_on_require_start) == 'function' then
+			__ro_on_require_start(modname)
+		end
+
 		local errors = {}
 		local loader = nil
+		local matched_searcher = nil
 		for i = 1, #searchers do
 			local searcher = searchers[i]
 			if type(searcher) == 'function' then
-				local res = searcher(modname)
+				local ok, res = pcall(function()
+					return searcher(modname)
+				end)
+				if not ok then
+					if type(__ro_on_require_end) == 'function' then
+						__ro_on_require_end(modname, false)
+					end
+					error(res, 2)
+				end
 				if type(res) == 'function' then
 					loader = res
+					matched_searcher = searcher
 					break
 				elseif type(res) == 'string' then
 					table.insert(errors, res)
@@ -139071,14 +139110,26 @@ do
 		end
 
 		if loader == nil then
+			if type(__ro_on_require_end) == 'function' then
+				__ro_on_require_end(modname, false)
+			end
 			error("module '" .. modname .. "' not found:" .. table.concat(errors), 2)
 		end
 
+		if matched_searcher ~= vfs_searcher and type(__ro_on_require_untracked) == 'function' then
+			__ro_on_require_untracked(modname)
+		end
+
 		package.loaded[modname] = _sentinel
-		local ok, result = pcall(loader, modname)
+		local ok, result = pcall(function()
+			return loader(modname)
+		end)
 		if not ok then
 			if package.loaded[modname] == _sentinel then
 				package.loaded[modname] = nil
+			end
+			if type(__ro_on_require_end) == 'function' then
+				__ro_on_require_end(modname, false)
 			end
 			error(result, 2)
 		end
@@ -139087,6 +139138,10 @@ do
 			package.loaded[modname] = result
 		elseif package.loaded[modname] == nil or package.loaded[modname] == _sentinel then
 			package.loaded[modname] = true
+		end
+
+		if type(__ro_on_require_end) == 'function' then
+			__ro_on_require_end(modname, true)
 		end
 
 		return package.loaded[modname]
@@ -139182,6 +139237,200 @@ end
 			_remoteGeneration++;
 			_inflight.clear();
 			_failureReasons.clear();
+		}
+		/**
+		* Start recording resolved Lua module/file dependencies for a VM.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		*/
+		static startDependencyTracking(lua) {
+			if (!lua || typeof lua !== "object") return;
+			_dependencyTrackers.set(lua, {
+				lookups: /* @__PURE__ */ new Map(),
+				untracked: false
+			});
+		}
+		/**
+		* Mark the active dependency tracker and any in-progress require frames as having
+		* an unprovenanced dependency (preventing persistent parsed-table caching).
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		*/
+		static markUntrackedDependency(lua) {
+			if (!lua || typeof lua !== "object") return;
+			const tracker = _dependencyTrackers.get(lua);
+			if (tracker) tracker.untracked = true;
+			const stack = _requireStacks.get(lua);
+			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].untracked = true;
+		}
+		/**
+		* Record a resolved (or missing) Lua module/file lookup outcome into any active
+		* dependency tracker and in-progress `require()` provenance frames.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {object} lookup
+		* @param {'module'|'file'} [lookup.kind='module']
+		* @param {string} lookup.target - Original requested module name or filename
+		* @param {string|null} [lookup.searchPath=null] - Active Lua `package.path` when resolved
+		* @param {string|null} [lookup.resolvedPath=null] - Winning candidate path/URL, or null if not found
+		* @param {Uint8Array|ArrayBuffer|null} [lookup.bytes=null] - Raw bytes of the winning candidate
+		*/
+		static recordLookup(lua, lookup) {
+			if (!lua || !lookup || !lookup.target) return;
+			const tracker = _dependencyTrackers.get(lua);
+			const stack = _requireStacks.get(lua);
+			if (!tracker && (!stack || stack.length === 0)) return;
+			const kind = lookup.kind === "file" ? "file" : "module";
+			const searchPath = lookup.searchPath ?? null;
+			const resolvedPath = lookup.resolvedPath || null;
+			const bytes = lookup.bytes ? LuaModuleLoader.toLocalUint8Array(lookup.bytes) : null;
+			const key = `${kind}::${lookup.target}::${searchPath === null ? "<default>" : searchPath}`;
+			const entry = {
+				kind,
+				target: lookup.target,
+				searchPath,
+				resolvedPath,
+				bytes: bytes && bytes.byteLength > 0 ? bytes : null
+			};
+			if (tracker) tracker.lookups.set(key, entry);
+			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
+		}
+		/**
+		* Called at the Lua `require()` boundary when a module is returned from `package.loaded`.
+		* Propagates the module's recorded provenance (including transitive lookups) into the
+		* active tracker and any enclosing `require()` frames, or marks untracked if provenance
+		* is unavailable for a non-builtin module.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		*/
+		static onRequireCached(lua, modname) {
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			if (!decoded || BUILTIN_LUA_MODULES.has(decoded)) return;
+			const provenanceMap = _vmProvenance.get(lua);
+			const prov = provenanceMap ? provenanceMap.get(decoded) : null;
+			if (!prov) {
+				LuaModuleLoader.markUntrackedDependency(lua);
+				return;
+			}
+			const tracker = _dependencyTrackers.get(lua);
+			const stack = _requireStacks.get(lua);
+			if (prov.untracked) LuaModuleLoader.markUntrackedDependency(lua);
+			for (const [key, entry] of prov.lookups.entries()) {
+				if (tracker) tracker.lookups.set(key, entry);
+				if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
+			}
+		}
+		/**
+		* Called at the start of a new `require(modname)` load in Lua.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		*/
+		static onRequireStart(lua, modname) {
+			if (!lua || typeof lua !== "object") return;
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			let stack = _requireStacks.get(lua);
+			if (!stack) {
+				stack = [];
+				_requireStacks.set(lua, stack);
+			}
+			stack.push({
+				modname: decoded,
+				lookups: /* @__PURE__ */ new Map(),
+				untracked: false
+			});
+		}
+		/**
+		* Called at the end of a `require(modname)` load in Lua.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		* @param {boolean} succeeded
+		*/
+		static onRequireEnd(lua, modname, succeeded) {
+			if (!lua || typeof lua !== "object") return;
+			const stack = _requireStacks.get(lua);
+			if (!stack || stack.length === 0) return;
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			let matchIdx = stack.length - 1;
+			if (decoded) while (matchIdx >= 0 && stack[matchIdx].modname !== decoded) matchIdx--;
+			if (matchIdx < 0) return;
+			const frame = stack[matchIdx];
+			stack.length = matchIdx;
+			if (succeeded && frame && frame.modname) {
+				let provenanceMap = _vmProvenance.get(lua);
+				if (!provenanceMap) {
+					provenanceMap = /* @__PURE__ */ new Map();
+					_vmProvenance.set(lua, provenanceMap);
+				}
+				provenanceMap.set(frame.modname, {
+					lookups: frame.lookups,
+					untracked: frame.untracked
+				});
+			}
+		}
+		/**
+		* Record a resolved dependency path and its raw bytes if tracking is active for `lua`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} candidate - Resolved module/file path or URL
+		* @param {Uint8Array|ArrayBuffer|null} data - Raw file bytes
+		*/
+		static recordDependency(lua, candidate, data) {
+			if (!lua || !candidate) return;
+			LuaModuleLoader.recordLookup(lua, {
+				kind: "file",
+				target: candidate,
+				searchPath: null,
+				resolvedPath: candidate,
+				bytes: data
+			});
+		}
+		/**
+		* Stop recording dependencies for `lua` and return `{ lookups, untracked }`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @returns {{ lookups: Array<{kind: 'module'|'file', target: string, searchPath: string|null, resolvedPath: string|null, bytes: Uint8Array|null}>, untracked: boolean }}
+		*/
+		static stopDependencyTracking(lua) {
+			if (!lua || typeof lua !== "object") return {
+				lookups: [],
+				untracked: false
+			};
+			const tracker = _dependencyTrackers.get(lua);
+			_dependencyTrackers.delete(lua);
+			if (!tracker) return {
+				lookups: [],
+				untracked: false
+			};
+			return {
+				lookups: Array.from(tracker.lookups.entries()).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(([, entry]) => entry),
+				untracked: tracker.untracked
+			};
+		}
+		/**
+		* Read bytes for a synchronously resolved candidate and record its lookup outcome when tracking is active.
+		*
+		* @param {object} lua
+		* @param {{ kind: 'module'|'file', target: string, searchPath?: string|null, candidate?: string, memfsPath?: string }} info
+		*/
+		static _trackSyncResolution(lua, info) {
+			const stack = _requireStacks.get(lua);
+			if (!lua || !info || !info.target || !_dependencyTrackers.has(lua) && (!stack || stack.length === 0)) return;
+			let bytes = info.candidate ? _bufferCache.get(info.candidate) || null : null;
+			if (!bytes && info.candidate && lua?.luaApi?.module?.FS && info.memfsPath) try {
+				bytes = lua.luaApi.module.FS.readFile(info.memfsPath);
+			} catch (_err) {
+				bytes = null;
+			}
+			LuaModuleLoader.recordLookup(lua, {
+				kind: info.kind,
+				target: info.target,
+				searchPath: info.searchPath ?? null,
+				resolvedPath: info.candidate || null,
+				bytes
+			});
 		}
 		/**
 		* Clear internal module buffer, in-flight, and negative-lookup caches.
@@ -139320,6 +139569,28 @@ end
 			return LuaModuleLoader.parseSearchPathsInput(searchPaths).join(";");
 		}
 		/**
+		* When `usingEnglishProject` is enabled, prefer `SystemEN/` search templates
+		* ahead of `System/` while preserving the relative order of all other entries.
+		*
+		* @param {string[]} searchPaths
+		* @returns {string[]}
+		*/
+		static prioritizeEnglishProjectPaths(searchPaths) {
+			if (!Configs.get("usingEnglishProject", false)) return searchPaths;
+			if (searchPaths.findIndex((p) => /^System\//i.test(p)) === -1) return searchPaths;
+			const systemEnPaths = [];
+			const remaining = [];
+			for (let i = 0; i < searchPaths.length; i++) {
+				const entry = searchPaths[i];
+				if (/^SystemEN\//i.test(entry)) systemEnPaths.push(entry);
+				else remaining.push(entry);
+			}
+			if (systemEnPaths.length === 0) return searchPaths;
+			const insertIdx = remaining.findIndex((p) => /^System\//i.test(p));
+			remaining.splice(insertIdx, 0, ...systemEnPaths);
+			return remaining;
+		}
+		/**
 		* Resolve effective search paths for a Lua VM.
 		* Distinguishes an omitted `overrideSearchPaths` (`undefined`/`null`) from an
 		* explicitly empty path (`''` or `[]`), which returns `[]` to disable path-template lookups.
@@ -139334,10 +139605,11 @@ end
 			const fromConfigs = configPaths ? LuaModuleLoader.parseSearchPathsInput(configPaths) : [];
 			if (lua && _vmState.has(lua)) {
 				const state = _vmState.get(lua);
-				if (state && Array.isArray(state.searchPaths)) return LuaModuleLoader.dedupeArray([...fromConfigs, ...state.searchPaths]);
+				if (state && Array.isArray(state.searchPaths)) return LuaModuleLoader.dedupeArray([...fromConfigs, ...LuaModuleLoader.prioritizeEnglishProjectPaths(state.searchPaths)]);
 			}
-			if (fromConfigs.length > 0) return LuaModuleLoader.dedupeArray([...fromConfigs, ..._config$1.searchPaths]);
-			return [..._config$1.searchPaths];
+			const basePaths = LuaModuleLoader.prioritizeEnglishProjectPaths([..._config$1.searchPaths]);
+			if (fromConfigs.length > 0) return LuaModuleLoader.dedupeArray([...fromConfigs, ...basePaths]);
+			return basePaths;
 		}
 		/**
 		* Read the live `package.path` from a Lua VM (or format an explicit override if provided).
@@ -139647,14 +139919,23 @@ end
 			const asyncMode = Boolean(options && options.asyncMode);
 			for (const candidate of candidates) {
 				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
-				if (res.found) return {
-					found: true,
-					needsAsync: false,
-					memfsPath: res.memfsPath,
-					candidate: res.candidate,
-					source: res.source,
-					candidates
-				};
+				if (res.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: "module",
+						target: decodedMod,
+						searchPath: decodedSearch,
+						candidate: res.candidate,
+						memfsPath: res.memfsPath
+					});
+					return {
+						found: true,
+						needsAsync: false,
+						memfsPath: res.memfsPath,
+						candidate: res.candidate,
+						source: res.source,
+						candidates
+					};
+				}
 				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
 					found: false,
 					needsAsync: true,
@@ -139662,6 +139943,12 @@ end
 					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
 				};
 			}
+			LuaModuleLoader._trackSyncResolution(lua, {
+				kind: "module",
+				target: decodedMod,
+				searchPath: decodedSearch,
+				candidate: null
+			});
 			return {
 				found: false,
 				needsAsync: false,
@@ -139688,14 +139975,23 @@ end
 			const asyncMode = Boolean(options && options.asyncMode);
 			for (const candidate of candidates) {
 				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
-				if (res.found) return {
-					found: true,
-					needsAsync: false,
-					memfsPath: res.memfsPath,
-					candidate: res.candidate,
-					source: res.source,
-					candidates
-				};
+				if (res.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: "file",
+						target: decodedFile,
+						searchPath: decodedSearch,
+						candidate: res.candidate,
+						memfsPath: res.memfsPath
+					});
+					return {
+						found: true,
+						needsAsync: false,
+						memfsPath: res.memfsPath,
+						candidate: res.candidate,
+						source: res.source,
+						candidates
+					};
+				}
 				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
 					found: false,
 					needsAsync: true,
@@ -139703,6 +139999,12 @@ end
 					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
 				};
 			}
+			LuaModuleLoader._trackSyncResolution(lua, {
+				kind: "file",
+				target: decodedFile,
+				searchPath: decodedSearch,
+				candidate: null
+			});
 			return {
 				found: false,
 				needsAsync: false,
@@ -139881,6 +140183,13 @@ end
 			for (const candidate of candidates) {
 				const syncRes = LuaModuleLoader.resolveCandidateSync(lua, candidate);
 				if (syncRes.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: isFile ? "file" : "module",
+						target: decodedTarget,
+						searchPath: decodedSearch,
+						candidate: syncRes.candidate,
+						memfsPath: syncRes.memfsPath
+					});
 					if (preloadNested && !visited.has(candidate)) {
 						visited.add(candidate);
 						let cachedBytes = _bufferCache.get(candidate);
@@ -139907,6 +140216,13 @@ end
 					const bytes = await LuaModuleLoader.loadCandidateData(candidate, options);
 					const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
 					const mountedPath = LuaModuleLoader.mountBuffer(lua, memfsPath, bytes);
+					LuaModuleLoader.recordLookup(lua, {
+						kind: isFile ? "file" : "module",
+						target: decodedTarget,
+						searchPath: decodedSearch,
+						resolvedPath: candidate,
+						bytes
+					});
 					if (Configs.get("debugAI", false)) console.log(`[LuaModuleLoader] Loaded "${candidate}" -> "${mountedPath}"`);
 					if (preloadNested && !visited.has(candidate)) {
 						visited.add(candidate);
@@ -139924,6 +140240,13 @@ end
 					};
 				} catch (_err) {}
 			}
+			LuaModuleLoader.recordLookup(lua, {
+				kind: isFile ? "file" : "module",
+				target: decodedTarget,
+				searchPath: decodedSearch,
+				resolvedPath: null,
+				bytes: null
+			});
 			return {
 				found: false,
 				candidates,
@@ -140074,6 +140397,18 @@ end
 					isFile: true
 				}).then(() => true);
 			};
+			ctx.__ro_on_require_cached = (modname) => {
+				LuaModuleLoader.onRequireCached(lua, modname);
+			};
+			ctx.__ro_on_require_start = (modname) => {
+				LuaModuleLoader.onRequireStart(lua, modname);
+			};
+			ctx.__ro_on_require_untracked = () => {
+				LuaModuleLoader.markUntrackedDependency(lua);
+			};
+			ctx.__ro_on_require_end = (modname, succeeded) => {
+				LuaModuleLoader.onRequireEnd(lua, modname, Boolean(succeeded));
+			};
 			if (!existingState || !existingState.initialized || hasExplicitSearchPaths) {
 				ctx.__ro_initial_package_path = configuredPackagePath;
 				lua.doStringSync(`
@@ -140205,6 +140540,3649 @@ var init_LuaRuntime = __esmMin((() => {
 	init_LuaModuleLoader();
 	init_preload_helper();
 }));
+// src/Core/ResourceCache.js
+/**
+* Convert ArrayBuffer or ArrayBufferView into a standalone ArrayBuffer.
+*
+* @param {ArrayBuffer|ArrayBufferView} data
+* @returns {ArrayBuffer|null}
+*/
+function toArrayBuffer(data) {
+	if (data instanceof ArrayBuffer) return data;
+	if (ArrayBuffer.isView(data)) return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+	return null;
+}
+/**
+* Check whether an error indicates IndexedDB storage quota exhaustion.
+*
+* @param {Error|DOMException} err
+* @returns {boolean}
+*/
+function isQuotaError$1(err) {
+	if (!err) return false;
+	const name = err.name || "";
+	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
+}
+/**
+* Compute optional SHA-256 hex digest ("sha256:...") using Web Crypto API.
+* Returns null if Web Crypto is unavailable (e.g. non-secure HTTP context).
+*
+* @param {ArrayBuffer} buffer
+* @returns {Promise<string|null>}
+*/
+async function computeSha256Hash(buffer) {
+	try {
+		if (typeof crypto === "undefined" || !crypto || !crypto.subtle || typeof crypto.subtle.digest !== "function") return null;
+		const digest = await crypto.subtle.digest("SHA-256", buffer);
+		const bytes = new Uint8Array(digest);
+		let hex = "";
+		for (let i = 0; i < bytes.length; ++i) hex += bytes[i].toString(16).padStart(2, "0");
+		return "sha256:" + hex;
+	} catch (_e) {
+		return null;
+	}
+}
+/**
+* Wrap an IDBRequest in a Promise.
+*
+* @param {IDBRequest} request
+* @returns {Promise<any>}
+*/
+function promisifyRequest$1(request) {
+	return new Promise((resolve, reject) => {
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
+	});
+}
+/**
+* Wait for an IDBTransaction to complete or abort.
+* Captures request errors from bubbling `onerror` without rejecting early,
+* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
+*
+* @param {IDBTransaction} tx
+* @returns {Promise<void>}
+*/
+function awaitTransaction$1(tx) {
+	return new Promise((resolve, reject) => {
+		let capturedError = null;
+		tx.oncomplete = () => resolve();
+		tx.onerror = (event) => {
+			capturedError = event?.target?.error || tx.error || capturedError;
+		};
+		tx.onabort = () => {
+			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
+		};
+	});
+}
+var DB_VERSION, STORE_NAME, PARSED_TABLES_STORE, META_STORE_NAME, TOTAL_SIZE_KEY, DEFAULT_MAX_CACHE_SIZE, TOUCH_THROTTLE_MS$1, BLOCKED_OPEN_TIMEOUT_MS, _db, _openPromise, _disabled, _pendingWrites$1, ResourceCache;
+var init_ResourceCache = __esmMin((() => {
+	DB_VERSION = 3;
+	STORE_NAME = "resources";
+	PARSED_TABLES_STORE = "parsedTables";
+	META_STORE_NAME = "metadata";
+	TOTAL_SIZE_KEY = "resourcesTotalSize";
+	DEFAULT_MAX_CACHE_SIZE = 536870912;
+	TOUCH_THROTTLE_MS$1 = 6e4;
+	BLOCKED_OPEN_TIMEOUT_MS = 3e3;
+	_db = null;
+	_openPromise = null;
+	_disabled = false;
+	_pendingWrites$1 = /* @__PURE__ */ new Map();
+	ResourceCache = class ResourceCache {
+		/**
+		* IndexedDB database name.
+		* @var {string}
+		*/
+		static dbName = "roBrowserResourceCache";
+		/**
+		* IndexedDB schema version.
+		* @var {number}
+		*/
+		static dbVersion = DB_VERSION;
+		/**
+		* Object store name for parsed DB tables.
+		* @var {string}
+		*/
+		static parsedTablesStoreName = PARSED_TABLES_STORE;
+		/**
+		* Soft maximum cache size in bytes before LRU eviction is triggered.
+		* @var {number}
+		*/
+		static maxCacheSize = DEFAULT_MAX_CACHE_SIZE;
+		/**
+		* Revalidation policy:
+		* - 'respect-headers': Trust Cache-Control max-age/immutable freshness before sending conditional requests.
+		* - 'always-validate': Always revalidate via If-None-Match when an ETag is present.
+		* @var {string}
+		*/
+		static revalidationMode = "respect-headers";
+		/**
+		* Whether to compute a SHA-256 hash when initially storing a resource.
+		* Never computed on cache reads.
+		* @var {boolean}
+		*/
+		static computeSha256 = true;
+		/**
+		* Normalize a game resource path for consistent cache lookup while preserving path case
+		* (required for case-sensitive HTTP hosts).
+		*
+		* @param {string} filename
+		* @returns {string}
+		*/
+		static normalizePath(filename) {
+			if (typeof filename !== "string") return "";
+			return filename.trim().replace(/\\/g, "/").replace(/^(\.\/|\/)+/, "").replace(/\/{2,}/g, "/");
+		}
+		/**
+		* Build a cache namespace from the remote client URL and optional version/scope.
+		* Resolves relative asset bases against the active worker/window location so
+		* separate installations on the same origin do not share a namespace.
+		*
+		* @param {string} [remoteClient='']
+		* @param {string|number} [version='']
+		* @param {string} [baseHref]
+		* @returns {string}
+		*/
+		static buildNamespace(remoteClient = "", version = "", baseHref = typeof self !== "undefined" && self.location ? self.location.href : void 0) {
+			let base = typeof remoteClient === "string" ? remoteClient.trim() : "";
+			if (!base) base = "/client/";
+			else if (!base.endsWith("/")) base += "/";
+			if (baseHref && typeof URL !== "undefined") try {
+				base = new URL(base, baseHref).href;
+			} catch (_e) {}
+			const ver = version !== void 0 && version !== null ? String(version).trim() : "";
+			return ver ? `${base}|v=${ver}` : base;
+		}
+		/**
+		* Build the composite primary key for IndexedDB storage.
+		*
+		* @param {string} path
+		* @param {string} namespace
+		* @returns {string}
+		*/
+		static makeKey(path, namespace) {
+			return `${namespace}::${ResourceCache.normalizePath(path)}`;
+		}
+		/**
+		* Parse an HTTP Cache-Control header into structured directives.
+		*
+		* @param {string|null|undefined} header
+		* @returns {{noStore: boolean, noCache: boolean, mustRevalidate: boolean, immutable: boolean, maxAge: number|null}}
+		*/
+		static parseCacheControl(header) {
+			const result = {
+				noStore: false,
+				noCache: false,
+				mustRevalidate: false,
+				immutable: false,
+				maxAge: null
+			};
+			if (!header || typeof header !== "string") return result;
+			const directives = header.toLowerCase().split(",");
+			for (let i = 0; i < directives.length; ++i) {
+				const part = directives[i].trim();
+				if (!part) continue;
+				if (part === "no-store") result.noStore = true;
+				else if (part === "no-cache" || part.startsWith("no-cache=")) result.noCache = true;
+				else if (part === "must-revalidate") result.mustRevalidate = true;
+				else if (part === "immutable") result.immutable = true;
+				else if (part.startsWith("max-age=")) {
+					const raw = part.slice(8).replace(/^"|"$/g, "");
+					const parsed = parseInt(raw, 10);
+					if (!Number.isNaN(parsed) && parsed >= 0) result.maxAge = parsed;
+				}
+			}
+			return result;
+		}
+		/**
+		* Compute the expiration timestamp (ms since epoch) from HTTP headers,
+		* accounting for response age via HTTP `Age` and `Date` headers (RFC 9111).
+		*
+		* On CORS responses (`isCors = true`), browsers expose `Cache-Control` by default
+		* while hiding `Age` and `Date` unless listed in `Access-Control-Expose-Headers`.
+		* When both are absent on a CORS `max-age` response, the response's age is unknown,
+		* so we return `null` rather than granting a fresh full `max-age` window in IndexedDB.
+		*
+		* @param {string|null|undefined} cacheControlHeader
+		* @param {string|null|undefined} expiresHeader
+		* @param {number} [now=Date.now()]
+		* @param {string|number|null|undefined} [ageHeader=null]
+		* @param {string|null|undefined} [dateHeader=null]
+		* @param {boolean} [isCors=false]
+		* @returns {number|null}
+		*/
+		static computeExpiresAt(cacheControlHeader, expiresHeader, now = Date.now(), ageHeader = null, dateHeader = null, isCors = false) {
+			const cc = ResourceCache.parseCacheControl(cacheControlHeader);
+			if (cc.noStore || cc.noCache) return null;
+			let hasValidAge = false;
+			let ageSeconds = 0;
+			if (ageHeader !== null && ageHeader !== void 0 && ageHeader !== "") {
+				const parsedAge = parseInt(String(ageHeader).trim(), 10);
+				if (!Number.isNaN(parsedAge) && parsedAge >= 0) {
+					ageSeconds = parsedAge;
+					hasValidAge = true;
+				}
+			}
+			let dateMs = NaN;
+			if (dateHeader && typeof dateHeader === "string") {
+				dateMs = Date.parse(dateHeader);
+				if (!Number.isNaN(dateMs)) {
+					const apparentAgeSeconds = Math.max(0, (now - dateMs) / 1e3);
+					if (apparentAgeSeconds > ageSeconds) ageSeconds = apparentAgeSeconds;
+				}
+			}
+			if (cc.maxAge !== null) {
+				if (isCors && !hasValidAge && Number.isNaN(dateMs)) return null;
+				return now + Math.max(0, (cc.maxAge - ageSeconds) * 1e3);
+			}
+			if (expiresHeader && typeof expiresHeader === "string") {
+				const parsedExpires = Date.parse(expiresHeader);
+				if (!Number.isNaN(parsedExpires)) {
+					if (!Number.isNaN(dateMs)) {
+						const freshnessLifetimeMs = Math.max(0, parsedExpires - dateMs);
+						return now + Math.max(0, freshnessLifetimeMs - ageSeconds * 1e3);
+					}
+					return parsedExpires;
+				}
+			}
+			return null;
+		}
+		/**
+		* Determine whether a response is allowed to be persisted based on Cache-Control.
+		*
+		* @param {string|null|undefined} cacheControlHeader
+		* @returns {boolean}
+		*/
+		static shouldStore(cacheControlHeader) {
+			return !ResourceCache.parseCacheControl(cacheControlHeader).noStore;
+		}
+		/**
+		* Evaluate a cached entry to decide whether it can be served directly,
+		* should be revalidated via ETag, or must be refetched.
+		*
+		* @param {object|null} entry
+		* @param {number} [now=Date.now()]
+		* @returns {'fresh'|'revalidate'|'stale'|'miss'}
+		*/
+		static evaluateEntry(entry, now = Date.now()) {
+			if (!entry || !entry.data || !(entry.data.byteLength > 0)) return "miss";
+			const hasEtag = typeof entry.etag === "string" && entry.etag.trim().length > 0;
+			if (ResourceCache.revalidationMode === "always-validate") return hasEtag ? "revalidate" : "stale";
+			if (entry.noCache) return hasEtag ? "revalidate" : "stale";
+			if (typeof entry.expiresAt === "number" && now < entry.expiresAt) return "fresh";
+			if (hasEtag) return "revalidate";
+			return "stale";
+		}
+		/**
+		* Check if IndexedDB is available and not disabled after an open error.
+		*
+		* @returns {boolean}
+		*/
+		static isAvailable() {
+			return !_disabled && typeof indexedDB !== "undefined" && indexedDB !== null;
+		}
+		/**
+		* Open (or return the already open) IndexedDB database.
+		* Resolves to null if IndexedDB is unavailable or fails to open.
+		*
+		* @returns {Promise<IDBDatabase|null>}
+		*/
+		static open() {
+			if (!ResourceCache.isAvailable()) return Promise.resolve(null);
+			if (_db) return Promise.resolve(_db);
+			if (_openPromise) return _openPromise;
+			_openPromise = new Promise((resolve) => {
+				let settled = false;
+				let blockedTimer = null;
+				const finish = (db) => {
+					if (settled) return;
+					settled = true;
+					if (blockedTimer) {
+						clearTimeout(blockedTimer);
+						blockedTimer = null;
+					}
+					resolve(db);
+				};
+				let request;
+				try {
+					request = indexedDB.open(ResourceCache.dbName, ResourceCache.dbVersion);
+				} catch (err) {
+					console.warn("[ResourceCache] IndexedDB unavailable:", err?.message || err);
+					_disabled = true;
+					_openPromise = null;
+					finish(null);
+					return;
+				}
+				request.onupgradeneeded = (event) => {
+					const db = event.target.result;
+					let store;
+					if (!db.objectStoreNames.contains(STORE_NAME)) store = db.createObjectStore(STORE_NAME, { keyPath: "key" });
+					else store = event.target.transaction.objectStore(STORE_NAME);
+					if (!store.indexNames.contains("byNamespace")) store.createIndex("byNamespace", "namespace", { unique: false });
+					if (!store.indexNames.contains("byCachedAt")) store.createIndex("byCachedAt", "cachedAt", { unique: false });
+					if (!store.indexNames.contains("byLastAccessed")) store.createIndex("byLastAccessed", "lastAccessed", { unique: false });
+					let parsedStore;
+					if (!db.objectStoreNames.contains(PARSED_TABLES_STORE)) parsedStore = db.createObjectStore(PARSED_TABLES_STORE, { keyPath: "key" });
+					else parsedStore = event.target.transaction.objectStore(PARSED_TABLES_STORE);
+					if (!parsedStore.indexNames.contains("byTableId")) parsedStore.createIndex("byTableId", "tableId", { unique: false });
+					if (!parsedStore.indexNames.contains("byNamespace")) parsedStore.createIndex("byNamespace", "namespace", { unique: false });
+					if (!parsedStore.indexNames.contains("byLastAccessed")) parsedStore.createIndex("byLastAccessed", "lastAccessed", { unique: false });
+					if (!db.objectStoreNames.contains(META_STORE_NAME)) db.createObjectStore(META_STORE_NAME, { keyPath: "key" });
+				};
+				request.onsuccess = (event) => {
+					const openedDb = event.target.result;
+					if (settled) {
+						try {
+							openedDb.close();
+						} catch (_e) {}
+						return;
+					}
+					_db = openedDb;
+					_db.onversionchange = () => {
+						if (_db) {
+							_db.close();
+							_db = null;
+							_openPromise = null;
+						}
+					};
+					_db.onclose = () => {
+						_db = null;
+						_openPromise = null;
+					};
+					finish(_db);
+				};
+				request.onerror = () => {
+					console.warn("[ResourceCache] Failed to open IndexedDB:", request.error?.message || request.error);
+					_disabled = true;
+					_openPromise = null;
+					finish(null);
+				};
+				request.onblocked = () => {
+					console.warn("[ResourceCache] IndexedDB open blocked by another connection");
+					if (!blockedTimer && !settled) blockedTimer = setTimeout(() => {
+						if (!settled) {
+							_openPromise = null;
+							finish(null);
+						}
+					}, BLOCKED_OPEN_TIMEOUT_MS);
+				};
+			});
+			return _openPromise;
+		}
+		/**
+		* Retrieve a cached record by normalized path and namespace.
+		*
+		* @param {string} path
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<object|null>}
+		*/
+		static async get(path, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return null;
+			const key = ResourceCache.makeKey(path, namespace);
+			try {
+				return await promisifyRequest$1(db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key)) || null;
+			} catch (err) {
+				console.warn("[ResourceCache] Read failed for", path, err?.message || err);
+				return null;
+			}
+		}
+		/**
+		* Update lastAccessed timestamp lazily to support LRU eviction without write thrashing.
+		*
+		* @param {object} entry
+		* @param {number} [now=Date.now()]
+		* @returns {Promise<void>}
+		*/
+		static async touch(entry, now = Date.now()) {
+			if (!entry || !entry.key) return;
+			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS$1) return;
+			if (_pendingWrites$1.has(entry.key)) return;
+			const db = await ResourceCache.open();
+			if (!db) return;
+			try {
+				const tx = db.transaction(STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const current = await promisifyRequest$1(store.get(entry.key));
+				if (current && current.cachedAt === entry.cachedAt) store.put({
+					...current,
+					lastAccessed: now
+				});
+				await awaitTransaction$1(tx);
+			} catch (_err) {}
+		}
+		/**
+		* Store a resource and its HTTP metadata in IndexedDB.
+		* Deduplicates concurrent writes for the same key and handles quota errors via LRU eviction.
+		*
+		* @param {string} path
+		* @param {ArrayBuffer|ArrayBufferView} data
+		* @param {object} [metadata={}]
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static set(path, data, metadata = {}, namespace = "/client/") {
+			const normalizedPath = ResourceCache.normalizePath(path);
+			if (!normalizedPath) return Promise.resolve(false);
+			const buffer = toArrayBuffer(data);
+			if (!buffer || buffer.byteLength === 0) return Promise.resolve(false);
+			if (!ResourceCache.shouldStore(metadata.cacheControl)) return Promise.resolve(false);
+			const key = ResourceCache.makeKey(normalizedPath, namespace);
+			const normalizedEtag = typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : null;
+			const existingPending = _pendingWrites$1.get(key);
+			if (existingPending && normalizedEtag && existingPending.etag === normalizedEtag) return existingPending.promise;
+			const writePromise = (async () => {
+				if (existingPending) await existingPending.promise.catch(() => {});
+				const db = await ResourceCache.open();
+				if (!db) return false;
+				const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
+				const cc = ResourceCache.parseCacheControl(metadata.cacheControl);
+				const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(metadata.cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
+				let hash = typeof metadata.hash === "string" ? metadata.hash : null;
+				if (!hash && ResourceCache.computeSha256) hash = await computeSha256Hash(buffer);
+				const record = {
+					key,
+					namespace,
+					path: normalizedPath,
+					data: buffer,
+					etag: normalizedEtag,
+					hash,
+					size: buffer.byteLength,
+					source: metadata.source || "remote",
+					lastModified: metadata.lastModified || null,
+					cacheControl: metadata.cacheControl || null,
+					expiresAt,
+					immutable: cc.immutable,
+					noCache: cc.noCache,
+					mustRevalidate: cc.mustRevalidate,
+					cachedAt: now,
+					lastAccessed: now
+				};
+				try {
+					await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
+					return true;
+				} catch (err) {
+					if (isQuotaError$1(err)) {
+						const targetBytes = Math.max(record.size * 2, 1048576);
+						if (await ResourceCache._evictOldest(db, targetBytes, key) > 0) try {
+							await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
+							return true;
+						} catch (retryErr) {
+							console.warn("[ResourceCache] Quota exceeded even after eviction for", normalizedPath, retryErr?.message || retryErr);
+							return false;
+						}
+						console.warn("[ResourceCache] Quota exceeded for", normalizedPath);
+						return false;
+					}
+					console.warn("[ResourceCache] Write failed for", normalizedPath, err?.message || err);
+					return false;
+				}
+			})();
+			const pendingEntry = {
+				promise: writePromise,
+				etag: normalizedEtag
+			};
+			_pendingWrites$1.set(key, pendingEntry);
+			writePromise.finally(() => {
+				if (_pendingWrites$1.get(key) === pendingEntry) _pendingWrites$1.delete(key);
+			});
+			return writePromise;
+		}
+		/**
+		* Refresh HTTP metadata for an existing cached resource after an HTTP 304 Not Modified response.
+		* Reads, validates, and updates (or deletes on `no-store` with byte accounting) in a single
+		* atomic readwrite transaction so evicted or replaced entries are never resurrected.
+		*
+		* @param {string} path
+		* @param {object} [metadata={}]
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static async refreshMetadata(path, metadata = {}, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const normalizedPath = ResourceCache.normalizePath(path);
+			if (!normalizedPath) return false;
+			const key = ResourceCache.makeKey(normalizedPath, namespace);
+			const expectedEtag = typeof metadata.expectedEtag === "string" && metadata.expectedEtag.trim() ? metadata.expectedEtag.trim() : null;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				let updatedOk = false;
+				const getReq = store.get(key);
+				getReq.onsuccess = () => {
+					const existing = getReq.result;
+					if (!existing) return;
+					if (expectedEtag && existing.etag !== expectedEtag) return;
+					const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
+					const cacheControl = metadata.cacheControl !== void 0 && metadata.cacheControl !== null ? metadata.cacheControl : existing.cacheControl;
+					const cc = ResourceCache.parseCacheControl(cacheControl);
+					if (cc.noStore) {
+						const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
+						store.delete(key);
+						if (metaStore && removedSize > 0) {
+							const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+							metaReq.onsuccess = () => {
+								const meta = metaReq.result;
+								if (meta && typeof meta.totalSize === "number") metaStore.put({
+									key: TOTAL_SIZE_KEY,
+									totalSize: Math.max(0, meta.totalSize - removedSize)
+								});
+							};
+						}
+						return;
+					}
+					const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
+					const updated = {
+						...existing,
+						etag: typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : existing.etag,
+						lastModified: metadata.lastModified || existing.lastModified,
+						cacheControl: cacheControl || null,
+						expiresAt,
+						immutable: cc.immutable,
+						noCache: cc.noCache,
+						mustRevalidate: cc.mustRevalidate,
+						cachedAt: now,
+						lastAccessed: now
+					};
+					store.put(updated);
+					updatedOk = true;
+				};
+				await awaitTransaction$1(tx);
+				return updatedOk;
+			} catch (err) {
+				console.warn("[ResourceCache] Failed to refresh metadata for", normalizedPath, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Delete a single cached resource.
+		*
+		* @param {string} path
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static async delete(path, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const key = ResourceCache.makeKey(path, namespace);
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				const getReq = store.get(key);
+				getReq.onsuccess = () => {
+					const existing = getReq.result;
+					if (!existing) return;
+					const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
+					store.delete(key);
+					if (metaStore && removedSize > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - removedSize)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ResourceCache] Delete failed for", path, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Clear cached resources for a specific namespace, or all namespaces if omitted.
+		*
+		* @param {string|null} [namespace=null]
+		* @returns {Promise<boolean>}
+		*/
+		static async clear(namespace = null) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				if (!namespace) {
+					store.clear();
+					if (metaStore) metaStore.put({
+						key: TOTAL_SIZE_KEY,
+						totalSize: 0
+					});
+					await awaitTransaction$1(tx);
+					return true;
+				}
+				let removedBytes = 0;
+				const index = store.index("byNamespace");
+				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace;
+				const cursorReq = index.openCursor(range);
+				cursorReq.onsuccess = (event) => {
+					const cursor = event.target.result;
+					if (cursor) {
+						const val = cursor.value;
+						removedBytes += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+						cursor.delete();
+						cursor.continue();
+					} else if (metaStore && removedBytes > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - removedBytes)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ResourceCache] Clear failed:", err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Gather cache usage statistics (item count and total size in bytes).
+		*
+		* @param {string|null} [namespace=null]
+		* @returns {Promise<{available: boolean, count: number, totalSize: number, namespace: string|null}>}
+		*/
+		static async getStats(namespace = null) {
+			const db = await ResourceCache.open();
+			if (!db) return {
+				available: false,
+				count: 0,
+				totalSize: 0,
+				namespace
+			};
+			try {
+				const store = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME);
+				const source = namespace ? store.index("byNamespace") : store;
+				const range = namespace && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace || void 0;
+				let count = 0;
+				let totalSize = 0;
+				await new Promise((resolve, reject) => {
+					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							count++;
+							const val = cursor.value;
+							totalSize += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				return {
+					available: true,
+					count,
+					totalSize,
+					namespace
+				};
+			} catch (err) {
+				console.warn("[ResourceCache] getStats failed:", err?.message || err);
+				return {
+					available: false,
+					count: 0,
+					totalSize: 0,
+					namespace
+				};
+			}
+		}
+		/**
+		* Read the shared tracked total byte size from IndexedDB metadata.
+		*
+		* @returns {Promise<number|null>}
+		*/
+		static async getTrackedTotalSize() {
+			const db = await ResourceCache.open();
+			if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return null;
+			try {
+				const meta = await promisifyRequest$1(db.transaction(META_STORE_NAME, "readonly").objectStore(META_STORE_NAME).get(TOTAL_SIZE_KEY));
+				return meta && typeof meta.totalSize === "number" ? meta.totalSize : null;
+			} catch (_err) {
+				return null;
+			}
+		}
+		/**
+		* Close the IndexedDB connection and reset internal state.
+		*/
+		static close() {
+			if (_db) {
+				try {
+					_db.close();
+				} catch (_e) {}
+				_db = null;
+			}
+			_openPromise = null;
+			_disabled = false;
+			_pendingWrites$1.clear();
+		}
+		/**
+		* Atomically look up any existing record, read (or initialize) the shared byte total,
+		* evict least-recently-accessed records if `maxCacheSize` would be exceeded,
+		* write the new record, and persist the updated byte total — all in one readwrite transaction.
+		*
+		* @param {IDBDatabase} db
+		* @param {object} record
+		* @param {number} maxCacheSize
+		* @returns {Promise<void>}
+		*/
+		static async _writeWithAccounting(db, record, maxCacheSize) {
+			const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+			const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+			const store = tx.objectStore(STORE_NAME);
+			const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+			const finishWrite = (currentTotal, prevSize) => {
+				const projected = Math.max(0, currentTotal - prevSize) + record.size;
+				const commitRecord = (finalTotal) => {
+					store.put(record);
+					if (metaStore) metaStore.put({
+						key: TOTAL_SIZE_KEY,
+						totalSize: Math.max(0, finalTotal)
+					});
+				};
+				if (maxCacheSize > 0 && projected > maxCacheSize) {
+					const excess = projected - maxCacheSize;
+					let freed = 0;
+					const evictReq = store.index("byLastAccessed").openCursor();
+					evictReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor && freed < excess) {
+							const val = cursor.value;
+							if (val.key === record.key) {
+								cursor.continue();
+								return;
+							}
+							freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.delete();
+							cursor.continue();
+						} else commitRecord(projected - freed);
+					};
+				} else commitRecord(projected);
+			};
+			const existingReq = store.get(record.key);
+			existingReq.onsuccess = () => {
+				const existing = existingReq.result;
+				const prevSize = existing ? typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0 : 0;
+				if (!metaStore) {
+					finishWrite(prevSize, prevSize);
+					return;
+				}
+				const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+				metaReq.onsuccess = () => {
+					const meta = metaReq.result;
+					if (meta && typeof meta.totalSize === "number") {
+						finishWrite(meta.totalSize, prevSize);
+						return;
+					}
+					let scannedTotal = 0;
+					const scanReq = store.openCursor();
+					scanReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							const val = cursor.value;
+							scannedTotal += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.continue();
+						} else finishWrite(scannedTotal, prevSize);
+					};
+				};
+			};
+			await awaitTransaction$1(tx);
+		}
+		/**
+		* Evict least-recently-accessed records until at least targetBytes are freed.
+		*
+		* @param {IDBDatabase} db
+		* @param {number} targetBytes
+		* @param {string|null} [excludeKey=null]
+		* @returns {Promise<number>} number of evicted bytes
+		*/
+		static async _evictOldest(db, targetBytes, excludeKey = null) {
+			let freed = 0;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				const cursorReq = store.index("byLastAccessed").openCursor();
+				cursorReq.onsuccess = (event) => {
+					const cursor = event.target.result;
+					if (cursor && freed < targetBytes) {
+						const val = cursor.value;
+						if (excludeKey && val.key === excludeKey) {
+							cursor.continue();
+							return;
+						}
+						freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+						cursor.delete();
+						cursor.continue();
+					} else if (metaStore && freed > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - freed)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+			} catch (_err) {}
+			return freed;
+		}
+	};
+}));
+// src/DB/Loaders/ParsedTableCache.js
+/**
+* Serialize tracked Lua parses per VM instance so concurrent DB startup loads
+* cannot overwrite or drain each other's dependency tracker or Lua globals.
+*
+* @param {object} lua - Wasmoon Lua instance
+* @param {function(): Promise<any>} task
+* @returns {Promise<any>}
+*/
+function runSerializedForLuaVm(lua, task) {
+	if (!lua || typeof lua !== "object" && typeof lua !== "function") return task();
+	const run = (_luaVmQueues.get(lua) || Promise.resolve()).then(task, task);
+	const settled = run.then(() => void 0, () => void 0);
+	_luaVmQueues.set(lua, settled);
+	settled.finally(() => {
+		if (_luaVmQueues.get(lua) === settled) _luaVmQueues.delete(lua);
+	});
+	return run;
+}
+/**
+* Normalize an ArrayBuffer or ArrayBufferView into a Uint8Array view.
+*
+* @param {ArrayBuffer|ArrayBufferView} input
+* @returns {Uint8Array}
+*/
+function toUint8Array(input) {
+	if (input instanceof Uint8Array) return input;
+	if (input instanceof ArrayBuffer) return new Uint8Array(input);
+	if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+	return /* @__PURE__ */ new Uint8Array(0);
+}
+/**
+* Fast non-cryptographic fallback hash (64-bit split FNV-1a + byteLength)
+* used only when Web Crypto `crypto.subtle` is unavailable (e.g. plain HTTP).
+*
+* @param {Uint8Array} bytes
+* @returns {string}
+*/
+function computeFallbackHash(bytes) {
+	let h1 = 0x811c9dc5;
+	let h2 = 16777619;
+	for (let i = 0, len = bytes.length; i < len; ++i) {
+		const b = bytes[i];
+		h1 ^= b;
+		h1 = Math.imul(h1, 16777619) >>> 0;
+		h2 ^= b ^ i & 255;
+		h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+	}
+	return "fnv1a:" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0") + "-" + bytes.length;
+}
+/**
+* Compute SHA-256 hex digest for a single Uint8Array, falling back to FNV-1a.
+*
+* @param {Uint8Array} bytes
+* @returns {Promise<string>}
+*/
+async function hashSingleBuffer(bytes) {
+	try {
+		if (typeof crypto !== "undefined" && crypto && crypto.subtle && typeof crypto.subtle.digest === "function") {
+			const digest = await crypto.subtle.digest("SHA-256", bytes);
+			const out = new Uint8Array(digest);
+			let hex = "";
+			for (let i = 0; i < out.length; ++i) hex += out[i].toString(16).padStart(2, "0");
+			return "sha256:" + hex;
+		}
+	} catch (_err) {}
+	return computeFallbackHash(bytes);
+}
+/**
+* Check whether an error indicates IndexedDB storage quota exhaustion.
+*
+* @param {Error|DOMException} err
+* @returns {boolean}
+*/
+function isQuotaError(err) {
+	if (!err) return false;
+	const name = err.name || "";
+	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
+}
+/**
+* Wrap an IDBRequest in a Promise.
+*
+* @param {IDBRequest} request
+* @returns {Promise<any>}
+*/
+function promisifyRequest(request) {
+	return new Promise((resolve, reject) => {
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
+	});
+}
+/**
+* Wait for an IDBTransaction to complete or abort.
+* Captures request errors from bubbling `onerror` without rejecting early,
+* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
+*
+* @param {IDBTransaction} tx
+* @returns {Promise<void>}
+*/
+function awaitTransaction(tx) {
+	return new Promise((resolve, reject) => {
+		let capturedError = null;
+		tx.oncomplete = () => resolve();
+		tx.onerror = (event) => {
+			capturedError = event?.target?.error || tx.error || capturedError;
+		};
+		tx.onabort = () => {
+			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
+		};
+	});
+}
+var TOUCH_THROTTLE_MS, _pendingWrites, _luaVmQueues, ParsedTableCache;
+var init_ParsedTableCache = __esmMin((() => {
+	init_Configs();
+	init_Client();
+	init_LuaModuleLoader();
+	init_ResourceCache();
+	TOUCH_THROTTLE_MS = 6e4;
+	_pendingWrites = /* @__PURE__ */ new Map();
+	_luaVmQueues = /* @__PURE__ */ new WeakMap();
+	ParsedTableCache = class ParsedTableCache {
+		/**
+		* Whether parsed table caching is enabled.
+		* Also respects `ROConfig.parsedTableCache` (default: true).
+		* @var {boolean}
+		*/
+		static enabled = true;
+		/**
+		* Check if caching is active and IndexedDB is available.
+		*
+		* @returns {boolean}
+		*/
+		static isEnabled() {
+			if (!ParsedTableCache.enabled) return false;
+			if (Configs.get("parsedTableCache", true) === false) return false;
+			return ResourceCache.isAvailable();
+		}
+		/**
+		* Resolve the active namespace from runtime Configs.
+		*
+		* @returns {string}
+		*/
+		static getDefaultNamespace() {
+			return ResourceCache.buildNamespace(Configs.get("remoteClient", ""), Configs.get("cacheVersion", ""));
+		}
+		/**
+		* Normalize a source key (single filename or array of filenames).
+		*
+		* @param {string|string[]} sourceKey
+		* @returns {string}
+		*/
+		static normalizeSourceKey(sourceKey) {
+			if (Array.isArray(sourceKey)) return sourceKey.map((p) => ResourceCache.normalizePath(p).toLowerCase()).join("|");
+			return ResourceCache.normalizePath(sourceKey).toLowerCase();
+		}
+		/**
+		* Build the primary IndexedDB key for a parsed table entry.
+		* Overwriting the same key when file content changes prevents orphaned stale entries.
+		*
+		* @param {string} tableId
+		* @param {string} namespace
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @returns {string}
+		*/
+		static makeKey(tableId, namespace, sourceKey, charpage = "default") {
+			return `${tableId}::${namespace}::${ParsedTableCache.normalizeSourceKey(sourceKey)}::${charpage ? String(charpage).toLowerCase() : "default"}`;
+		}
+		/**
+		* Compute a deterministic content hash for one or more raw file buffers.
+		*
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} buffers
+		* @returns {Promise<string>}
+		*/
+		static async computeBytesHash(buffers) {
+			const list = Array.isArray(buffers) ? buffers : [buffers];
+			const parts = new Array(list.length);
+			for (let i = 0; i < list.length; ++i) parts[i] = await hashSingleBuffer(toUint8Array(list[i]));
+			return parts.join("+");
+		}
+		/**
+		* Retrieve a cached parsed table record.
+		*
+		* @param {string} tableId
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @param {string} [namespace]
+		* @returns {Promise<object|null>}
+		*/
+		static async get(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
+			const db = await ResourceCache.open();
+			if (!db) return null;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return null;
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
+			try {
+				return await promisifyRequest(db.transaction(storeName, "readonly").objectStore(storeName).get(key)) || null;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Read failed for", tableId, err?.message || err);
+				return null;
+			}
+		}
+		/**
+		* Store a parsed table payload with its source content hash and parser version.
+		*
+		* @param {object} options
+		* @param {string} options.tableId
+		* @param {string|string[]} options.sourceKey
+		* @param {string} [options.charpage='default']
+		* @param {string} options.hash
+		* @param {any} options.payload
+		* @param {number} [options.parserVersion=1]
+		* @param {string} [options.namespace]
+		* @param {Array<{path: string, hash: string}>} [options.dependencies=[]]
+		* @returns {Promise<boolean>}
+		*/
+		static set({ tableId, sourceKey, charpage = "default", hash, payload, parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), dependencies = [] }) {
+			if (!tableId || !hash || payload === void 0) return Promise.resolve(false);
+			const normalizedSource = ParsedTableCache.normalizeSourceKey(sourceKey);
+			const cp = charpage ? String(charpage).toLowerCase() : "default";
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, cp);
+			const existingPending = _pendingWrites.get(key);
+			if (existingPending && existingPending.hash === hash) return existingPending.promise;
+			const writePromise = (async () => {
+				if (existingPending) await existingPending.promise.catch(() => {});
+				const db = await ResourceCache.open();
+				if (!db) return false;
+				const storeName = ResourceCache.parsedTablesStoreName;
+				if (!db.objectStoreNames.contains(storeName)) return false;
+				const now = Date.now();
+				const record = {
+					key,
+					tableId,
+					namespace,
+					sourceKey: normalizedSource,
+					charpage: cp,
+					parserVersion,
+					hash,
+					dependencies: Array.isArray(dependencies) ? dependencies : [],
+					cachedAt: now,
+					lastAccessed: now,
+					payload
+				};
+				try {
+					await ParsedTableCache._putRecord(db, storeName, record);
+					return true;
+				} catch (err) {
+					if (isQuotaError(err)) {
+						if (await ParsedTableCache._evictOldest(db, storeName, 5) > 0) try {
+							await ParsedTableCache._putRecord(db, storeName, record);
+							return true;
+						} catch (retryErr) {
+							console.warn("[ParsedTableCache] Quota exceeded even after eviction for", tableId, retryErr?.message || retryErr);
+							return false;
+						}
+						console.warn("[ParsedTableCache] Quota exceeded for", tableId);
+						return false;
+					}
+					console.warn("[ParsedTableCache] Write failed for", tableId, err?.message || err);
+					return false;
+				}
+			})();
+			const pendingEntry = {
+				promise: writePromise,
+				hash
+			};
+			_pendingWrites.set(key, pendingEntry);
+			writePromise.finally(() => {
+				if (_pendingWrites.get(key) === pendingEntry) _pendingWrites.delete(key);
+			});
+			return writePromise;
+		}
+		/**
+		* Declarative cache-or-parse helper designed for any DB table loader.
+		*
+		* @param {object} options
+		* @param {string} options.tableId - Logical table identifier (e.g. 'itemInfo')
+		* @param {string|string[]} options.sourceKey - Source file path(s)
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers - Raw file bytes
+		* @param {string} [options.charpage='default'] - Encoding used while parsing
+		* @param {number} [options.parserVersion=1] - Bump when parser output schema changes
+		* @param {string} [options.namespace] - Cache namespace (defaults to remoteClient + cacheVersion)
+		* @param {function(): Promise<any>|any} options.parse - Parser callback invoked on cache miss
+		* @param {function(any): boolean} [options.shouldCache] - Optional predicate; returning false skips caching and removes any stale entry
+		* @param {function(): Promise<Array<{path: string, hash: string}>>|Array<{path: string, hash: string}>} [options.getDependencies] - Optional resolver returning tracked dependency hashes after parse
+		* @param {function(Array<{path: string, hash: string}>): Promise<boolean>|boolean} [options.validateDependencies] - Optional validator checked before serving a cached entry that has dependencies
+		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
+		*/
+		static async getOrParse({ tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache, getDependencies, validateDependencies }) {
+			if (!ParsedTableCache.isEnabled()) return {
+				data: await parse(),
+				fromCache: false,
+				hash: null
+			};
+			let hash = null;
+			try {
+				hash = await ParsedTableCache.computeBytesHash(buffers);
+				const cached = await ParsedTableCache.get(tableId, sourceKey, charpage, namespace);
+				if (cached && cached.hash === hash && cached.parserVersion === parserVersion && cached.payload !== void 0) {
+					let depsValid = true;
+					if (Array.isArray(cached.dependencies) && cached.dependencies.length > 0) {
+						if (typeof validateDependencies !== "function") depsValid = false;
+						else depsValid = Boolean(await validateDependencies(cached.dependencies));
+					}
+					if (depsValid) {
+						ParsedTableCache._touch(cached);
+						return {
+							data: cached.payload,
+							fromCache: true,
+							hash
+						};
+					}
+				}
+			} catch (err) {
+				console.warn("[ParsedTableCache] Lookup failed, falling back to parser:", err?.message || err);
+			}
+			const data = await parse();
+			if (!(typeof shouldCache === "function" ? !!shouldCache(data) : true)) ParsedTableCache.delete(tableId, sourceKey, charpage, namespace);
+			else if (hash && data !== null && data !== void 0) {
+				let dependencies = [];
+				if (typeof getDependencies === "function") try {
+					const resolvedDeps = await getDependencies();
+					if (Array.isArray(resolvedDeps)) dependencies = resolvedDeps;
+				} catch (_err) {
+					dependencies = [];
+				}
+				ParsedTableCache.set({
+					tableId,
+					sourceKey,
+					charpage,
+					hash,
+					payload: data,
+					parserVersion,
+					namespace,
+					dependencies
+				});
+			}
+			return {
+				data,
+				fromCache: false,
+				hash
+			};
+		}
+		/**
+		* Load raw bytes for a tracked Lua dependency path (VFS or remote URL).
+		*
+		* @param {string} depPath
+		* @returns {Promise<Uint8Array|null>}
+		*/
+		static async loadLuaDependencyBytes(depPath) {
+			if (!depPath) return null;
+			if (LuaModuleLoader.isRemoteUrl(depPath)) try {
+				return await LuaModuleLoader.loadCandidateData(depPath);
+			} catch (_err) {
+				return null;
+			}
+			return new Promise((resolve) => {
+				Client.loadFile(depPath, (file) => {
+					if (!file) {
+						resolve(null);
+						return;
+					}
+					const bytes = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+					resolve(bytes && bytes.byteLength > 0 ? bytes : null);
+				}, () => resolve(null));
+			});
+		}
+		/**
+		* Build a fingerprint of the active LuaModuleLoader search configuration.
+		*
+		* @returns {string}
+		*/
+		static getLuaSearchConfigFingerprint() {
+			const paths = LuaModuleLoader.getSearchPaths();
+			const remoteBase = Configs.get("luaRemoteBaseUrl", "") || "";
+			return `${paths.join(";")}|${remoteBase}`;
+		}
+		/**
+		* Convenience wrapper around `getOrParse` for Lua `.lub`/`.lua` table loaders.
+		* Automatically tracks resolved and missing Lua module/file lookups via `LuaModuleLoader`
+		* during `parse()`, and revalidates search configuration, candidate priority order,
+		* and winning-file hashes on subsequent cache lookups.
+		*
+		* @param {object} options
+		* @param {object} options.lua - Wasmoon Lua instance
+		* @param {string} options.tableId
+		* @param {string|string[]} options.sourceKey
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers
+		* @param {string} [options.charpage='default']
+		* @param {number} [options.parserVersion=1]
+		* @param {string} [options.namespace]
+		* @param {function(): Promise<any>|any} options.parse
+		* @param {function(any): boolean} [options.shouldCache]
+		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
+		*/
+		static async getOrParseLua({ lua, tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache }) {
+			let trackedDependencies = [];
+			let hasUntrackedDeps = false;
+			return ParsedTableCache.getOrParse({
+				tableId,
+				sourceKey,
+				buffers,
+				charpage,
+				parserVersion,
+				namespace,
+				shouldCache: (data) => {
+					if (hasUntrackedDeps) return false;
+					return typeof shouldCache === "function" ? !!shouldCache(data) : true;
+				},
+				getDependencies: () => trackedDependencies,
+				validateDependencies: async (deps) => {
+					const currentSearchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
+					for (let i = 0; i < deps.length; ++i) {
+						const dep = deps[i];
+						if (!dep || !dep.target) return false;
+						if (dep.searchConfig !== void 0 && dep.searchConfig !== currentSearchConfig) return false;
+						const searchPathOverride = dep.searchPath ?? void 0;
+						const candidates = dep.kind === "file" ? LuaModuleLoader.resolveFileCandidates(dep.target, searchPathOverride) : LuaModuleLoader.resolveCandidates(dep.target, searchPathOverride);
+						let currentWinner = null;
+						let currentBytes = null;
+						for (let c = 0; c < candidates.length; ++c) {
+							const bytes = await ParsedTableCache.loadLuaDependencyBytes(candidates[c]);
+							if (bytes) {
+								currentWinner = candidates[c];
+								currentBytes = bytes;
+								break;
+							}
+						}
+						if (currentWinner !== dep.resolvedPath) return false;
+						if (currentWinner !== null) {
+							if (!dep.hash || !currentBytes) return false;
+							if (await ParsedTableCache.computeBytesHash(currentBytes) !== dep.hash) return false;
+						}
+					}
+					return true;
+				},
+				parse: () => runSerializedForLuaVm(lua, async () => {
+					const searchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
+					hasUntrackedDeps = false;
+					LuaModuleLoader.startDependencyTracking(lua);
+					try {
+						return await parse();
+					} finally {
+						const { lookups, untracked } = LuaModuleLoader.stopDependencyTracking(lua);
+						hasUntrackedDeps = untracked;
+						if (!untracked && lookups.length > 0) {
+							const recorded = [];
+							for (let i = 0; i < lookups.length; ++i) {
+								const dep = lookups[i];
+								const depHash = dep.resolvedPath && dep.bytes ? await ParsedTableCache.computeBytesHash(dep.bytes) : null;
+								recorded.push({
+									kind: dep.kind || "module",
+									target: dep.target,
+									searchPath: dep.searchPath ?? null,
+									resolvedPath: dep.resolvedPath || null,
+									hash: depHash,
+									searchConfig
+								});
+							}
+							trackedDependencies = recorded;
+						} else trackedDependencies = [];
+					}
+				})
+			});
+		}
+		/**
+		* Wait for all in-flight background writes to complete (useful for tests/diagnostics).
+		*
+		* @returns {Promise<void>}
+		*/
+		static async flush() {
+			if (_pendingWrites.size === 0) return;
+			await Promise.allSettled(Array.from(_pendingWrites.values(), (entry) => entry.promise));
+		}
+		/**
+		* Delete a single cached parsed table entry.
+		*
+		* @param {string} tableId
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @param {string} [namespace]
+		* @returns {Promise<boolean>}
+		*/
+		static async delete(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return false;
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				tx.objectStore(storeName).delete(key);
+				await awaitTransaction(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Delete failed for", tableId, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Clear cached parsed tables for a specific tableId, or all parsed tables if omitted.
+		* Never touches the raw `resources` store.
+		*
+		* @param {string|null} [tableId=null]
+		* @returns {Promise<boolean>}
+		*/
+		static async clear(tableId = null) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return false;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const store = tx.objectStore(storeName);
+				if (!tableId) {
+					store.clear();
+					await awaitTransaction(tx);
+					return true;
+				}
+				const index = store.index("byTableId");
+				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId;
+				await new Promise((resolve, reject) => {
+					const cursorReq = index.openCursor(range);
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							cursor.delete();
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				await awaitTransaction(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Clear failed:", err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Retrieve parsed table cache statistics.
+		*
+		* @param {string|null} [tableId=null]
+		* @returns {Promise<{available: boolean, count: number, tableId: string|null}>}
+		*/
+		static async getStats(tableId = null) {
+			const db = await ResourceCache.open();
+			if (!db) return {
+				available: false,
+				count: 0,
+				tableId
+			};
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return {
+				available: false,
+				count: 0,
+				tableId
+			};
+			try {
+				const store = db.transaction(storeName, "readonly").objectStore(storeName);
+				const source = tableId ? store.index("byTableId") : store;
+				const range = tableId && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId || void 0;
+				let count = 0;
+				await new Promise((resolve, reject) => {
+					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							count++;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				return {
+					available: true,
+					count,
+					tableId
+				};
+			} catch (err) {
+				console.warn("[ParsedTableCache] getStats failed:", err?.message || err);
+				return {
+					available: false,
+					count: 0,
+					tableId
+				};
+			}
+		}
+		/**
+		* Lazily update lastAccessed timestamp for LRU eviction.
+		*
+		* @param {object} entry
+		* @param {number} [now=Date.now()]
+		* @returns {Promise<void>}
+		*/
+		static async _touch(entry, now = Date.now()) {
+			if (!entry || !entry.key) return;
+			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS) return;
+			if (_pendingWrites.has(entry.key)) return;
+			const db = await ResourceCache.open();
+			if (!db) return;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const store = tx.objectStore(storeName);
+				const current = await promisifyRequest(store.get(entry.key));
+				if (current && current.hash === entry.hash) store.put({
+					...current,
+					lastAccessed: now
+				});
+				await awaitTransaction(tx);
+			} catch (_err) {}
+		}
+		static async _putRecord(db, storeName, record) {
+			const tx = db.transaction(storeName, "readwrite");
+			tx.objectStore(storeName).put(record);
+			await awaitTransaction(tx);
+		}
+		static async _evictOldest(db, storeName, maxEntries) {
+			let evicted = 0;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const index = tx.objectStore(storeName).index("byLastAccessed");
+				await new Promise((resolve, reject) => {
+					const cursorReq = index.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor && evicted < maxEntries) {
+							cursor.delete();
+							evicted++;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Eviction cursor failed"));
+				});
+				await awaitTransaction(tx);
+			} catch (_err) {}
+			return evicted;
+		}
+	};
+}));
+// src/DB/Skills/SkillTreeView.js
+function duplicateEntry$6(origin) {
+	const value = SkillTreeView[origin];
+	for (let i = 1, count = arguments.length; i < count; ++i) SkillTreeView[arguments[i]] = value;
+}
+var SkillTreeView;
+var init_SkillTreeView = __esmMin((() => {
+	init_SkillConst();
+	init_JobConst();
+	SkillTreeView = {};
+	SkillTreeView[JobConst_default.NOVICE] = {
+		list: 1,
+		beforeJob: null,
+		[SkillConst_default.NV_BASIC]: 0,
+		[SkillConst_default.NV_FIRSTAID]: 7,
+		[SkillConst_default.NV_TRICKDEAD]: 14
+	};
+	SkillTreeView[JobConst_default.SWORDMAN] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.SM_SWORD]: 1,
+		[SkillConst_default.SM_RECOVERY]: 2,
+		[SkillConst_default.SM_BASH]: 3,
+		[SkillConst_default.SM_PROVOKE]: 4,
+		[SkillConst_default.SM_AUTOBERSERK]: 5,
+		[SkillConst_default.SM_MOVINGRECOVERY]: 6,
+		[SkillConst_default.SM_TWOHAND]: 8,
+		[SkillConst_default.SM_MAGNUM]: 10,
+		[SkillConst_default.SM_ENDURE]: 11,
+		[SkillConst_default.SM_FATALBLOW]: 12
+	};
+	SkillTreeView[JobConst_default.MAGICIAN] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.MG_STONECURSE]: 1,
+		[SkillConst_default.MG_COLDBOLT]: 2,
+		[SkillConst_default.MG_LIGHTNINGBOLT]: 3,
+		[SkillConst_default.MG_NAPALMBEAT]: 4,
+		[SkillConst_default.MG_FIREBOLT]: 5,
+		[SkillConst_default.MG_SIGHT]: 6,
+		[SkillConst_default.MG_SRECOVERY]: 8,
+		[SkillConst_default.MG_FROSTDIVER]: 9,
+		[SkillConst_default.MG_THUNDERSTORM]: 10,
+		[SkillConst_default.MG_SOULSTRIKE]: 11,
+		[SkillConst_default.MG_FIREBALL]: 12,
+		[SkillConst_default.MG_ENERGYCOAT]: 13,
+		[SkillConst_default.MG_SAFETYWALL]: 18,
+		[SkillConst_default.MG_FIREWALL]: 19
+	};
+	SkillTreeView[JobConst_default.ARCHER] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.AC_DOUBLE]: 2,
+		[SkillConst_default.AC_OWL]: 3,
+		[SkillConst_default.AC_CHARGEARROW]: 5,
+		[SkillConst_default.AC_SHOWER]: 9,
+		[SkillConst_default.AC_VULTURE]: 10,
+		[SkillConst_default.AC_MAKINGARROW]: 12,
+		[SkillConst_default.AC_CONCENTRATION]: 17
+	};
+	SkillTreeView[JobConst_default.ACOLYTE] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.AL_RUWACH]: 1,
+		[SkillConst_default.AL_HEAL]: 2,
+		[SkillConst_default.AL_HOLYWATER]: 3,
+		[SkillConst_default.AL_DP]: 5,
+		[SkillConst_default.AL_HOLYLIGHT]: 6,
+		[SkillConst_default.AL_TELEPORT]: 8,
+		[SkillConst_default.AL_CURE]: 9,
+		[SkillConst_default.AL_INCAGI]: 10,
+		[SkillConst_default.AL_BLESSING]: 11,
+		[SkillConst_default.AL_DEMONBANE]: 12,
+		[SkillConst_default.AL_ANGELUS]: 13,
+		[SkillConst_default.AL_WARP]: 15,
+		[SkillConst_default.AL_DECAGI]: 17,
+		[SkillConst_default.AL_CRUCIS]: 19,
+		[SkillConst_default.AL_PNEUMA]: 22
+	};
+	SkillTreeView[JobConst_default.MERCHANT] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.MC_INCCARRY]: 1,
+		[SkillConst_default.MC_MAMMONITE]: 3,
+		[SkillConst_default.MC_IDENTIFY]: 4,
+		[SkillConst_default.MC_LOUD]: 5,
+		[SkillConst_default.MC_DISCOUNT]: 8,
+		[SkillConst_default.MC_PUSHCART]: 9,
+		[SkillConst_default.MC_CHANGECART]: 12,
+		[SkillConst_default.MC_CARTDECORATE]: 13,
+		[SkillConst_default.MC_OVERCHARGE]: 15,
+		[SkillConst_default.MC_VENDING]: 16,
+		[SkillConst_default.MC_CARTREVOLUTION]: 19
+	};
+	SkillTreeView[JobConst_default.THIEF] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.TF_DOUBLE]: 1,
+		[SkillConst_default.TF_STEAL]: 2,
+		[SkillConst_default.TF_POISON]: 3,
+		[SkillConst_default.TF_SPRINKLESAND]: 4,
+		[SkillConst_default.TF_THROWSTONE]: 5,
+		[SkillConst_default.TF_MISS]: 8,
+		[SkillConst_default.TF_HIDING]: 9,
+		[SkillConst_default.TF_DETOXIFY]: 10,
+		[SkillConst_default.TF_BACKSLIDING]: 11,
+		[SkillConst_default.TF_PICKSTONE]: 12
+	};
+	SkillTreeView[JobConst_default.KNIGHT] = {
+		list: 2,
+		beforeJob: JobConst_default.SWORDMAN,
+		[SkillConst_default.KN_TWOHANDQUICKEN]: 0,
+		[SkillConst_default.KN_AUTOCOUNTER]: 1,
+		[SkillConst_default.KN_RIDING]: 2,
+		[SkillConst_default.KN_SPEARMASTERY]: 3,
+		[SkillConst_default.KN_CHARGEATK]: 6,
+		[SkillConst_default.KN_BOWLINGBASH]: 8,
+		[SkillConst_default.KN_CAVALIERMASTERY]: 9,
+		[SkillConst_default.KN_PIERCE]: 10,
+		[SkillConst_default.KN_ONEHAND]: 13,
+		[SkillConst_default.KN_SPEARBOOMERANG]: 16,
+		[SkillConst_default.KN_SPEARSTAB]: 17,
+		[SkillConst_default.KN_BRANDISHSPEAR]: 24
+	};
+	SkillTreeView[JobConst_default.PRIEST] = {
+		list: 2,
+		beforeJob: JobConst_default.ACOLYTE,
+		[SkillConst_default.PR_KYRIE]: 0,
+		[SkillConst_default.PR_MAGNIFICAT]: 1,
+		[SkillConst_default.PR_STRECOVERY]: 2,
+		[SkillConst_default.MG_SRECOVERY]: 3,
+		[SkillConst_default.PR_LEXDIVINA]: 4,
+		[SkillConst_default.PR_IMPOSITIO]: 5,
+		[SkillConst_default.PR_SANCTUARY]: 6,
+		[SkillConst_default.PR_GLORIA]: 7,
+		[SkillConst_default.PR_SLOWPOISON]: 8,
+		[SkillConst_default.ALL_RESURRECTION]: 9,
+		[SkillConst_default.PR_LEXAETERNA]: 11,
+		[SkillConst_default.PR_SUFFRAGIUM]: 12,
+		[SkillConst_default.PR_ASPERSIO]: 13,
+		[SkillConst_default.PR_BENEDICTIO]: 14,
+		[SkillConst_default.PR_MACEMASTERY]: 15,
+		[SkillConst_default.PR_TURNUNDEAD]: 16,
+		[SkillConst_default.MG_SAFETYWALL]: 20,
+		[SkillConst_default.PR_MAGNUS]: 25,
+		[SkillConst_default.PR_REDEMPTIO]: 27
+	};
+	SkillTreeView[JobConst_default.WIZARD] = {
+		list: 2,
+		beforeJob: JobConst_default.MAGICIAN,
+		[SkillConst_default.WZ_ESTIMATION]: 0,
+		[SkillConst_default.WZ_ICEWALL]: 1,
+		[SkillConst_default.WZ_JUPITEL]: 2,
+		[SkillConst_default.WZ_EARTHSPIKE]: 3,
+		[SkillConst_default.WZ_SIGHTRASHER]: 4,
+		[SkillConst_default.WZ_FIREPILLAR]: 5,
+		[SkillConst_default.WZ_SIGHTBLASTER]: 6,
+		[SkillConst_default.WZ_FROSTNOVA]: 8,
+		[SkillConst_default.WZ_VERMILION]: 9,
+		[SkillConst_default.WZ_HEAVENDRIVE]: 10,
+		[SkillConst_default.WZ_METEOR]: 11,
+		[SkillConst_default.WZ_WATERBALL]: 15,
+		[SkillConst_default.WZ_QUAGMIRE]: 17,
+		[SkillConst_default.WZ_STORMGUST]: 22
+	};
+	SkillTreeView[JobConst_default.BLACKSMITH] = {
+		list: 2,
+		beforeJob: JobConst_default.MERCHANT,
+		[SkillConst_default.BS_IRON]: 0,
+		[SkillConst_default.BS_HILTBINDING]: 1,
+		[SkillConst_default.BS_SKINTEMPER]: 2,
+		[SkillConst_default.BS_HAMMERFALL]: 3,
+		[SkillConst_default.BS_DAGGER]: 5,
+		[SkillConst_default.BS_STEEL]: 7,
+		[SkillConst_default.BS_ENCHANTEDSTONE]: 8,
+		[SkillConst_default.BS_WEAPONRESEARCH]: 9,
+		[SkillConst_default.BS_ADRENALINE]: 10,
+		[SkillConst_default.BS_SPEAR]: 11,
+		[SkillConst_default.BS_SWORD]: 12,
+		[SkillConst_default.BS_KNUCKLE]: 13,
+		[SkillConst_default.BS_FINDINGORE]: 14,
+		[SkillConst_default.BS_ORIDEOCON]: 15,
+		[SkillConst_default.BS_REPAIRWEAPON]: 16,
+		[SkillConst_default.BS_WEAPONPERFECT]: 17,
+		[SkillConst_default.BS_OVERTHRUST]: 18,
+		[SkillConst_default.BS_TWOHANDSWORD]: 19,
+		[SkillConst_default.BS_MACE]: 20,
+		[SkillConst_default.BS_MAXIMIZE]: 24,
+		[SkillConst_default.BS_AXE]: 26,
+		[SkillConst_default.BS_ADRENALINE2]: 31,
+		[SkillConst_default.BS_GREED]: 33,
+		[SkillConst_default.BS_UNFAIRLYTRICK]: 34
+	};
+	SkillTreeView[JobConst_default.HUNTER] = {
+		list: 2,
+		beforeJob: JobConst_default.ARCHER,
+		[SkillConst_default.HT_BEASTBANE]: 0,
+		[SkillConst_default.HT_SKIDTRAP]: 2,
+		[SkillConst_default.HT_LANDMINE]: 4,
+		[SkillConst_default.HT_POWER]: 6,
+		[SkillConst_default.HT_FALCON]: 7,
+		[SkillConst_default.HT_FLASHER]: 9,
+		[SkillConst_default.HT_ANKLESNARE]: 10,
+		[SkillConst_default.HT_REMOVETRAP]: 11,
+		[SkillConst_default.HT_PHANTASMIC]: 13,
+		[SkillConst_default.HT_BLITZBEAT]: 14,
+		[SkillConst_default.HT_SANDMAN]: 15,
+		[SkillConst_default.HT_FREEZINGTRAP]: 16,
+		[SkillConst_default.HT_SHOCKWAVE]: 17,
+		[SkillConst_default.HT_SPRINGTRAP]: 18,
+		[SkillConst_default.HT_DETECTING]: 19,
+		[SkillConst_default.HT_STEELCROW]: 21,
+		[SkillConst_default.HT_BLASTMINE]: 22,
+		[SkillConst_default.HT_TALKIEBOX]: 24,
+		[SkillConst_default.HT_CLAYMORETRAP]: 29
+	};
+	SkillTreeView[JobConst_default.ASSASSIN] = {
+		list: 2,
+		beforeJob: JobConst_default.THIEF,
+		[SkillConst_default.AS_RIGHT]: 0,
+		[SkillConst_default.AS_KATAR]: 1,
+		[SkillConst_default.AS_CLOAKING]: 2,
+		[SkillConst_default.AS_ENCHANTPOISON]: 3,
+		[SkillConst_default.AS_VENOMKNIFE]: 6,
+		[SkillConst_default.AS_LEFT]: 7,
+		[SkillConst_default.AS_SONICBLOW]: 8,
+		[SkillConst_default.AS_VENOMDUST]: 10,
+		[SkillConst_default.AS_POISONREACT]: 11,
+		[SkillConst_default.AS_SONICACCEL]: 13,
+		[SkillConst_default.AS_GRIMTOOTH]: 15,
+		[SkillConst_default.AS_SPLASHER]: 17
+	};
+	SkillTreeView[JobConst_default.CRUSADER] = {
+		list: 2,
+		beforeJob: JobConst_default.SWORDMAN,
+		[SkillConst_default.CR_TRUST]: 0,
+		[SkillConst_default.CR_AUTOGUARD]: 2,
+		[SkillConst_default.KN_SPEARMASTERY]: 4,
+		[SkillConst_default.KN_RIDING]: 5,
+		[SkillConst_default.CR_SHRINK]: 6,
+		[SkillConst_default.AL_CURE]: 7,
+		[SkillConst_default.CR_HOLYCROSS]: 8,
+		[SkillConst_default.CR_SHIELDCHARGE]: 9,
+		[SkillConst_default.CR_SPEARQUICKEN]: 11,
+		[SkillConst_default.KN_CAVALIERMASTERY]: 12,
+		[SkillConst_default.AL_DP]: 14,
+		[SkillConst_default.CR_GRANDCROSS]: 15,
+		[SkillConst_default.CR_SHIELDBOOMERANG]: 16,
+		[SkillConst_default.AL_DEMONBANE]: 21,
+		[SkillConst_default.CR_REFLECTSHIELD]: 23,
+		[SkillConst_default.CR_DEFENDER]: 24,
+		[SkillConst_default.AL_HEAL]: 28,
+		[SkillConst_default.CR_DEVOTION]: 29,
+		[SkillConst_default.CR_PROVIDENCE]: 35
+	};
+	SkillTreeView[JobConst_default.MONK] = {
+		list: 2,
+		beforeJob: JobConst_default.ACOLYTE,
+		[SkillConst_default.MO_IRONHAND]: 0,
+		[SkillConst_default.MO_CALLSPIRITS]: 1,
+		[SkillConst_default.MO_DODGE]: 2,
+		[SkillConst_default.MO_TRIPLEATTACK]: 3,
+		[SkillConst_default.MO_KITRANSLATION]: 5,
+		[SkillConst_default.MO_ABSORBSPIRITS]: 7,
+		[SkillConst_default.MO_INVESTIGATE]: 8,
+		[SkillConst_default.MO_BLADESTOP]: 9,
+		[SkillConst_default.MO_CHAINCOMBO]: 10,
+		[SkillConst_default.MO_BALKYOUNG]: 12,
+		[SkillConst_default.MO_EXPLOSIONSPIRITS]: 14,
+		[SkillConst_default.MO_FINGEROFFENSIVE]: 15,
+		[SkillConst_default.MO_SPIRITSRECOVERY]: 16,
+		[SkillConst_default.MO_COMBOFINISH]: 17,
+		[SkillConst_default.MO_EXTREMITYFIST]: 22,
+		[SkillConst_default.MO_STEELBODY]: 24,
+		[SkillConst_default.MO_BODYRELOCATION]: 30
+	};
+	SkillTreeView[JobConst_default.SAGE] = {
+		list: 2,
+		beforeJob: JobConst_default.MAGICIAN,
+		[SkillConst_default.SA_ADVANCEDBOOK]: 0,
+		[SkillConst_default.WZ_ESTIMATION]: 1,
+		[SkillConst_default.SA_ELEMENTWATER]: 2,
+		[SkillConst_default.SA_ELEMENTWIND]: 3,
+		[SkillConst_default.SA_ELEMENTGROUND]: 4,
+		[SkillConst_default.SA_ELEMENTFIRE]: 5,
+		[SkillConst_default.SA_CREATECON]: 6,
+		[SkillConst_default.SA_DRAGONOLOGY]: 7,
+		[SkillConst_default.SA_SEISMICWEAPON]: 8,
+		[SkillConst_default.SA_CASTCANCEL]: 9,
+		[SkillConst_default.SA_MAGICROD]: 10,
+		[SkillConst_default.SA_FROSTWEAPON]: 11,
+		[SkillConst_default.SA_LIGHTNINGLOADER]: 12,
+		[SkillConst_default.SA_FLAMELAUNCHER]: 13,
+		[SkillConst_default.WZ_EARTHSPIKE]: 15,
+		[SkillConst_default.SA_FREECAST]: 16,
+		[SkillConst_default.SA_SPELLBREAKER]: 17,
+		[SkillConst_default.SA_DELUGE]: 18,
+		[SkillConst_default.SA_VIOLENTGALE]: 19,
+		[SkillConst_default.SA_VOLCANO]: 20,
+		[SkillConst_default.WZ_HEAVENDRIVE]: 22,
+		[SkillConst_default.SA_AUTOSPELL]: 23,
+		[SkillConst_default.SA_DISPELL]: 24,
+		[SkillConst_default.SA_LANDPROTECTOR]: 26,
+		[SkillConst_default.SA_ABRACADABRA]: 33
+	};
+	SkillTreeView[JobConst_default.ROGUE] = {
+		list: 2,
+		beforeJob: JobConst_default.THIEF,
+		[SkillConst_default.AC_VULTURE]: 0,
+		[SkillConst_default.RG_TUNNELDRIVE]: 1,
+		[SkillConst_default.RG_SNATCHER]: 2,
+		[SkillConst_default.RG_STRIPHELM]: 3,
+		[SkillConst_default.SM_SWORD]: 4,
+		[SkillConst_default.RG_CLOSECONFINE]: 5,
+		[SkillConst_default.AC_DOUBLE]: 7,
+		[SkillConst_default.RG_STEALCOIN]: 9,
+		[SkillConst_default.RG_STRIPSHIELD]: 10,
+		[SkillConst_default.RG_GANGSTER]: 11,
+		[SkillConst_default.HT_REMOVETRAP]: 14,
+		[SkillConst_default.RG_BACKSTAP]: 16,
+		[SkillConst_default.RG_STRIPARMOR]: 17,
+		[SkillConst_default.RG_CLEANER]: 18,
+		[SkillConst_default.RG_COMPULSION]: 19,
+		[SkillConst_default.RG_RAID]: 22,
+		[SkillConst_default.RG_STRIPWEAPON]: 24,
+		[SkillConst_default.RG_FLAGGRAFFITI]: 25,
+		[SkillConst_default.RG_INTIMIDATE]: 29,
+		[SkillConst_default.RG_GRAFFITI]: 32,
+		[SkillConst_default.RG_PLAGIARISM]: 36
+	};
+	SkillTreeView[JobConst_default.ALCHEMIST] = {
+		list: 2,
+		beforeJob: JobConst_default.MERCHANT,
+		[SkillConst_default.AM_LEARNINGPOTION]: 0,
+		[SkillConst_default.AM_SPHEREMINE]: 1,
+		[SkillConst_default.AM_AXEMASTERY]: 2,
+		[SkillConst_default.AM_CP_HELM]: 3,
+		[SkillConst_default.AM_BIOETHICS]: 4,
+		[SkillConst_default.AM_TWILIGHT1]: 6,
+		[SkillConst_default.AM_PHARMACY]: 7,
+		[SkillConst_default.AM_POTIONPITCHER]: 8,
+		[SkillConst_default.AM_CP_SHIELD]: 10,
+		[SkillConst_default.AM_REST]: 11,
+		[SkillConst_default.AM_BERSERKPITCHER]: 12,
+		[SkillConst_default.AM_TWILIGHT2]: 13,
+		[SkillConst_default.AM_DEMONSTRATION]: 15,
+		[SkillConst_default.AM_CP_ARMOR]: 17,
+		[SkillConst_default.AM_CALLHOMUN]: 18,
+		[SkillConst_default.AM_TWILIGHT3]: 20,
+		[SkillConst_default.AM_ACIDTERROR]: 22,
+		[SkillConst_default.AM_CP_WEAPON]: 24,
+		[SkillConst_default.AM_RESURRECTHOMUN]: 25,
+		[SkillConst_default.AM_CANNIBALIZE]: 29
+	};
+	SkillTreeView[JobConst_default.BARD] = {
+		list: 2,
+		beforeJob: JobConst_default.ARCHER,
+		[SkillConst_default.BD_ADAPTATION]: 0,
+		[SkillConst_default.BA_MUSICALLESSON]: 1,
+		[SkillConst_default.BA_DISSONANCE]: 3,
+		[SkillConst_default.BA_PANGVOICE]: 5,
+		[SkillConst_default.BD_ENCORE]: 7,
+		[SkillConst_default.BA_MUSICALSTRIKE]: 8,
+		[SkillConst_default.BA_WHISTLE]: 9,
+		[SkillConst_default.BA_ASSASSINCROSS]: 10,
+		[SkillConst_default.BA_POEMBRAGI]: 11,
+		[SkillConst_default.BA_APPLEIDUN]: 12,
+		[SkillConst_default.BA_FROSTJOKE]: 14,
+		[SkillConst_default.BD_LULLABY]: 16,
+		[SkillConst_default.BD_ROKISWEIL]: 17,
+		[SkillConst_default.BD_SIEGFRIED]: 18,
+		[SkillConst_default.BD_DRUMBATTLEFIELD]: 19,
+		[SkillConst_default.BD_INTOABYSS]: 23,
+		[SkillConst_default.BD_ETERNALCHAOS]: 24,
+		[SkillConst_default.BD_RICHMANKIM]: 25,
+		[SkillConst_default.BD_RINGNIBELUNGEN]: 26
+	};
+	SkillTreeView[JobConst_default.DANCER] = {
+		list: 2,
+		beforeJob: JobConst_default.ARCHER,
+		[SkillConst_default.BD_ADAPTATION]: 0,
+		[SkillConst_default.DC_DANCINGLESSON]: 1,
+		[SkillConst_default.DC_UGLYDANCE]: 3,
+		[SkillConst_default.DC_WINKCHARM]: 5,
+		[SkillConst_default.BD_ENCORE]: 7,
+		[SkillConst_default.DC_THROWARROW]: 8,
+		[SkillConst_default.DC_HUMMING]: 9,
+		[SkillConst_default.DC_DONTFORGETME]: 10,
+		[SkillConst_default.DC_FORTUNEKISS]: 11,
+		[SkillConst_default.DC_SERVICEFORYOU]: 12,
+		[SkillConst_default.DC_SCREAM]: 14,
+		[SkillConst_default.BD_LULLABY]: 16,
+		[SkillConst_default.BD_ROKISWEIL]: 17,
+		[SkillConst_default.BD_SIEGFRIED]: 18,
+		[SkillConst_default.BD_DRUMBATTLEFIELD]: 19,
+		[SkillConst_default.BD_INTOABYSS]: 23,
+		[SkillConst_default.BD_ETERNALCHAOS]: 24,
+		[SkillConst_default.BD_RICHMANKIM]: 25,
+		[SkillConst_default.BD_RINGNIBELUNGEN]: 26
+	};
+	SkillTreeView[JobConst_default.SUPERNOVICE] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.SM_SWORD]: 1,
+		[SkillConst_default.SM_BASH]: 2,
+		[SkillConst_default.SM_PROVOKE]: 3,
+		[SkillConst_default.TF_DOUBLE]: 4,
+		[SkillConst_default.TF_STEAL]: 5,
+		[SkillConst_default.TF_POISON]: 6,
+		[SkillConst_default.SM_RECOVERY]: 8,
+		[SkillConst_default.SM_MAGNUM]: 9,
+		[SkillConst_default.SM_ENDURE]: 10,
+		[SkillConst_default.TF_MISS]: 11,
+		[SkillConst_default.TF_HIDING]: 12,
+		[SkillConst_default.TF_DETOXIFY]: 13,
+		[SkillConst_default.MG_STONECURSE]: 15,
+		[SkillConst_default.MG_COLDBOLT]: 16,
+		[SkillConst_default.MG_LIGHTNINGBOLT]: 17,
+		[SkillConst_default.MG_NAPALMBEAT]: 18,
+		[SkillConst_default.MG_FIREBOLT]: 19,
+		[SkillConst_default.MG_SIGHT]: 20,
+		[SkillConst_default.MG_SRECOVERY]: 22,
+		[SkillConst_default.MG_FROSTDIVER]: 23,
+		[SkillConst_default.MG_THUNDERSTORM]: 24,
+		[SkillConst_default.MG_SOULSTRIKE]: 25,
+		[SkillConst_default.MG_FIREBALL]: 26,
+		[SkillConst_default.AL_RUWACH]: 28,
+		[SkillConst_default.AL_HEAL]: 29,
+		[SkillConst_default.AL_HOLYWATER]: 30,
+		[SkillConst_default.AL_DP]: 31,
+		[SkillConst_default.MG_SAFETYWALL]: 32,
+		[SkillConst_default.MG_FIREWALL]: 33,
+		[SkillConst_default.AC_OWL]: 34,
+		[SkillConst_default.AL_TELEPORT]: 35,
+		[SkillConst_default.AL_CURE]: 36,
+		[SkillConst_default.AL_INCAGI]: 37,
+		[SkillConst_default.AL_BLESSING]: 38,
+		[SkillConst_default.AL_DEMONBANE]: 39,
+		[SkillConst_default.AL_ANGELUS]: 40,
+		[SkillConst_default.AC_VULTURE]: 41,
+		[SkillConst_default.AL_WARP]: 42,
+		[SkillConst_default.MC_INCCARRY]: 43,
+		[SkillConst_default.AL_DECAGI]: 44,
+		[SkillConst_default.MC_IDENTIFY]: 45,
+		[SkillConst_default.AL_CRUCIS]: 46,
+		[SkillConst_default.MC_MAMMONITE]: 47,
+		[SkillConst_default.AC_CONCENTRATION]: 48,
+		[SkillConst_default.AL_PNEUMA]: 49,
+		[SkillConst_default.MC_DISCOUNT]: 50,
+		[SkillConst_default.MC_OVERCHARGE]: 51,
+		[SkillConst_default.MC_PUSHCART]: 52,
+		[SkillConst_default.MC_VENDING]: 53
+	};
+	SkillTreeView[JobConst_default.GUNSLINGER] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.GS_GLITTERING]: 1,
+		[SkillConst_default.GS_SINGLEACTION]: 3,
+		[SkillConst_default.GS_CRACKER]: 8,
+		[SkillConst_default.GS_MAGICALBULLET]: 9,
+		[SkillConst_default.GS_CHAINACTION]: 10,
+		[SkillConst_default.GS_TRACKING]: 11,
+		[SkillConst_default.GS_DUST]: 12,
+		[SkillConst_default.GS_SPREADATTACK]: 13,
+		[SkillConst_default.GS_INCREASING]: 15,
+		[SkillConst_default.GS_FLING]: 16,
+		[SkillConst_default.GS_RAPIDSHOWER]: 17,
+		[SkillConst_default.GS_PIERCINGSHOT]: 18,
+		[SkillConst_default.GS_FULLBUSTER]: 19,
+		[SkillConst_default.GS_GROUNDDRIFT]: 20,
+		[SkillConst_default.GS_MADNESSCANCEL]: 22,
+		[SkillConst_default.GS_TRIPLEACTION]: 23,
+		[SkillConst_default.GS_DESPERADO]: 24,
+		[SkillConst_default.GS_DISARM]: 25,
+		[SkillConst_default.GS_ADJUSTMENT]: 29,
+		[SkillConst_default.GS_GATLINGFEVER]: 31,
+		[SkillConst_default.GS_SNAKEEYE]: 34,
+		[SkillConst_default.GS_BULLSEYE]: 36
+	};
+	SkillTreeView[JobConst_default.NINJA] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.NJ_TOBIDOUGU]: 1,
+		[SkillConst_default.NJ_TATAMIGAESHI]: 2,
+		[SkillConst_default.NJ_NINPOU]: 5,
+		[SkillConst_default.NJ_SYURIKEN]: 8,
+		[SkillConst_default.NJ_SHADOWJUMP]: 9,
+		[SkillConst_default.NJ_NEN]: 10,
+		[SkillConst_default.NJ_KOUENKA]: 11,
+		[SkillConst_default.NJ_HYOUSENSOU]: 12,
+		[SkillConst_default.NJ_HUUJIN]: 13,
+		[SkillConst_default.NJ_KUNAI]: 15,
+		[SkillConst_default.NJ_KASUMIKIRI]: 16,
+		[SkillConst_default.NJ_UTSUSEMI]: 17,
+		[SkillConst_default.NJ_KAENSIN]: 18,
+		[SkillConst_default.NJ_SUITON]: 19,
+		[SkillConst_default.NJ_RAIGEKISAI]: 20,
+		[SkillConst_default.NJ_HUUMA]: 22,
+		[SkillConst_default.NJ_KIRIKAGE]: 23,
+		[SkillConst_default.NJ_BAKUENRYU]: 25,
+		[SkillConst_default.NJ_HYOUSYOURAKU]: 26,
+		[SkillConst_default.NJ_KAMAITACHI]: 27,
+		[SkillConst_default.NJ_ZENYNAGE]: 29,
+		[SkillConst_default.NJ_BUNSINJYUTSU]: 30,
+		[SkillConst_default.NJ_ISSEN]: 31
+	};
+	SkillTreeView[JobConst_default.PRIEST_H] = {
+		list: 2,
+		beforeJob: JobConst_default.PRIEST,
+		[SkillConst_default.HP_ASSUMPTIO]: 10,
+		[SkillConst_default.HP_BASILICA]: 17,
+		[SkillConst_default.HP_MANARECHARGE]: 22,
+		[SkillConst_default.HP_MEDITATIO]: 19
+	};
+	SkillTreeView[JobConst_default.BLACKSMITH_H] = {
+		list: 2,
+		beforeJob: JobConst_default.BLACKSMITH,
+		[SkillConst_default.WS_CARTBOOST]: 21,
+		[SkillConst_default.WS_CARTTERMINATION]: 28,
+		[SkillConst_default.WS_MELTDOWN]: 22,
+		[SkillConst_default.WS_OVERTHRUSTMAX]: 25,
+		[SkillConst_default.WS_WEAPONREFINE]: 23
+	};
+	SkillTreeView[JobConst_default.ASSASSIN_H] = {
+		list: 2,
+		beforeJob: JobConst_default.ASSASSIN,
+		[SkillConst_default.ASC_BREAKER]: 18,
+		[SkillConst_default.ASC_CDP]: 12,
+		[SkillConst_default.ASC_EDP]: 19,
+		[SkillConst_default.ASC_KATAR]: 9,
+		[SkillConst_default.ASC_METEORASSAULT]: 25
+	};
+	SkillTreeView[JobConst_default.TAEKWON] = {
+		list: 1,
+		beforeJob: JobConst_default.NOVICE,
+		[SkillConst_default.TK_RUN]: 1,
+		[SkillConst_default.TK_STORMKICK]: 2,
+		[SkillConst_default.TK_DOWNKICK]: 3,
+		[SkillConst_default.TK_TURNKICK]: 4,
+		[SkillConst_default.TK_COUNTER]: 5,
+		[SkillConst_default.TK_JUMPKICK]: 6,
+		[SkillConst_default.TK_HIGHJUMP]: 8,
+		[SkillConst_default.TK_READYSTORM]: 9,
+		[SkillConst_default.TK_READYDOWN]: 10,
+		[SkillConst_default.TK_READYTURN]: 11,
+		[SkillConst_default.TK_READYCOUNTER]: 12,
+		[SkillConst_default.TK_DODGE]: 13,
+		[SkillConst_default.TK_HPTIME]: 16,
+		[SkillConst_default.TK_SPTIME]: 17,
+		[SkillConst_default.TK_POWER]: 18,
+		[SkillConst_default.TK_SEVENWIND]: 24,
+		[SkillConst_default.TK_MISSION]: 25
+	};
+	SkillTreeView[JobConst_default.SAGE_H] = {
+		list: 2,
+		beforeJob: JobConst_default.SAGE,
+		[SkillConst_default.PF_SPIDERWEB]: 14,
+		[SkillConst_default.PF_SOULCHANGE]: 21,
+		[SkillConst_default.PF_FOGWALL]: 25,
+		[SkillConst_default.PF_HPCONVERSION]: 28,
+		[SkillConst_default.PF_DOUBLECASTING]: 29,
+		[SkillConst_default.PF_MEMORIZE]: 30,
+		[SkillConst_default.PF_SOULBURN]: 31,
+		[SkillConst_default.PF_MINDBREAKER]: 32
+	};
+	SkillTreeView[JobConst_default.ALCHEMIST_H] = {
+		list: 2,
+		beforeJob: JobConst_default.ALCHEMIST,
+		[SkillConst_default.CR_SLIMPITCHER]: 9,
+		[SkillConst_default.CR_ACIDDEMONSTRATION]: 23,
+		[SkillConst_default.CR_FULLPROTECTION]: 31
+	};
+	SkillTreeView[JobConst_default.DANCER_H] = {
+		list: 2,
+		beforeJob: JobConst_default.DANCER,
+		[SkillConst_default.CG_ARROWVULCAN]: 29,
+		[SkillConst_default.CG_MOONLIT]: 30,
+		[SkillConst_default.CG_MARIONETTE]: 31,
+		[SkillConst_default.CG_HERMODE]: 32,
+		[SkillConst_default.CG_LONGINGFREEDOM]: 38,
+		[SkillConst_default.CG_SPECIALSINGER]: 38,
+		[SkillConst_default.CG_TAROTCARD]: 39
+	};
+	SkillTreeView[JobConst_default.RUNE_KNIGHT] = {
+		list: 3,
+		beforeJob: JobConst_default.KNIGHT_H,
+		[SkillConst_default.RK_RUNEMASTERY]: 1,
+		[SkillConst_default.RK_PHANTOMTHRUST]: 3,
+		[SkillConst_default.RK_DRAGONTRAINING]: 4,
+		[SkillConst_default.RK_ENCHANTBLADE]: 8,
+		[SkillConst_default.RK_HUNDREDSPEAR]: 10,
+		[SkillConst_default.RK_DRAGONHOWLING]: 11,
+		[SkillConst_default.RK_DRAGONBREATH]: 12,
+		[SkillConst_default.RK_DEATHBOUND]: 14,
+		[SkillConst_default.RK_SONICWAVE]: 15,
+		[SkillConst_default.RK_WINDCUTTER]: 16,
+		[SkillConst_default.RK_DRAGONBREATH_WATER]: 19,
+		[SkillConst_default.RK_IGNITIONBREAK]: 23,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.RANGER] = {
+		list: 3,
+		beforeJob: JobConst_default.HUNTER_H,
+		[SkillConst_default.RA_AIMEDBOLT]: 0,
+		[SkillConst_default.RA_RESEARCHTRAP]: 1,
+		[SkillConst_default.RA_RANGERMAIN]: 3,
+		[SkillConst_default.RA_ELECTRICSHOCKER]: 4,
+		[SkillConst_default.RA_WUGMASTERY]: 5,
+		[SkillConst_default.RA_ARROWSTORM]: 7,
+		[SkillConst_default.RA_CLUSTERBOMB]: 8,
+		[SkillConst_default.RA_DETONATOR]: 9,
+		[SkillConst_default.RA_CAMOUFLAGE]: 10,
+		[SkillConst_default.RA_TOOTHOFWUG]: 12,
+		[SkillConst_default.RA_WUGRIDER]: 13,
+		[SkillConst_default.RA_FEARBREEZE]: 14,
+		[SkillConst_default.RA_MAGENTATRAP]: 15,
+		[SkillConst_default.RA_FIRINGTRAP]: 16,
+		[SkillConst_default.RA_ICEBOUNDTRAP]: 17,
+		[SkillConst_default.RA_SENSITIVEKEEN]: 18,
+		[SkillConst_default.RA_WUGSTRIKE]: 19,
+		[SkillConst_default.RA_WUGDASH]: 20,
+		[SkillConst_default.RA_UNLIMIT]: 21,
+		[SkillConst_default.RA_COBALTTRAP]: 22,
+		[SkillConst_default.RA_WUGBITE]: 26,
+		[SkillConst_default.RA_MAIZETRAP]: 29,
+		[SkillConst_default.RA_VERDURETRAP]: 36,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.MECHANIC] = {
+		list: 3,
+		beforeJob: JobConst_default.BLACKSMITH_H,
+		[SkillConst_default.NC_MADOLICENCE]: 2,
+		[SkillConst_default.NC_TRAININGAXE]: 5,
+		[SkillConst_default.NC_RESEARCHFE]: 6,
+		[SkillConst_default.NC_REPAIR]: 7,
+		[SkillConst_default.NC_BOOSTKNUCKLE]: 8,
+		[SkillConst_default.NC_ACCELERATION]: 9,
+		[SkillConst_default.NC_MAINFRAME]: 10,
+		[SkillConst_default.NC_AXETORNADO]: 11,
+		[SkillConst_default.NC_AXEBOOMERANG]: 12,
+		[SkillConst_default.NC_SILVERSNIPER]: 13,
+		[SkillConst_default.NC_PILEBUNKER]: 14,
+		[SkillConst_default.NC_VULCANARM]: 15,
+		[SkillConst_default.NC_HOVERING]: 16,
+		[SkillConst_default.NC_SHAPESHIFT]: 17,
+		[SkillConst_default.NC_SELFDESTRUCTION]: 18,
+		[SkillConst_default.NC_POWERSWING]: 19,
+		[SkillConst_default.NC_MAGICDECOY]: 20,
+		[SkillConst_default.NC_FLAMELAUNCHER]: 21,
+		[SkillConst_default.NC_COLDSLOWER]: 22,
+		[SkillConst_default.NC_F_SIDESLIDE]: 23,
+		[SkillConst_default.NC_INFRAREDSCAN]: 24,
+		[SkillConst_default.NC_EMERGENCYCOOL]: 25,
+		[SkillConst_default.NC_DISJOINT]: 26,
+		[SkillConst_default.NC_MAGMA_ERUPTION]: 27,
+		[SkillConst_default.NC_ARMSCANNON]: 29,
+		[SkillConst_default.NC_B_SIDESLIDE]: 30,
+		[SkillConst_default.NC_ANALYZE]: 31,
+		[SkillConst_default.NC_MAGNETICFIELD]: 32,
+		[SkillConst_default.NC_NEUTRALBARRIER]: 39,
+		[SkillConst_default.NC_STEALTHFIELD]: 40,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.SHADOW_CHASER] = {
+		list: 3,
+		beforeJob: JobConst_default.ROGUE_H,
+		[SkillConst_default.SC_REPRODUCE]: 0,
+		[SkillConst_default.SC_SHADOWFORM]: 1,
+		[SkillConst_default.SC_FATALMENACE]: 2,
+		[SkillConst_default.SC_BODYPAINT]: 3,
+		[SkillConst_default.SC_TRIANGLESHOT]: 4,
+		[SkillConst_default.SC_MANHOLE]: 5,
+		[SkillConst_default.SC_STRIPACCESSARY]: 6,
+		[SkillConst_default.SC_AUTOSHADOWSPELL]: 7,
+		[SkillConst_default.SC_ENERVATION]: 9,
+		[SkillConst_default.SC_GROOMY]: 10,
+		[SkillConst_default.SC_IGNORANCE]: 11,
+		[SkillConst_default.SC_CHAOSPANIC]: 12,
+		[SkillConst_default.SC_DIMENSIONDOOR]: 13,
+		[SkillConst_default.SC_DEADLYINFECT]: 15,
+		[SkillConst_default.SC_LAZINESS]: 16,
+		[SkillConst_default.SC_WEAKNESS]: 17,
+		[SkillConst_default.SC_ESCAPE]: 18,
+		[SkillConst_default.SC_FEINTBOMB]: 19,
+		[SkillConst_default.SC_BLOODYLUST]: 20,
+		[SkillConst_default.SC_UNLUCKY]: 24,
+		[SkillConst_default.SC_INVISIBILITY]: 29,
+		[SkillConst_default.SC_MAELSTROM]: 33,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.ROYAL_GUARD] = {
+		list: 3,
+		beforeJob: JobConst_default.CRUSADER_H,
+		[SkillConst_default.LG_MOONSLASHER]: 0,
+		[SkillConst_default.LG_BANISHINGPOINT]: 1,
+		[SkillConst_default.LG_FORCEOFVANGUARD]: 2,
+		[SkillConst_default.LG_TRAMPLE]: 3,
+		[SkillConst_default.LG_PIETY]: 4,
+		[SkillConst_default.LG_REFLECTDAMAGE]: 5,
+		[SkillConst_default.LG_SHIELDPRESS]: 6,
+		[SkillConst_default.LG_EXEEDBREAK]: 7,
+		[SkillConst_default.LG_PINPOINTATTACK]: 8,
+		[SkillConst_default.LG_RAGEBURST]: 9,
+		[SkillConst_default.LG_PRESTIGE]: 10,
+		[SkillConst_default.LG_RAYOFGENESIS]: 11,
+		[SkillConst_default.LG_EARTHDRIVE]: 12,
+		[SkillConst_default.LG_KINGS_GRACE]: 13,
+		[SkillConst_default.LG_CANNONSPEAR]: 14,
+		[SkillConst_default.LG_OVERBRAND]: 15,
+		[SkillConst_default.LG_BANDING]: 16,
+		[SkillConst_default.LG_SHIELDSPELL]: 19,
+		[SkillConst_default.LG_HESPERUSLIT]: 24,
+		[SkillConst_default.LG_INSPIRATION]: 26,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.MINSTREL] = {
+		list: 3,
+		beforeJob: JobConst_default.BARD_H,
+		[SkillConst_default.WM_SEVERE_RAINSTORM]: 0,
+		[SkillConst_default.WM_REVERBERATION]: 1,
+		[SkillConst_default.WM_LESSON]: 3,
+		[SkillConst_default.WM_DOMINION_IMPULSE]: 8,
+		[SkillConst_default.WM_SIRCLEOFNATURE]: 9,
+		[SkillConst_default.WM_LULLABY_DEEPSLEEP]: 10,
+		[SkillConst_default.WM_POEMOFNETHERWORLD]: 11,
+		[SkillConst_default.WM_FRIGG_SONG]: 12,
+		[SkillConst_default.WM_METALICSOUND]: 15,
+		[SkillConst_default.WM_DEADHILLHERE]: 16,
+		[SkillConst_default.WM_VOICEOFSIREN]: 18,
+		[SkillConst_default.WM_RANDOMIZESPELL]: 19,
+		[SkillConst_default.WM_GREAT_ECHO]: 22,
+		[SkillConst_default.MI_HARMONIZE]: 23,
+		[SkillConst_default.MI_RUSH_WINDMILL]: 24,
+		[SkillConst_default.MI_ECHOSONG]: 25,
+		[SkillConst_default.WM_GLOOMYDAY]: 26,
+		[SkillConst_default.WM_DANCE_WITH_WUG]: 30,
+		[SkillConst_default.WM_SONG_OF_MANA]: 31,
+		[SkillConst_default.WM_LERADS_DEW]: 32,
+		[SkillConst_default.WM_SATURDAY_NIGHT_FEVER]: 37,
+		[SkillConst_default.WM_MELODYOFSINK]: 38,
+		[SkillConst_default.WM_BEYOND_OF_WARCRY]: 39,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41,
+		[SkillConst_default.WM_SOUND_OF_DESTRUCTION]: 45,
+		[SkillConst_default.WM_UNLIMITED_HUMMING_VOICE]: 46
+	};
+	SkillTreeView[JobConst_default.KNIGHT_H] = {
+		list: 2,
+		beforeJob: JobConst_default.KNIGHT,
+		[SkillConst_default.LK_BERSERK]: 4,
+		[SkillConst_default.LK_TENSIONRELAX]: 5,
+		[SkillConst_default.LK_PARRYING]: 7,
+		[SkillConst_default.LK_AURABLADE]: 11,
+		[SkillConst_default.LK_CONCENTRATION]: 12,
+		[SkillConst_default.LK_HEADCRUSH]: 19,
+		[SkillConst_default.LK_SPIRALPIERCE]: 25,
+		[SkillConst_default.LK_JOINTBEAT]: 26
+	};
+	SkillTreeView[JobConst_default.WIZARD_H] = {
+		list: 2,
+		beforeJob: JobConst_default.WIZARD,
+		[SkillConst_default.HW_GANBANTEIN]: 7,
+		[SkillConst_default.HW_MAGICCRASHER]: 12,
+		[SkillConst_default.HW_SOULDRAIN]: 13,
+		[SkillConst_default.HW_NAPALMVULCAN]: 19,
+		[SkillConst_default.HW_MAGICPOWER]: 20,
+		[SkillConst_default.HW_GRAVITATION]: 24
+	};
+	SkillTreeView[JobConst_default.HUNTER_H] = {
+		list: 2,
+		beforeJob: JobConst_default.HUNTER,
+		[SkillConst_default.SN_FALCONASSAULT]: 28,
+		[SkillConst_default.SN_SHARPSHOOTING]: 5,
+		[SkillConst_default.SN_SIGHT]: 26,
+		[SkillConst_default.SN_WINDWALK]: 12
+	};
+	SkillTreeView[JobConst_default.GENETIC] = {
+		list: 3,
+		beforeJob: JobConst_default.ALCHEMIST_H,
+		[SkillConst_default.GN_CHANGEMATERIAL]: 0,
+		[SkillConst_default.GN_TRAINING_SWORD]: 1,
+		[SkillConst_default.GN_S_PHARMACY]: 2,
+		[SkillConst_default.GN_REMODELING_CART]: 5,
+		[SkillConst_default.GN_MIX_COOKING]: 8,
+		[SkillConst_default.GN_THORNS_TRAP]: 9,
+		[SkillConst_default.GN_BLOOD_SUCKER]: 10,
+		[SkillConst_default.GN_SPORE_EXPLOSION]: 11,
+		[SkillConst_default.GN_CART_TORNADO]: 12,
+		[SkillConst_default.GN_WALLOFTHORN]: 16,
+		[SkillConst_default.GN_HELLS_PLANT]: 17,
+		[SkillConst_default.GN_DEMONIC_FIRE]: 18,
+		[SkillConst_default.GN_CARTCANNON]: 19,
+		[SkillConst_default.GN_CRAZYWEED]: 23,
+		[SkillConst_default.GN_MANDRAGORA]: 24,
+		[SkillConst_default.GN_FIRE_EXPANSION]: 25,
+		[SkillConst_default.GN_CARTBOOST]: 26,
+		[SkillConst_default.GN_ILLUSIONDOPING]: 30,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.MONK_H] = {
+		list: 2,
+		beforeJob: JobConst_default.MONK,
+		[SkillConst_default.CH_PALMSTRIKE]: 11,
+		[SkillConst_default.CH_SOULCOLLECT]: 21,
+		[SkillConst_default.CH_TIGERFIST]: 25,
+		[SkillConst_default.CH_CHAINCRUSH]: 32
+	};
+	SkillTreeView[JobConst_default.ROGUE_H] = {
+		list: 2,
+		beforeJob: JobConst_default.ROGUE,
+		[SkillConst_default.ST_CHASEWALK]: 8,
+		[SkillConst_default.ST_FULLSTRIP]: 30,
+		[SkillConst_default.ST_PRESERVE]: 38,
+		[SkillConst_default.ST_REJECTSWORD]: 31
+	};
+	SkillTreeView[JobConst_default.BARD_H] = {
+		list: 2,
+		beforeJob: JobConst_default.BARD,
+		[SkillConst_default.CG_ARROWVULCAN]: 29,
+		[SkillConst_default.CG_MOONLIT]: 30,
+		[SkillConst_default.CG_MARIONETTE]: 31,
+		[SkillConst_default.CG_HERMODE]: 32,
+		[SkillConst_default.CG_LONGINGFREEDOM]: 38,
+		[SkillConst_default.CG_SPECIALSINGER]: 38,
+		[SkillConst_default.CG_TAROTCARD]: 39
+	};
+	SkillTreeView[JobConst_default.SURA] = {
+		list: 3,
+		beforeJob: JobConst_default.MONK_H,
+		[SkillConst_default.SR_POWERVELOCITY]: 0,
+		[SkillConst_default.SR_RIDEINLIGHTNING]: 1,
+		[SkillConst_default.SR_DRAGONCOMBO]: 2,
+		[SkillConst_default.SR_SKYNETBLOW]: 3,
+		[SkillConst_default.SR_CURSEDCIRCLE]: 4,
+		[SkillConst_default.SR_GENTLETOUCH_QUIET]: 6,
+		[SkillConst_default.SR_ASSIMILATEPOWER]: 7,
+		[SkillConst_default.SR_RAISINGDRAGON]: 8,
+		[SkillConst_default.SR_FALLENEMPIRE]: 9,
+		[SkillConst_default.SR_EARTHSHAKER]: 10,
+		[SkillConst_default.SR_WINDMILL]: 11,
+		[SkillConst_default.SR_GENTLETOUCH_CURE]: 13,
+		[SkillConst_default.SR_HOWLINGOFLION]: 14,
+		[SkillConst_default.SR_TIGERCANNON]: 16,
+		[SkillConst_default.SR_RAMPAGEBLASTER]: 17,
+		[SkillConst_default.SR_LIGHTNINGWALK]: 18,
+		[SkillConst_default.SR_CRESCENTELBOW]: 19,
+		[SkillConst_default.SR_GENTLETOUCH_ENERGYGAIN]: 20,
+		[SkillConst_default.SR_KNUCKLEARROW]: 25,
+		[SkillConst_default.SR_GENTLETOUCH_REVITALIZE]: 26,
+		[SkillConst_default.SR_GENTLETOUCH_CHANGE]: 27,
+		[SkillConst_default.SR_FLASHCOMBO]: 23,
+		[SkillConst_default.SR_GATEOFHELL]: 31,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.WARLOCK] = {
+		list: 3,
+		beforeJob: JobConst_default.WIZARD_H,
+		[SkillConst_default.WL_MARSHOFABYSS]: 0,
+		[SkillConst_default.WL_RADIUS]: 1,
+		[SkillConst_default.WL_RELEASE]: 2,
+		[SkillConst_default.WL_SUMMONFB]: 3,
+		[SkillConst_default.WL_SUMMONWB]: 4,
+		[SkillConst_default.WL_SUMMONBL]: 5,
+		[SkillConst_default.WL_SUMMONSTONE]: 6,
+		[SkillConst_default.WL_FREEZE_SP]: 7,
+		[SkillConst_default.WL_DRAINLIFE]: 8,
+		[SkillConst_default.WL_READING_SB]: 9,
+		[SkillConst_default.WL_CRIMSONROCK]: 10,
+		[SkillConst_default.WL_FROSTMISTY]: 11,
+		[SkillConst_default.WL_CHAINLIGHTNING]: 12,
+		[SkillConst_default.WL_SIENNAEXECRATE]: 13,
+		[SkillConst_default.WL_SOULEXPANSION]: 14,
+		[SkillConst_default.WL_STASIS]: 15,
+		[SkillConst_default.WL_HELLINFERNO]: 17,
+		[SkillConst_default.WL_JACKFROST]: 18,
+		[SkillConst_default.WL_EARTHSTRAIN]: 20,
+		[SkillConst_default.WL_WHITEIMPRISON]: 21,
+		[SkillConst_default.WL_COMET]: 25,
+		[SkillConst_default.WL_TELEKINESIS_INTENSE]: 28,
+		[SkillConst_default.WL_RECOGNIZEDSPELL]: 30,
+		[SkillConst_default.WL_TETRAVORTEX]: 32,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.ARCHBISHOP] = {
+		list: 3,
+		beforeJob: JobConst_default.PRIEST_H,
+		[SkillConst_default.AB_JUDEX]: 0,
+		[SkillConst_default.AB_CHEAL]: 1,
+		[SkillConst_default.AB_CLEMENTIA]: 2,
+		[SkillConst_default.AB_PRAEFATIO]: 3,
+		[SkillConst_default.AB_DUPLELIGHT]: 4,
+		[SkillConst_default.AB_LAUDAAGNUS]: 5,
+		[SkillConst_default.AB_CANTO]: 6,
+		[SkillConst_default.AB_RENOVATIO]: 8,
+		[SkillConst_default.AB_ANCILLA]: 9,
+		[SkillConst_default.AB_ORATIO]: 10,
+		[SkillConst_default.AB_LAUDARAMUS]: 12,
+		[SkillConst_default.AB_ADORAMUS]: 14,
+		[SkillConst_default.AB_HIGHNESSHEAL]: 15,
+		[SkillConst_default.AB_CONVENIO]: 17,
+		[SkillConst_default.AB_EXPIATIO]: 18,
+		[SkillConst_default.AB_CLEARANCE]: 19,
+		[SkillConst_default.AB_OFFERTORIUM]: 22,
+		[SkillConst_default.AB_EPICLESIS]: 23,
+		[SkillConst_default.AB_SILENTIUM]: 26,
+		[SkillConst_default.AB_VITUPERATUM]: 30,
+		[SkillConst_default.AB_SECRAMENT]: 32,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.GUILLOTINE_CROSS] = {
+		list: 3,
+		beforeJob: JobConst_default.ASSASSIN_H,
+		[SkillConst_default.GC_CROSSIMPACT]: 0,
+		[SkillConst_default.GC_CLOAKINGEXCEED]: 1,
+		[SkillConst_default.GC_ROLLINGCUTTER]: 2,
+		[SkillConst_default.GC_WEAPONBLOCKING]: 3,
+		[SkillConst_default.GC_VENOMIMPRESS]: 4,
+		[SkillConst_default.GC_RESEARCHNEWPOISON]: 5,
+		[SkillConst_default.GC_DARKILLUSION]: 7,
+		[SkillConst_default.GC_CROSSRIPPERSLASHER]: 9,
+		[SkillConst_default.GC_WEAPONCRUSH]: 10,
+		[SkillConst_default.GC_COUNTERSLASH]: 11,
+		[SkillConst_default.GC_CREATENEWPOISON]: 12,
+		[SkillConst_default.GC_ANTIDOTE]: 13,
+		[SkillConst_default.GC_DARKCROW]: 14,
+		[SkillConst_default.GC_PHANTOMMENACE]: 15,
+		[SkillConst_default.GC_POISONINGWEAPON]: 19,
+		[SkillConst_default.GC_HALLUCINATIONWALK]: 22,
+		[SkillConst_default.GC_VENOMPRESSURE]: 25,
+		[SkillConst_default.GC_POISONSMOKE]: 26,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.STAR] = {
+		list: 2,
+		beforeJob: JobConst_default.TAEKWON,
+		[SkillConst_default.SG_FEEL]: 0,
+		[SkillConst_default.SG_HATE]: 2,
+		[SkillConst_default.SG_DEVIL]: 4,
+		[SkillConst_default.SG_KNOWLEDGE]: 5,
+		[SkillConst_default.SG_SUN_WARM]: 7,
+		[SkillConst_default.SG_SUN_COMFORT]: 8,
+		[SkillConst_default.SG_SUN_ANGER]: 9,
+		[SkillConst_default.SG_SUN_BLESS]: 10,
+		[SkillConst_default.SG_FRIEND]: 11,
+		[SkillConst_default.SG_FUSION]: 12,
+		[SkillConst_default.SG_MOON_WARM]: 14,
+		[SkillConst_default.SG_MOON_COMFORT]: 15,
+		[SkillConst_default.SG_MOON_ANGER]: 16,
+		[SkillConst_default.SG_MOON_BLESS]: 17,
+		[SkillConst_default.SG_STAR_WARM]: 21,
+		[SkillConst_default.SG_STAR_COMFORT]: 22,
+		[SkillConst_default.SG_STAR_ANGER]: 23,
+		[SkillConst_default.SG_STAR_BLESS]: 24
+	};
+	SkillTreeView[JobConst_default.LINKER] = {
+		list: 2,
+		beforeJob: JobConst_default.TAEKWON,
+		[SkillConst_default.SL_ALCHEMIST]: 0,
+		[SkillConst_default.SL_STAR]: 1,
+		[SkillConst_default.SL_ASSASIN]: 2,
+		[SkillConst_default.SL_CRUSADER]: 3,
+		[SkillConst_default.SL_BARDDANCER]: 4,
+		[SkillConst_default.SL_SUPERNOVICE]: 5,
+		[SkillConst_default.SL_BLACKSMITH]: 7,
+		[SkillConst_default.SL_SOULLINKER]: 8,
+		[SkillConst_default.SL_ROGUE]: 9,
+		[SkillConst_default.SL_KNIGHT]: 10,
+		[SkillConst_default.SL_HUNTER]: 11,
+		[SkillConst_default.SL_HIGH]: 12,
+		[SkillConst_default.SL_MONK]: 14,
+		[SkillConst_default.SL_KAUPE]: 16,
+		[SkillConst_default.SL_SKE]: 17,
+		[SkillConst_default.SL_SAGE]: 18,
+		[SkillConst_default.SL_KAINA]: 19,
+		[SkillConst_default.SL_PRIEST]: 21,
+		[SkillConst_default.SL_SKA]: 22,
+		[SkillConst_default.SL_WIZARD]: 25,
+		[SkillConst_default.SL_KAITE]: 26,
+		[SkillConst_default.SL_KAAHI]: 28,
+		[SkillConst_default.SL_KAIZEL]: 29,
+		[SkillConst_default.SL_SWOO]: 30,
+		[SkillConst_default.SL_STIN]: 31,
+		[SkillConst_default.SL_STUN]: 32,
+		[SkillConst_default.SL_SMA]: 33
+	};
+	SkillTreeView[JobConst_default.SORCERER] = {
+		list: 3,
+		beforeJob: JobConst_default.SAGE_H,
+		[SkillConst_default.SO_VACUUM_EXTREME]: 0,
+		[SkillConst_default.SO_STRIKING]: 1,
+		[SkillConst_default.SO_ELECTRICWALK]: 2,
+		[SkillConst_default.SO_EL_ANALYSIS]: 3,
+		[SkillConst_default.SO_CLOUD_KILL]: 4,
+		[SkillConst_default.SO_WARMER]: 5,
+		[SkillConst_default.SO_EARTHGRAVE]: 6,
+		[SkillConst_default.SO_SPELLFIST]: 7,
+		[SkillConst_default.SO_DIAMONDDUST]: 8,
+		[SkillConst_default.SO_VARETYR_SPEAR]: 9,
+		[SkillConst_default.SO_EL_CONTROL]: 10,
+		[SkillConst_default.SO_POISON_BUSTER]: 11,
+		[SkillConst_default.SO_FIREWALK]: 12,
+		[SkillConst_default.SO_ARRULLO]: 13,
+		[SkillConst_default.SO_PSYCHIC_WAVE]: 14,
+		[SkillConst_default.SO_SUMMON_AQUA]: 15,
+		[SkillConst_default.SO_SUMMON_VENTUS]: 16,
+		[SkillConst_default.SO_EL_SYMPATHY]: 17,
+		[SkillConst_default.SO_EL_ACTION]: 18,
+		[SkillConst_default.SO_SUMMON_AGNI]: 19,
+		[SkillConst_default.SO_SUMMON_TERA]: 20,
+		[SkillConst_default.SO_WATER_INSIGNIA]: 22,
+		[SkillConst_default.SO_WIND_INSIGNIA]: 23,
+		[SkillConst_default.SO_EL_CURE]: 24,
+		[SkillConst_default.SO_FIRE_INSIGNIA]: 26,
+		[SkillConst_default.SO_EARTH_INSIGNIA]: 27,
+		[SkillConst_default.SO_ELEMENTAL_SHIELD]: 31,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41
+	};
+	SkillTreeView[JobConst_default.WANDERER] = {
+		list: 3,
+		beforeJob: JobConst_default.DANCER_H,
+		[SkillConst_default.WM_SEVERE_RAINSTORM]: 0,
+		[SkillConst_default.WM_REVERBERATION]: 1,
+		[SkillConst_default.WM_LESSON]: 3,
+		[SkillConst_default.WM_DOMINION_IMPULSE]: 8,
+		[SkillConst_default.WM_SIRCLEOFNATURE]: 9,
+		[SkillConst_default.WM_LULLABY_DEEPSLEEP]: 10,
+		[SkillConst_default.WM_POEMOFNETHERWORLD]: 11,
+		[SkillConst_default.WM_FRIGG_SONG]: 12,
+		[SkillConst_default.WM_METALICSOUND]: 15,
+		[SkillConst_default.WM_DEADHILLHERE]: 16,
+		[SkillConst_default.WM_VOICEOFSIREN]: 18,
+		[SkillConst_default.WM_RANDOMIZESPELL]: 19,
+		[SkillConst_default.WM_GREAT_ECHO]: 22,
+		[SkillConst_default.WA_SWING_DANCE]: 23,
+		[SkillConst_default.WA_SYMPHONY_OF_LOVER]: 24,
+		[SkillConst_default.WA_MOONLIT_SERENADE]: 25,
+		[SkillConst_default.WM_GLOOMYDAY]: 26,
+		[SkillConst_default.WM_DANCE_WITH_WUG]: 30,
+		[SkillConst_default.WM_SONG_OF_MANA]: 31,
+		[SkillConst_default.WM_LERADS_DEW]: 32,
+		[SkillConst_default.WM_SATURDAY_NIGHT_FEVER]: 37,
+		[SkillConst_default.WM_MELODYOFSINK]: 38,
+		[SkillConst_default.WM_BEYOND_OF_WARCRY]: 39,
+		[SkillConst_default.ALL_FULL_THROTTLE]: 41,
+		[SkillConst_default.WM_SOUND_OF_DESTRUCTION]: 45,
+		[SkillConst_default.WM_UNLIMITED_HUMMING_VOICE]: 46
+	};
+	SkillTreeView[JobConst_default.CRUSADER_H] = {
+		list: 2,
+		beforeJob: JobConst_default.CRUSADER,
+		[SkillConst_default.PA_PRESSURE]: 17,
+		[SkillConst_default.PA_SHIELDCHAIN]: 25,
+		[SkillConst_default.PA_GOSPEL]: 30,
+		[SkillConst_default.PA_SACRIFICE]: 36
+	};
+	SkillTreeView[JobConst_default.SUPERNOVICE2] = {
+		list: 2,
+		beforeJob: JobConst_default.SUPERNOVICE,
+		[SkillConst_default.MO_IRONHAND]: 0,
+		[SkillConst_default.CR_TRUST]: 1,
+		[SkillConst_default.CR_HOLYCROSS]: 2,
+		[SkillConst_default.PR_IMPOSITIO]: 3,
+		[SkillConst_default.RG_TUNNELDRIVE]: 4,
+		[SkillConst_default.RG_SNATCHER]: 5,
+		[SkillConst_default.AS_ENCHANTPOISON]: 6,
+		[SkillConst_default.MO_CALLSPIRITS]: 7,
+		[SkillConst_default.CR_AUTOGUARD]: 8,
+		[SkillConst_default.PR_SANCTUARY]: 9,
+		[SkillConst_default.PR_STRECOVERY]: 10,
+		[SkillConst_default.RG_BACKSTAP]: 11,
+		[SkillConst_default.RG_STEALCOIN]: 12,
+		[SkillConst_default.AS_POISONREACT]: 13,
+		[SkillConst_default.MO_ABSORBSPIRITS]: 14,
+		[SkillConst_default.CR_SHIELDCHARGE]: 15,
+		[SkillConst_default.PR_GLORIA]: 16,
+		[SkillConst_default.PR_ASPERSIO]: 17,
+		[SkillConst_default.RG_RAID]: 18,
+		[SkillConst_default.HW_MAGICCRASHER]: 19,
+		[SkillConst_default.AS_VENOMDUST]: 20,
+		[SkillConst_default.MO_EXPLOSIONSPIRITS]: 21,
+		[SkillConst_default.CR_SHIELDBOOMERANG]: 22,
+		[SkillConst_default.PR_MAGNIFICAT]: 23,
+		[SkillConst_default.AS_SPLASHER]: 27,
+		[SkillConst_default.CH_SOULCOLLECT]: 28,
+		[SkillConst_default.WZ_WATERBALL]: 29,
+		[SkillConst_default.WZ_JUPITEL]: 30,
+		[SkillConst_default.WZ_EARTHSPIKE]: 31,
+		[SkillConst_default.WZ_SIGHTRASHER]: 32,
+		[SkillConst_default.HT_SKIDTRAP]: 33,
+		[SkillConst_default.AM_AXEMASTERY]: 34,
+		[SkillConst_default.WZ_ICEWALL]: 36,
+		[SkillConst_default.WZ_VERMILION]: 37,
+		[SkillConst_default.WZ_HEAVENDRIVE]: 38,
+		[SkillConst_default.WZ_FIREPILLAR]: 39,
+		[SkillConst_default.HT_LANDMINE]: 40,
+		[SkillConst_default.BS_HILTBINDING]: 41,
+		[SkillConst_default.WZ_FROSTNOVA]: 43,
+		[SkillConst_default.WZ_STORMGUST]: 44,
+		[SkillConst_default.WZ_QUAGMIRE]: 45,
+		[SkillConst_default.WZ_METEOR]: 46,
+		[SkillConst_default.HT_BEASTBANE]: 47,
+		[SkillConst_default.BS_WEAPONRESEARCH]: 48,
+		[SkillConst_default.WZ_ESTIMATION]: 54,
+		[SkillConst_default.BS_REPAIRWEAPON]: 55,
+		[SkillConst_default.NV_BREAKTHROUGH]: 56,
+		[SkillConst_default.NV_HELPANGEL]: 57,
+		[SkillConst_default.NV_TRANSCENDENCE]: 58
+	};
+	SkillTreeView[JobConst_default.KAGEROU] = {
+		list: 2,
+		beforeJob: JobConst_default.NINJA,
+		[SkillConst_default.KO_YAMIKUMO]: 0,
+		[SkillConst_default.KO_ZANZOU]: 1,
+		[SkillConst_default.KO_GENWAKU]: 2,
+		[SkillConst_default.KO_KYOUGAKU]: 3,
+		[SkillConst_default.KO_JYUSATSU]: 4,
+		[SkillConst_default.KO_JYUMONJIKIRI]: 7,
+		[SkillConst_default.KG_KAGEHUMI]: 8,
+		[SkillConst_default.KO_KAHU_ENTEN]: 10,
+		[SkillConst_default.KO_HYOUHU_HUBUKI]: 11,
+		[SkillConst_default.KO_KAZEHU_SEIRAN]: 12,
+		[SkillConst_default.KO_DOHU_KOUKAI]: 13,
+		[SkillConst_default.KO_SETSUDAN]: 14,
+		[SkillConst_default.KG_KYOMU]: 15,
+		[SkillConst_default.KO_KAIHOU]: 17,
+		[SkillConst_default.KO_BAKURETSU]: 21,
+		[SkillConst_default.KG_KAGEMUSYA]: 22,
+		[SkillConst_default.KO_ZENKAI]: 24,
+		[SkillConst_default.KO_IZAYOI]: 25,
+		[SkillConst_default.KO_MEIKYOUSISUI]: 26,
+		[SkillConst_default.KO_HAPPOKUNAI]: 28,
+		[SkillConst_default.KO_MAKIBISHI]: 30,
+		[SkillConst_default.KO_RIGHT]: 33,
+		[SkillConst_default.KO_LEFT]: 34,
+		[SkillConst_default.KO_HUUMARANKA]: 36,
+		[SkillConst_default.KO_MUCHANAGE]: 37
+	};
+	SkillTreeView[JobConst_default.OBORO] = {
+		list: 2,
+		beforeJob: JobConst_default.NINJA,
+		[SkillConst_default.KO_YAMIKUMO]: 0,
+		[SkillConst_default.KO_ZANZOU]: 1,
+		[SkillConst_default.KO_GENWAKU]: 2,
+		[SkillConst_default.KO_KYOUGAKU]: 3,
+		[SkillConst_default.KO_JYUSATSU]: 4,
+		[SkillConst_default.KO_JYUMONJIKIRI]: 7,
+		[SkillConst_default.OB_ZANGETSU]: 9,
+		[SkillConst_default.KO_KAHU_ENTEN]: 10,
+		[SkillConst_default.KO_HYOUHU_HUBUKI]: 11,
+		[SkillConst_default.KO_KAZEHU_SEIRAN]: 12,
+		[SkillConst_default.KO_DOHU_KOUKAI]: 13,
+		[SkillConst_default.KO_SETSUDAN]: 14,
+		[SkillConst_default.OB_AKAITSUKI]: 16,
+		[SkillConst_default.KO_KAIHOU]: 17,
+		[SkillConst_default.KO_BAKURETSU]: 21,
+		[SkillConst_default.OB_OBOROGENSOU]: 23,
+		[SkillConst_default.KO_ZENKAI]: 24,
+		[SkillConst_default.KO_IZAYOI]: 25,
+		[SkillConst_default.KO_MEIKYOUSISUI]: 26,
+		[SkillConst_default.KO_HAPPOKUNAI]: 28,
+		[SkillConst_default.KO_MAKIBISHI]: 30,
+		[SkillConst_default.KO_RIGHT]: 33,
+		[SkillConst_default.KO_LEFT]: 34,
+		[SkillConst_default.KO_HUUMARANKA]: 36,
+		[SkillConst_default.KO_MUCHANAGE]: 37
+	};
+	SkillTreeView[JobConst_default.REBELLION] = {
+		list: 2,
+		beforeJob: JobConst_default.GUNSLINGER,
+		[SkillConst_default.RL_RICHS_COIN]: 0,
+		[SkillConst_default.RL_FLICKER]: 1,
+		[SkillConst_default.RL_S_STORM]: 2,
+		[SkillConst_default.RL_MASS_SPIRAL]: 3,
+		[SkillConst_default.RL_FALLEN_ANGEL]: 4,
+		[SkillConst_default.RL_H_MINE]: 5,
+		[SkillConst_default.RL_FIRE_RAIN]: 6,
+		[SkillConst_default.RL_P_ALTER]: 7,
+		[SkillConst_default.RL_B_TRAP]: 8,
+		[SkillConst_default.RL_BANISHING_BUSTER]: 9,
+		[SkillConst_default.RL_AM_BLAST]: 10,
+		[SkillConst_default.RL_FIREDANCE]: 11,
+		[SkillConst_default.RL_D_TAIL]: 12,
+		[SkillConst_default.RL_R_TRIP]: 13,
+		[SkillConst_default.RL_HEAT_BARREL]: 14,
+		[SkillConst_default.RL_SLUGSHOT]: 16,
+		[SkillConst_default.RL_HAMMER_OF_GOD]: 17,
+		[SkillConst_default.RL_C_MARKER]: 30,
+		[SkillConst_default.RL_QD_SHOT]: 31,
+		[SkillConst_default.RL_E_CHAIN]: 32
+	};
+	SkillTreeView[JobConst_default.DO_SUMMONER] = {
+		list: 1,
+		beforeJob: null,
+		[SkillConst_default.SU_BASIC_SKILL]: 0,
+		[SkillConst_default.SU_BITE]: 1,
+		[SkillConst_default.SU_HIDE]: 2,
+		[SkillConst_default.SU_SCRATCH]: 3,
+		[SkillConst_default.SU_STOOP]: 4,
+		[SkillConst_default.SU_LOPE]: 5,
+		[SkillConst_default.SU_SPRITEMABLE]: 6,
+		[SkillConst_default.SU_FRESHSHRIMP]: 8,
+		[SkillConst_default.SU_SV_STEMSPEAR]: 9,
+		[SkillConst_default.SU_PICKYPECK]: 10,
+		[SkillConst_default.SU_SOULATTACK]: 13,
+		[SkillConst_default.SU_BUNCHOFSHRIMP]: 15,
+		[SkillConst_default.SU_SV_ROOTTWIST]: 16,
+		[SkillConst_default.SU_ARCLOUSEDASH]: 17,
+		[SkillConst_default.SU_TUNABELLY]: 22,
+		[SkillConst_default.SU_CN_METEOR]: 23,
+		[SkillConst_default.SU_SCAROFTAROU]: 24,
+		[SkillConst_default.SU_TUNAPARTY]: 29,
+		[SkillConst_default.SU_CN_POWDERING]: 30,
+		[SkillConst_default.SU_LUNATICCARROTBEAT]: 31,
+		[SkillConst_default.SU_POWEROFSEA]: 36,
+		[SkillConst_default.SU_POWEROFLAND]: 37,
+		[SkillConst_default.SU_POWEROFLIFE]: 38,
+		[SkillConst_default.SU_GROOMING]: 43,
+		[SkillConst_default.SU_CHATTERING]: 44,
+		[SkillConst_default.SU_HISS]: 45,
+		[SkillConst_default.SU_PURRING]: 50,
+		[SkillConst_default.SU_MEOWMEOW]: 51,
+		[SkillConst_default.SU_POWEROFFLOCK]: 52,
+		[SkillConst_default.SU_SHRIMPARTY]: 57,
+		[SkillConst_default.SU_NYANGGRASS]: 58,
+		[SkillConst_default.SU_SVG_SPIRIT]: 59,
+		[SkillConst_default.SU_SPIRITOFSEA]: 64,
+		[SkillConst_default.SU_SPIRITOFLAND]: 65,
+		[SkillConst_default.SU_SPIRITOFLIFE]: 66
+	};
+	SkillTreeView[JobConst_default.STAR_EMPEROR] = {
+		list: 2,
+		beforeJob: JobConst_default.STAR,
+		[SkillConst_default.SJ_DOCUMENT]: 1,
+		[SkillConst_default.SJ_PURIFY]: 4,
+		[SkillConst_default.SJ_SUNSTANCE]: 7,
+		[SkillConst_default.SJ_LUNARSTANCE]: 8,
+		[SkillConst_default.SJ_STARSTANCE]: 9,
+		[SkillConst_default.SJ_UNIVERSESTANCE]: 11,
+		[SkillConst_default.SJ_PROMINENCEKICK]: 14,
+		[SkillConst_default.SJ_NEWMOONKICK]: 15,
+		[SkillConst_default.SJ_FLASHKICK]: 16,
+		[SkillConst_default.SJ_NOVAEXPLOSING]: 18,
+		[SkillConst_default.SJ_GRAVITYCONTROL]: 19,
+		[SkillConst_default.SJ_SOLARBURST]: 21,
+		[SkillConst_default.SJ_FULLMOONKICK]: 22,
+		[SkillConst_default.SJ_FALLINGSTAR]: 23,
+		[SkillConst_default.SJ_STAREMPEROR]: 25,
+		[SkillConst_default.SJ_LIGHTOFSUN]: 28,
+		[SkillConst_default.SJ_LIGHTOFMOON]: 29,
+		[SkillConst_default.SJ_LIGHTOFSTAR]: 30,
+		[SkillConst_default.SJ_BOOKOFCREATINGSTAR]: 32,
+		[SkillConst_default.SJ_BOOKOFDIMENSION]: 33
+	};
+	SkillTreeView[JobConst_default.SOUL_REAPER] = {
+		list: 2,
+		beforeJob: JobConst_default.LINKER,
+		[SkillConst_default.SP_SOULCOLLECT]: 3,
+		[SkillConst_default.SP_SOULREAPER]: 7,
+		[SkillConst_default.SP_SOULCURSE]: 9,
+		[SkillConst_default.SP_SOULENERGY]: 10,
+		[SkillConst_default.SP_KAUTE]: 12,
+		[SkillConst_default.SP_SHA]: 14,
+		[SkillConst_default.SP_CURSEEXPLOSION]: 16,
+		[SkillConst_default.SP_SOULUNITY]: 17,
+		[SkillConst_default.SP_SOULREVOLVE]: 19,
+		[SkillConst_default.SP_SPA]: 21,
+		[SkillConst_default.SP_SOULSHADOW]: 24,
+		[SkillConst_default.SP_SOULFAIRY]: 25,
+		[SkillConst_default.SP_SOULFALCON]: 26,
+		[SkillConst_default.SP_SOULGOLEM]: 27,
+		[SkillConst_default.SP_SWHOO]: 28,
+		[SkillConst_default.SP_SOULDIVISION]: 29,
+		[SkillConst_default.SP_SOULEXPLOSION]: 32
+	};
+	SkillTreeView[JobConst_default.DRAGON_KNIGHT] = {
+		list: 4,
+		beforeJob: JobConst_default.RUNE_KNIGHT,
+		[SkillConst_default.DK_SERVANTWEAPON]: 1,
+		[SkillConst_default.DK_TWOHANDDEF]: 3,
+		[SkillConst_default.DK_CHARGINGPIERCE]: 5,
+		[SkillConst_default.DK_SERVANT_W_SIGN]: 8,
+		[SkillConst_default.DK_HACKANDSLASHER]: 11,
+		[SkillConst_default.DK_DRAGONIC_BREATH]: 13,
+		[SkillConst_default.DK_SERVANT_W_PHANTOM]: 15,
+		[SkillConst_default.DK_STORMSLASH]: 17,
+		[SkillConst_default.DK_MADNESS_CRUSHER]: 19,
+		[SkillConst_default.DK_SERVANT_W_DEMOL]: 22,
+		[SkillConst_default.DK_VIGOR]: 24,
+		[SkillConst_default.DK_DRAGONIC_AURA]: 26,
+		[SkillConst_default.DK_DRAGONIC_PIERCE]: 28
+	};
+	SkillTreeView[JobConst_default.ARCH_MAGE] = {
+		list: 4,
+		beforeJob: JobConst_default.WARLOCK,
+		[SkillConst_default.AG_TWOHANDSTAFF]: 0,
+		[SkillConst_default.AG_FLORAL_FLARE_ROAD]: 3,
+		[SkillConst_default.AG_RAIN_OF_CRYSTAL]: 4,
+		[SkillConst_default.AG_TORNADO_STORM]: 5,
+		[SkillConst_default.AG_STRANTUM_TREMOR]: 6,
+		[SkillConst_default.AG_SOUL_VC_STRIKE]: 7,
+		[SkillConst_default.AG_CLIMAX]: 9,
+		[SkillConst_default.AG_CRIMSON_ARROW]: 10,
+		[SkillConst_default.AG_FROZEN_SLASH]: 11,
+		[SkillConst_default.AG_STORM_CANNON]: 12,
+		[SkillConst_default.AG_ROCK_DOWN]: 13,
+		[SkillConst_default.AG_MYSTERY_ILLUSION]: 14,
+		[SkillConst_default.AG_DEADLY_PROJECTION]: 15,
+		[SkillConst_default.AG_ALL_BLOOM]: 17,
+		[SkillConst_default.AG_CRYSTAL_IMPACT]: 18,
+		[SkillConst_default.AG_DESTRUCTIVE_HURRICANE]: 19,
+		[SkillConst_default.AG_VIOLENT_QUAKE]: 20,
+		[SkillConst_default.AG_ASTRAL_STRIKE]: 22,
+		[SkillConst_default.AG_ENERGY_CONVERSION]: 28
+	};
+	SkillTreeView[JobConst_default.INQUISITOR] = {
+		list: 4,
+		beforeJob: JobConst_default.SURA,
+		[SkillConst_default.IQ_WILL_OF_FAITH]: 1,
+		[SkillConst_default.IQ_SINCERE_FAITH]: 7,
+		[SkillConst_default.IQ_FIRM_FAITH]: 8,
+		[SkillConst_default.IQ_POWERFUL_FAITH]: 9,
+		[SkillConst_default.IQ_FIRST_BRAND]: 10,
+		[SkillConst_default.IQ_OLEUM_SANCTUM]: 13,
+		[SkillConst_default.IQ_FIRST_FAITH_POWER]: 17,
+		[SkillConst_default.IQ_JUDGE]: 18,
+		[SkillConst_default.IQ_THIRD_EXOR_FLAME]: 19,
+		[SkillConst_default.IQ_EXPOSION_BLASTER]: 20,
+		[SkillConst_default.IQ_SECOND_FAITH]: 24,
+		[SkillConst_default.IQ_SECOND_JUDGEMENT]: 25,
+		[SkillConst_default.IQ_SECOND_FLAME]: 26,
+		[SkillConst_default.IQ_MASSIVE_F_BLASTER]: 27,
+		[SkillConst_default.IQ_THIRD_PUNISH]: 31,
+		[SkillConst_default.IQ_THIRD_CONSECRATION]: 32,
+		[SkillConst_default.IQ_THIRD_FLAME_BOMB]: 33,
+		[SkillConst_default.IQ_BLAZING_FLAME_BLAST]: 35
+	};
+	SkillTreeView[JobConst_default.IMPERIAL_GUARD] = {
+		list: 4,
+		beforeJob: JobConst_default.ROYAL_GUARD,
+		[SkillConst_default.IG_SPEAR_SWORD_M]: 1,
+		[SkillConst_default.IG_SHIELD_MASTERY]: 4,
+		[SkillConst_default.IG_ATTACK_STANCE]: 8,
+		[SkillConst_default.IG_GUARD_STANCE]: 11,
+		[SkillConst_default.IG_CROSS_RAIN]: 12,
+		[SkillConst_default.IG_OVERSLASH]: 15,
+		[SkillConst_default.IG_SHIELD_SHOOTING]: 16,
+		[SkillConst_default.IG_REBOUND_SHIELD]: 17,
+		[SkillConst_default.IG_GUARDIAN_SHIELD]: 18,
+		[SkillConst_default.IG_HOLY_SHIELD]: 19,
+		[SkillConst_default.IG_GRAND_JUDGEMENT]: 22,
+		[SkillConst_default.IG_ULTIMATE_SACRIFICE]: 25,
+		[SkillConst_default.IG_JUDGEMENT_CROSS]: 26,
+		[SkillConst_default.IG_RADIANT_SPEAR]: 28,
+		[SkillConst_default.IG_IMPERIAL_CROSS]: 29,
+		[SkillConst_default.IG_IMPERIAL_PRESSURE]: 30
+	};
+	SkillTreeView[JobConst_default.SHADOW_CROSS] = {
+		list: 4,
+		beforeJob: JobConst_default.GUILLOTINE_CROSS,
+		[SkillConst_default.SHC_SHADOW_SENSE]: 0,
+		[SkillConst_default.SHC_DANCING_KNIFE]: 8,
+		[SkillConst_default.SHC_SAVAGE_IMPACT]: 10,
+		[SkillConst_default.SHC_ENCHANTING_SHADOW]: 12,
+		[SkillConst_default.SHC_ETERNAL_SLASH]: 15,
+		[SkillConst_default.SHC_IMPACT_CRATER]: 17,
+		[SkillConst_default.SHC_POTENT_VENOM]: 19,
+		[SkillConst_default.SHC_SHADOW_STAB]: 22,
+		[SkillConst_default.SHC_SHADOW_EXCEED]: 25,
+		[SkillConst_default.SHC_FATAL_SHADOW_CROW]: 30,
+		[SkillConst_default.SHC_CROSS_SLASH]: 35
+	};
+	SkillTreeView[JobConst_default.CARDINAL] = {
+		list: 4,
+		beforeJob: JobConst_default.ARCHBISHOP,
+		[SkillConst_default.CD_DILECTIO_HEAL]: 1,
+		[SkillConst_default.CD_FIDUS_ANIMUS]: 4,
+		[SkillConst_default.CD_MACE_BOOK_M]: 6,
+		[SkillConst_default.CD_MEDIALE_VOTUM]: 8,
+		[SkillConst_default.CD_BENEDICTUM]: 9,
+		[SkillConst_default.CD_RELIGIO]: 10,
+		[SkillConst_default.CD_FRAMEN]: 11,
+		[SkillConst_default.CD_PETITIO]: 13,
+		[SkillConst_default.CD_REPARATIO]: 15,
+		[SkillConst_default.CD_ARBITRIUM]: 18,
+		[SkillConst_default.CD_EFFLIGO]: 20,
+		[SkillConst_default.CD_PRESENS_ACIES]: 21,
+		[SkillConst_default.CD_ARGUTUS_TELUM]: 22,
+		[SkillConst_default.CD_ARGUTUS_VITA]: 23,
+		[SkillConst_default.CD_PNEUMATICUS_PROCELLA]: 25,
+		[SkillConst_default.CD_COMPETENTIA]: 29,
+		[SkillConst_default.CD_DIVINUS_FLOS]: 35
+	};
+	SkillTreeView[JobConst_default.BIOLO] = {
+		list: 4,
+		beforeJob: JobConst_default.GENETIC,
+		[SkillConst_default.BO_BIONIC_PHARMACY]: 0,
+		[SkillConst_default.BO_BIONICS_M]: 2,
+		[SkillConst_default.BO_THE_WHOLE_PROTECTION]: 7,
+		[SkillConst_default.BO_EXPLOSIVE_POWDER]: 8,
+		[SkillConst_default.BO_ACIDIFIED_ZONE_GROUND]: 9,
+		[SkillConst_default.BO_ACIDIFIED_ZONE_WIND]: 10,
+		[SkillConst_default.BO_CREEPER]: 12,
+		[SkillConst_default.BO_ADVANCE_PROTECTION]: 14,
+		[SkillConst_default.BO_MAYHEMIC_THORNS]: 15,
+		[SkillConst_default.BO_ACIDIFIED_ZONE_FIRE]: 16,
+		[SkillConst_default.BO_ACIDIFIED_ZONE_WATER]: 17,
+		[SkillConst_default.BO_WOODENWARRIOR]: 18,
+		[SkillConst_default.BO_WOODEN_FAIRY]: 19,
+		[SkillConst_default.BO_RESEARCHREPORT]: 24,
+		[SkillConst_default.BO_HELLTREE]: 25,
+		[SkillConst_default.BO_MYSTERY_POWDER]: 28,
+		[SkillConst_default.BO_DUST_EXPLOSION]: 29
+	};
+	SkillTreeView[JobConst_default.WINDHAWK] = {
+		list: 4,
+		beforeJob: JobConst_default.RANGER,
+		[SkillConst_default.WH_CRESCIVE_BOLT]: 0,
+		[SkillConst_default.WH_NATUREFRIENDLY]: 1,
+		[SkillConst_default.WH_ADVANCED_TRAP]: 3,
+		[SkillConst_default.WH_HAWK_M]: 5,
+		[SkillConst_default.WH_GALESTORM]: 7,
+		[SkillConst_default.WH_WIND_SIGN]: 8,
+		[SkillConst_default.WH_SOLIDTRAP]: 10,
+		[SkillConst_default.WH_DEEPBLINDTRAP]: 11,
+		[SkillConst_default.WH_HAWKRUSH]: 12,
+		[SkillConst_default.WH_FLAMETRAP]: 17,
+		[SkillConst_default.WH_SWIFTTRAP]: 18,
+		[SkillConst_default.WH_CALAMITYGALE]: 21,
+		[SkillConst_default.WH_HAWKBOOMERANG]: 26,
+		[SkillConst_default.WH_WILD_WALK]: 28
+	};
+	SkillTreeView[JobConst_default.TROUBADOUR] = {
+		list: 4,
+		beforeJob: JobConst_default.MINSTREL,
+		[SkillConst_default.TR_RHYTHMSHOOTING]: 1,
+		[SkillConst_default.TR_STAGE_MANNER]: 3,
+		[SkillConst_default.TR_SOUNDBLEND]: 7,
+		[SkillConst_default.TR_RETROSPECTION]: 9,
+		[SkillConst_default.TR_GEF_NOCTURN]: 10,
+		[SkillConst_default.TR_AIN_RHAPSODY]: 11,
+		[SkillConst_default.TR_METALIC_FURY]: 14,
+		[SkillConst_default.TR_ROSEBLOSSOM]: 15,
+		[SkillConst_default.TR_JAWAII_SERENADE]: 17,
+		[SkillConst_default.TR_MUSICAL_INTERLUDE]: 18,
+		[SkillConst_default.TR_PRON_MARCH]: 19,
+		[SkillConst_default.TR_MYSTIC_SYMPHONY]: 22,
+		[SkillConst_default.TR_ROKI_CAPRICCIO]: 24,
+		[SkillConst_default.TR_NIPELHEIM_REQUIEM]: 25,
+		[SkillConst_default.TR_KVASIR_SONATA]: 31,
+		[SkillConst_default.TR_RHYTHMICAL_WAVE]: 35
+	};
+	SkillTreeView[JobConst_default.TROUVERE] = {
+		list: 4,
+		beforeJob: JobConst_default.WANDERER,
+		[SkillConst_default.TR_RHYTHMSHOOTING]: 1,
+		[SkillConst_default.TR_STAGE_MANNER]: 3,
+		[SkillConst_default.TR_SOUNDBLEND]: 7,
+		[SkillConst_default.TR_RETROSPECTION]: 9,
+		[SkillConst_default.TR_GEF_NOCTURN]: 10,
+		[SkillConst_default.TR_AIN_RHAPSODY]: 11,
+		[SkillConst_default.TR_METALIC_FURY]: 14,
+		[SkillConst_default.TR_ROSEBLOSSOM]: 15,
+		[SkillConst_default.TR_JAWAII_SERENADE]: 17,
+		[SkillConst_default.TR_MUSICAL_INTERLUDE]: 18,
+		[SkillConst_default.TR_PRON_MARCH]: 19,
+		[SkillConst_default.TR_MYSTIC_SYMPHONY]: 22,
+		[SkillConst_default.TR_ROKI_CAPRICCIO]: 24,
+		[SkillConst_default.TR_NIPELHEIM_REQUIEM]: 25,
+		[SkillConst_default.TR_KVASIR_SONATA]: 31,
+		[SkillConst_default.TR_RHYTHMICAL_WAVE]: 35
+	};
+	SkillTreeView[JobConst_default.ABYSS_CHASER] = {
+		list: 4,
+		beforeJob: JobConst_default.SHADOW_CHASER,
+		[SkillConst_default.ABC_DAGGER_AND_BOW_M]: 1,
+		[SkillConst_default.ABC_MAGIC_SWORD_M]: 5,
+		[SkillConst_default.ABC_ABYSS_DAGGER]: 8,
+		[SkillConst_default.ABC_CHAIN_REACTION_SHOT]: 10,
+		[SkillConst_default.ABC_FROM_THE_ABYSS]: 12,
+		[SkillConst_default.ABC_STRIP_SHADOW]: 14,
+		[SkillConst_default.ABC_UNLUCKY_RUSH]: 15,
+		[SkillConst_default.ABC_DEFT_STAB]: 16,
+		[SkillConst_default.ABC_FRENZY_SHOT]: 17,
+		[SkillConst_default.ABC_ABYSS_SQUARE]: 19,
+		[SkillConst_default.ABC_ABYSS_SLAYER]: 23,
+		[SkillConst_default.ABC_ABYSS_STRIKE]: 26,
+		[SkillConst_default.ABC_HIT_AND_SLIDING]: 28,
+		[SkillConst_default.ABC_CHASING_BREAK]: 29,
+		[SkillConst_default.ABC_CHASING_SHOT]: 30,
+		[SkillConst_default.ABC_ABYSS_FLAME]: 31
+	};
+	SkillTreeView[JobConst_default.MEISTER] = {
+		list: 4,
+		beforeJob: JobConst_default.MECHANIC,
+		[SkillConst_default.MT_TWOAXEDEF]: 1,
+		[SkillConst_default.MT_M_MACHINE]: 3,
+		[SkillConst_default.MT_AXE_STOMP]: 8,
+		[SkillConst_default.MT_A_MACHINE]: 9,
+		[SkillConst_default.MT_D_MACHINE]: 10,
+		[SkillConst_default.MT_ABR_M]: 11,
+		[SkillConst_default.MT_SPARK_BLASTER]: 13,
+		[SkillConst_default.MT_MIGHTY_SMASH]: 14,
+		[SkillConst_default.MT_RUSH_QUAKE]: 15,
+		[SkillConst_default.MT_SUMMON_ABR_BATTLE_WARIOR]: 18,
+		[SkillConst_default.MT_SUMMON_ABR_DUAL_CANNON]: 19,
+		[SkillConst_default.MT_TRIPLE_LASER]: 20,
+		[SkillConst_default.MT_SUMMON_ABR_MOTHER_NET]: 26,
+		[SkillConst_default.MT_SUMMON_ABR_INFINITY]: 33,
+		[SkillConst_default.MT_RUSH_STRIKE]: 35,
+		[SkillConst_default.MT_POWERFUL_SWING]: 36,
+		[SkillConst_default.MT_ENERGY_CANNONADE]: 37
+	};
+	SkillTreeView[JobConst_default.ELEMENTAL_MASTER] = {
+		list: 4,
+		beforeJob: JobConst_default.SORCERER,
+		[SkillConst_default.EM_MAGIC_BOOK_M]: 2,
+		[SkillConst_default.EM_ELEMENTAL_SPIRIT_M]: 5,
+		[SkillConst_default.EM_DIAMOND_STORM]: 7,
+		[SkillConst_default.EM_CONFLAGRATION]: 8,
+		[SkillConst_default.EM_LIGHTNING_LAND]: 9,
+		[SkillConst_default.EM_SPELL_ENCHANTING]: 10,
+		[SkillConst_default.EM_ELEMENTAL_VEIL]: 12,
+		[SkillConst_default.EM_TERRA_DRIVE]: 15,
+		[SkillConst_default.EM_VENOM_SWAMP]: 16,
+		[SkillConst_default.EM_ACTIVITY_BURN]: 17,
+		[SkillConst_default.EM_SUMMON_ELEMENTAL_DILUVIO]: 18,
+		[SkillConst_default.EM_SUMMON_ELEMENTAL_ARDOR]: 19,
+		[SkillConst_default.EM_SUMMON_ELEMENTAL_PROCELLA]: 20,
+		[SkillConst_default.EM_INCREASING_ACTIVITY]: 24,
+		[SkillConst_default.EM_SUMMON_ELEMENTAL_SERPENS]: 26,
+		[SkillConst_default.EM_SUMMON_ELEMENTAL_TERREMOTUS]: 27,
+		[SkillConst_default.EM_ELEMENTAL_BUSTER]: 33,
+		[SkillConst_default.EM_PSYCHIC_STREAM]: 35
+	};
+	SkillTreeView[JobConst_default.SKY_EMPEROR] = {
+		list: 3,
+		beforeJob: JobConst_default.STAR_EMPEROR,
+		[SkillConst_default.SKE_WAR_BOOK_MASTERY]: 1,
+		[SkillConst_default.SKE_SKY_MASTERY]: 3,
+		[SkillConst_default.SKE_RISING_SUN]: 8,
+		[SkillConst_default.SKE_RISING_MOON]: 10,
+		[SkillConst_default.SKE_TWINKLING_GALAXY]: 12,
+		[SkillConst_default.SKE_NOON_BLAST]: 15,
+		[SkillConst_default.SKE_MIDNIGHT_KICK]: 17,
+		[SkillConst_default.SKE_STAR_BURST]: 19,
+		[SkillConst_default.SKE_SUNSET_BLAST]: 22,
+		[SkillConst_default.SKE_DAWN_BREAK]: 24,
+		[SkillConst_default.SKE_STAR_CANNON]: 26,
+		[SkillConst_default.SKE_ALL_IN_THE_SKY]: 30,
+		[SkillConst_default.SKE_ENCHANTING_SKY]: 32,
+		[SkillConst_default.SKE_SKY_SUN]: 35,
+		[SkillConst_default.SKE_SKY_MOON]: 36,
+		[SkillConst_default.SKE_STAR_LIGHT_KICK]: 37
+	};
+	SkillTreeView[JobConst_default.SOUL_ASCETIC] = {
+		list: 3,
+		beforeJob: JobConst_default.SOUL_REAPER,
+		[SkillConst_default.SOA_SOUL_MASTERY]: 2,
+		[SkillConst_default.SOA_TALISMAN_MASTERY]: 4,
+		[SkillConst_default.SOA_SOUL_GATHERING]: 8,
+		[SkillConst_default.SOA_TALISMAN_OF_PROTECTION]: 11,
+		[SkillConst_default.SOA_TALISMAN_OF_WARRIOR]: 12,
+		[SkillConst_default.SOA_TALISMAN_OF_MAGICIAN]: 13,
+		[SkillConst_default.SOA_EXORCISM_OF_MALICIOUS_SOUL]: 14,
+		[SkillConst_default.SOA_TALISMAN_OF_SOUL_STEALING]: 16,
+		[SkillConst_default.SOA_TOTEM_OF_TUTELARY]: 17,
+		[SkillConst_default.SOA_TALISMAN_OF_FIVE_ELEMENTS]: 19,
+		[SkillConst_default.SOA_TALISMAN_OF_BLUE_DRAGON]: 22,
+		[SkillConst_default.SOA_TALISMAN_OF_WHITE_TIGER]: 23,
+		[SkillConst_default.SOA_TALISMAN_OF_RED_PHOENIX]: 24,
+		[SkillConst_default.SOA_TALISMAN_OF_BLACK_TORTOISE]: 25,
+		[SkillConst_default.SOA_TALISMAN_OF_FOUR_BEARING_GOD]: 31,
+		[SkillConst_default.SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS]: 38,
+		[SkillConst_default.SOA_SOUL_OF_HEAVEN_AND_EARTH]: 40
+	};
+	SkillTreeView[JobConst_default.NIGHT_WATCH] = {
+		list: 3,
+		beforeJob: JobConst_default.REBELLION,
+		[SkillConst_default.NW_P_F_I]: 2,
+		[SkillConst_default.NW_GRENADE_MASTERY]: 5,
+		[SkillConst_default.NW_INTENSIVE_AIM]: 9,
+		[SkillConst_default.NW_HIDDEN_CARD]: 10,
+		[SkillConst_default.NW_BASIC_GRENADE]: 12,
+		[SkillConst_default.NW_GRENADE_FRAGMENT]: 13,
+		[SkillConst_default.NW_THE_VIGILANTE_AT_NIGHT]: 14,
+		[SkillConst_default.NW_ONLY_ONE_BULLET]: 15,
+		[SkillConst_default.NW_SPIRAL_SHOOTING]: 16,
+		[SkillConst_default.NW_MAGAZINE_FOR_ONE]: 17,
+		[SkillConst_default.NW_WILD_FIRE]: 18,
+		[SkillConst_default.NW_HASTY_FIRE_IN_THE_HOLE]: 19,
+		[SkillConst_default.NW_GRENADES_DROPPING]: 26,
+		[SkillConst_default.NW_AUTO_FIRING_LAUNCHER]: 27,
+		[SkillConst_default.NW_MISSION_BOMBARD]: 33,
+		[SkillConst_default.NW_WILD_SHOT]: 35,
+		[SkillConst_default.NW_MIDNIGHT_FALLEN]: 36
+	};
+	SkillTreeView[JobConst_default.HYPER_NOVICE] = {
+		list: 3,
+		beforeJob: JobConst_default.SUPERNOVICE2,
+		[SkillConst_default.HN_SELFSTUDY_TATICS]: 0,
+		[SkillConst_default.HN_SELFSTUDY_SOCERY]: 3,
+		[SkillConst_default.HN_DOUBLEBOWLINGBASH]: 7,
+		[SkillConst_default.HN_SHIELD_CHAIN_RUSH]: 8,
+		[SkillConst_default.HN_METEOR_STORM_BUSTER]: 10,
+		[SkillConst_default.HN_JUPITEL_THUNDER_STORM]: 11,
+		[SkillConst_default.HN_JACK_FROST_NOVA]: 12,
+		[SkillConst_default.HN_HELLS_DRIVE]: 13,
+		[SkillConst_default.HN_MEGA_SONIC_BLOW]: 14,
+		[SkillConst_default.HN_SPIRAL_PIERCE_MAX]: 15,
+		[SkillConst_default.HN_GROUND_GRAVITATION]: 17,
+		[SkillConst_default.HN_NAPALM_VULCAN_STRIKE]: 18,
+		[SkillConst_default.HN_BREAKINGLIMIT]: 21,
+		[SkillConst_default.HN_RULEBREAK]: 24,
+		[SkillConst_default.HN_OVERCOMING_CRISIS]: 28
+	};
+	SkillTreeView[JobConst_default.SPIRIT_HANDLER] = {
+		list: 2,
+		beforeJob: JobConst_default.DO_SUMMONER,
+		[SkillConst_default.SH_MYSTICAL_CREATURE_MASTERY]: 3,
+		[SkillConst_default.SH_CHUL_HO_SONIC_CLAW]: 8,
+		[SkillConst_default.SH_KI_SUL_WATER_SPRAYING]: 10,
+		[SkillConst_default.SH_COLORS_OF_HYUN_ROK]: 12,
+		[SkillConst_default.SH_HOWLING_OF_CHUL_HO]: 15,
+		[SkillConst_default.SH_MARINE_FESTIVAL_OF_KI_SUL]: 17,
+		[SkillConst_default.SH_SANDY_FESTIVAL_OF_KI_SUL]: 18,
+		[SkillConst_default.SH_HYUN_ROKS_BREEZE]: 19,
+		[SkillConst_default.SH_HOGOGONG_STRIKE]: 22,
+		[SkillConst_default.SH_KI_SUL_RAMPAGE]: 24,
+		[SkillConst_default.SH_HYUN_ROK_CANNON]: 26,
+		[SkillConst_default.SH_COMMUNE_WITH_CHUL_HO]: 29,
+		[SkillConst_default.SH_COMMUNE_WITH_KI_SUL]: 31,
+		[SkillConst_default.SH_COMMUNE_WITH_HYUN_ROK]: 33,
+		[SkillConst_default.SH_TEMPORARY_COMMUNION]: 37,
+		[SkillConst_default.SH_BLESSING_OF_MYSTICAL_CREATURES]: 39,
+		[SkillConst_default.SH_CHUL_HO_BATTERING]: 42,
+		[SkillConst_default.SH_HYUN_ROK_SPIRIT_POWER]: 43
+	};
+	SkillTreeView[JobConst_default.SHIRANUI] = {
+		list: 3,
+		beforeJob: JobConst_default.OBORO,
+		[SkillConst_default.SS_SHINKIROU]: 0,
+		[SkillConst_default.SS_SEKIENHOU]: 6,
+		[SkillConst_default.SS_SHIMIRU]: 7,
+		[SkillConst_default.SS_KUNAIWAIKYOKU]: 9,
+		[SkillConst_default.SS_KAGEGARI]: 11,
+		[SkillConst_default.SS_REIKETSUHOU]: 13,
+		[SkillConst_default.SS_TOKEDASU]: 14,
+		[SkillConst_default.SS_KUNAIKAITEN]: 16,
+		[SkillConst_default.SS_FUUMASHOUAKU]: 17,
+		[SkillConst_default.SS_KAGENOMAI]: 18,
+		[SkillConst_default.SS_RAIDENPOU]: 20,
+		[SkillConst_default.SS_AKUMUKESU]: 21,
+		[SkillConst_default.SS_KUNAIKUSSETSU]: 23,
+		[SkillConst_default.SS_FUUMAKOUCHIKU]: 24,
+		[SkillConst_default.SS_KAGEGISSEN]: 25,
+		[SkillConst_default.SS_KINRYUUHOU]: 27,
+		[SkillConst_default.SS_HITOUAKUMU]: 30,
+		[SkillConst_default.SS_KAGEAKUMU]: 32,
+		[SkillConst_default.SS_ANTENPOU]: 34,
+		[SkillConst_default.SS_ANKOKURYUUAKUMU]: 41,
+		[SkillConst_default.SS_FOUR_CHARM]: 42
+	};
+	SkillTreeView[JobConst_default.SHINKIRO] = {
+		list: 3,
+		beforeJob: JobConst_default.KAGEROU,
+		[SkillConst_default.SS_SHINKIROU]: 0,
+		[SkillConst_default.SS_SEKIENHOU]: 6,
+		[SkillConst_default.SS_SHIMIRU]: 7,
+		[SkillConst_default.SS_KUNAIWAIKYOKU]: 9,
+		[SkillConst_default.SS_KAGEGARI]: 11,
+		[SkillConst_default.SS_REIKETSUHOU]: 13,
+		[SkillConst_default.SS_TOKEDASU]: 14,
+		[SkillConst_default.SS_KUNAIKAITEN]: 16,
+		[SkillConst_default.SS_FUUMASHOUAKU]: 17,
+		[SkillConst_default.SS_KAGENOMAI]: 18,
+		[SkillConst_default.SS_RAIDENPOU]: 20,
+		[SkillConst_default.SS_AKUMUKESU]: 21,
+		[SkillConst_default.SS_KUNAIKUSSETSU]: 23,
+		[SkillConst_default.SS_FUUMAKOUCHIKU]: 24,
+		[SkillConst_default.SS_KAGEGISSEN]: 25,
+		[SkillConst_default.SS_KINRYUUHOU]: 27,
+		[SkillConst_default.SS_HITOUAKUMU]: 30,
+		[SkillConst_default.SS_KAGEAKUMU]: 32,
+		[SkillConst_default.SS_ANTENPOU]: 34,
+		[SkillConst_default.SS_ANKOKURYUUAKUMU]: 41,
+		[SkillConst_default.SS_FOUR_CHARM]: 42
+	};
+	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.NOVICE_B);
+	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.SWORDMAN_B);
+	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.MAGICIAN_B);
+	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.ARCHER_B);
+	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.ACOLYTE_B);
+	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.MERCHANT_B);
+	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.THIEF_B);
+	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.KNIGHT_B);
+	duplicateEntry$6(JobConst_default.KNIGHT2, JobConst_default.KNIGHT2_B);
+	duplicateEntry$6(JobConst_default.PRIEST, JobConst_default.PRIEST_B);
+	duplicateEntry$6(JobConst_default.WIZARD, JobConst_default.WIZARD_B);
+	duplicateEntry$6(JobConst_default.BLACKSMITH, JobConst_default.BLACKSMITH_B);
+	duplicateEntry$6(JobConst_default.HUNTER, JobConst_default.HUNTER_B);
+	duplicateEntry$6(JobConst_default.ASSASSIN, JobConst_default.ASSASSIN_B);
+	duplicateEntry$6(JobConst_default.CRUSADER, JobConst_default.CRUSADER_B);
+	duplicateEntry$6(JobConst_default.CRUSADER2, JobConst_default.CRUSADER2_B);
+	duplicateEntry$6(JobConst_default.MONK, JobConst_default.MONK_B);
+	duplicateEntry$6(JobConst_default.SAGE, JobConst_default.SAGE_B);
+	duplicateEntry$6(JobConst_default.ROGUE, JobConst_default.ROGUE_B);
+	duplicateEntry$6(JobConst_default.ALCHEMIST, JobConst_default.ALCHEMIST_B);
+	duplicateEntry$6(JobConst_default.BARD, JobConst_default.BARD_B);
+	duplicateEntry$6(JobConst_default.DANCER, JobConst_default.DANCER_B);
+	duplicateEntry$6(JobConst_default.NINJA, JobConst_default.NINJA_B);
+	duplicateEntry$6(JobConst_default.KAGEROU, JobConst_default.KAGEROU_B);
+	duplicateEntry$6(JobConst_default.OBORO, JobConst_default.OBORO_B);
+	duplicateEntry$6(JobConst_default.TAEKWON, JobConst_default.TAEKWON_B);
+	duplicateEntry$6(JobConst_default.STAR_B, JobConst_default.STAR_B);
+	duplicateEntry$6(JobConst_default.STAR2_B, JobConst_default.STAR2_B);
+	duplicateEntry$6(JobConst_default.LINKER, JobConst_default.LINKER_B);
+	duplicateEntry$6(JobConst_default.GUNSLINGER, JobConst_default.GUNSLINGER_B);
+	duplicateEntry$6(JobConst_default.REBELLION, JobConst_default.REBELLION_B);
+	duplicateEntry$6(JobConst_default.STAR_EMPEROR, JobConst_default.EMPEROR_B);
+	duplicateEntry$6(JobConst_default.STAR_EMPEROR, JobConst_default.EMPEROR2_B);
+	duplicateEntry$6(JobConst_default.SOUL_REAPER, JobConst_default.REAPER_B);
+	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.NOVICE_H);
+	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.SWORDMAN_H);
+	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.MAGICIAN_H);
+	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.ARCHER_H);
+	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.ACOLYTE_H);
+	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.MERCHANT_H);
+	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.THIEF_H);
+	duplicateEntry$6(JobConst_default.RUNE_KNIGHT, JobConst_default.RUNE_KNIGHT_H, JobConst_default.RUNE_KNIGHT_B);
+	duplicateEntry$6(JobConst_default.RUNE_KNIGHT, JobConst_default.RUNE_KNIGHT2, JobConst_default.RUNE_KNIGHT2_H, JobConst_default.RUNE_KNIGHT2_B);
+	duplicateEntry$6(JobConst_default.WARLOCK, JobConst_default.WARLOCK_H, JobConst_default.WARLOCK_B);
+	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.RANGER_H, JobConst_default.RANGER_B);
+	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.RANGER2, JobConst_default.RANGER2_H, JobConst_default.RANGER2_B);
+	duplicateEntry$6(JobConst_default.ARCHBISHOP, JobConst_default.ARCHBISHOP_H, JobConst_default.ARCHBISHOP_B);
+	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.MECHANIC_H, JobConst_default.MECHANIC_B);
+	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.MECHANIC2, JobConst_default.MECHANIC2_H, JobConst_default.MECHANIC2_B);
+	duplicateEntry$6(JobConst_default.GUILLOTINE_CROSS, JobConst_default.GUILLOTINE_CROSS_H, JobConst_default.GUILLOTINE_CROSS_B);
+	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.ROYAL_GUARD_H, JobConst_default.ROYAL_GUARD_B);
+	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.ROYAL_GUARD2, JobConst_default.ROYAL_GUARD2_H, JobConst_default.ROYAL_GUARD2_B);
+	duplicateEntry$6(JobConst_default.SORCERER, JobConst_default.SORCERER_H, JobConst_default.SORCERER_B);
+	duplicateEntry$6(JobConst_default.MINSTREL, JobConst_default.MINSTREL_H, JobConst_default.MINSTREL_B);
+	duplicateEntry$6(JobConst_default.WANDERER, JobConst_default.WANDERER_H, JobConst_default.WANDERER_B);
+	duplicateEntry$6(JobConst_default.SURA, JobConst_default.SURA_H, JobConst_default.SURA_B);
+	duplicateEntry$6(JobConst_default.GENETIC, JobConst_default.GENETIC_H, JobConst_default.GENETIC_B);
+	duplicateEntry$6(JobConst_default.SHADOW_CHASER, JobConst_default.SHADOW_CHASER_H, JobConst_default.SHADOW_CHASER_B);
+	duplicateEntry$6(JobConst_default.DO_SUMMONER, JobConst_default.DO_SUMMONER_B);
+	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.PORING_NOVICE, JobConst_default.PORING_NOVICE_H, JobConst_default.PORING_NOVICE_B);
+	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.SHEEP_ACO, JobConst_default.SHEEP_ACO_H, JobConst_default.SHEEP_ACO_B);
+	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.OSTRICH_ARCHER, JobConst_default.OSTRICH_ARCHER_H, JobConst_default.OSTRICH_ARCHER_B);
+	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.FOX_MAGICIAN, JobConst_default.FOX_MAGICIAN_H, JobConst_default.FOX_MAGICIAN_B);
+	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.PIG_MERCHANT, JobConst_default.PIG_MERCHANT_H, JobConst_default.PIG_MERCHANT_B);
+	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.PECO_SWORD, JobConst_default.PECO_SWORD_H, JobConst_default.PECO_SWORD_B);
+	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.DOG_THIEF, JobConst_default.DOG_THIEF_H, JobConst_default.DOG_THIEF_B);
+	duplicateEntry$6(JobConst_default.PRIEST, JobConst_default.SHEEP_PRIEST, JobConst_default.SHEEP_PRIEST_B);
+	duplicateEntry$6(JobConst_default.HUNTER, JobConst_default.OSTRICH_HUNTER, JobConst_default.OSTRICH_HUNTER_B);
+	duplicateEntry$6(JobConst_default.WIZARD, JobConst_default.FOX_WIZ, JobConst_default.FOX_WIZ_B);
+	duplicateEntry$6(JobConst_default.BLACKSMITH, JobConst_default.PIG_BLACKSMITH, JobConst_default.PIG_BLACKSMITH_B);
+	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.LION_KNIGHT, JobConst_default.LION_KNIGHT_B);
+	duplicateEntry$6(JobConst_default.ASSASSIN, JobConst_default.DOG_ASSASSIN, JobConst_default.DOG_ASSASSIN_B);
+	duplicateEntry$6(JobConst_default.MONK, JobConst_default.SHEEP_MONK, JobConst_default.SHEEP_MONK_B);
+	duplicateEntry$6(JobConst_default.BARD, JobConst_default.OSTRICH_BARD, JobConst_default.OSTRICH_BARD_B);
+	duplicateEntry$6(JobConst_default.DANCER, JobConst_default.OSTRICH_DANCER, JobConst_default.OSTRICH_DANCER_B);
+	duplicateEntry$6(JobConst_default.SAGE, JobConst_default.FOX_SAGE, JobConst_default.FOX_SAGE_B);
+	duplicateEntry$6(JobConst_default.ALCHEMIST, JobConst_default.PIG_ALCHE, JobConst_default.PIG_ALCHE_B);
+	duplicateEntry$6(JobConst_default.CRUSADER, JobConst_default.LION_CRUSADER, JobConst_default.LION_CRUSADER_B);
+	duplicateEntry$6(JobConst_default.ROGUE, JobConst_default.DOG_ROGUE, JobConst_default.DOG_ROGUE_B);
+	duplicateEntry$6(JobConst_default.ARCHBISHOP, JobConst_default.SHEEP_ARCB, JobConst_default.SHEEP_ARCB_B);
+	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.OSTRICH_RANGER, JobConst_default.OSTRICH_RANGER_B);
+	duplicateEntry$6(JobConst_default.WARLOCK, JobConst_default.FOX_WARLOCK, JobConst_default.FOX_WARLOCK_B);
+	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.PIG_MECHANIC, JobConst_default.PIG_MECHANIC_B);
+	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.LION_RUNE_KNIGHT, JobConst_default.LION_RUNE_KNIGHT_B);
+	duplicateEntry$6(JobConst_default.GUILLOTINE_CROSS, JobConst_default.DOG_G_CROSS, JobConst_default.DOG_G_CROSS_B);
+	duplicateEntry$6(JobConst_default.SURA, JobConst_default.SHEEP_SURA, JobConst_default.SHEEP_SURA_B);
+	duplicateEntry$6(JobConst_default.MINSTREL, JobConst_default.OSTRICH_MINSTREL, JobConst_default.OSTRICH_MINSTREL_B);
+	duplicateEntry$6(JobConst_default.WANDER, JobConst_default.OSTRICH_WANDER, JobConst_default.OSTRICH_WANDER_B);
+	duplicateEntry$6(JobConst_default.SORCERER, JobConst_default.FOX_SORCERER, JobConst_default.FOX_SORCERER_B);
+	duplicateEntry$6(JobConst_default.GENETIC, JobConst_default.PIG_GENETIC, JobConst_default.PIG_GENETIC_B);
+	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.LION_ROYAL_GUARD, JobConst_default.LION_ROYAL_GUARD_B);
+	duplicateEntry$6(JobConst_default.SHADOW_CHASER, JobConst_default.DOG_CHASER, JobConst_default.DOG_CHASER_B);
+	duplicateEntry$6(JobConst_default.SUPERNOVICE, JobConst_default.PORING_SNOVICE, JobConst_default.PORING_SNOVICE_B, JobConst_default.PORING_SNOVICE2, JobConst_default.PORING_SNOVICE2_B);
+	duplicateEntry$6(JobConst_default.NINJA, JobConst_default.FROG_NINJA, JobConst_default.FROG_NINJA_B);
+	duplicateEntry$6(JobConst_default.GUNSLINGER, JobConst_default.PECO_GUNNER, JobConst_default.PECO_GUNNER_B);
+	duplicateEntry$6(JobConst_default.TAEKWON, JobConst_default.PORING_TAEKWON, JobConst_default.PORING_TAEKWON_B);
+	duplicateEntry$6(JobConst_default.STAR, JobConst_default.PORING_STAR, JobConst_default.PORING_STAR_B);
+	duplicateEntry$6(JobConst_default.LINKER, JobConst_default.FROG_LINKER, JobConst_default.FROG_LINKER_B);
+	duplicateEntry$6(JobConst_default.KAGEROU, JobConst_default.FROG_KAGEROU, JobConst_default.FROG_KAGEROU_B);
+	duplicateEntry$6(JobConst_default.OBORO, JobConst_default.FROG_OBORO, JobConst_default.FROG_OBORO_B);
+	duplicateEntry$6(JobConst_default.REBELLION, JobConst_default.PECO_REBELLION, JobConst_default.PECO_REBELLION_B);
+	duplicateEntry$6(JobConst_default.WINDHAWK, JobConst_default.WINDHAWK2);
+	duplicateEntry$6(JobConst_default.MEISTER, JobConst_default.MEISTER2);
+	duplicateEntry$6(JobConst_default.DRAGON_KNIGHT, JobConst_default.DRAGON_KNIGHT2);
+	duplicateEntry$6(JobConst_default.IMPERIAL_GUARD, JobConst_default.IMPERIAL_GUARD2);
+	duplicateEntry$6(JobConst_default.SKY_EMPEROR, JobConst_default.SKY_EMPEROR2);
+}));
+// src/DB/Skills/SkillTreeMerge.js
+/**
+* Put the tree back to the built-in layout, dropping every job and position a
+* previously loaded client file added.
+*
+* @param {object} tree - SkillTreeView, changed in place
+* @param {object} [builtIn] - the layout to restore
+*/
+function resetSkillTree(tree, builtIn = BuiltInSkillTreeView) {
+	for (const jobId of Object.keys(tree)) if (!(jobId in builtIn)) delete tree[jobId];
+	for (const [jobId, entry] of Object.entries(builtIn)) tree[jobId] = { ...entry };
+}
+/**
+* For each job a client file defined, put back the built-in position of any
+* skill the file leaves out, or the next free slot when the file has taken
+* that one. Positions the file set are never moved.
+*
+* @param {object} tree - SkillTreeView after the file was read, changed in place
+* @param {Iterable} jobIds - the jobs the file defined
+* @param {object} [builtIn] - the built-in layout
+*/
+function keepBuiltInSkills(tree, jobIds, builtIn = BuiltInSkillTreeView) {
+	for (const jobId of jobIds) {
+		const entry = tree[jobId];
+		const base = builtIn[jobId];
+		if (!entry || !base) continue;
+		const taken = new Set(Object.keys(entry).filter(isSkill).map((key) => entry[key]));
+		let next = Math.max(-1, ...taken) + 1;
+		for (const [skillId, pos] of Object.entries(base)) {
+			if (!isSkill(skillId) || skillId in entry) continue;
+			let slot = pos;
+			if (taken.has(slot)) {
+				while (taken.has(next)) next++;
+				slot = next;
+			}
+			entry[skillId] = slot;
+			taken.add(slot);
+		}
+	}
+}
+var isSkill, BuiltInSkillTreeView, BuiltInTreeGroup;
+var init_SkillTreeMerge = __esmMin((() => {
+	init_SkillTreeView();
+	isSkill = (key) => /^\d+$/.test(key);
+	BuiltInSkillTreeView = Object.freeze(Object.fromEntries(Object.entries(SkillTreeView).map(([jobId, entry]) => [jobId, Object.freeze({ ...entry })])));
+	BuiltInTreeGroup = (() => {
+		const first = /* @__PURE__ */ new Map();
+		const group = {};
+		for (const [jobId, entry] of Object.entries(SkillTreeView)) {
+			if (!first.has(entry)) first.set(entry, jobId);
+			group[jobId] = first.get(entry);
+		}
+		return Object.freeze(group);
+	})();
+}));
+// src/DB/Skills/SkillLoaders.js
+function encodeSkidFingerprint(skidMap) {
+	const sorted = Object.keys(skidMap).sort().map((key) => [key, skidMap[key]]);
+	return new TextEncoder().encode(JSON.stringify(sorted));
+}
+async function bindSkidToLua(luaInstance, skidSnapshot) {
+	luaInstance.ctx.SKID = skidSnapshot;
+	await luaInstance.doString(`
+		if SKID then
+			__SKID_ORIGINAL = SKID
+			SKID = setmetatable({}, {
+				__index = function(t, k)
+					local id = __SKID_ORIGINAL[k]
+					return id ~= nil and id or 0
+				end
+			})
+		end
+	`);
+}
+function createSkillLoaders(DB, getUserCharpage) {
+	const userStringDecoder = CodepageManager;
+	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
+	function loadSkillInfoList(filename, callback, onEnd) {
+		Client.loadFile(filename, async function(file) {
+			try {
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const userCharpage = resolveUserCharpage();
+				const skidSnapshot = { ...SkillConst_default };
+				const skidBytes = encodeSkidFingerprint(skidSnapshot);
+				const { data: parsedSkills, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "skillInfoList",
+					sourceKey: filename,
+					buffers: [buffer, skidBytes],
+					charpage: userCharpage,
+					parserVersion: SKILL_INFO_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const skills = {};
+						const ctx = lua.ctx;
+						const jobIdWithJT = { ...JobConst_default };
+						for (const [key, value] of Object.entries(JobConst_default)) jobIdWithJT[`JT_${key}`] = value;
+						ctx.JOBID = jobIdWithJT;
+						await lua.doString(`
+								if JOBID then
+									__JOBID_ORIGINAL = JOBID
+									JOBID = setmetatable({}, {
+										__index = function(t, k)
+											local id = __JOBID_ORIGINAL[k]
+											return id ~= nil and id or 0
+										end
+									})
+								end
+							`);
+						ctx.AddSkillInfo = (skillId, resName, skillName, maxLv, spAmount, bSeperateLv, attackRange, skillScale) => {
+							const toArray = (v) => {
+								if (Array.isArray(v)) return v;
+								if (typeof v === "object" && v !== null) return Object.keys(v).map(Number).sort((a, b) => a - b).map((k) => v[k]);
+								return [];
+							};
+							skills[skillId] = {
+								Name: userStringDecoder.decode(resName),
+								SkillName: userStringDecoder.decode(skillName, userCharpage),
+								MaxLv: maxLv,
+								SpAmount: toArray(spAmount),
+								bSeperateLv,
+								AttackRange: toArray(attackRange),
+								SkillScale: skillScale,
+								NeedSkillList: {},
+								_NeedSkillList: []
+							};
+							return 1;
+						};
+						ctx.SetSkillPassive = (skillId) => {
+							if (skills[skillId]) skills[skillId].IsPassive = true;
+							return 1;
+						};
+						ctx.AddSkillRequirement = (skillId, requiredSkillId, requiredLevel) => {
+							skills[skillId]._NeedSkillList.push([requiredSkillId, requiredLevel]);
+							return 1;
+						};
+						ctx.AddJobSkillRequirement = (skillId, jobId, requiredSkillId, requiredLevel) => {
+							if (!skills[skillId].NeedSkillList[jobId]) skills[skillId].NeedSkillList[jobId] = [];
+							skills[skillId].NeedSkillList[jobId].push([requiredSkillId, requiredLevel]);
+							return 1;
+						};
+						await bindSkidToLua(lua, skidSnapshot);
+						try {
+							lua.mountFile("skillinfolist.lub", buffer);
+							await lua.doFile("skillinfolist.lub");
+							lua.doStringSync(`
+									function main_skillInfoList()
+										if not SKILL_INFO_LIST then
+											return false, "Error: SKILL_INFO_LIST is nil or not a table"
+										end
+
+										for skillId, skillData in pairs(SKILL_INFO_LIST) do
+											local resName = skillData[1] or ""
+											local skillName = skillData.SkillName or ""
+											local maxLv = skillData.MaxLv or 1
+											local spAmount = skillData.SpAmount or {}
+											local bSeperateLv = skillData.bSeperateLv or false
+											local attackRange = skillData.AttackRange or {}
+											local skillScale = skillData.SkillScale or {}
+
+											result, msg = AddSkillInfo(skillId, resName, skillName, maxLv, spAmount, bSeperateLv, attackRange, skillScale)
+											if not result then
+												return false, msg
+											end
+
+											if skillData.IsPassive == true then
+												SetSkillPassive(skillId)
+											end
+
+											if skillData._NeedSkillList then
+												for _, req in ipairs(skillData._NeedSkillList) do
+													if req[1] and req[2] then
+														AddSkillRequirement(skillId, req[1], req[2])
+													end
+												end
+											end
+
+											if skillData.NeedSkillList then
+												for jobId, reqList in pairs(skillData.NeedSkillList) do
+													if reqList then
+														for _, req in ipairs(reqList) do
+															if req[1] and req[2] then
+																AddJobSkillRequirement(skillId, jobId, req[1], req[2])
+															end
+														end
+													end
+												end
+											end
+										end
+										return true, "good"
+									end
+									main_skillInfoList()
+								`);
+						} finally {
+							lua.unmountFile("skillinfolist.lub");
+						}
+						return skills;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsedSkills) Object.assign(SkillInfo, parsedSkills);
+			} catch (error) {
+				console.error("[loadSkillInfoList] Error: ", error);
+			} finally {
+				onEnd();
+			}
+		}, onEnd);
+	}
+	function loadSkillTreeView(filename, callback, onEnd) {
+		const inheritFilename = DB.LUA_PATH + "skillinfoz/jobinheritlist.lub";
+		Client.loadFile(inheritFilename, function(inheritFile) {
+			const inheritBuffer = inheritFile instanceof ArrayBuffer ? new Uint8Array(inheritFile) : inheritFile;
+			loadSkillTreeViewData(filename, inheritFilename, inheritBuffer, callback, onEnd);
+		}, onEnd);
+	}
+	function loadSkillTreeViewData(filename, inheritFilename, inheritBuffer, callback, onEnd) {
+		resetSkillTree(SkillTreeView);
+		Client.loadFile(filename, async function(file) {
+			try {
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const skidSnapshot = { ...SkillConst_default };
+				const skidBytes = encodeSkidFingerprint(skidSnapshot);
+				const { data: parsedTree, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "skillTreeView",
+					sourceKey: [inheritFilename, filename],
+					buffers: [
+						inheritBuffer,
+						buffer,
+						skidBytes
+					],
+					charpage: "default",
+					parserVersion: SKILL_TREE_PARSER_VERSION,
+					parse: async () => {
+						console.log(`Loading file "${inheritFilename}"...`);
+						console.log("Loading file \"" + filename + "\"...");
+						const jobs = {};
+						const fileJobs = [];
+						const ctx = lua.ctx;
+						const jobIdWithJT = { ...JobConst_default };
+						for (const [key, value] of Object.entries(JobConst_default)) jobIdWithJT[`JT_${key}`] = value;
+						ctx.JOBID = jobIdWithJT;
+						ctx.AddSkillTreeView = function(jobId, beforeJob) {
+							let list = 1;
+							if (jobId === JobConst_default.NOVICE) list = 1;
+							else if (jobId < JobConst_default.KNIGHT || jobId === JobConst_default.TAEKWON || jobId >= JobConst_default.SUPERNOVICE && jobId <= JobConst_default.NINJA || jobId == JobConst_default.DO_SUMMONER || jobId == JobConst_default.DRUID) list = 1;
+							else if (jobId < JobConst_default.NOVICE_H || jobId == JobConst_default.STAR || jobId == JobConst_default.LINKER || jobId >= JobConst_default.KAGEROU && jobId <= JobConst_default.REBELLION || jobId == JobConst_default.SUPERNOVICE2 || jobId == JobConst_default.SPIRIT_HANDLER || jobId == JobConst_default.KARNOS) list = 2;
+							else if (jobId <= JobConst_default.THIEF_H && jobId >= JobConst_default.NOVICE_H || jobId >= JobConst_default.NOVICE_B && jobId <= JobConst_default.THIEF_B || jobId == JobConst_default.DO_SUMMONER_B || jobId == JobConst_default.NINJA_B || jobId == JobConst_default.TAEKWON_B || jobId == JobConst_default.GUNSLINGER_B) list = 1;
+							else if (jobId < JobConst_default.RUNE_KNIGHT || jobId >= JobConst_default.KNIGHT_B && jobId <= JobConst_default.DANCER_B || jobId >= JobConst_default.KAGEROU_B && jobId <= JobConst_default.REBELLION_B) list = 2;
+							else if (jobId < JobConst_default.DRAGON_KNIGHT || jobId == JobConst_default.STAR_EMPEROR || jobId == JobConst_default.SOUL_REAPER || jobId >= JobConst_default.RUNE_KNIGHT_B && jobId <= JobConst_default.SHADOW_CHASER_B || jobId === JobConst_default.EMPEROR_B || jobId === JobConst_default.REAPER_B || jobId == JobConst_default.ALITEA) list = 3;
+							else if (jobId <= JobConst_default.TROUVERE || jobId >= JobConst_default.SKY_EMPEROR && jobId <= JobConst_default.HYPER_NOVICE) list = 4;
+							else {
+								list = 1;
+								console.error(`[loadSkillTreeViewData] Failed to find inherith list job: (${jobId})`);
+							}
+							fileJobs.push(jobId);
+							jobs[jobId] = {
+								list,
+								beforeJob
+							};
+							return 1;
+						};
+						ctx.AddSkillToJob = function(jobId, pos, skillId) {
+							if (jobs[jobId]) jobs[jobId][skillId] = Number(pos);
+							return 1;
+						};
+						try {
+							lua.mountFile("jobinheritlist.lub", inheritBuffer);
+							await lua.doFile("jobinheritlist.lub");
+							lua.doStringSync(`
+									JobSkillTab = {}
+
+									function JobSkillTab.ChangeSkillTabName(in_job, in_1sttab, in_2ndtab, in_3rdtab, in_4thtab)
+										local tbl = {
+											job = in_job,
+											TabName1st = in_1sttab,
+											TabName2nd = in_2ndtab,
+											TabName3rd = in_3rdtab,
+											TabName4th = in_4thtab
+										}
+										JobSkillTab[#JobSkillTab + 1] = tbl
+										return true
+									end
+								`);
+							ctx.SKID = skidSnapshot;
+							await lua.doString(`
+									if SKID then
+										__SKID_ORIGINAL = SKID
+										SKID = setmetatable({}, {
+											__index = function(t, k)
+												local id = __SKID_ORIGINAL[k]
+												return id ~= nil and id or 0
+											end
+										})
+									end
+								`);
+							lua.mountFile("skilltreeview.lub", buffer);
+							await lua.doFile("skilltreeview.lub");
+							lua.doStringSync(`
+									function main_skillTreeView()
+										if not SKILL_TREEVIEW_FOR_JOB then
+											return false, "Error: SKILL_TREEVIEW_FOR_JOB is nil or not a table"
+										end
+
+										for jobId, skillData in pairs(SKILL_TREEVIEW_FOR_JOB) do
+											local beforeJob = JOB_INHERIT_LIST[jobId] or nil
+											result, msg = AddSkillTreeView(jobId, beforeJob)
+											if not result then
+												return false, msg
+											end
+
+											for pos, skillId in pairs(skillData) do
+												result, msg = AddSkillToJob(jobId, pos, skillId)
+												if not result then
+													return false, msg
+												end
+											end
+										end
+										return true, "good"
+									end
+									main_skillTreeView()
+								`);
+						} finally {
+							lua.unmountFile("skilltreeview.lub");
+							lua.unmountFile("jobinheritlist.lub");
+						}
+						return {
+							jobs,
+							fileJobs
+						};
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsedTree) {
+					Object.assign(SkillTreeView, parsedTree.jobs);
+					keepBuiltInSkills(SkillTreeView, new Set(parsedTree.fileJobs));
+				}
+			} catch (error) {
+				console.error("[loadSkillTreeView] Error: ", error);
+			} finally {
+				onEnd();
+			}
+		}, onEnd);
+	}
+	return {
+		loadSkillInfoList,
+		loadSkillTreeView
+	};
+}
+var SKILL_INFO_PARSER_VERSION, SKILL_TREE_PARSER_VERSION;
+var init_SkillLoaders = __esmMin((() => {
+	init_CodepageManager();
+	init_LuaRuntime();
+	init_ParsedTableCache();
+	init_JobConst();
+	init_SkillConst();
+	init_SkillInfo();
+	init_SkillTreeView();
+	init_SkillTreeMerge();
+	init_Client();
+	SKILL_INFO_PARSER_VERSION = 3;
+	SKILL_TREE_PARSER_VERSION = 2;
+}));
 // src/Core/Events.js
 var _events$1, _tick$1, _uid, Events;
 var init_Events = __esmMin((() => {
@@ -140272,6 +144250,24 @@ var init_Events = __esmMin((() => {
 	};
 }));
 // src/Utils/HtmlHelper.js
+/**
+* Utils/HtmlHelper.js
+*
+* Shared HTML/DOM utility helpers.
+*
+* This file is part of ROBrowser, (http://www.robrowser.com/).
+*/
+/**
+* Escape HTML special characters in a string.
+*
+* @param {string} text
+* @returns {string} escaped HTML string
+*/
+function escapeHtml$3(text) {
+	const div = document.createElement("div");
+	div.appendChild(document.createTextNode(text));
+	return div.innerHTML;
+}
 function sanitizeHtml(text) {
 	const container = document.createElement("div");
 	container.innerHTML = text;
@@ -140953,7 +144949,7 @@ function modulateGridCursor(data) {
 *
 * @param {object} gl context
 */
-function init$14(gl) {
+function init$15(gl) {
 	Client.loadFile("data/texture/grid.tga", function(buffer) {
 		Texture.load(buffer, function(success) {
 			if (!success) return;
@@ -141081,7 +145077,7 @@ var init_GridSelector = __esmMin((() => {
 		1
 	]);
 	GridSelector_default = {
-		init: init$14,
+		init: init$15,
 		free: free$9,
 		render: render$14
 	};
@@ -141331,7 +145327,7 @@ function onTextureAtlasComplete(gl, atlas) {
 * @param {object} gl context
 * @param {object} data - ground
 */
-function init$13(gl, data) {
+function init$14(gl, data) {
 	_vertCount$1 = data.meshVertCount;
 	_width = data.width;
 	_height = data.height;
@@ -141433,7 +145429,7 @@ var init_Ground$1 = __esmMin((() => {
 	_width = 0;
 	_height = 0;
 	Ground_default = {
-		init: init$13,
+		init: init$14,
 		free: free$8,
 		render: render$13,
 		getShadowFactor,
@@ -141445,7 +145441,7 @@ var init_Ground$1 = __esmMin((() => {
 * Pack every frame of a sprite file, tallest first, and upload it.
 */
 function pack(spr) {
-	spr._atlasGeneration = _generation$3;
+	spr._atlasGeneration = _generation$4;
 	const placed = [];
 	const owned = [];
 	for (const atlas of [_index$1, _rgba]) {
@@ -141486,16 +145482,16 @@ function pack(spr) {
 		});
 		placed.push(...spots);
 	}
-	const generation = _generation$3;
+	const generation = _generation$4;
 	spr._atlasRelease = () => {
 		spr._atlasRelease = null;
 		spr._atlasGeneration = 0;
-		if (generation !== _generation$3) return;
+		if (generation !== _generation$4) return;
 		for (const { atlas, layers } of owned) atlas.release(layers);
 		for (const spot of placed) spot.frame._atlas = null;
 	};
 }
-var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$7, _generation$3, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
+var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$7, _generation$4, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
 var init_SpriteAtlas = __esmMin((() => {
 	init_Graphics();
 	PALETTE_ROWS = 1024;
@@ -141690,7 +145686,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		}
 	};
 	_gl$7 = null;
-	_generation$3 = 0;
+	_generation$4 = 0;
 	_index$1 = null;
 	_rgba = null;
 	_palettes = null;
@@ -141720,7 +145716,7 @@ var init_SpriteAtlas = __esmMin((() => {
 			}
 			if (_palettes) _gl$7.deleteTexture(_palettes);
 			_gl$7 = gl;
-			_generation$3++;
+			_generation$4++;
 			_index$1 = new ArrayAtlas(gl, false, 2048, 8, 32);
 			_rgba = new ArrayAtlas(gl, true, 1024, 4, 32);
 			_palettes = gl.createTexture();
@@ -141766,7 +145762,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		* @returns {object|null} { rgba, layer, u0, v0, u1, v1 }, or null if it has no room
 		*/
 		static frame(spr, frame) {
-			if (spr._atlasGeneration !== _generation$3) pack(spr);
+			if (spr._atlasGeneration !== _generation$4) pack(spr);
 			return frame._atlas || null;
 		}
 		/**
@@ -141819,7 +145815,7 @@ var init_SpriteBatch$1 = __esmMin((() => {
 *
 * @param {WebGL2RenderingContext} gl
 */
-function init$12(gl) {
+function init$13(gl) {
 	_gl$6 = gl;
 	_program$40 = WebGL_default.createShaderProgram(gl, SpriteBatch_default$1, SpriteBatch_default);
 	_quad = gl.createBuffer();
@@ -142016,7 +146012,7 @@ var init_SpriteBatch = __esmMin((() => {
 		*/
 		static open(gl, state) {
 			if (!SpriteBatch.enabled || _active$4 || typeof gl.drawArraysInstanced !== "function") return false;
-			if (!_program$40 || _gl$6 !== gl) init$12(gl);
+			if (!_program$40 || _gl$6 !== gl) init$13(gl);
 			SpriteAtlas.init(gl);
 			SpriteAtlas.recyclePalettes();
 			_glState.depthTest = state.depthTest;
@@ -142280,14 +146276,14 @@ function RenderCanvas3D(isBlendModeOne) {
 	}
 	_offset[0] = this.offset[0] / 175 * this.xSize;
 	_offset[1] = this.offset[1] / 175 * this.ySize - .5;
-	_size$7[0] = this.size[0] / 175 * this.xSize;
-	_size$7[1] = this.size[1] / 175 * this.ySize;
+	_size$8[0] = this.size[0] / 175 * this.xSize;
+	_size$8[1] = this.size[1] / 175 * this.ySize;
 	_litColor[0] = this.color[0] * this.light[0];
 	_litColor[1] = this.color[1] * this.light[1];
 	_litColor[2] = this.color[2] * this.light[2];
 	_litColor[3] = this.color[3];
 	gl.uniform4fv(uniform.uSpriteRendererColor, _litColor);
-	gl.uniform2fv(uniform.uSpriteRendererSize, _size$7);
+	gl.uniform2fv(uniform.uSpriteRendererSize, _size$8);
 	gl.uniform2fv(uniform.uSpriteRendererOffset, _offset);
 	gl.uniform1i(uniform.uIsRGBA, this.sprite ? this.sprite.type : 1);
 	if (_groupId !== _lastGroupId || _texture$7 !== this.image.texture) {
@@ -142517,7 +146513,7 @@ function syncAfterBatch() {
 	_texture$7 = null;
 	_groupId++;
 }
-var mat4$24, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$39, _buffer$22, _ctx$4, _gl$5, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$7, _usepal, _pos$8, _matrix$7, _size$7, _offset, SpriteRenderer;
+var mat4$24, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$39, _buffer$22, _ctx$4, _gl$5, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$7, _usepal, _pos$8, _matrix$7, _size$8, _offset, SpriteRenderer;
 var init_SpriteRenderer = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -142541,21 +146537,21 @@ var init_SpriteRenderer = __esmMin((() => {
 			const frame = this.sprite;
 			const width = frame.width;
 			const height = frame.height;
-			_size$7.set(this.size);
-			if (_size$7[0] < 0) {
+			_size$8.set(this.size);
+			if (_size$8[0] < 0) {
 				scale_x *= -1;
-				_size$7[0] *= -1;
+				_size$8[0] *= -1;
 			}
-			if (_size$7[1] < 0) {
+			if (_size$8[1] < 0) {
 				scale_y *= -1;
-				_size$7[1] *= -1;
+				_size$8[1] *= -1;
 			}
 			const canvas = getFrameCanvas(_cache, frame, pal, this.color);
 			_ctx$4.save();
 			_ctx$4.translate(_x | 0, _y | 0);
 			_ctx$4.rotate(this.angle / 180 * Math.PI);
 			_ctx$4.scale(scale_x, scale_y);
-			_ctx$4.drawImage(canvas, 0, 0, width, height, -_size$7[0] >> 1, -_size$7[1] >> 1, _size$7[0] | 0, _size$7[1] | 0);
+			_ctx$4.drawImage(canvas, 0, 0, width, height, -_size$8[0] >> 1, -_size$8[1] >> 1, _size$8[0] | 0, _size$8[1] | 0);
 			_ctx$4.restore();
 		};
 	})();
@@ -142582,7 +146578,7 @@ var init_SpriteRenderer = __esmMin((() => {
 	_usepal = null;
 	_pos$8 = /* @__PURE__ */ new Int16Array(2);
 	_matrix$7 = /* @__PURE__ */ new Float32Array(16);
-	_size$7 = /* @__PURE__ */ new Float32Array(2);
+	_size$8 = /* @__PURE__ */ new Float32Array(2);
 	_offset = /* @__PURE__ */ new Float32Array(2);
 	SpriteRenderer = class {
 		static get gl() {
@@ -142902,7 +146898,7 @@ function zoneState(zone, updates) {
 * @param {object} gl context
 * @param {object} water data: zones, types, images (32 for each type), mesh, vertCount, ranges
 */
-function init$11(gl, water) {
+function init$12(gl, water) {
 	_vertCount = water.vertCount;
 	_ambientLit = !!water.ambientLit;
 	if (!_vertCount) return;
@@ -143019,7 +147015,7 @@ var init_Water = __esmMin((() => {
 	_ambientLit = false;
 	_textures$8 = [];
 	Water_default = {
-		init: init$11,
+		init: init$12,
 		free: free$7,
 		render: render$12,
 		zoneState
@@ -143389,7 +147385,7 @@ function buildBatches() {
 * @param {object} gl context
 * @param {object} data ( models )
 */
-function init$10(gl, data) {
+function init$11(gl, data) {
 	const count = data.infos.length;
 	_objects.length = count;
 	_batchesReady = false;
@@ -143641,7 +147637,7 @@ var init_Models = __esmMin((() => {
 		}
 	};
 	Models_default = {
-		init: init$10,
+		init: init$11,
 		render: render$11,
 		renderAlpha: renderAlpha$1,
 		collectAlpha: collectAlpha$1,
@@ -145682,7 +149678,7 @@ var init_RsmEffect = __esmMin((() => {
 /**
 * Initialize shader program
 */
-function init$9(gl) {
+function init$10(gl) {
 	_program$35 = WebGL_default.createShaderProgram(gl, AnimatedModels_default$2, OccluderFade.injectShader(AnimatedModels_default$1));
 	_program$35.uniform = {
 		uModelViewMat: gl.getUniformLocation(_program$35, "uModelViewMat"),
@@ -145818,7 +149814,7 @@ function isNodeStatic(node) {
 */
 function add$2(gl, modelData) {
 	if (!modelData || !modelData.nodes || modelData.nodes.length === 0) return;
-	if (!_program$35) init$9(gl);
+	if (!_program$35) init$10(gl);
 	const instances = [];
 	for (let i = 0; i < modelData.instances.length; i++) {
 		const instArray = modelData.instances[i];
@@ -146523,7 +150519,7 @@ function drawModels(gl, filter) {
 */
 function render$10(gl, modelView, projection, normalMat, fog, light, tick) {
 	if (_animatedModels.length === 0) return;
-	if (!_program$35) init$9(gl);
+	if (!_program$35) init$10(gl);
 	bind(gl, modelView, projection, normalMat, fog, light);
 	for (let m = 0; m < _animatedModels.length; m++) updateModelBuffer(gl, _animatedModels[m], tick, false);
 	setAlphaTest(gl, _program$35.uniform, 207, false, true);
@@ -146672,7 +150668,7 @@ var init_AnimatedModels = __esmMin((() => {
 		sampleTextureChannels,
 		rsm2NodeTransform,
 		transformUV,
-		init: init$9,
+		init: init$10,
 		free: free$5,
 		add: add$2,
 		render: render$10,
@@ -150363,7 +154359,7 @@ function grayBroadcast(src, out) {
 /**
 * Initialize the shader program.
 */
-function init$8(gl) {
+function init$9(gl) {
 	_program$34 = WebGL_default.createShaderProgram(gl, GR2Model_default$1, GR2Model_default);
 	_program$34.uniform = {
 		uModelViewMat: gl.getUniformLocation(_program$34, "uModelViewMat"),
@@ -150666,7 +154662,7 @@ function normalize3(v) {
 function render$9(gl, modelView, projection, normalMat, fog, light, tick) {
 	_gl$4 = gl;
 	if (_instances.length === 0 || !light) return;
-	if (!_program$34) init$8(gl);
+	if (!_program$34) init$9(gl);
 	for (const path in _types) {
 		const type = _types[path];
 		if (type.cpuReady && !type.glReady) buildTypeGL(gl, type);
@@ -151182,7 +155178,7 @@ var init_GR2ModelRenderer = __esmMin((() => {
 		}
 	];
 	GR2ModelRenderer_default = {
-		init: init$8,
+		init: init$9,
 		free: free$4,
 		render: render$9,
 		attach: attach$1,
@@ -156441,7 +160437,7 @@ var init_BinaryWriter = __esmMin((() => {
 		if (len) str = String(str).substr(0, len);
 		let i, count;
 		const data = CodepageManager.encode(str, "utf-8");
-		if (!len && data.length > str.length) {}
+		!len && (data.length, str.length);
 		for (i = 0, count = len || data.length; i < count; ++i) this.setUint8(offset + i, data[i]);
 	};
 	/**
@@ -156652,6 +160648,56 @@ var init_BinaryWriter = __esmMin((() => {
 */
 function readTrailingName(fp, end) {
 	return fp.readString(NAME_LENGTH);
+}
+/**
+* One store search result (PACKET_ZC_SEARCH_STORE_INFO_ACK_sub): item ids and
+* cards are 4 bytes from 2018-11-21, the five random options follow from
+* 2015-02-26; ZC_SEARCH_STORE_INFO_ACK2 moves the refine after the options
+* and adds the grade.
+*
+* @param {BinaryReader} fp
+* @param {boolean} second - ZC_SEARCH_STORE_INFO_ACK2's layout
+* @return {object}
+*/
+function readSearchStoreItem(fp, second) {
+	const wide = PacketVerManager_default.value >= 20181121;
+	const readId = () => wide ? fp.readULong() : fp.readUShort();
+	const item = {};
+	item.SSI_ID = fp.readULong();
+	item.AID = fp.readULong();
+	item.StoreName = fp.readString(80);
+	item.ITID = readId();
+	item.ItemType = fp.readUChar();
+	item.price = fp.readULong();
+	item.count = fp.readUShort();
+	if (!second) item.RefiningLevel = fp.readUChar();
+	item.slot = {
+		card1: readId(),
+		card2: readId(),
+		card3: readId(),
+		card4: readId()
+	};
+	if (second || PacketVerManager_default.value >= 20150226) {
+		const option = new Struct("short index", "short value", "char param");
+		item.Options = [];
+		for (let i = 1; i <= 5; ++i) item.Options[i] = fp.readStruct(option);
+	}
+	if (second) {
+		item.RefiningLevel = fp.readUChar();
+		item.enchantgrade = fp.readUChar();
+	}
+	return item;
+}
+/**
+* The size of one search result in bytes
+*
+* @param {boolean} second - ZC_SEARCH_STORE_INFO_ACK2's layout
+* @return {number}
+*/
+function searchStoreItemSize(second) {
+	const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
+	const options = second || PacketVerManager_default.value >= 20150226 ? 25 : 0;
+	return 88 + idSize + 1 + 4 + 2 + 1 + idSize * 4 + options + (second ? 1 : 0);
 }
 var NAME_LENGTH, MAP_NAME_LENGTH_EXT, PACKET, RENEWAL, CLASSIC, UNUSED_PACKET;
 var init_PacketStructure = __esmMin((() => {
@@ -159831,29 +163877,23 @@ var init_PacketStructure = __esmMin((() => {
 		this.StoreType = 0;
 		this.maxPrice = 0;
 		this.minPrice = 0;
-		this.ItemIDList = 0;
-		this.CardIDList = 0;
+		this.ItemIDList = [];
+		this.CardIDList = [];
 	};
 	PACKET.CZ.SEARCH_STORE_INFO.prototype.build = function() {
-		let i, count, offset;
 		const ver = this.getPacketVersion();
-		const pkt = new BinaryWriter(ver[2]);
+		const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
+		const ids = this.ItemIDList.concat(this.CardIDList);
+		const pkt = new BinaryWriter(15 + ids.length * idSize);
 		pkt.writeShort(ver[1]);
-		pkt.view.setInt16(ver[3], 15 + this.ItemIDList.length * 2 + this.CardIDList.length * 2, true);
-		pkt.view.setUint8(ver[4], this.StoreType, true);
-		pkt.view.setUint32(ver[5], this.maxPrice, true);
-		pkt.view.setUint32(ver[6], this.minPrice, true);
-		pkt.view.setUint8(ver[7], this.ItemIDList.length, true);
-		pkt.view.setUint8(ver[8], this.CardIDList.length, true);
-		offset = ver[9];
-		for (i = 0, count = this.ItemIDList.length; i < count; ++i) {
-			pkt.view.setUint16(offset, this.ItemIDList[i], true);
-			offset += 2;
-		}
-		for (i = 0, count = this.CardIDList.length; i < count; ++i) {
-			pkt.view.setUint16(offset, this.CardIDList[i], true);
-			offset += 2;
-		}
+		pkt.writeShort(15 + ids.length * idSize);
+		pkt.writeUChar(this.StoreType);
+		pkt.writeULong(this.maxPrice);
+		pkt.writeULong(this.minPrice);
+		pkt.writeUChar(this.ItemIDList.length);
+		pkt.writeUChar(this.CardIDList.length);
+		for (let i = 0; i < ids.length; ++i) if (idSize === 4) pkt.writeULong(ids[i]);
+		else pkt.writeUShort(ids[i]);
 		return pkt;
 	};
 	PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE = function PACKET_CZ_SEARCH_STORE_INFO_NEXT_PAGE() {};
@@ -159877,11 +163917,13 @@ var init_PacketStructure = __esmMin((() => {
 	};
 	PACKET.CZ.SSILIST_ITEM_CLICK.prototype.build = function() {
 		const ver = this.getPacketVersion();
-		const pkt = new BinaryWriter(ver[2]);
+		const idSize = PacketVerManager_default.value >= 20181121 ? 4 : 2;
+		const pkt = new BinaryWriter(10 + idSize);
 		pkt.writeShort(ver[1]);
-		pkt.view.setUint32(ver[3], this.AID, true);
-		pkt.view.setULong(ver[4], this.SSI_ID, true);
-		pkt.view.setUShort(ver[5], this.ITID, true);
+		pkt.writeULong(this.AID);
+		pkt.writeULong(this.SSI_ID);
+		if (idSize === 4) pkt.writeULong(this.ITID);
+		else pkt.writeUShort(this.ITID);
 		return pkt;
 	};
 	PACKET.CH.SELECT_ACCESSIBLE_MAPNAME = function PACKET_CH_SELECT_ACCESSIBLE_MAPNAME() {
@@ -164433,28 +168475,20 @@ var init_PacketStructure = __esmMin((() => {
 		this.IsFirstPage = fp.readUChar();
 		this.IsNexPage = fp.readUChar();
 		this.RemainedSearchCnt = fp.readUChar();
-		this.SSI_List = (function() {
-			const count = (end - fp.tell()) / 106 | 0;
-			const out = new Array(count);
-			for (let i = 0; i < count; ++i) {
-				out[i] = {};
-				out[i].SSI_ID = fp.readULong();
-				out[i].AID = fp.readULong();
-				out[i].StoreName = fp.readString(80);
-				out[i].ITID = fp.readUShort();
-				out[i].ItemType = fp.readUChar();
-				out[i].price = fp.readLong();
-				out[i].count = fp.readUShort();
-				out[i].RefiningLevel = fp.readUChar();
-				out[i].card1 = fp.readUShort();
-				out[i].card2 = fp.readUShort();
-				out[i].card3 = fp.readUShort();
-				out[i].card4 = fp.readUShort();
-			}
-			return out;
-		})();
+		const count = (end - fp.tell()) / searchStoreItemSize(false) | 0;
+		this.SSI_List = new Array(count);
+		for (let i = 0; i < count; ++i) this.SSI_List[i] = readSearchStoreItem(fp, false);
 	};
 	PACKET.ZC.SEARCH_STORE_INFO_ACK.size = -1;
+	PACKET.ZC.SEARCH_STORE_INFO_ACK2 = function PACKET_ZC_SEARCH_STORE_INFO_ACK2(fp, end) {
+		this.IsFirstPage = fp.readUChar();
+		this.IsNexPage = fp.readUChar();
+		this.RemainedSearchCnt = fp.readUChar();
+		const count = (end - fp.tell()) / searchStoreItemSize(true) | 0;
+		this.SSI_List = new Array(count);
+		for (let i = 0; i < count; ++i) this.SSI_List[i] = readSearchStoreItem(fp, true);
+	};
+	PACKET.ZC.SEARCH_STORE_INFO_ACK2.size = -1;
 	PACKET.ZC.SEARCH_STORE_INFO_FAILED = function PACKET_ZC_SEARCH_STORE_INFO_FAILED(fp, end) {
 		this.Reason = fp.readUChar();
 	};
@@ -165232,6 +169266,40 @@ var init_PacketStructure = __esmMin((() => {
 		this.name = fp.readString(end - fp.tell());
 	};
 	PACKET.ZC.NOTIFY_STANDENTRY9.size = -1;
+	PACKET.ZC.MERGE_ITEM_OPEN = function PACKET_ZC_MERGE_ITEM_OPEN(fp, end) {
+		this.indexes = [];
+		while (fp.tell() < end) this.indexes.push(fp.readUShort());
+	};
+	PACKET.ZC.MERGE_ITEM_OPEN.size = -1;
+	PACKET.CZ.REQ_MERGE_ITEM = function PACKET_CZ_REQ_MERGE_ITEM() {
+		this.indexes = [];
+	};
+	PACKET.CZ.REQ_MERGE_ITEM.prototype.build = function() {
+		const size = 4 + this.indexes.length * 2;
+		const pkt_buf = new BinaryWriter(size);
+		pkt_buf.writeShort(2414);
+		pkt_buf.writeShort(size);
+		for (let i = 0; i < this.indexes.length; ++i) pkt_buf.writeUShort(this.indexes[i]);
+		return pkt_buf;
+	};
+	PACKET.ZC.ACK_MERGE_ITEM = function PACKET_ZC_ACK_MERGE_ITEM(fp, end) {
+		if (end - fp.tell() < 5) {
+			this.index = 0;
+			this.count = 0;
+			this.result = fp.readUChar();
+			return;
+		}
+		this.index = fp.readUShort();
+		this.count = fp.readUShort();
+		this.result = fp.readUChar();
+	};
+	PACKET.ZC.ACK_MERGE_ITEM.size = 7;
+	PACKET.CZ.CANCEL_MERGE_ITEM = function PACKET_CZ_CANCEL_MERGE_ITEM() {};
+	PACKET.CZ.CANCEL_MERGE_ITEM.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(2);
+		pkt_buf.writeShort(2420);
+		return pkt_buf;
+	};
 	PACKET.ZC.NOTIFY_MONSTER_HP = function PACKET_ZC_NOTIFY_MONSTER_HP(fp, end) {
 		this.AID = fp.readULong();
 		this.hp = fp.readULong();
@@ -165696,6 +169764,35 @@ var init_PacketStructure = __esmMin((() => {
 		this.result = fp.readUChar();
 	};
 	PACKET.ZC.USE_SKILL2.size = 17;
+	PACKET.ZC.ACK_GUILDSTORAGE_LOG = function PACKET_ZC_ACK_GUILDSTORAGE_LOG(fp, end) {
+		const ids4 = PacketVerManager_default.value >= 20181121;
+		const size = ids4 ? 93 : 83;
+		this.logs = [];
+		if (end - fp.tell() < 4) {
+			this.result = -1;
+			return;
+		}
+		this.result = fp.readUShort();
+		const count = fp.readUShort();
+		for (let i = 0; i < count && end - fp.tell() >= size; ++i) {
+			const log = {};
+			log.id = fp.readULong();
+			log.ITID = ids4 ? fp.readULong() : fp.readUShort();
+			log.count = fp.readLong();
+			log.action = fp.readUChar();
+			log.RefiningLevel = fp.readLong();
+			fp.seek(8, SEEK_CUR);
+			log.IsIdentified = fp.readUChar();
+			log.type = fp.readUShort();
+			log.slot = {};
+			for (let j = 1; j <= 4; ++j) log.slot["card" + j] = ids4 ? fp.readULong() : fp.readUShort();
+			log.name = fp.readString(24);
+			log.time = fp.readString(24);
+			log.attribute = fp.readUChar();
+			this.logs.push(log);
+		}
+	};
+	PACKET.ZC.ACK_GUILDSTORAGE_LOG.size = -1;
 	PACKET.ZC.NOTIFY_MOVEENTRY10 = function PACKET_ZC_NOTIFY_MOVEENTRY10(fp, end) {
 		this.objecttype = fp.readUChar();
 		this.GID = fp.readULong();
@@ -167111,6 +171208,38 @@ var init_PacketStructure = __esmMin((() => {
 		})();
 	};
 	PACKET.ZC.GROUP_LIST2.size = -1;
+	PACKET.CZ.REQ_STYLE_CHANGE = function PACKET_CZ_REQ_STYLE_CHANGE() {
+		this.HeadPalette = 0;
+		this.HeadStyle = 0;
+		this.BodyPalette = 0;
+		this.TopAccessory = 0;
+		this.MidAccessory = 0;
+		this.BottomAccessory = 0;
+		this.BodyStyle = 0;
+	};
+	PACKET.CZ.REQ_STYLE_CHANGE.prototype.build = function() {
+		const withBody = PacketVerManager_default.value >= 20180516;
+		const pkt_buf = new BinaryWriter(withBody ? 16 : 14);
+		pkt_buf.writeShort(withBody ? 2812 : 2630);
+		pkt_buf.writeShort(this.HeadPalette);
+		pkt_buf.writeShort(this.HeadStyle);
+		pkt_buf.writeShort(this.BodyPalette);
+		pkt_buf.writeShort(this.TopAccessory);
+		pkt_buf.writeShort(this.MidAccessory);
+		pkt_buf.writeShort(this.BottomAccessory);
+		if (withBody) pkt_buf.writeShort(this.BodyStyle);
+		return pkt_buf;
+	};
+	PACKET.ZC.STYLE_CHANGE_RES = function PACKET_ZC_STYLE_CHANGE_RES(fp, end) {
+		this.flag = fp.readUChar();
+	};
+	PACKET.ZC.STYLE_CHANGE_RES.size = 3;
+	PACKET.CZ.REQ_STYLE_CLOSE = function PACKET_CZ_REQ_STYLE_CLOSE() {};
+	PACKET.CZ.REQ_STYLE_CLOSE.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(2);
+		pkt_buf.writeShort(2632);
+		return pkt_buf;
+	};
 	PACKET.CZ.PRIVATE_AIRSHIP_REQUEST = function PACKET_CZ_PRIVATE_AIRSHIP_REQUEST() {
 		this.mapName = "";
 		this.ItemID = 0;
@@ -171546,7 +175675,7 @@ var init_PacketVersions = __esmMin((() => {
 		]],
 		20100608: [
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2104,
 				2,
 				0
@@ -171871,7 +176000,7 @@ var init_PacketVersions = __esmMin((() => {
 				15
 			],
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2187,
 				2,
 				0
@@ -172072,7 +176201,7 @@ var init_PacketVersions = __esmMin((() => {
 				15
 			],
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2101,
 				2,
 				0
@@ -172223,7 +176352,7 @@ var init_PacketVersions = __esmMin((() => {
 				15
 			],
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2101,
 				2,
 				0
@@ -172678,7 +176807,7 @@ var init_PacketVersions = __esmMin((() => {
 				15
 			],
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2101,
 				2,
 				0
@@ -172871,7 +177000,7 @@ var init_PacketVersions = __esmMin((() => {
 				10
 			],
 			[
-				PACKET.CZ.SSILIST_ITEM_CLICK,
+				PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE,
 				2350,
 				2,
 				0
@@ -203146,6 +207275,10 @@ var init_PacketRegister = __esmMin((() => {
 		2319: PACKET.ZC.NOTIFY_NEWENTRY7,
 		2324: PACKET.ZC.NOTIFY_MOVEENTRY8,
 		2325: PACKET.ZC.NOTIFY_STANDENTRY9,
+		2413: PACKET.ZC.MERGE_ITEM_OPEN,
+		2414: PACKET.CZ.REQ_MERGE_ITEM,
+		2415: PACKET.ZC.ACK_MERGE_ITEM,
+		2420: PACKET.CZ.CANCEL_MERGE_ITEM,
 		2423: PACKET.ZC.NOTIFY_MONSTER_HP,
 		2429: PACKET.ZC.ACK_RANKING,
 		2431: PACKET.ZC.SELECTCART,
@@ -203189,6 +207322,7 @@ var init_PacketRegister = __esmMin((() => {
 		2518: PACKET.CZ.NPC_MARKET_PURCHASE,
 		2519: PACKET.ZC.NPC_MARKET_PURCHASE_RESULT,
 		2520: PACKET.CZ.NPC_MARKET_CLOSE,
+		2522: PACKET.ZC.ACK_GUILDSTORAGE_LOG,
 		2523: PACKET.ZC.NOTIFY_MOVEENTRY10,
 		2524: PACKET.ZC.NOTIFY_NEWENTRY10,
 		2525: PACKET.ZC.NOTIFY_STANDENTRY10,
@@ -203261,6 +207395,9 @@ var init_PacketRegister = __esmMin((() => {
 		2625: PACKET.ZC.SKILL_SCALE,
 		2627: PACKET.ZC.ADD_MEMBER_TO_GROUP3,
 		2628: PACKET.ZC.GROUP_LIST2,
+		2630: PACKET.CZ.REQ_STYLE_CHANGE,
+		2631: PACKET.ZC.STYLE_CHANGE_RES,
+		2632: PACKET.CZ.REQ_STYLE_CLOSE,
 		2633: PACKET.CZ.PRIVATE_AIRSHIP_REQUEST,
 		2634: PACKET.ZC.PRIVATE_AIRSHIP_RESPONSE,
 		2638: PACKET.ZC.RANDOM_COMBINE_ITEM_UI_OPEN,
@@ -203390,6 +207527,7 @@ var init_PacketRegister = __esmMin((() => {
 		2910: PACKET.ZC.GRADE_ENCHANT_BROADCAST_RESULT,
 		2911: PACKET.ZC.ACK_RODEX_LIST4,
 		2915: PACKET.ZC.ACK_READ_RODEX2,
+		2916: PACKET.ZC.SEARCH_STORE_INFO_ACK2,
 		2917: PACKET.ZC.REPAIRITEMLIST2,
 		2919: PACKET.ZC.ITEM_PICKUP_PARTY2,
 		2938: PACKET.ZC.NPC_MARKET_OPEN2,
@@ -206190,7 +210328,7 @@ function expectClose() {
 * Close connection with server
 * Is this needed ?
 */
-function close() {
+function close$1() {
 	let idx;
 	if (_socket) {
 		const s = _socket;
@@ -206323,7 +210461,7 @@ var init_NetworkManager = __esmMin((() => {
 			setPing,
 			connect,
 			hookPacket,
-			close,
+			close: close$1,
 			expectClose,
 			read: read$1,
 			set onDisconnect(callback) {
@@ -216135,6 +220273,14 @@ function createMiniMap({ name, htmlText, cssText, worldMap = null, townInfoToggl
 	const _inn = createAsyncImage();
 	const _kafra = createAsyncImage();
 	/**
+	* @var {Image} the shop the store search pointed to (search_store.bmp)
+	*/
+	const _searchStore = createAsyncImage();
+	/**
+	* @var {object|null} its cell, as g_session.storeSearchX/Y
+	*/
+	let _searchStoreMark = null;
+	/**
 	* @var {Image} minimap image
 	*/
 	const _map = createAsyncImage();
@@ -216182,6 +220328,9 @@ function createMiniMap({ name, htmlText, cssText, worldMap = null, townInfoToggl
 		});
 		Client.loadFile(`${DB.INTERFACE_PATH}information/kafra.bmp`, (dataURI) => {
 			_kafra.src = dataURI;
+		});
+		Client.loadFile(`${DB.INTERFACE_PATH}basic_interface/search_store.bmp`, (dataURI) => {
+			_searchStore.src = dataURI;
 		});
 		root.querySelector(".plus").addEventListener("mousedown", (event) => {
 			MiniMap.updateZoom(1);
@@ -216352,6 +220501,19 @@ function createMiniMap({ name, htmlText, cssText, worldMap = null, townInfoToggl
 			color: `rgb(${color[0]},${color[1]},${color[2]})`,
 			tick: Renderer.tick + time
 		});
+	};
+	/**
+	* Mark the shop the store search pointed to (ZC_SSILIST_ITEM_CLICK_ACK);
+	* a negative cell removes the mark
+	*
+	* @param {number} x
+	* @param {number} y
+	*/
+	MiniMap.setSearchStoreMark = function setSearchStoreMark(x, y) {
+		_searchStoreMark = x > -1 && y > -1 ? {
+			x,
+			y
+		} : null;
 	};
 	/**
 	* Remove a NPC mark from minimap
@@ -216533,6 +220695,7 @@ function createMiniMap({ name, htmlText, cssText, worldMap = null, townInfoToggl
 				_ctx.stroke();
 				_ctx.fill();
 			}
+			if (_searchStoreMark && _searchStore.complete && _searchStore.width) _ctx.drawImage(_searchStore, Math.floor(projectX(_searchStoreMark.x) - 4), Math.floor(projectY(_searchStoreMark.y) - 4), 8, 8);
 		};
 	})();
 	/**
@@ -222220,6 +226383,13 @@ function toStoredPath(path) {
 	return _storeDir + path.replace(_unsafeChars, encodeChar);
 }
 /**
+* @param {string} path
+* @returns {string} the name an HTTP fallback download is stored under
+*/
+function toHttpCachePath(path) {
+	return _httpCacheDir + path.replace(_unsafeChars, encodeChar);
+}
+/**
 * @param {string} name
 * @returns {string} the name it was stored for
 */
@@ -222304,6 +226474,10 @@ function processUpload(index) {
 		for (i = 0, count = entries.length; i < count; ++i) entries[i].moveTo(_fs_sync.root, entries[i].name);
 		tmpDir.removeRecursively();
 		_files.length = 0;
+		try {
+			_fs_sync.root.getFile(_fullClientMarker, { create: true });
+			_hasUploadedFullClient = true;
+		} catch (_e) {}
 		trigger("onuploaded");
 		return;
 	}
@@ -222373,7 +226547,7 @@ function buildHierarchy() {
 function trigger(eventname) {
 	if (_events[eventname]) _events[eventname].apply(null, Array.prototype.slice.call(arguments, 1));
 }
-var _files, _clientSize, _streamOffset, _events, _fs_sync, _fs$1, _available, _save, _storeDir, _writeDir, _writeCount, _unsafeChars, FileSystem;
+var _files, _clientSize, _streamOffset, _events, _fs_sync, _fs$1, _available, _save, _fullClientMarker, _hasUploadedFullClient, _storeDir, _httpCacheDir, _writeDir, _writeCount, _unsafeChars, FileSystem;
 var init_FileSystem$1 = __esmMin((() => {
 	_files = [];
 	_clientSize = 0;
@@ -222381,11 +226555,23 @@ var init_FileSystem$1 = __esmMin((() => {
 	_events = {};
 	_available = !!(self.requestFileSystemSync || self.webkitRequestFileSystemSync);
 	_save = false;
+	_fullClientMarker = ".fullclient-uploaded";
+	_hasUploadedFullClient = false;
 	_storeDir = "cache-v2/";
+	_httpCacheDir = "http-cache-v1/";
 	_writeDir = "cache-write/";
 	_writeCount = 0;
 	_unsafeChars = /[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x20-\x7e]|%/g;
 	FileSystem = class FileSystem {
+		/**
+		* Check whether FileSystem holds user-uploaded FullClient files (as opposed to
+		* legacy HTTP downloads saved via saveFiles).
+		*
+		* @returns {boolean}
+		*/
+		static hasFullClient() {
+			return _files.length > 0 || _hasUploadedFullClient;
+		}
 		/**
 		* Bind an event
 		*
@@ -222425,10 +226611,12 @@ var init_FileSystem$1 = __esmMin((() => {
 		* Get a file in FileSystem (async)
 		*
 		* @param {string} filename
-		* @param {function} once loaded
-		* @param {function} callback if not found
+		* @param {function} onload - once loaded
+		* @param {function} onerror - callback if not found
+		* @param {object} [options={}]
+		* @param {boolean} [options.skipHttpCache=false] - Bypass HTTP fallback directory (`http-cache-v1/`)
 		*/
-		static getFile(filename, onload, onerror) {
+		static getFile(filename, onload, onerror, options = {}) {
 			filename = filename.replace(/\\/g, "/");
 			if (!_available || _files.length) {
 				let i;
@@ -222440,7 +226628,11 @@ var init_FileSystem$1 = __esmMin((() => {
 				onerror();
 				return;
 			}
-			const paths = [toStoredPath(filename), filename];
+			const paths = options && options.skipHttpCache ? [toStoredPath(filename), filename] : [
+				toStoredPath(filename),
+				filename,
+				toHttpCachePath(filename)
+			];
 			function tryPath(i) {
 				if (i >= paths.length) {
 					onerror();
@@ -222467,7 +226659,7 @@ var init_FileSystem$1 = __esmMin((() => {
 		*/
 		static saveFile(filePath, buffer) {
 			if (!_save || !_available) return;
-			const filename = toStoredPath(filePath.replace(/\\/g, "/"));
+			const filename = toHttpCachePath(filePath.replace(/\\/g, "/"));
 			const directories = filename.split("/");
 			const name = directories.pop();
 			let path = "";
@@ -222527,6 +226719,7 @@ var init_FileSystem$1 = __esmMin((() => {
 		static cleanup() {
 			let i, count;
 			const entries = _fs_sync.root.createReader().readEntries();
+			_hasUploadedFullClient = false;
 			let retryCount = 0;
 			const maxRetries = 3;
 			function removeWithRetry(entry, callback) {
@@ -222570,6 +226763,11 @@ var init_FileSystem$1 = __esmMin((() => {
 					FileSystem.cleanup();
 					buildHierarchy();
 					processUpload(0);
+				} else try {
+					const marker = _fs_sync.root.getFile(_fullClientMarker, { create: false });
+					_hasUploadedFullClient = !!(marker && marker.isFile);
+				} catch (_e) {
+					_hasUploadedFullClient = false;
 				}
 				_save = save;
 				trigger("onready");
@@ -222578,7 +226776,114 @@ var init_FileSystem$1 = __esmMin((() => {
 	};
 }));
 // src/Core/FileManager.js
-var fs, _batchQueue, _batchTimer, FileManager;
+/**
+* Extract HTTP caching headers from a Fetch Headers object.
+*
+* @param {Headers} headers
+* @returns {object}
+*/
+function extractFetchHeaders(headers) {
+	if (!headers || typeof headers.get !== "function") return {};
+	return {
+		etag: headers.get("etag"),
+		cacheControl: headers.get("cache-control"),
+		expires: headers.get("expires"),
+		lastModified: headers.get("last-modified"),
+		age: headers.get("age"),
+		date: headers.get("date"),
+		contentType: headers.get("content-type") || ""
+	};
+}
+/**
+* Determine whether a target URL is cross-origin relative to the current execution context.
+*
+* @param {string} url
+* @returns {boolean}
+*/
+function isCrossOriginUrl(url) {
+	try {
+		const base = typeof self !== "undefined" && self.location && self.location.href ? self.location.href : void 0;
+		if (!base) return false;
+		const current = new URL(base);
+		if (current.origin === "null") return false;
+		return new URL(url, base).origin !== current.origin;
+	} catch (_e) {
+		return false;
+	}
+}
+/**
+* Perform an HTTP GET request using Fetch API (with XHR fallback),
+* supporting conditional If-None-Match requests and HTTP 304 responses.
+*
+* @param {string} url
+* @param {string|null} etag
+* @returns {Promise<{status: number, buffer: ArrayBuffer|null, headers: object, isCors: boolean}>}
+*/
+function fetchRemoteResource(url, etag) {
+	if (typeof fetch !== "undefined") return fetch(url, etag ? { headers: { "If-None-Match": etag } } : void 0).then((response) => {
+		const headers = extractFetchHeaders(response.headers);
+		const isCors = typeof response.type === "string" ? response.type === "cors" : isCrossOriginUrl(response.url || url);
+		if (response.status === 304) return {
+			status: 304,
+			buffer: null,
+			headers,
+			isCors
+		};
+		if (!response.ok) throw new Error("HTTP " + response.status);
+		if (headers.contentType.indexOf("text/html") !== -1) throw new Error("Received HTML instead of binary data (likely 404 page)");
+		return response.arrayBuffer().then((buffer) => ({
+			status: response.status,
+			buffer,
+			headers,
+			isCors
+		}));
+	});
+	return new Promise((resolve, reject) => {
+		const xhr = new XMLHttpRequest();
+		xhr.open("GET", url, true);
+		xhr.responseType = "arraybuffer";
+		if (etag) xhr.setRequestHeader("If-None-Match", etag);
+		xhr.onload = () => {
+			const headers = {
+				etag: xhr.getResponseHeader("ETag"),
+				cacheControl: xhr.getResponseHeader("Cache-Control"),
+				expires: xhr.getResponseHeader("Expires"),
+				lastModified: xhr.getResponseHeader("Last-Modified"),
+				age: xhr.getResponseHeader("Age"),
+				date: xhr.getResponseHeader("Date"),
+				contentType: xhr.getResponseHeader("Content-Type") || ""
+			};
+			const isCors = isCrossOriginUrl(xhr.responseURL || url);
+			if (xhr.status === 304) resolve({
+				status: 304,
+				buffer: null,
+				headers,
+				isCors
+			});
+			else if (xhr.status === 200) {
+				if (headers.contentType.indexOf("text/html") !== -1) {
+					reject(/* @__PURE__ */ new Error("Received HTML instead of binary data (likely 404 page)"));
+					return;
+				}
+				resolve({
+					status: 200,
+					buffer: xhr.response,
+					headers,
+					isCors
+				});
+			} else reject(/* @__PURE__ */ new Error("HTTP " + xhr.status));
+		};
+		xhr.onerror = () => {
+			reject(/* @__PURE__ */ new Error("Network error"));
+		};
+		try {
+			xhr.send(null);
+		} catch (e) {
+			reject(e);
+		}
+	});
+}
+var fs, _batchQueue, _batchTimer, _inFlightRequests, FileManager;
 var init_FileManager = __esmMin((() => {
 	init_GameFile();
 	init_World();
@@ -222590,18 +226895,58 @@ var init_FileManager = __esmMin((() => {
 	init_Str();
 	init_Imf();
 	init_FileSystem$1();
+	init_ResourceCache();
 	fs = null;
 	if (typeof process !== "undefined" && process.versions?.electron) try {
 		fs = Function("return require")()("fs");
 	} catch {}
 	_batchQueue = [];
 	_batchTimer = null;
+	_inFlightRequests = /* @__PURE__ */ new Map();
 	FileManager = class FileManager {
 		/**
 		* Where is the remote client located ?
 		* @var {string} http
 		*/
 		static remoteClient = "";
+		/**
+		* Optional client/data version identifier used to scope persistent cache entries.
+		* @var {string}
+		*/
+		static cacheVersion = "";
+		/**
+		* Whether the persistent IndexedDB resource cache is enabled for remote fetches.
+		* @var {boolean}
+		*/
+		static enableResourceCache = true;
+		/**
+		* Get the active persistent cache namespace for the current remoteClient and cacheVersion.
+		*
+		* @returns {string}
+		*/
+		static getCacheNamespace() {
+			return ResourceCache.buildNamespace(FileManager.remoteClient, FileManager.cacheVersion);
+		}
+		/**
+		* Clear persistent cached remote resources.
+		*
+		* @param {boolean} [currentNamespaceOnly=false]
+		* @returns {Promise<boolean>}
+		*/
+		static clearCache(currentNamespaceOnly = false) {
+			const namespace = currentNamespaceOnly ? FileManager.getCacheNamespace() : null;
+			return ResourceCache.clear(namespace);
+		}
+		/**
+		* Retrieve persistent cache usage statistics.
+		*
+		* @param {boolean} [currentNamespaceOnly=false]
+		* @returns {Promise<{available: boolean, count: number, totalSize: number, namespace: string|null}>}
+		*/
+		static getCacheStats(currentNamespaceOnly = false) {
+			const namespace = currentNamespaceOnly ? FileManager.getCacheNamespace() : null;
+			return ResourceCache.getStats(namespace);
+		}
 		/**
 		* List of Game Archives loads
 		* @var {array} GameFile[]
@@ -222710,19 +227055,21 @@ var init_FileManager = __esmMin((() => {
 				callback(fs.readFileSync(filename));
 				return;
 			}
+			const searchGameFilesOrRemote = () => {
+				const path = filename.replace(/\//g, "\\");
+				const fileList = FileManager.gameFiles;
+				const count = fileList.length;
+				for (let i = 0; i < count; ++i) if (fileList[i].getFile(path, callback)) return;
+				FileManager.getHTTP(filename, callback);
+			};
+			const usePersistentCache = FileManager.enableResourceCache && ResourceCache.isAvailable();
 			FileSystem.getFile(filename, function onFound(file) {
 				const reader = new FileReader();
 				reader.onloadend = function onLoad(event) {
 					callback(event.target.result);
 				};
 				reader.readAsArrayBuffer(file);
-			}, function onNotFound() {
-				const path = filename.replace(/\//g, "\\");
-				const fileList = FileManager.gameFiles;
-				const count = fileList.length;
-				for (let i = 0; i < count; ++i) if (fileList[i].getFile(path, callback)) return;
-				FileManager.getHTTP(filename, callback);
-			});
+			}, searchGameFilesOrRemote, { skipHttpCache: usePersistentCache });
 		}
 		/**
 		* Trying to load a file from the remote host
@@ -222741,36 +227088,111 @@ var init_FileManager = __esmMin((() => {
 				callback(url);
 				return;
 			}
-			if (typeof fetch !== "undefined") {
-				fetch(url).then(function(response) {
-					if (!response.ok) throw new Error("HTTP " + response.status);
-					if ((response.headers.get("content-type") || "").indexOf("text/html") !== -1) throw new Error("Received HTML instead of binary data (likely 404 page)");
-					return response.arrayBuffer();
-				}).then((buffer) => {
-					callback(buffer);
-					FileSystem.saveFile(filename, buffer);
-				}).catch(() => {
-					callback(null, "Can't get file");
-				});
+			const namespace = FileManager.getCacheNamespace();
+			const normalizedPath = ResourceCache.normalizePath(filename);
+			const inflightKey = `${namespace}::${normalizedPath}`;
+			const existingWaiters = _inFlightRequests.get(inflightKey);
+			if (existingWaiters) {
+				existingWaiters.push(callback);
 				return;
 			}
-			const xhr = new XMLHttpRequest();
-			xhr.open("GET", url, true);
-			xhr.responseType = "arraybuffer";
-			xhr.onload = () => {
-				if (xhr.status == 200) {
-					callback(xhr.response);
-					FileSystem.saveFile(filename, xhr.response);
-				} else callback(null, "Can't get file");
+			const waiters = [callback];
+			_inFlightRequests.set(inflightKey, waiters);
+			const finish = (buffer, error) => {
+				_inFlightRequests.delete(inflightKey);
+				for (let i = 0; i < waiters.length; ++i) try {
+					if (error !== void 0) waiters[i](buffer, error);
+					else waiters[i](buffer);
+				} catch (cbErr) {
+					console.error("[FileManager] Callback error for", filename, cbErr);
+				}
 			};
-			xhr.onerror = () => {
-				callback(null, "Can't get file");
-			};
-			try {
-				xhr.send(null);
-			} catch (_e) {
-				callback(null, "Can't get file");
+			FileManager._resolveRemoteResource(filename, normalizedPath, url, namespace).then((result) => {
+				finish(result.buffer, result.error);
+			}).catch(() => {
+				finish(null, "Can't get file");
+			});
+		}
+		/**
+		* Resolve a remote resource using the persistent cache and HTTP ETag validation.
+		*
+		* @param {string} filename
+		* @param {string} normalizedPath
+		* @param {string} url
+		* @param {string} namespace
+		* @returns {Promise<{buffer: ArrayBuffer|null, error?: string}>}
+		*/
+		static async _resolveRemoteResource(filename, normalizedPath, url, namespace) {
+			const useCache = FileManager.enableResourceCache && ResourceCache.isAvailable();
+			let cachedEntry = null;
+			let cacheStatus = "miss";
+			if (useCache) {
+				cachedEntry = await ResourceCache.get(normalizedPath, namespace);
+				cacheStatus = ResourceCache.evaluateEntry(cachedEntry);
+				if (cacheStatus === "fresh") {
+					ResourceCache.touch(cachedEntry);
+					return { buffer: cachedEntry.data };
+				}
 			}
+			const conditionalEtag = cacheStatus === "revalidate" && cachedEntry?.etag ? cachedEntry.etag : null;
+			let response;
+			try {
+				response = await fetchRemoteResource(url, conditionalEtag);
+			} catch (err) {
+				if (conditionalEtag && err instanceof TypeError) try {
+					response = await fetchRemoteResource(url, null);
+				} catch (_retryErr) {
+					return {
+						buffer: null,
+						error: "Can't get file"
+					};
+				}
+				else return {
+					buffer: null,
+					error: "Can't get file"
+				};
+			}
+			if (response.status === 304) {
+				if (cachedEntry && cachedEntry.data && cachedEntry.data.byteLength > 0) {
+					if (useCache) ResourceCache.refreshMetadata(normalizedPath, {
+						expectedEtag: conditionalEtag,
+						etag: response.headers.etag,
+						cacheControl: response.headers.cacheControl,
+						expires: response.headers.expires,
+						lastModified: response.headers.lastModified,
+						age: response.headers.age,
+						date: response.headers.date,
+						isCors: response.isCors
+					}, namespace);
+					return { buffer: cachedEntry.data };
+				}
+				try {
+					response = await fetchRemoteResource(url, null);
+				} catch (_e) {
+					return {
+						buffer: null,
+						error: "Can't get file"
+					};
+				}
+			}
+			if (response.buffer) {
+				if (useCache) ResourceCache.set(normalizedPath, response.buffer, {
+					etag: response.headers.etag,
+					cacheControl: response.headers.cacheControl,
+					expires: response.headers.expires,
+					lastModified: response.headers.lastModified,
+					age: response.headers.age,
+					date: response.headers.date,
+					isCors: response.isCors,
+					source: "remote"
+				}, namespace);
+				else FileSystem.saveFile(filename, response.buffer);
+				return { buffer: response.buffer };
+			}
+			return {
+				buffer: null,
+				error: "Can't get file"
+			};
 		}
 		static getBatchHTTP(filename, callback) {
 			if (!FileManager.remoteClient) {
@@ -223500,7 +227922,7 @@ function message$2(id) {
 * @param {number} itemId
 * @return {string}
 */
-function itemName(itemId) {
+function itemName$1(itemId) {
 	const info = DB.getItemInfo(itemId);
 	if (!info || info === DB.getItemInfo(-1)) return "";
 	return info.identifiedDisplayName || "";
@@ -223647,7 +228069,7 @@ var init_PrivateAirship = __esmMin((() => {
 		let row = 0;
 		for (let i = 0; i < items.length; i++) {
 			const itemId = items[i];
-			const name = itemName(itemId);
+			const name = itemName$1(itemId);
 			if (!name) continue;
 			row++;
 			const button = document.createElement("div");
@@ -232078,7 +236500,7 @@ function msg$1([name, id], defaultText) {
 * @return {string}
 */
 function formatDelay(ms) {
-	return formatDecimal(ms / 1e3, 3, true) + msg$1(MSI.SECOND, " sec");
+	return formatDecimal(ms / 1e3, 3, true) + msg$1(MSI$4.SECOND, " sec");
 }
 /**
 * The skill's name: the first line of its description, as the client takes it
@@ -232090,7 +236512,7 @@ function formatDelay(ms) {
 function skillTitle(skillId) {
 	return (String(DB.getSkillDescription(skillId) || "").split(/\r?\n/)[0] || "").replace(/\^[0-9a-fA-F]{6}/g, "").trim() || DB.getSkillName(skillId) || "";
 }
-var MSI, LIST_TOP, ROW_HEIGHT, SkillDelayInfo, SkillDelayInfo_default;
+var MSI$4, LIST_TOP, ROW_HEIGHT$1, SkillDelayInfo, SkillDelayInfo_default;
 var init_SkillDelayInfo = __esmMin((() => {
 	init_DBManager();
 	init_SkillConst();
@@ -232104,14 +236526,14 @@ var init_SkillDelayInfo = __esmMin((() => {
 	init_Elements();
 	init_SkillDelayInfo$2();
 	init_SkillDelayInfo$1();
-	MSI = {
+	MSI$4 = {
 		SECOND: ["MSI_SECOND", 1808],
 		DISABLE_FIXEDCASTING_REDUCTION: ["MSI_SKILL_DELAY_FLAG_DISABLE_FIXEDCASTING_REDUCTION", 4329],
 		NOREDUCT: ["MSI_SKILL_DELAY_FLAG_NOREDUCT", 4330],
 		SO_EL_ACTION: ["MSI_SKILL_DELAY_INFO_SO_EL_ACTION", 4335]
 	};
 	LIST_TOP = 104;
-	ROW_HEIGHT = 22;
+	ROW_HEIGHT$1 = 22;
 	SkillDelayInfo = new GUIComponent("SkillDelayInfo", SkillDelayInfo_default$1);
 	SkillDelayInfo.render = () => SkillDelayInfo_default$2;
 	/**
@@ -232163,16 +236585,16 @@ var init_SkillDelayInfo = __esmMin((() => {
 			list.appendChild(el);
 		});
 		const lines = [];
-		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$1(MSI.DISABLE_FIXEDCASTING_REDUCTION, ""));
+		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$1(MSI$4.DISABLE_FIXEDCASTING_REDUCTION, ""));
 		if (flag & SKILL_DELAY_FLAG.NOREDUCT) {
 			if (lines.length) lines.push("");
-			lines.push(msg$1(MSI.NOREDUCT, ""));
+			lines.push(msg$1(MSI$4.NOREDUCT, ""));
 		}
 		if (skillId === SkillConst_default.SO_EL_ACTION) {
-			const text = msg$1(MSI.SO_EL_ACTION, "");
+			const text = msg$1(MSI$4.SO_EL_ACTION, "");
 			if (text) lines.push(text);
 		}
-		const listBottom = LIST_TOP + rows.length * ROW_HEIGHT;
+		const listBottom = LIST_TOP + rows.length * ROW_HEIGHT$1;
 		const description = root.querySelector(".description");
 		const body = root.querySelector("#SkillDelayInfo");
 		if (!lines.length) {
@@ -232205,1854 +236627,6 @@ var init_SkillDelayInfo = __esmMin((() => {
 		this.focus();
 	};
 	SkillDelayInfo_default = UIManager.addComponent(SkillDelayInfo);
-}));
-// src/DB/Skills/SkillTreeView.js
-function duplicateEntry$6(origin) {
-	const value = SkillTreeView[origin];
-	for (let i = 1, count = arguments.length; i < count; ++i) SkillTreeView[arguments[i]] = value;
-}
-var SkillTreeView;
-var init_SkillTreeView = __esmMin((() => {
-	init_SkillConst();
-	init_JobConst();
-	SkillTreeView = {};
-	SkillTreeView[JobConst_default.NOVICE] = {
-		list: 1,
-		beforeJob: null,
-		[SkillConst_default.NV_BASIC]: 0,
-		[SkillConst_default.NV_FIRSTAID]: 7,
-		[SkillConst_default.NV_TRICKDEAD]: 14
-	};
-	SkillTreeView[JobConst_default.SWORDMAN] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.SM_SWORD]: 1,
-		[SkillConst_default.SM_RECOVERY]: 2,
-		[SkillConst_default.SM_BASH]: 3,
-		[SkillConst_default.SM_PROVOKE]: 4,
-		[SkillConst_default.SM_AUTOBERSERK]: 5,
-		[SkillConst_default.SM_MOVINGRECOVERY]: 6,
-		[SkillConst_default.SM_TWOHAND]: 8,
-		[SkillConst_default.SM_MAGNUM]: 10,
-		[SkillConst_default.SM_ENDURE]: 11,
-		[SkillConst_default.SM_FATALBLOW]: 12
-	};
-	SkillTreeView[JobConst_default.MAGICIAN] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.MG_STONECURSE]: 1,
-		[SkillConst_default.MG_COLDBOLT]: 2,
-		[SkillConst_default.MG_LIGHTNINGBOLT]: 3,
-		[SkillConst_default.MG_NAPALMBEAT]: 4,
-		[SkillConst_default.MG_FIREBOLT]: 5,
-		[SkillConst_default.MG_SIGHT]: 6,
-		[SkillConst_default.MG_SRECOVERY]: 8,
-		[SkillConst_default.MG_FROSTDIVER]: 9,
-		[SkillConst_default.MG_THUNDERSTORM]: 10,
-		[SkillConst_default.MG_SOULSTRIKE]: 11,
-		[SkillConst_default.MG_FIREBALL]: 12,
-		[SkillConst_default.MG_ENERGYCOAT]: 13,
-		[SkillConst_default.MG_SAFETYWALL]: 18,
-		[SkillConst_default.MG_FIREWALL]: 19
-	};
-	SkillTreeView[JobConst_default.ARCHER] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.AC_DOUBLE]: 2,
-		[SkillConst_default.AC_OWL]: 3,
-		[SkillConst_default.AC_CHARGEARROW]: 5,
-		[SkillConst_default.AC_SHOWER]: 9,
-		[SkillConst_default.AC_VULTURE]: 10,
-		[SkillConst_default.AC_MAKINGARROW]: 12,
-		[SkillConst_default.AC_CONCENTRATION]: 17
-	};
-	SkillTreeView[JobConst_default.ACOLYTE] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.AL_RUWACH]: 1,
-		[SkillConst_default.AL_HEAL]: 2,
-		[SkillConst_default.AL_HOLYWATER]: 3,
-		[SkillConst_default.AL_DP]: 5,
-		[SkillConst_default.AL_HOLYLIGHT]: 6,
-		[SkillConst_default.AL_TELEPORT]: 8,
-		[SkillConst_default.AL_CURE]: 9,
-		[SkillConst_default.AL_INCAGI]: 10,
-		[SkillConst_default.AL_BLESSING]: 11,
-		[SkillConst_default.AL_DEMONBANE]: 12,
-		[SkillConst_default.AL_ANGELUS]: 13,
-		[SkillConst_default.AL_WARP]: 15,
-		[SkillConst_default.AL_DECAGI]: 17,
-		[SkillConst_default.AL_CRUCIS]: 19,
-		[SkillConst_default.AL_PNEUMA]: 22
-	};
-	SkillTreeView[JobConst_default.MERCHANT] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.MC_INCCARRY]: 1,
-		[SkillConst_default.MC_MAMMONITE]: 3,
-		[SkillConst_default.MC_IDENTIFY]: 4,
-		[SkillConst_default.MC_LOUD]: 5,
-		[SkillConst_default.MC_DISCOUNT]: 8,
-		[SkillConst_default.MC_PUSHCART]: 9,
-		[SkillConst_default.MC_CHANGECART]: 12,
-		[SkillConst_default.MC_CARTDECORATE]: 13,
-		[SkillConst_default.MC_OVERCHARGE]: 15,
-		[SkillConst_default.MC_VENDING]: 16,
-		[SkillConst_default.MC_CARTREVOLUTION]: 19
-	};
-	SkillTreeView[JobConst_default.THIEF] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.TF_DOUBLE]: 1,
-		[SkillConst_default.TF_STEAL]: 2,
-		[SkillConst_default.TF_POISON]: 3,
-		[SkillConst_default.TF_SPRINKLESAND]: 4,
-		[SkillConst_default.TF_THROWSTONE]: 5,
-		[SkillConst_default.TF_MISS]: 8,
-		[SkillConst_default.TF_HIDING]: 9,
-		[SkillConst_default.TF_DETOXIFY]: 10,
-		[SkillConst_default.TF_BACKSLIDING]: 11,
-		[SkillConst_default.TF_PICKSTONE]: 12
-	};
-	SkillTreeView[JobConst_default.KNIGHT] = {
-		list: 2,
-		beforeJob: JobConst_default.SWORDMAN,
-		[SkillConst_default.KN_TWOHANDQUICKEN]: 0,
-		[SkillConst_default.KN_AUTOCOUNTER]: 1,
-		[SkillConst_default.KN_RIDING]: 2,
-		[SkillConst_default.KN_SPEARMASTERY]: 3,
-		[SkillConst_default.KN_CHARGEATK]: 6,
-		[SkillConst_default.KN_BOWLINGBASH]: 8,
-		[SkillConst_default.KN_CAVALIERMASTERY]: 9,
-		[SkillConst_default.KN_PIERCE]: 10,
-		[SkillConst_default.KN_ONEHAND]: 13,
-		[SkillConst_default.KN_SPEARBOOMERANG]: 16,
-		[SkillConst_default.KN_SPEARSTAB]: 17,
-		[SkillConst_default.KN_BRANDISHSPEAR]: 24
-	};
-	SkillTreeView[JobConst_default.PRIEST] = {
-		list: 2,
-		beforeJob: JobConst_default.ACOLYTE,
-		[SkillConst_default.PR_KYRIE]: 0,
-		[SkillConst_default.PR_MAGNIFICAT]: 1,
-		[SkillConst_default.PR_STRECOVERY]: 2,
-		[SkillConst_default.MG_SRECOVERY]: 3,
-		[SkillConst_default.PR_LEXDIVINA]: 4,
-		[SkillConst_default.PR_IMPOSITIO]: 5,
-		[SkillConst_default.PR_SANCTUARY]: 6,
-		[SkillConst_default.PR_GLORIA]: 7,
-		[SkillConst_default.PR_SLOWPOISON]: 8,
-		[SkillConst_default.ALL_RESURRECTION]: 9,
-		[SkillConst_default.PR_LEXAETERNA]: 11,
-		[SkillConst_default.PR_SUFFRAGIUM]: 12,
-		[SkillConst_default.PR_ASPERSIO]: 13,
-		[SkillConst_default.PR_BENEDICTIO]: 14,
-		[SkillConst_default.PR_MACEMASTERY]: 15,
-		[SkillConst_default.PR_TURNUNDEAD]: 16,
-		[SkillConst_default.MG_SAFETYWALL]: 20,
-		[SkillConst_default.PR_MAGNUS]: 25,
-		[SkillConst_default.PR_REDEMPTIO]: 27
-	};
-	SkillTreeView[JobConst_default.WIZARD] = {
-		list: 2,
-		beforeJob: JobConst_default.MAGICIAN,
-		[SkillConst_default.WZ_ESTIMATION]: 0,
-		[SkillConst_default.WZ_ICEWALL]: 1,
-		[SkillConst_default.WZ_JUPITEL]: 2,
-		[SkillConst_default.WZ_EARTHSPIKE]: 3,
-		[SkillConst_default.WZ_SIGHTRASHER]: 4,
-		[SkillConst_default.WZ_FIREPILLAR]: 5,
-		[SkillConst_default.WZ_SIGHTBLASTER]: 6,
-		[SkillConst_default.WZ_FROSTNOVA]: 8,
-		[SkillConst_default.WZ_VERMILION]: 9,
-		[SkillConst_default.WZ_HEAVENDRIVE]: 10,
-		[SkillConst_default.WZ_METEOR]: 11,
-		[SkillConst_default.WZ_WATERBALL]: 15,
-		[SkillConst_default.WZ_QUAGMIRE]: 17,
-		[SkillConst_default.WZ_STORMGUST]: 22
-	};
-	SkillTreeView[JobConst_default.BLACKSMITH] = {
-		list: 2,
-		beforeJob: JobConst_default.MERCHANT,
-		[SkillConst_default.BS_IRON]: 0,
-		[SkillConst_default.BS_HILTBINDING]: 1,
-		[SkillConst_default.BS_SKINTEMPER]: 2,
-		[SkillConst_default.BS_HAMMERFALL]: 3,
-		[SkillConst_default.BS_DAGGER]: 5,
-		[SkillConst_default.BS_STEEL]: 7,
-		[SkillConst_default.BS_ENCHANTEDSTONE]: 8,
-		[SkillConst_default.BS_WEAPONRESEARCH]: 9,
-		[SkillConst_default.BS_ADRENALINE]: 10,
-		[SkillConst_default.BS_SPEAR]: 11,
-		[SkillConst_default.BS_SWORD]: 12,
-		[SkillConst_default.BS_KNUCKLE]: 13,
-		[SkillConst_default.BS_FINDINGORE]: 14,
-		[SkillConst_default.BS_ORIDEOCON]: 15,
-		[SkillConst_default.BS_REPAIRWEAPON]: 16,
-		[SkillConst_default.BS_WEAPONPERFECT]: 17,
-		[SkillConst_default.BS_OVERTHRUST]: 18,
-		[SkillConst_default.BS_TWOHANDSWORD]: 19,
-		[SkillConst_default.BS_MACE]: 20,
-		[SkillConst_default.BS_MAXIMIZE]: 24,
-		[SkillConst_default.BS_AXE]: 26,
-		[SkillConst_default.BS_ADRENALINE2]: 31,
-		[SkillConst_default.BS_GREED]: 33,
-		[SkillConst_default.BS_UNFAIRLYTRICK]: 34
-	};
-	SkillTreeView[JobConst_default.HUNTER] = {
-		list: 2,
-		beforeJob: JobConst_default.ARCHER,
-		[SkillConst_default.HT_BEASTBANE]: 0,
-		[SkillConst_default.HT_SKIDTRAP]: 2,
-		[SkillConst_default.HT_LANDMINE]: 4,
-		[SkillConst_default.HT_POWER]: 6,
-		[SkillConst_default.HT_FALCON]: 7,
-		[SkillConst_default.HT_FLASHER]: 9,
-		[SkillConst_default.HT_ANKLESNARE]: 10,
-		[SkillConst_default.HT_REMOVETRAP]: 11,
-		[SkillConst_default.HT_PHANTASMIC]: 13,
-		[SkillConst_default.HT_BLITZBEAT]: 14,
-		[SkillConst_default.HT_SANDMAN]: 15,
-		[SkillConst_default.HT_FREEZINGTRAP]: 16,
-		[SkillConst_default.HT_SHOCKWAVE]: 17,
-		[SkillConst_default.HT_SPRINGTRAP]: 18,
-		[SkillConst_default.HT_DETECTING]: 19,
-		[SkillConst_default.HT_STEELCROW]: 21,
-		[SkillConst_default.HT_BLASTMINE]: 22,
-		[SkillConst_default.HT_TALKIEBOX]: 24,
-		[SkillConst_default.HT_CLAYMORETRAP]: 29
-	};
-	SkillTreeView[JobConst_default.ASSASSIN] = {
-		list: 2,
-		beforeJob: JobConst_default.THIEF,
-		[SkillConst_default.AS_RIGHT]: 0,
-		[SkillConst_default.AS_KATAR]: 1,
-		[SkillConst_default.AS_CLOAKING]: 2,
-		[SkillConst_default.AS_ENCHANTPOISON]: 3,
-		[SkillConst_default.AS_VENOMKNIFE]: 6,
-		[SkillConst_default.AS_LEFT]: 7,
-		[SkillConst_default.AS_SONICBLOW]: 8,
-		[SkillConst_default.AS_VENOMDUST]: 10,
-		[SkillConst_default.AS_POISONREACT]: 11,
-		[SkillConst_default.AS_SONICACCEL]: 13,
-		[SkillConst_default.AS_GRIMTOOTH]: 15,
-		[SkillConst_default.AS_SPLASHER]: 17
-	};
-	SkillTreeView[JobConst_default.CRUSADER] = {
-		list: 2,
-		beforeJob: JobConst_default.SWORDMAN,
-		[SkillConst_default.CR_TRUST]: 0,
-		[SkillConst_default.CR_AUTOGUARD]: 2,
-		[SkillConst_default.KN_SPEARMASTERY]: 4,
-		[SkillConst_default.KN_RIDING]: 5,
-		[SkillConst_default.CR_SHRINK]: 6,
-		[SkillConst_default.AL_CURE]: 7,
-		[SkillConst_default.CR_HOLYCROSS]: 8,
-		[SkillConst_default.CR_SHIELDCHARGE]: 9,
-		[SkillConst_default.CR_SPEARQUICKEN]: 11,
-		[SkillConst_default.KN_CAVALIERMASTERY]: 12,
-		[SkillConst_default.AL_DP]: 14,
-		[SkillConst_default.CR_GRANDCROSS]: 15,
-		[SkillConst_default.CR_SHIELDBOOMERANG]: 16,
-		[SkillConst_default.AL_DEMONBANE]: 21,
-		[SkillConst_default.CR_REFLECTSHIELD]: 23,
-		[SkillConst_default.CR_DEFENDER]: 24,
-		[SkillConst_default.AL_HEAL]: 28,
-		[SkillConst_default.CR_DEVOTION]: 29,
-		[SkillConst_default.CR_PROVIDENCE]: 35
-	};
-	SkillTreeView[JobConst_default.MONK] = {
-		list: 2,
-		beforeJob: JobConst_default.ACOLYTE,
-		[SkillConst_default.MO_IRONHAND]: 0,
-		[SkillConst_default.MO_CALLSPIRITS]: 1,
-		[SkillConst_default.MO_DODGE]: 2,
-		[SkillConst_default.MO_TRIPLEATTACK]: 3,
-		[SkillConst_default.MO_KITRANSLATION]: 5,
-		[SkillConst_default.MO_ABSORBSPIRITS]: 7,
-		[SkillConst_default.MO_INVESTIGATE]: 8,
-		[SkillConst_default.MO_BLADESTOP]: 9,
-		[SkillConst_default.MO_CHAINCOMBO]: 10,
-		[SkillConst_default.MO_BALKYOUNG]: 12,
-		[SkillConst_default.MO_EXPLOSIONSPIRITS]: 14,
-		[SkillConst_default.MO_FINGEROFFENSIVE]: 15,
-		[SkillConst_default.MO_SPIRITSRECOVERY]: 16,
-		[SkillConst_default.MO_COMBOFINISH]: 17,
-		[SkillConst_default.MO_EXTREMITYFIST]: 22,
-		[SkillConst_default.MO_STEELBODY]: 24,
-		[SkillConst_default.MO_BODYRELOCATION]: 30
-	};
-	SkillTreeView[JobConst_default.SAGE] = {
-		list: 2,
-		beforeJob: JobConst_default.MAGICIAN,
-		[SkillConst_default.SA_ADVANCEDBOOK]: 0,
-		[SkillConst_default.WZ_ESTIMATION]: 1,
-		[SkillConst_default.SA_ELEMENTWATER]: 2,
-		[SkillConst_default.SA_ELEMENTWIND]: 3,
-		[SkillConst_default.SA_ELEMENTGROUND]: 4,
-		[SkillConst_default.SA_ELEMENTFIRE]: 5,
-		[SkillConst_default.SA_CREATECON]: 6,
-		[SkillConst_default.SA_DRAGONOLOGY]: 7,
-		[SkillConst_default.SA_SEISMICWEAPON]: 8,
-		[SkillConst_default.SA_CASTCANCEL]: 9,
-		[SkillConst_default.SA_MAGICROD]: 10,
-		[SkillConst_default.SA_FROSTWEAPON]: 11,
-		[SkillConst_default.SA_LIGHTNINGLOADER]: 12,
-		[SkillConst_default.SA_FLAMELAUNCHER]: 13,
-		[SkillConst_default.WZ_EARTHSPIKE]: 15,
-		[SkillConst_default.SA_FREECAST]: 16,
-		[SkillConst_default.SA_SPELLBREAKER]: 17,
-		[SkillConst_default.SA_DELUGE]: 18,
-		[SkillConst_default.SA_VIOLENTGALE]: 19,
-		[SkillConst_default.SA_VOLCANO]: 20,
-		[SkillConst_default.WZ_HEAVENDRIVE]: 22,
-		[SkillConst_default.SA_AUTOSPELL]: 23,
-		[SkillConst_default.SA_DISPELL]: 24,
-		[SkillConst_default.SA_LANDPROTECTOR]: 26,
-		[SkillConst_default.SA_ABRACADABRA]: 33
-	};
-	SkillTreeView[JobConst_default.ROGUE] = {
-		list: 2,
-		beforeJob: JobConst_default.THIEF,
-		[SkillConst_default.AC_VULTURE]: 0,
-		[SkillConst_default.RG_TUNNELDRIVE]: 1,
-		[SkillConst_default.RG_SNATCHER]: 2,
-		[SkillConst_default.RG_STRIPHELM]: 3,
-		[SkillConst_default.SM_SWORD]: 4,
-		[SkillConst_default.RG_CLOSECONFINE]: 5,
-		[SkillConst_default.AC_DOUBLE]: 7,
-		[SkillConst_default.RG_STEALCOIN]: 9,
-		[SkillConst_default.RG_STRIPSHIELD]: 10,
-		[SkillConst_default.RG_GANGSTER]: 11,
-		[SkillConst_default.HT_REMOVETRAP]: 14,
-		[SkillConst_default.RG_BACKSTAP]: 16,
-		[SkillConst_default.RG_STRIPARMOR]: 17,
-		[SkillConst_default.RG_CLEANER]: 18,
-		[SkillConst_default.RG_COMPULSION]: 19,
-		[SkillConst_default.RG_RAID]: 22,
-		[SkillConst_default.RG_STRIPWEAPON]: 24,
-		[SkillConst_default.RG_FLAGGRAFFITI]: 25,
-		[SkillConst_default.RG_INTIMIDATE]: 29,
-		[SkillConst_default.RG_GRAFFITI]: 32,
-		[SkillConst_default.RG_PLAGIARISM]: 36
-	};
-	SkillTreeView[JobConst_default.ALCHEMIST] = {
-		list: 2,
-		beforeJob: JobConst_default.MERCHANT,
-		[SkillConst_default.AM_LEARNINGPOTION]: 0,
-		[SkillConst_default.AM_SPHEREMINE]: 1,
-		[SkillConst_default.AM_AXEMASTERY]: 2,
-		[SkillConst_default.AM_CP_HELM]: 3,
-		[SkillConst_default.AM_BIOETHICS]: 4,
-		[SkillConst_default.AM_TWILIGHT1]: 6,
-		[SkillConst_default.AM_PHARMACY]: 7,
-		[SkillConst_default.AM_POTIONPITCHER]: 8,
-		[SkillConst_default.AM_CP_SHIELD]: 10,
-		[SkillConst_default.AM_REST]: 11,
-		[SkillConst_default.AM_BERSERKPITCHER]: 12,
-		[SkillConst_default.AM_TWILIGHT2]: 13,
-		[SkillConst_default.AM_DEMONSTRATION]: 15,
-		[SkillConst_default.AM_CP_ARMOR]: 17,
-		[SkillConst_default.AM_CALLHOMUN]: 18,
-		[SkillConst_default.AM_TWILIGHT3]: 20,
-		[SkillConst_default.AM_ACIDTERROR]: 22,
-		[SkillConst_default.AM_CP_WEAPON]: 24,
-		[SkillConst_default.AM_RESURRECTHOMUN]: 25,
-		[SkillConst_default.AM_CANNIBALIZE]: 29
-	};
-	SkillTreeView[JobConst_default.BARD] = {
-		list: 2,
-		beforeJob: JobConst_default.ARCHER,
-		[SkillConst_default.BD_ADAPTATION]: 0,
-		[SkillConst_default.BA_MUSICALLESSON]: 1,
-		[SkillConst_default.BA_DISSONANCE]: 3,
-		[SkillConst_default.BA_PANGVOICE]: 5,
-		[SkillConst_default.BD_ENCORE]: 7,
-		[SkillConst_default.BA_MUSICALSTRIKE]: 8,
-		[SkillConst_default.BA_WHISTLE]: 9,
-		[SkillConst_default.BA_ASSASSINCROSS]: 10,
-		[SkillConst_default.BA_POEMBRAGI]: 11,
-		[SkillConst_default.BA_APPLEIDUN]: 12,
-		[SkillConst_default.BA_FROSTJOKE]: 14,
-		[SkillConst_default.BD_LULLABY]: 16,
-		[SkillConst_default.BD_ROKISWEIL]: 17,
-		[SkillConst_default.BD_SIEGFRIED]: 18,
-		[SkillConst_default.BD_DRUMBATTLEFIELD]: 19,
-		[SkillConst_default.BD_INTOABYSS]: 23,
-		[SkillConst_default.BD_ETERNALCHAOS]: 24,
-		[SkillConst_default.BD_RICHMANKIM]: 25,
-		[SkillConst_default.BD_RINGNIBELUNGEN]: 26
-	};
-	SkillTreeView[JobConst_default.DANCER] = {
-		list: 2,
-		beforeJob: JobConst_default.ARCHER,
-		[SkillConst_default.BD_ADAPTATION]: 0,
-		[SkillConst_default.DC_DANCINGLESSON]: 1,
-		[SkillConst_default.DC_UGLYDANCE]: 3,
-		[SkillConst_default.DC_WINKCHARM]: 5,
-		[SkillConst_default.BD_ENCORE]: 7,
-		[SkillConst_default.DC_THROWARROW]: 8,
-		[SkillConst_default.DC_HUMMING]: 9,
-		[SkillConst_default.DC_DONTFORGETME]: 10,
-		[SkillConst_default.DC_FORTUNEKISS]: 11,
-		[SkillConst_default.DC_SERVICEFORYOU]: 12,
-		[SkillConst_default.DC_SCREAM]: 14,
-		[SkillConst_default.BD_LULLABY]: 16,
-		[SkillConst_default.BD_ROKISWEIL]: 17,
-		[SkillConst_default.BD_SIEGFRIED]: 18,
-		[SkillConst_default.BD_DRUMBATTLEFIELD]: 19,
-		[SkillConst_default.BD_INTOABYSS]: 23,
-		[SkillConst_default.BD_ETERNALCHAOS]: 24,
-		[SkillConst_default.BD_RICHMANKIM]: 25,
-		[SkillConst_default.BD_RINGNIBELUNGEN]: 26
-	};
-	SkillTreeView[JobConst_default.SUPERNOVICE] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.SM_SWORD]: 1,
-		[SkillConst_default.SM_BASH]: 2,
-		[SkillConst_default.SM_PROVOKE]: 3,
-		[SkillConst_default.TF_DOUBLE]: 4,
-		[SkillConst_default.TF_STEAL]: 5,
-		[SkillConst_default.TF_POISON]: 6,
-		[SkillConst_default.SM_RECOVERY]: 8,
-		[SkillConst_default.SM_MAGNUM]: 9,
-		[SkillConst_default.SM_ENDURE]: 10,
-		[SkillConst_default.TF_MISS]: 11,
-		[SkillConst_default.TF_HIDING]: 12,
-		[SkillConst_default.TF_DETOXIFY]: 13,
-		[SkillConst_default.MG_STONECURSE]: 15,
-		[SkillConst_default.MG_COLDBOLT]: 16,
-		[SkillConst_default.MG_LIGHTNINGBOLT]: 17,
-		[SkillConst_default.MG_NAPALMBEAT]: 18,
-		[SkillConst_default.MG_FIREBOLT]: 19,
-		[SkillConst_default.MG_SIGHT]: 20,
-		[SkillConst_default.MG_SRECOVERY]: 22,
-		[SkillConst_default.MG_FROSTDIVER]: 23,
-		[SkillConst_default.MG_THUNDERSTORM]: 24,
-		[SkillConst_default.MG_SOULSTRIKE]: 25,
-		[SkillConst_default.MG_FIREBALL]: 26,
-		[SkillConst_default.AL_RUWACH]: 28,
-		[SkillConst_default.AL_HEAL]: 29,
-		[SkillConst_default.AL_HOLYWATER]: 30,
-		[SkillConst_default.AL_DP]: 31,
-		[SkillConst_default.MG_SAFETYWALL]: 32,
-		[SkillConst_default.MG_FIREWALL]: 33,
-		[SkillConst_default.AC_OWL]: 34,
-		[SkillConst_default.AL_TELEPORT]: 35,
-		[SkillConst_default.AL_CURE]: 36,
-		[SkillConst_default.AL_INCAGI]: 37,
-		[SkillConst_default.AL_BLESSING]: 38,
-		[SkillConst_default.AL_DEMONBANE]: 39,
-		[SkillConst_default.AL_ANGELUS]: 40,
-		[SkillConst_default.AC_VULTURE]: 41,
-		[SkillConst_default.AL_WARP]: 42,
-		[SkillConst_default.MC_INCCARRY]: 43,
-		[SkillConst_default.AL_DECAGI]: 44,
-		[SkillConst_default.MC_IDENTIFY]: 45,
-		[SkillConst_default.AL_CRUCIS]: 46,
-		[SkillConst_default.MC_MAMMONITE]: 47,
-		[SkillConst_default.AC_CONCENTRATION]: 48,
-		[SkillConst_default.AL_PNEUMA]: 49,
-		[SkillConst_default.MC_DISCOUNT]: 50,
-		[SkillConst_default.MC_OVERCHARGE]: 51,
-		[SkillConst_default.MC_PUSHCART]: 52,
-		[SkillConst_default.MC_VENDING]: 53
-	};
-	SkillTreeView[JobConst_default.GUNSLINGER] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.GS_GLITTERING]: 1,
-		[SkillConst_default.GS_SINGLEACTION]: 3,
-		[SkillConst_default.GS_CRACKER]: 8,
-		[SkillConst_default.GS_MAGICALBULLET]: 9,
-		[SkillConst_default.GS_CHAINACTION]: 10,
-		[SkillConst_default.GS_TRACKING]: 11,
-		[SkillConst_default.GS_DUST]: 12,
-		[SkillConst_default.GS_SPREADATTACK]: 13,
-		[SkillConst_default.GS_INCREASING]: 15,
-		[SkillConst_default.GS_FLING]: 16,
-		[SkillConst_default.GS_RAPIDSHOWER]: 17,
-		[SkillConst_default.GS_PIERCINGSHOT]: 18,
-		[SkillConst_default.GS_FULLBUSTER]: 19,
-		[SkillConst_default.GS_GROUNDDRIFT]: 20,
-		[SkillConst_default.GS_MADNESSCANCEL]: 22,
-		[SkillConst_default.GS_TRIPLEACTION]: 23,
-		[SkillConst_default.GS_DESPERADO]: 24,
-		[SkillConst_default.GS_DISARM]: 25,
-		[SkillConst_default.GS_ADJUSTMENT]: 29,
-		[SkillConst_default.GS_GATLINGFEVER]: 31,
-		[SkillConst_default.GS_SNAKEEYE]: 34,
-		[SkillConst_default.GS_BULLSEYE]: 36
-	};
-	SkillTreeView[JobConst_default.NINJA] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.NJ_TOBIDOUGU]: 1,
-		[SkillConst_default.NJ_TATAMIGAESHI]: 2,
-		[SkillConst_default.NJ_NINPOU]: 5,
-		[SkillConst_default.NJ_SYURIKEN]: 8,
-		[SkillConst_default.NJ_SHADOWJUMP]: 9,
-		[SkillConst_default.NJ_NEN]: 10,
-		[SkillConst_default.NJ_KOUENKA]: 11,
-		[SkillConst_default.NJ_HYOUSENSOU]: 12,
-		[SkillConst_default.NJ_HUUJIN]: 13,
-		[SkillConst_default.NJ_KUNAI]: 15,
-		[SkillConst_default.NJ_KASUMIKIRI]: 16,
-		[SkillConst_default.NJ_UTSUSEMI]: 17,
-		[SkillConst_default.NJ_KAENSIN]: 18,
-		[SkillConst_default.NJ_SUITON]: 19,
-		[SkillConst_default.NJ_RAIGEKISAI]: 20,
-		[SkillConst_default.NJ_HUUMA]: 22,
-		[SkillConst_default.NJ_KIRIKAGE]: 23,
-		[SkillConst_default.NJ_BAKUENRYU]: 25,
-		[SkillConst_default.NJ_HYOUSYOURAKU]: 26,
-		[SkillConst_default.NJ_KAMAITACHI]: 27,
-		[SkillConst_default.NJ_ZENYNAGE]: 29,
-		[SkillConst_default.NJ_BUNSINJYUTSU]: 30,
-		[SkillConst_default.NJ_ISSEN]: 31
-	};
-	SkillTreeView[JobConst_default.PRIEST_H] = {
-		list: 2,
-		beforeJob: JobConst_default.PRIEST,
-		[SkillConst_default.HP_ASSUMPTIO]: 10,
-		[SkillConst_default.HP_BASILICA]: 17,
-		[SkillConst_default.HP_MANARECHARGE]: 22,
-		[SkillConst_default.HP_MEDITATIO]: 19
-	};
-	SkillTreeView[JobConst_default.BLACKSMITH_H] = {
-		list: 2,
-		beforeJob: JobConst_default.BLACKSMITH,
-		[SkillConst_default.WS_CARTBOOST]: 21,
-		[SkillConst_default.WS_CARTTERMINATION]: 28,
-		[SkillConst_default.WS_MELTDOWN]: 22,
-		[SkillConst_default.WS_OVERTHRUSTMAX]: 25,
-		[SkillConst_default.WS_WEAPONREFINE]: 23
-	};
-	SkillTreeView[JobConst_default.ASSASSIN_H] = {
-		list: 2,
-		beforeJob: JobConst_default.ASSASSIN,
-		[SkillConst_default.ASC_BREAKER]: 18,
-		[SkillConst_default.ASC_CDP]: 12,
-		[SkillConst_default.ASC_EDP]: 19,
-		[SkillConst_default.ASC_KATAR]: 9,
-		[SkillConst_default.ASC_METEORASSAULT]: 25
-	};
-	SkillTreeView[JobConst_default.TAEKWON] = {
-		list: 1,
-		beforeJob: JobConst_default.NOVICE,
-		[SkillConst_default.TK_RUN]: 1,
-		[SkillConst_default.TK_STORMKICK]: 2,
-		[SkillConst_default.TK_DOWNKICK]: 3,
-		[SkillConst_default.TK_TURNKICK]: 4,
-		[SkillConst_default.TK_COUNTER]: 5,
-		[SkillConst_default.TK_JUMPKICK]: 6,
-		[SkillConst_default.TK_HIGHJUMP]: 8,
-		[SkillConst_default.TK_READYSTORM]: 9,
-		[SkillConst_default.TK_READYDOWN]: 10,
-		[SkillConst_default.TK_READYTURN]: 11,
-		[SkillConst_default.TK_READYCOUNTER]: 12,
-		[SkillConst_default.TK_DODGE]: 13,
-		[SkillConst_default.TK_HPTIME]: 16,
-		[SkillConst_default.TK_SPTIME]: 17,
-		[SkillConst_default.TK_POWER]: 18,
-		[SkillConst_default.TK_SEVENWIND]: 24,
-		[SkillConst_default.TK_MISSION]: 25
-	};
-	SkillTreeView[JobConst_default.SAGE_H] = {
-		list: 2,
-		beforeJob: JobConst_default.SAGE,
-		[SkillConst_default.PF_SPIDERWEB]: 14,
-		[SkillConst_default.PF_SOULCHANGE]: 21,
-		[SkillConst_default.PF_FOGWALL]: 25,
-		[SkillConst_default.PF_HPCONVERSION]: 28,
-		[SkillConst_default.PF_DOUBLECASTING]: 29,
-		[SkillConst_default.PF_MEMORIZE]: 30,
-		[SkillConst_default.PF_SOULBURN]: 31,
-		[SkillConst_default.PF_MINDBREAKER]: 32
-	};
-	SkillTreeView[JobConst_default.ALCHEMIST_H] = {
-		list: 2,
-		beforeJob: JobConst_default.ALCHEMIST,
-		[SkillConst_default.CR_SLIMPITCHER]: 9,
-		[SkillConst_default.CR_ACIDDEMONSTRATION]: 23,
-		[SkillConst_default.CR_FULLPROTECTION]: 31
-	};
-	SkillTreeView[JobConst_default.DANCER_H] = {
-		list: 2,
-		beforeJob: JobConst_default.DANCER,
-		[SkillConst_default.CG_ARROWVULCAN]: 29,
-		[SkillConst_default.CG_MOONLIT]: 30,
-		[SkillConst_default.CG_MARIONETTE]: 31,
-		[SkillConst_default.CG_HERMODE]: 32,
-		[SkillConst_default.CG_LONGINGFREEDOM]: 38,
-		[SkillConst_default.CG_SPECIALSINGER]: 38,
-		[SkillConst_default.CG_TAROTCARD]: 39
-	};
-	SkillTreeView[JobConst_default.RUNE_KNIGHT] = {
-		list: 3,
-		beforeJob: JobConst_default.KNIGHT_H,
-		[SkillConst_default.RK_RUNEMASTERY]: 1,
-		[SkillConst_default.RK_PHANTOMTHRUST]: 3,
-		[SkillConst_default.RK_DRAGONTRAINING]: 4,
-		[SkillConst_default.RK_ENCHANTBLADE]: 8,
-		[SkillConst_default.RK_HUNDREDSPEAR]: 10,
-		[SkillConst_default.RK_DRAGONHOWLING]: 11,
-		[SkillConst_default.RK_DRAGONBREATH]: 12,
-		[SkillConst_default.RK_DEATHBOUND]: 14,
-		[SkillConst_default.RK_SONICWAVE]: 15,
-		[SkillConst_default.RK_WINDCUTTER]: 16,
-		[SkillConst_default.RK_DRAGONBREATH_WATER]: 19,
-		[SkillConst_default.RK_IGNITIONBREAK]: 23,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.RANGER] = {
-		list: 3,
-		beforeJob: JobConst_default.HUNTER_H,
-		[SkillConst_default.RA_AIMEDBOLT]: 0,
-		[SkillConst_default.RA_RESEARCHTRAP]: 1,
-		[SkillConst_default.RA_RANGERMAIN]: 3,
-		[SkillConst_default.RA_ELECTRICSHOCKER]: 4,
-		[SkillConst_default.RA_WUGMASTERY]: 5,
-		[SkillConst_default.RA_ARROWSTORM]: 7,
-		[SkillConst_default.RA_CLUSTERBOMB]: 8,
-		[SkillConst_default.RA_DETONATOR]: 9,
-		[SkillConst_default.RA_CAMOUFLAGE]: 10,
-		[SkillConst_default.RA_TOOTHOFWUG]: 12,
-		[SkillConst_default.RA_WUGRIDER]: 13,
-		[SkillConst_default.RA_FEARBREEZE]: 14,
-		[SkillConst_default.RA_MAGENTATRAP]: 15,
-		[SkillConst_default.RA_FIRINGTRAP]: 16,
-		[SkillConst_default.RA_ICEBOUNDTRAP]: 17,
-		[SkillConst_default.RA_SENSITIVEKEEN]: 18,
-		[SkillConst_default.RA_WUGSTRIKE]: 19,
-		[SkillConst_default.RA_WUGDASH]: 20,
-		[SkillConst_default.RA_UNLIMIT]: 21,
-		[SkillConst_default.RA_COBALTTRAP]: 22,
-		[SkillConst_default.RA_WUGBITE]: 26,
-		[SkillConst_default.RA_MAIZETRAP]: 29,
-		[SkillConst_default.RA_VERDURETRAP]: 36,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.MECHANIC] = {
-		list: 3,
-		beforeJob: JobConst_default.BLACKSMITH_H,
-		[SkillConst_default.NC_MADOLICENCE]: 2,
-		[SkillConst_default.NC_TRAININGAXE]: 5,
-		[SkillConst_default.NC_RESEARCHFE]: 6,
-		[SkillConst_default.NC_REPAIR]: 7,
-		[SkillConst_default.NC_BOOSTKNUCKLE]: 8,
-		[SkillConst_default.NC_ACCELERATION]: 9,
-		[SkillConst_default.NC_MAINFRAME]: 10,
-		[SkillConst_default.NC_AXETORNADO]: 11,
-		[SkillConst_default.NC_AXEBOOMERANG]: 12,
-		[SkillConst_default.NC_SILVERSNIPER]: 13,
-		[SkillConst_default.NC_PILEBUNKER]: 14,
-		[SkillConst_default.NC_VULCANARM]: 15,
-		[SkillConst_default.NC_HOVERING]: 16,
-		[SkillConst_default.NC_SHAPESHIFT]: 17,
-		[SkillConst_default.NC_SELFDESTRUCTION]: 18,
-		[SkillConst_default.NC_POWERSWING]: 19,
-		[SkillConst_default.NC_MAGICDECOY]: 20,
-		[SkillConst_default.NC_FLAMELAUNCHER]: 21,
-		[SkillConst_default.NC_COLDSLOWER]: 22,
-		[SkillConst_default.NC_F_SIDESLIDE]: 23,
-		[SkillConst_default.NC_INFRAREDSCAN]: 24,
-		[SkillConst_default.NC_EMERGENCYCOOL]: 25,
-		[SkillConst_default.NC_DISJOINT]: 26,
-		[SkillConst_default.NC_MAGMA_ERUPTION]: 27,
-		[SkillConst_default.NC_ARMSCANNON]: 29,
-		[SkillConst_default.NC_B_SIDESLIDE]: 30,
-		[SkillConst_default.NC_ANALYZE]: 31,
-		[SkillConst_default.NC_MAGNETICFIELD]: 32,
-		[SkillConst_default.NC_NEUTRALBARRIER]: 39,
-		[SkillConst_default.NC_STEALTHFIELD]: 40,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.SHADOW_CHASER] = {
-		list: 3,
-		beforeJob: JobConst_default.ROGUE_H,
-		[SkillConst_default.SC_REPRODUCE]: 0,
-		[SkillConst_default.SC_SHADOWFORM]: 1,
-		[SkillConst_default.SC_FATALMENACE]: 2,
-		[SkillConst_default.SC_BODYPAINT]: 3,
-		[SkillConst_default.SC_TRIANGLESHOT]: 4,
-		[SkillConst_default.SC_MANHOLE]: 5,
-		[SkillConst_default.SC_STRIPACCESSARY]: 6,
-		[SkillConst_default.SC_AUTOSHADOWSPELL]: 7,
-		[SkillConst_default.SC_ENERVATION]: 9,
-		[SkillConst_default.SC_GROOMY]: 10,
-		[SkillConst_default.SC_IGNORANCE]: 11,
-		[SkillConst_default.SC_CHAOSPANIC]: 12,
-		[SkillConst_default.SC_DIMENSIONDOOR]: 13,
-		[SkillConst_default.SC_DEADLYINFECT]: 15,
-		[SkillConst_default.SC_LAZINESS]: 16,
-		[SkillConst_default.SC_WEAKNESS]: 17,
-		[SkillConst_default.SC_ESCAPE]: 18,
-		[SkillConst_default.SC_FEINTBOMB]: 19,
-		[SkillConst_default.SC_BLOODYLUST]: 20,
-		[SkillConst_default.SC_UNLUCKY]: 24,
-		[SkillConst_default.SC_INVISIBILITY]: 29,
-		[SkillConst_default.SC_MAELSTROM]: 33,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.ROYAL_GUARD] = {
-		list: 3,
-		beforeJob: JobConst_default.CRUSADER_H,
-		[SkillConst_default.LG_MOONSLASHER]: 0,
-		[SkillConst_default.LG_BANISHINGPOINT]: 1,
-		[SkillConst_default.LG_FORCEOFVANGUARD]: 2,
-		[SkillConst_default.LG_TRAMPLE]: 3,
-		[SkillConst_default.LG_PIETY]: 4,
-		[SkillConst_default.LG_REFLECTDAMAGE]: 5,
-		[SkillConst_default.LG_SHIELDPRESS]: 6,
-		[SkillConst_default.LG_EXEEDBREAK]: 7,
-		[SkillConst_default.LG_PINPOINTATTACK]: 8,
-		[SkillConst_default.LG_RAGEBURST]: 9,
-		[SkillConst_default.LG_PRESTIGE]: 10,
-		[SkillConst_default.LG_RAYOFGENESIS]: 11,
-		[SkillConst_default.LG_EARTHDRIVE]: 12,
-		[SkillConst_default.LG_KINGS_GRACE]: 13,
-		[SkillConst_default.LG_CANNONSPEAR]: 14,
-		[SkillConst_default.LG_OVERBRAND]: 15,
-		[SkillConst_default.LG_BANDING]: 16,
-		[SkillConst_default.LG_SHIELDSPELL]: 19,
-		[SkillConst_default.LG_HESPERUSLIT]: 24,
-		[SkillConst_default.LG_INSPIRATION]: 26,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.MINSTREL] = {
-		list: 3,
-		beforeJob: JobConst_default.BARD_H,
-		[SkillConst_default.WM_SEVERE_RAINSTORM]: 0,
-		[SkillConst_default.WM_REVERBERATION]: 1,
-		[SkillConst_default.WM_LESSON]: 3,
-		[SkillConst_default.WM_DOMINION_IMPULSE]: 8,
-		[SkillConst_default.WM_SIRCLEOFNATURE]: 9,
-		[SkillConst_default.WM_LULLABY_DEEPSLEEP]: 10,
-		[SkillConst_default.WM_POEMOFNETHERWORLD]: 11,
-		[SkillConst_default.WM_FRIGG_SONG]: 12,
-		[SkillConst_default.WM_METALICSOUND]: 15,
-		[SkillConst_default.WM_DEADHILLHERE]: 16,
-		[SkillConst_default.WM_VOICEOFSIREN]: 18,
-		[SkillConst_default.WM_RANDOMIZESPELL]: 19,
-		[SkillConst_default.WM_GREAT_ECHO]: 22,
-		[SkillConst_default.MI_HARMONIZE]: 23,
-		[SkillConst_default.MI_RUSH_WINDMILL]: 24,
-		[SkillConst_default.MI_ECHOSONG]: 25,
-		[SkillConst_default.WM_GLOOMYDAY]: 26,
-		[SkillConst_default.WM_DANCE_WITH_WUG]: 30,
-		[SkillConst_default.WM_SONG_OF_MANA]: 31,
-		[SkillConst_default.WM_LERADS_DEW]: 32,
-		[SkillConst_default.WM_SATURDAY_NIGHT_FEVER]: 37,
-		[SkillConst_default.WM_MELODYOFSINK]: 38,
-		[SkillConst_default.WM_BEYOND_OF_WARCRY]: 39,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41,
-		[SkillConst_default.WM_SOUND_OF_DESTRUCTION]: 45,
-		[SkillConst_default.WM_UNLIMITED_HUMMING_VOICE]: 46
-	};
-	SkillTreeView[JobConst_default.KNIGHT_H] = {
-		list: 2,
-		beforeJob: JobConst_default.KNIGHT,
-		[SkillConst_default.LK_BERSERK]: 4,
-		[SkillConst_default.LK_TENSIONRELAX]: 5,
-		[SkillConst_default.LK_PARRYING]: 7,
-		[SkillConst_default.LK_AURABLADE]: 11,
-		[SkillConst_default.LK_CONCENTRATION]: 12,
-		[SkillConst_default.LK_HEADCRUSH]: 19,
-		[SkillConst_default.LK_SPIRALPIERCE]: 25,
-		[SkillConst_default.LK_JOINTBEAT]: 26
-	};
-	SkillTreeView[JobConst_default.WIZARD_H] = {
-		list: 2,
-		beforeJob: JobConst_default.WIZARD,
-		[SkillConst_default.HW_GANBANTEIN]: 7,
-		[SkillConst_default.HW_MAGICCRASHER]: 12,
-		[SkillConst_default.HW_SOULDRAIN]: 13,
-		[SkillConst_default.HW_NAPALMVULCAN]: 19,
-		[SkillConst_default.HW_MAGICPOWER]: 20,
-		[SkillConst_default.HW_GRAVITATION]: 24
-	};
-	SkillTreeView[JobConst_default.HUNTER_H] = {
-		list: 2,
-		beforeJob: JobConst_default.HUNTER,
-		[SkillConst_default.SN_FALCONASSAULT]: 28,
-		[SkillConst_default.SN_SHARPSHOOTING]: 5,
-		[SkillConst_default.SN_SIGHT]: 26,
-		[SkillConst_default.SN_WINDWALK]: 12
-	};
-	SkillTreeView[JobConst_default.GENETIC] = {
-		list: 3,
-		beforeJob: JobConst_default.ALCHEMIST_H,
-		[SkillConst_default.GN_CHANGEMATERIAL]: 0,
-		[SkillConst_default.GN_TRAINING_SWORD]: 1,
-		[SkillConst_default.GN_S_PHARMACY]: 2,
-		[SkillConst_default.GN_REMODELING_CART]: 5,
-		[SkillConst_default.GN_MIX_COOKING]: 8,
-		[SkillConst_default.GN_THORNS_TRAP]: 9,
-		[SkillConst_default.GN_BLOOD_SUCKER]: 10,
-		[SkillConst_default.GN_SPORE_EXPLOSION]: 11,
-		[SkillConst_default.GN_CART_TORNADO]: 12,
-		[SkillConst_default.GN_WALLOFTHORN]: 16,
-		[SkillConst_default.GN_HELLS_PLANT]: 17,
-		[SkillConst_default.GN_DEMONIC_FIRE]: 18,
-		[SkillConst_default.GN_CARTCANNON]: 19,
-		[SkillConst_default.GN_CRAZYWEED]: 23,
-		[SkillConst_default.GN_MANDRAGORA]: 24,
-		[SkillConst_default.GN_FIRE_EXPANSION]: 25,
-		[SkillConst_default.GN_CARTBOOST]: 26,
-		[SkillConst_default.GN_ILLUSIONDOPING]: 30,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.MONK_H] = {
-		list: 2,
-		beforeJob: JobConst_default.MONK,
-		[SkillConst_default.CH_PALMSTRIKE]: 11,
-		[SkillConst_default.CH_SOULCOLLECT]: 21,
-		[SkillConst_default.CH_TIGERFIST]: 25,
-		[SkillConst_default.CH_CHAINCRUSH]: 32
-	};
-	SkillTreeView[JobConst_default.ROGUE_H] = {
-		list: 2,
-		beforeJob: JobConst_default.ROGUE,
-		[SkillConst_default.ST_CHASEWALK]: 8,
-		[SkillConst_default.ST_FULLSTRIP]: 30,
-		[SkillConst_default.ST_PRESERVE]: 38,
-		[SkillConst_default.ST_REJECTSWORD]: 31
-	};
-	SkillTreeView[JobConst_default.BARD_H] = {
-		list: 2,
-		beforeJob: JobConst_default.BARD,
-		[SkillConst_default.CG_ARROWVULCAN]: 29,
-		[SkillConst_default.CG_MOONLIT]: 30,
-		[SkillConst_default.CG_MARIONETTE]: 31,
-		[SkillConst_default.CG_HERMODE]: 32,
-		[SkillConst_default.CG_LONGINGFREEDOM]: 38,
-		[SkillConst_default.CG_SPECIALSINGER]: 38,
-		[SkillConst_default.CG_TAROTCARD]: 39
-	};
-	SkillTreeView[JobConst_default.SURA] = {
-		list: 3,
-		beforeJob: JobConst_default.MONK_H,
-		[SkillConst_default.SR_POWERVELOCITY]: 0,
-		[SkillConst_default.SR_RIDEINLIGHTNING]: 1,
-		[SkillConst_default.SR_DRAGONCOMBO]: 2,
-		[SkillConst_default.SR_SKYNETBLOW]: 3,
-		[SkillConst_default.SR_CURSEDCIRCLE]: 4,
-		[SkillConst_default.SR_GENTLETOUCH_QUIET]: 6,
-		[SkillConst_default.SR_ASSIMILATEPOWER]: 7,
-		[SkillConst_default.SR_RAISINGDRAGON]: 8,
-		[SkillConst_default.SR_FALLENEMPIRE]: 9,
-		[SkillConst_default.SR_EARTHSHAKER]: 10,
-		[SkillConst_default.SR_WINDMILL]: 11,
-		[SkillConst_default.SR_GENTLETOUCH_CURE]: 13,
-		[SkillConst_default.SR_HOWLINGOFLION]: 14,
-		[SkillConst_default.SR_TIGERCANNON]: 16,
-		[SkillConst_default.SR_RAMPAGEBLASTER]: 17,
-		[SkillConst_default.SR_LIGHTNINGWALK]: 18,
-		[SkillConst_default.SR_CRESCENTELBOW]: 19,
-		[SkillConst_default.SR_GENTLETOUCH_ENERGYGAIN]: 20,
-		[SkillConst_default.SR_KNUCKLEARROW]: 25,
-		[SkillConst_default.SR_GENTLETOUCH_REVITALIZE]: 26,
-		[SkillConst_default.SR_GENTLETOUCH_CHANGE]: 27,
-		[SkillConst_default.SR_FLASHCOMBO]: 23,
-		[SkillConst_default.SR_GATEOFHELL]: 31,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.WARLOCK] = {
-		list: 3,
-		beforeJob: JobConst_default.WIZARD_H,
-		[SkillConst_default.WL_MARSHOFABYSS]: 0,
-		[SkillConst_default.WL_RADIUS]: 1,
-		[SkillConst_default.WL_RELEASE]: 2,
-		[SkillConst_default.WL_SUMMONFB]: 3,
-		[SkillConst_default.WL_SUMMONWB]: 4,
-		[SkillConst_default.WL_SUMMONBL]: 5,
-		[SkillConst_default.WL_SUMMONSTONE]: 6,
-		[SkillConst_default.WL_FREEZE_SP]: 7,
-		[SkillConst_default.WL_DRAINLIFE]: 8,
-		[SkillConst_default.WL_READING_SB]: 9,
-		[SkillConst_default.WL_CRIMSONROCK]: 10,
-		[SkillConst_default.WL_FROSTMISTY]: 11,
-		[SkillConst_default.WL_CHAINLIGHTNING]: 12,
-		[SkillConst_default.WL_SIENNAEXECRATE]: 13,
-		[SkillConst_default.WL_SOULEXPANSION]: 14,
-		[SkillConst_default.WL_STASIS]: 15,
-		[SkillConst_default.WL_HELLINFERNO]: 17,
-		[SkillConst_default.WL_JACKFROST]: 18,
-		[SkillConst_default.WL_EARTHSTRAIN]: 20,
-		[SkillConst_default.WL_WHITEIMPRISON]: 21,
-		[SkillConst_default.WL_COMET]: 25,
-		[SkillConst_default.WL_TELEKINESIS_INTENSE]: 28,
-		[SkillConst_default.WL_RECOGNIZEDSPELL]: 30,
-		[SkillConst_default.WL_TETRAVORTEX]: 32,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.ARCHBISHOP] = {
-		list: 3,
-		beforeJob: JobConst_default.PRIEST_H,
-		[SkillConst_default.AB_JUDEX]: 0,
-		[SkillConst_default.AB_CHEAL]: 1,
-		[SkillConst_default.AB_CLEMENTIA]: 2,
-		[SkillConst_default.AB_PRAEFATIO]: 3,
-		[SkillConst_default.AB_DUPLELIGHT]: 4,
-		[SkillConst_default.AB_LAUDAAGNUS]: 5,
-		[SkillConst_default.AB_CANTO]: 6,
-		[SkillConst_default.AB_RENOVATIO]: 8,
-		[SkillConst_default.AB_ANCILLA]: 9,
-		[SkillConst_default.AB_ORATIO]: 10,
-		[SkillConst_default.AB_LAUDARAMUS]: 12,
-		[SkillConst_default.AB_ADORAMUS]: 14,
-		[SkillConst_default.AB_HIGHNESSHEAL]: 15,
-		[SkillConst_default.AB_CONVENIO]: 17,
-		[SkillConst_default.AB_EXPIATIO]: 18,
-		[SkillConst_default.AB_CLEARANCE]: 19,
-		[SkillConst_default.AB_OFFERTORIUM]: 22,
-		[SkillConst_default.AB_EPICLESIS]: 23,
-		[SkillConst_default.AB_SILENTIUM]: 26,
-		[SkillConst_default.AB_VITUPERATUM]: 30,
-		[SkillConst_default.AB_SECRAMENT]: 32,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.GUILLOTINE_CROSS] = {
-		list: 3,
-		beforeJob: JobConst_default.ASSASSIN_H,
-		[SkillConst_default.GC_CROSSIMPACT]: 0,
-		[SkillConst_default.GC_CLOAKINGEXCEED]: 1,
-		[SkillConst_default.GC_ROLLINGCUTTER]: 2,
-		[SkillConst_default.GC_WEAPONBLOCKING]: 3,
-		[SkillConst_default.GC_VENOMIMPRESS]: 4,
-		[SkillConst_default.GC_RESEARCHNEWPOISON]: 5,
-		[SkillConst_default.GC_DARKILLUSION]: 7,
-		[SkillConst_default.GC_CROSSRIPPERSLASHER]: 9,
-		[SkillConst_default.GC_WEAPONCRUSH]: 10,
-		[SkillConst_default.GC_COUNTERSLASH]: 11,
-		[SkillConst_default.GC_CREATENEWPOISON]: 12,
-		[SkillConst_default.GC_ANTIDOTE]: 13,
-		[SkillConst_default.GC_DARKCROW]: 14,
-		[SkillConst_default.GC_PHANTOMMENACE]: 15,
-		[SkillConst_default.GC_POISONINGWEAPON]: 19,
-		[SkillConst_default.GC_HALLUCINATIONWALK]: 22,
-		[SkillConst_default.GC_VENOMPRESSURE]: 25,
-		[SkillConst_default.GC_POISONSMOKE]: 26,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.STAR] = {
-		list: 2,
-		beforeJob: JobConst_default.TAEKWON,
-		[SkillConst_default.SG_FEEL]: 0,
-		[SkillConst_default.SG_HATE]: 2,
-		[SkillConst_default.SG_DEVIL]: 4,
-		[SkillConst_default.SG_KNOWLEDGE]: 5,
-		[SkillConst_default.SG_SUN_WARM]: 7,
-		[SkillConst_default.SG_SUN_COMFORT]: 8,
-		[SkillConst_default.SG_SUN_ANGER]: 9,
-		[SkillConst_default.SG_SUN_BLESS]: 10,
-		[SkillConst_default.SG_FRIEND]: 11,
-		[SkillConst_default.SG_FUSION]: 12,
-		[SkillConst_default.SG_MOON_WARM]: 14,
-		[SkillConst_default.SG_MOON_COMFORT]: 15,
-		[SkillConst_default.SG_MOON_ANGER]: 16,
-		[SkillConst_default.SG_MOON_BLESS]: 17,
-		[SkillConst_default.SG_STAR_WARM]: 21,
-		[SkillConst_default.SG_STAR_COMFORT]: 22,
-		[SkillConst_default.SG_STAR_ANGER]: 23,
-		[SkillConst_default.SG_STAR_BLESS]: 24
-	};
-	SkillTreeView[JobConst_default.LINKER] = {
-		list: 2,
-		beforeJob: JobConst_default.TAEKWON,
-		[SkillConst_default.SL_ALCHEMIST]: 0,
-		[SkillConst_default.SL_STAR]: 1,
-		[SkillConst_default.SL_ASSASIN]: 2,
-		[SkillConst_default.SL_CRUSADER]: 3,
-		[SkillConst_default.SL_BARDDANCER]: 4,
-		[SkillConst_default.SL_SUPERNOVICE]: 5,
-		[SkillConst_default.SL_BLACKSMITH]: 7,
-		[SkillConst_default.SL_SOULLINKER]: 8,
-		[SkillConst_default.SL_ROGUE]: 9,
-		[SkillConst_default.SL_KNIGHT]: 10,
-		[SkillConst_default.SL_HUNTER]: 11,
-		[SkillConst_default.SL_HIGH]: 12,
-		[SkillConst_default.SL_MONK]: 14,
-		[SkillConst_default.SL_KAUPE]: 16,
-		[SkillConst_default.SL_SKE]: 17,
-		[SkillConst_default.SL_SAGE]: 18,
-		[SkillConst_default.SL_KAINA]: 19,
-		[SkillConst_default.SL_PRIEST]: 21,
-		[SkillConst_default.SL_SKA]: 22,
-		[SkillConst_default.SL_WIZARD]: 25,
-		[SkillConst_default.SL_KAITE]: 26,
-		[SkillConst_default.SL_KAAHI]: 28,
-		[SkillConst_default.SL_KAIZEL]: 29,
-		[SkillConst_default.SL_SWOO]: 30,
-		[SkillConst_default.SL_STIN]: 31,
-		[SkillConst_default.SL_STUN]: 32,
-		[SkillConst_default.SL_SMA]: 33
-	};
-	SkillTreeView[JobConst_default.SORCERER] = {
-		list: 3,
-		beforeJob: JobConst_default.SAGE_H,
-		[SkillConst_default.SO_VACUUM_EXTREME]: 0,
-		[SkillConst_default.SO_STRIKING]: 1,
-		[SkillConst_default.SO_ELECTRICWALK]: 2,
-		[SkillConst_default.SO_EL_ANALYSIS]: 3,
-		[SkillConst_default.SO_CLOUD_KILL]: 4,
-		[SkillConst_default.SO_WARMER]: 5,
-		[SkillConst_default.SO_EARTHGRAVE]: 6,
-		[SkillConst_default.SO_SPELLFIST]: 7,
-		[SkillConst_default.SO_DIAMONDDUST]: 8,
-		[SkillConst_default.SO_VARETYR_SPEAR]: 9,
-		[SkillConst_default.SO_EL_CONTROL]: 10,
-		[SkillConst_default.SO_POISON_BUSTER]: 11,
-		[SkillConst_default.SO_FIREWALK]: 12,
-		[SkillConst_default.SO_ARRULLO]: 13,
-		[SkillConst_default.SO_PSYCHIC_WAVE]: 14,
-		[SkillConst_default.SO_SUMMON_AQUA]: 15,
-		[SkillConst_default.SO_SUMMON_VENTUS]: 16,
-		[SkillConst_default.SO_EL_SYMPATHY]: 17,
-		[SkillConst_default.SO_EL_ACTION]: 18,
-		[SkillConst_default.SO_SUMMON_AGNI]: 19,
-		[SkillConst_default.SO_SUMMON_TERA]: 20,
-		[SkillConst_default.SO_WATER_INSIGNIA]: 22,
-		[SkillConst_default.SO_WIND_INSIGNIA]: 23,
-		[SkillConst_default.SO_EL_CURE]: 24,
-		[SkillConst_default.SO_FIRE_INSIGNIA]: 26,
-		[SkillConst_default.SO_EARTH_INSIGNIA]: 27,
-		[SkillConst_default.SO_ELEMENTAL_SHIELD]: 31,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41
-	};
-	SkillTreeView[JobConst_default.WANDERER] = {
-		list: 3,
-		beforeJob: JobConst_default.DANCER_H,
-		[SkillConst_default.WM_SEVERE_RAINSTORM]: 0,
-		[SkillConst_default.WM_REVERBERATION]: 1,
-		[SkillConst_default.WM_LESSON]: 3,
-		[SkillConst_default.WM_DOMINION_IMPULSE]: 8,
-		[SkillConst_default.WM_SIRCLEOFNATURE]: 9,
-		[SkillConst_default.WM_LULLABY_DEEPSLEEP]: 10,
-		[SkillConst_default.WM_POEMOFNETHERWORLD]: 11,
-		[SkillConst_default.WM_FRIGG_SONG]: 12,
-		[SkillConst_default.WM_METALICSOUND]: 15,
-		[SkillConst_default.WM_DEADHILLHERE]: 16,
-		[SkillConst_default.WM_VOICEOFSIREN]: 18,
-		[SkillConst_default.WM_RANDOMIZESPELL]: 19,
-		[SkillConst_default.WM_GREAT_ECHO]: 22,
-		[SkillConst_default.WA_SWING_DANCE]: 23,
-		[SkillConst_default.WA_SYMPHONY_OF_LOVER]: 24,
-		[SkillConst_default.WA_MOONLIT_SERENADE]: 25,
-		[SkillConst_default.WM_GLOOMYDAY]: 26,
-		[SkillConst_default.WM_DANCE_WITH_WUG]: 30,
-		[SkillConst_default.WM_SONG_OF_MANA]: 31,
-		[SkillConst_default.WM_LERADS_DEW]: 32,
-		[SkillConst_default.WM_SATURDAY_NIGHT_FEVER]: 37,
-		[SkillConst_default.WM_MELODYOFSINK]: 38,
-		[SkillConst_default.WM_BEYOND_OF_WARCRY]: 39,
-		[SkillConst_default.ALL_FULL_THROTTLE]: 41,
-		[SkillConst_default.WM_SOUND_OF_DESTRUCTION]: 45,
-		[SkillConst_default.WM_UNLIMITED_HUMMING_VOICE]: 46
-	};
-	SkillTreeView[JobConst_default.CRUSADER_H] = {
-		list: 2,
-		beforeJob: JobConst_default.CRUSADER,
-		[SkillConst_default.PA_PRESSURE]: 17,
-		[SkillConst_default.PA_SHIELDCHAIN]: 25,
-		[SkillConst_default.PA_GOSPEL]: 30,
-		[SkillConst_default.PA_SACRIFICE]: 36
-	};
-	SkillTreeView[JobConst_default.SUPERNOVICE2] = {
-		list: 2,
-		beforeJob: JobConst_default.SUPERNOVICE,
-		[SkillConst_default.MO_IRONHAND]: 0,
-		[SkillConst_default.CR_TRUST]: 1,
-		[SkillConst_default.CR_HOLYCROSS]: 2,
-		[SkillConst_default.PR_IMPOSITIO]: 3,
-		[SkillConst_default.RG_TUNNELDRIVE]: 4,
-		[SkillConst_default.RG_SNATCHER]: 5,
-		[SkillConst_default.AS_ENCHANTPOISON]: 6,
-		[SkillConst_default.MO_CALLSPIRITS]: 7,
-		[SkillConst_default.CR_AUTOGUARD]: 8,
-		[SkillConst_default.PR_SANCTUARY]: 9,
-		[SkillConst_default.PR_STRECOVERY]: 10,
-		[SkillConst_default.RG_BACKSTAP]: 11,
-		[SkillConst_default.RG_STEALCOIN]: 12,
-		[SkillConst_default.AS_POISONREACT]: 13,
-		[SkillConst_default.MO_ABSORBSPIRITS]: 14,
-		[SkillConst_default.CR_SHIELDCHARGE]: 15,
-		[SkillConst_default.PR_GLORIA]: 16,
-		[SkillConst_default.PR_ASPERSIO]: 17,
-		[SkillConst_default.RG_RAID]: 18,
-		[SkillConst_default.HW_MAGICCRASHER]: 19,
-		[SkillConst_default.AS_VENOMDUST]: 20,
-		[SkillConst_default.MO_EXPLOSIONSPIRITS]: 21,
-		[SkillConst_default.CR_SHIELDBOOMERANG]: 22,
-		[SkillConst_default.PR_MAGNIFICAT]: 23,
-		[SkillConst_default.AS_SPLASHER]: 27,
-		[SkillConst_default.CH_SOULCOLLECT]: 28,
-		[SkillConst_default.WZ_WATERBALL]: 29,
-		[SkillConst_default.WZ_JUPITEL]: 30,
-		[SkillConst_default.WZ_EARTHSPIKE]: 31,
-		[SkillConst_default.WZ_SIGHTRASHER]: 32,
-		[SkillConst_default.HT_SKIDTRAP]: 33,
-		[SkillConst_default.AM_AXEMASTERY]: 34,
-		[SkillConst_default.WZ_ICEWALL]: 36,
-		[SkillConst_default.WZ_VERMILION]: 37,
-		[SkillConst_default.WZ_HEAVENDRIVE]: 38,
-		[SkillConst_default.WZ_FIREPILLAR]: 39,
-		[SkillConst_default.HT_LANDMINE]: 40,
-		[SkillConst_default.BS_HILTBINDING]: 41,
-		[SkillConst_default.WZ_FROSTNOVA]: 43,
-		[SkillConst_default.WZ_STORMGUST]: 44,
-		[SkillConst_default.WZ_QUAGMIRE]: 45,
-		[SkillConst_default.WZ_METEOR]: 46,
-		[SkillConst_default.HT_BEASTBANE]: 47,
-		[SkillConst_default.BS_WEAPONRESEARCH]: 48,
-		[SkillConst_default.WZ_ESTIMATION]: 54,
-		[SkillConst_default.BS_REPAIRWEAPON]: 55,
-		[SkillConst_default.NV_BREAKTHROUGH]: 56,
-		[SkillConst_default.NV_HELPANGEL]: 57,
-		[SkillConst_default.NV_TRANSCENDENCE]: 58
-	};
-	SkillTreeView[JobConst_default.KAGEROU] = {
-		list: 2,
-		beforeJob: JobConst_default.NINJA,
-		[SkillConst_default.KO_YAMIKUMO]: 0,
-		[SkillConst_default.KO_ZANZOU]: 1,
-		[SkillConst_default.KO_GENWAKU]: 2,
-		[SkillConst_default.KO_KYOUGAKU]: 3,
-		[SkillConst_default.KO_JYUSATSU]: 4,
-		[SkillConst_default.KO_JYUMONJIKIRI]: 7,
-		[SkillConst_default.KG_KAGEHUMI]: 8,
-		[SkillConst_default.KO_KAHU_ENTEN]: 10,
-		[SkillConst_default.KO_HYOUHU_HUBUKI]: 11,
-		[SkillConst_default.KO_KAZEHU_SEIRAN]: 12,
-		[SkillConst_default.KO_DOHU_KOUKAI]: 13,
-		[SkillConst_default.KO_SETSUDAN]: 14,
-		[SkillConst_default.KG_KYOMU]: 15,
-		[SkillConst_default.KO_KAIHOU]: 17,
-		[SkillConst_default.KO_BAKURETSU]: 21,
-		[SkillConst_default.KG_KAGEMUSYA]: 22,
-		[SkillConst_default.KO_ZENKAI]: 24,
-		[SkillConst_default.KO_IZAYOI]: 25,
-		[SkillConst_default.KO_MEIKYOUSISUI]: 26,
-		[SkillConst_default.KO_HAPPOKUNAI]: 28,
-		[SkillConst_default.KO_MAKIBISHI]: 30,
-		[SkillConst_default.KO_RIGHT]: 33,
-		[SkillConst_default.KO_LEFT]: 34,
-		[SkillConst_default.KO_HUUMARANKA]: 36,
-		[SkillConst_default.KO_MUCHANAGE]: 37
-	};
-	SkillTreeView[JobConst_default.OBORO] = {
-		list: 2,
-		beforeJob: JobConst_default.NINJA,
-		[SkillConst_default.KO_YAMIKUMO]: 0,
-		[SkillConst_default.KO_ZANZOU]: 1,
-		[SkillConst_default.KO_GENWAKU]: 2,
-		[SkillConst_default.KO_KYOUGAKU]: 3,
-		[SkillConst_default.KO_JYUSATSU]: 4,
-		[SkillConst_default.KO_JYUMONJIKIRI]: 7,
-		[SkillConst_default.OB_ZANGETSU]: 9,
-		[SkillConst_default.KO_KAHU_ENTEN]: 10,
-		[SkillConst_default.KO_HYOUHU_HUBUKI]: 11,
-		[SkillConst_default.KO_KAZEHU_SEIRAN]: 12,
-		[SkillConst_default.KO_DOHU_KOUKAI]: 13,
-		[SkillConst_default.KO_SETSUDAN]: 14,
-		[SkillConst_default.OB_AKAITSUKI]: 16,
-		[SkillConst_default.KO_KAIHOU]: 17,
-		[SkillConst_default.KO_BAKURETSU]: 21,
-		[SkillConst_default.OB_OBOROGENSOU]: 23,
-		[SkillConst_default.KO_ZENKAI]: 24,
-		[SkillConst_default.KO_IZAYOI]: 25,
-		[SkillConst_default.KO_MEIKYOUSISUI]: 26,
-		[SkillConst_default.KO_HAPPOKUNAI]: 28,
-		[SkillConst_default.KO_MAKIBISHI]: 30,
-		[SkillConst_default.KO_RIGHT]: 33,
-		[SkillConst_default.KO_LEFT]: 34,
-		[SkillConst_default.KO_HUUMARANKA]: 36,
-		[SkillConst_default.KO_MUCHANAGE]: 37
-	};
-	SkillTreeView[JobConst_default.REBELLION] = {
-		list: 2,
-		beforeJob: JobConst_default.GUNSLINGER,
-		[SkillConst_default.RL_RICHS_COIN]: 0,
-		[SkillConst_default.RL_FLICKER]: 1,
-		[SkillConst_default.RL_S_STORM]: 2,
-		[SkillConst_default.RL_MASS_SPIRAL]: 3,
-		[SkillConst_default.RL_FALLEN_ANGEL]: 4,
-		[SkillConst_default.RL_H_MINE]: 5,
-		[SkillConst_default.RL_FIRE_RAIN]: 6,
-		[SkillConst_default.RL_P_ALTER]: 7,
-		[SkillConst_default.RL_B_TRAP]: 8,
-		[SkillConst_default.RL_BANISHING_BUSTER]: 9,
-		[SkillConst_default.RL_AM_BLAST]: 10,
-		[SkillConst_default.RL_FIREDANCE]: 11,
-		[SkillConst_default.RL_D_TAIL]: 12,
-		[SkillConst_default.RL_R_TRIP]: 13,
-		[SkillConst_default.RL_HEAT_BARREL]: 14,
-		[SkillConst_default.RL_SLUGSHOT]: 16,
-		[SkillConst_default.RL_HAMMER_OF_GOD]: 17,
-		[SkillConst_default.RL_C_MARKER]: 30,
-		[SkillConst_default.RL_QD_SHOT]: 31,
-		[SkillConst_default.RL_E_CHAIN]: 32
-	};
-	SkillTreeView[JobConst_default.DO_SUMMONER] = {
-		list: 1,
-		beforeJob: null,
-		[SkillConst_default.SU_BASIC_SKILL]: 0,
-		[SkillConst_default.SU_BITE]: 1,
-		[SkillConst_default.SU_HIDE]: 2,
-		[SkillConst_default.SU_SCRATCH]: 3,
-		[SkillConst_default.SU_STOOP]: 4,
-		[SkillConst_default.SU_LOPE]: 5,
-		[SkillConst_default.SU_SPRITEMABLE]: 6,
-		[SkillConst_default.SU_FRESHSHRIMP]: 8,
-		[SkillConst_default.SU_SV_STEMSPEAR]: 9,
-		[SkillConst_default.SU_PICKYPECK]: 10,
-		[SkillConst_default.SU_SOULATTACK]: 13,
-		[SkillConst_default.SU_BUNCHOFSHRIMP]: 15,
-		[SkillConst_default.SU_SV_ROOTTWIST]: 16,
-		[SkillConst_default.SU_ARCLOUSEDASH]: 17,
-		[SkillConst_default.SU_TUNABELLY]: 22,
-		[SkillConst_default.SU_CN_METEOR]: 23,
-		[SkillConst_default.SU_SCAROFTAROU]: 24,
-		[SkillConst_default.SU_TUNAPARTY]: 29,
-		[SkillConst_default.SU_CN_POWDERING]: 30,
-		[SkillConst_default.SU_LUNATICCARROTBEAT]: 31,
-		[SkillConst_default.SU_POWEROFSEA]: 36,
-		[SkillConst_default.SU_POWEROFLAND]: 37,
-		[SkillConst_default.SU_POWEROFLIFE]: 38,
-		[SkillConst_default.SU_GROOMING]: 43,
-		[SkillConst_default.SU_CHATTERING]: 44,
-		[SkillConst_default.SU_HISS]: 45,
-		[SkillConst_default.SU_PURRING]: 50,
-		[SkillConst_default.SU_MEOWMEOW]: 51,
-		[SkillConst_default.SU_POWEROFFLOCK]: 52,
-		[SkillConst_default.SU_SHRIMPARTY]: 57,
-		[SkillConst_default.SU_NYANGGRASS]: 58,
-		[SkillConst_default.SU_SVG_SPIRIT]: 59,
-		[SkillConst_default.SU_SPIRITOFSEA]: 64,
-		[SkillConst_default.SU_SPIRITOFLAND]: 65,
-		[SkillConst_default.SU_SPIRITOFLIFE]: 66
-	};
-	SkillTreeView[JobConst_default.STAR_EMPEROR] = {
-		list: 2,
-		beforeJob: JobConst_default.STAR,
-		[SkillConst_default.SJ_DOCUMENT]: 1,
-		[SkillConst_default.SJ_PURIFY]: 4,
-		[SkillConst_default.SJ_SUNSTANCE]: 7,
-		[SkillConst_default.SJ_LUNARSTANCE]: 8,
-		[SkillConst_default.SJ_STARSTANCE]: 9,
-		[SkillConst_default.SJ_UNIVERSESTANCE]: 11,
-		[SkillConst_default.SJ_PROMINENCEKICK]: 14,
-		[SkillConst_default.SJ_NEWMOONKICK]: 15,
-		[SkillConst_default.SJ_FLASHKICK]: 16,
-		[SkillConst_default.SJ_NOVAEXPLOSING]: 18,
-		[SkillConst_default.SJ_GRAVITYCONTROL]: 19,
-		[SkillConst_default.SJ_SOLARBURST]: 21,
-		[SkillConst_default.SJ_FULLMOONKICK]: 22,
-		[SkillConst_default.SJ_FALLINGSTAR]: 23,
-		[SkillConst_default.SJ_STAREMPEROR]: 25,
-		[SkillConst_default.SJ_LIGHTOFSUN]: 28,
-		[SkillConst_default.SJ_LIGHTOFMOON]: 29,
-		[SkillConst_default.SJ_LIGHTOFSTAR]: 30,
-		[SkillConst_default.SJ_BOOKOFCREATINGSTAR]: 32,
-		[SkillConst_default.SJ_BOOKOFDIMENSION]: 33
-	};
-	SkillTreeView[JobConst_default.SOUL_REAPER] = {
-		list: 2,
-		beforeJob: JobConst_default.LINKER,
-		[SkillConst_default.SP_SOULCOLLECT]: 3,
-		[SkillConst_default.SP_SOULREAPER]: 7,
-		[SkillConst_default.SP_SOULCURSE]: 9,
-		[SkillConst_default.SP_SOULENERGY]: 10,
-		[SkillConst_default.SP_KAUTE]: 12,
-		[SkillConst_default.SP_SHA]: 14,
-		[SkillConst_default.SP_CURSEEXPLOSION]: 16,
-		[SkillConst_default.SP_SOULUNITY]: 17,
-		[SkillConst_default.SP_SOULREVOLVE]: 19,
-		[SkillConst_default.SP_SPA]: 21,
-		[SkillConst_default.SP_SOULSHADOW]: 24,
-		[SkillConst_default.SP_SOULFAIRY]: 25,
-		[SkillConst_default.SP_SOULFALCON]: 26,
-		[SkillConst_default.SP_SOULGOLEM]: 27,
-		[SkillConst_default.SP_SWHOO]: 28,
-		[SkillConst_default.SP_SOULDIVISION]: 29,
-		[SkillConst_default.SP_SOULEXPLOSION]: 32
-	};
-	SkillTreeView[JobConst_default.DRAGON_KNIGHT] = {
-		list: 4,
-		beforeJob: JobConst_default.RUNE_KNIGHT,
-		[SkillConst_default.DK_SERVANTWEAPON]: 1,
-		[SkillConst_default.DK_TWOHANDDEF]: 3,
-		[SkillConst_default.DK_CHARGINGPIERCE]: 5,
-		[SkillConst_default.DK_SERVANT_W_SIGN]: 8,
-		[SkillConst_default.DK_HACKANDSLASHER]: 11,
-		[SkillConst_default.DK_DRAGONIC_BREATH]: 13,
-		[SkillConst_default.DK_SERVANT_W_PHANTOM]: 15,
-		[SkillConst_default.DK_STORMSLASH]: 17,
-		[SkillConst_default.DK_MADNESS_CRUSHER]: 19,
-		[SkillConst_default.DK_SERVANT_W_DEMOL]: 22,
-		[SkillConst_default.DK_VIGOR]: 24,
-		[SkillConst_default.DK_DRAGONIC_AURA]: 26,
-		[SkillConst_default.DK_DRAGONIC_PIERCE]: 28
-	};
-	SkillTreeView[JobConst_default.ARCH_MAGE] = {
-		list: 4,
-		beforeJob: JobConst_default.WARLOCK,
-		[SkillConst_default.AG_TWOHANDSTAFF]: 0,
-		[SkillConst_default.AG_FLORAL_FLARE_ROAD]: 3,
-		[SkillConst_default.AG_RAIN_OF_CRYSTAL]: 4,
-		[SkillConst_default.AG_TORNADO_STORM]: 5,
-		[SkillConst_default.AG_STRANTUM_TREMOR]: 6,
-		[SkillConst_default.AG_SOUL_VC_STRIKE]: 7,
-		[SkillConst_default.AG_CLIMAX]: 9,
-		[SkillConst_default.AG_CRIMSON_ARROW]: 10,
-		[SkillConst_default.AG_FROZEN_SLASH]: 11,
-		[SkillConst_default.AG_STORM_CANNON]: 12,
-		[SkillConst_default.AG_ROCK_DOWN]: 13,
-		[SkillConst_default.AG_MYSTERY_ILLUSION]: 14,
-		[SkillConst_default.AG_DEADLY_PROJECTION]: 15,
-		[SkillConst_default.AG_ALL_BLOOM]: 17,
-		[SkillConst_default.AG_CRYSTAL_IMPACT]: 18,
-		[SkillConst_default.AG_DESTRUCTIVE_HURRICANE]: 19,
-		[SkillConst_default.AG_VIOLENT_QUAKE]: 20,
-		[SkillConst_default.AG_ASTRAL_STRIKE]: 22,
-		[SkillConst_default.AG_ENERGY_CONVERSION]: 28
-	};
-	SkillTreeView[JobConst_default.INQUISITOR] = {
-		list: 4,
-		beforeJob: JobConst_default.SURA,
-		[SkillConst_default.IQ_WILL_OF_FAITH]: 1,
-		[SkillConst_default.IQ_SINCERE_FAITH]: 7,
-		[SkillConst_default.IQ_FIRM_FAITH]: 8,
-		[SkillConst_default.IQ_POWERFUL_FAITH]: 9,
-		[SkillConst_default.IQ_FIRST_BRAND]: 10,
-		[SkillConst_default.IQ_OLEUM_SANCTUM]: 13,
-		[SkillConst_default.IQ_FIRST_FAITH_POWER]: 17,
-		[SkillConst_default.IQ_JUDGE]: 18,
-		[SkillConst_default.IQ_THIRD_EXOR_FLAME]: 19,
-		[SkillConst_default.IQ_EXPOSION_BLASTER]: 20,
-		[SkillConst_default.IQ_SECOND_FAITH]: 24,
-		[SkillConst_default.IQ_SECOND_JUDGEMENT]: 25,
-		[SkillConst_default.IQ_SECOND_FLAME]: 26,
-		[SkillConst_default.IQ_MASSIVE_F_BLASTER]: 27,
-		[SkillConst_default.IQ_THIRD_PUNISH]: 31,
-		[SkillConst_default.IQ_THIRD_CONSECRATION]: 32,
-		[SkillConst_default.IQ_THIRD_FLAME_BOMB]: 33,
-		[SkillConst_default.IQ_BLAZING_FLAME_BLAST]: 35
-	};
-	SkillTreeView[JobConst_default.IMPERIAL_GUARD] = {
-		list: 4,
-		beforeJob: JobConst_default.ROYAL_GUARD,
-		[SkillConst_default.IG_SPEAR_SWORD_M]: 1,
-		[SkillConst_default.IG_SHIELD_MASTERY]: 4,
-		[SkillConst_default.IG_ATTACK_STANCE]: 8,
-		[SkillConst_default.IG_GUARD_STANCE]: 11,
-		[SkillConst_default.IG_CROSS_RAIN]: 12,
-		[SkillConst_default.IG_OVERSLASH]: 15,
-		[SkillConst_default.IG_SHIELD_SHOOTING]: 16,
-		[SkillConst_default.IG_REBOUND_SHIELD]: 17,
-		[SkillConst_default.IG_GUARDIAN_SHIELD]: 18,
-		[SkillConst_default.IG_HOLY_SHIELD]: 19,
-		[SkillConst_default.IG_GRAND_JUDGEMENT]: 22,
-		[SkillConst_default.IG_ULTIMATE_SACRIFICE]: 25,
-		[SkillConst_default.IG_JUDGEMENT_CROSS]: 26,
-		[SkillConst_default.IG_RADIANT_SPEAR]: 28,
-		[SkillConst_default.IG_IMPERIAL_CROSS]: 29,
-		[SkillConst_default.IG_IMPERIAL_PRESSURE]: 30
-	};
-	SkillTreeView[JobConst_default.SHADOW_CROSS] = {
-		list: 4,
-		beforeJob: JobConst_default.GUILLOTINE_CROSS,
-		[SkillConst_default.SHC_SHADOW_SENSE]: 0,
-		[SkillConst_default.SHC_DANCING_KNIFE]: 8,
-		[SkillConst_default.SHC_SAVAGE_IMPACT]: 10,
-		[SkillConst_default.SHC_ENCHANTING_SHADOW]: 12,
-		[SkillConst_default.SHC_ETERNAL_SLASH]: 15,
-		[SkillConst_default.SHC_IMPACT_CRATER]: 17,
-		[SkillConst_default.SHC_POTENT_VENOM]: 19,
-		[SkillConst_default.SHC_SHADOW_STAB]: 22,
-		[SkillConst_default.SHC_SHADOW_EXCEED]: 25,
-		[SkillConst_default.SHC_FATAL_SHADOW_CROW]: 30,
-		[SkillConst_default.SHC_CROSS_SLASH]: 35
-	};
-	SkillTreeView[JobConst_default.CARDINAL] = {
-		list: 4,
-		beforeJob: JobConst_default.ARCHBISHOP,
-		[SkillConst_default.CD_DILECTIO_HEAL]: 1,
-		[SkillConst_default.CD_FIDUS_ANIMUS]: 4,
-		[SkillConst_default.CD_MACE_BOOK_M]: 6,
-		[SkillConst_default.CD_MEDIALE_VOTUM]: 8,
-		[SkillConst_default.CD_BENEDICTUM]: 9,
-		[SkillConst_default.CD_RELIGIO]: 10,
-		[SkillConst_default.CD_FRAMEN]: 11,
-		[SkillConst_default.CD_PETITIO]: 13,
-		[SkillConst_default.CD_REPARATIO]: 15,
-		[SkillConst_default.CD_ARBITRIUM]: 18,
-		[SkillConst_default.CD_EFFLIGO]: 20,
-		[SkillConst_default.CD_PRESENS_ACIES]: 21,
-		[SkillConst_default.CD_ARGUTUS_TELUM]: 22,
-		[SkillConst_default.CD_ARGUTUS_VITA]: 23,
-		[SkillConst_default.CD_PNEUMATICUS_PROCELLA]: 25,
-		[SkillConst_default.CD_COMPETENTIA]: 29,
-		[SkillConst_default.CD_DIVINUS_FLOS]: 35
-	};
-	SkillTreeView[JobConst_default.BIOLO] = {
-		list: 4,
-		beforeJob: JobConst_default.GENETIC,
-		[SkillConst_default.BO_BIONIC_PHARMACY]: 0,
-		[SkillConst_default.BO_BIONICS_M]: 2,
-		[SkillConst_default.BO_THE_WHOLE_PROTECTION]: 7,
-		[SkillConst_default.BO_EXPLOSIVE_POWDER]: 8,
-		[SkillConst_default.BO_ACIDIFIED_ZONE_GROUND]: 9,
-		[SkillConst_default.BO_ACIDIFIED_ZONE_WIND]: 10,
-		[SkillConst_default.BO_CREEPER]: 12,
-		[SkillConst_default.BO_ADVANCE_PROTECTION]: 14,
-		[SkillConst_default.BO_MAYHEMIC_THORNS]: 15,
-		[SkillConst_default.BO_ACIDIFIED_ZONE_FIRE]: 16,
-		[SkillConst_default.BO_ACIDIFIED_ZONE_WATER]: 17,
-		[SkillConst_default.BO_WOODENWARRIOR]: 18,
-		[SkillConst_default.BO_WOODEN_FAIRY]: 19,
-		[SkillConst_default.BO_RESEARCHREPORT]: 24,
-		[SkillConst_default.BO_HELLTREE]: 25,
-		[SkillConst_default.BO_MYSTERY_POWDER]: 28,
-		[SkillConst_default.BO_DUST_EXPLOSION]: 29
-	};
-	SkillTreeView[JobConst_default.WINDHAWK] = {
-		list: 4,
-		beforeJob: JobConst_default.RANGER,
-		[SkillConst_default.WH_CRESCIVE_BOLT]: 0,
-		[SkillConst_default.WH_NATUREFRIENDLY]: 1,
-		[SkillConst_default.WH_ADVANCED_TRAP]: 3,
-		[SkillConst_default.WH_HAWK_M]: 5,
-		[SkillConst_default.WH_GALESTORM]: 7,
-		[SkillConst_default.WH_WIND_SIGN]: 8,
-		[SkillConst_default.WH_SOLIDTRAP]: 10,
-		[SkillConst_default.WH_DEEPBLINDTRAP]: 11,
-		[SkillConst_default.WH_HAWKRUSH]: 12,
-		[SkillConst_default.WH_FLAMETRAP]: 17,
-		[SkillConst_default.WH_SWIFTTRAP]: 18,
-		[SkillConst_default.WH_CALAMITYGALE]: 21,
-		[SkillConst_default.WH_HAWKBOOMERANG]: 26,
-		[SkillConst_default.WH_WILD_WALK]: 28
-	};
-	SkillTreeView[JobConst_default.TROUBADOUR] = {
-		list: 4,
-		beforeJob: JobConst_default.MINSTREL,
-		[SkillConst_default.TR_RHYTHMSHOOTING]: 1,
-		[SkillConst_default.TR_STAGE_MANNER]: 3,
-		[SkillConst_default.TR_SOUNDBLEND]: 7,
-		[SkillConst_default.TR_RETROSPECTION]: 9,
-		[SkillConst_default.TR_GEF_NOCTURN]: 10,
-		[SkillConst_default.TR_AIN_RHAPSODY]: 11,
-		[SkillConst_default.TR_METALIC_FURY]: 14,
-		[SkillConst_default.TR_ROSEBLOSSOM]: 15,
-		[SkillConst_default.TR_JAWAII_SERENADE]: 17,
-		[SkillConst_default.TR_MUSICAL_INTERLUDE]: 18,
-		[SkillConst_default.TR_PRON_MARCH]: 19,
-		[SkillConst_default.TR_MYSTIC_SYMPHONY]: 22,
-		[SkillConst_default.TR_ROKI_CAPRICCIO]: 24,
-		[SkillConst_default.TR_NIPELHEIM_REQUIEM]: 25,
-		[SkillConst_default.TR_KVASIR_SONATA]: 31,
-		[SkillConst_default.TR_RHYTHMICAL_WAVE]: 35
-	};
-	SkillTreeView[JobConst_default.TROUVERE] = {
-		list: 4,
-		beforeJob: JobConst_default.WANDERER,
-		[SkillConst_default.TR_RHYTHMSHOOTING]: 1,
-		[SkillConst_default.TR_STAGE_MANNER]: 3,
-		[SkillConst_default.TR_SOUNDBLEND]: 7,
-		[SkillConst_default.TR_RETROSPECTION]: 9,
-		[SkillConst_default.TR_GEF_NOCTURN]: 10,
-		[SkillConst_default.TR_AIN_RHAPSODY]: 11,
-		[SkillConst_default.TR_METALIC_FURY]: 14,
-		[SkillConst_default.TR_ROSEBLOSSOM]: 15,
-		[SkillConst_default.TR_JAWAII_SERENADE]: 17,
-		[SkillConst_default.TR_MUSICAL_INTERLUDE]: 18,
-		[SkillConst_default.TR_PRON_MARCH]: 19,
-		[SkillConst_default.TR_MYSTIC_SYMPHONY]: 22,
-		[SkillConst_default.TR_ROKI_CAPRICCIO]: 24,
-		[SkillConst_default.TR_NIPELHEIM_REQUIEM]: 25,
-		[SkillConst_default.TR_KVASIR_SONATA]: 31,
-		[SkillConst_default.TR_RHYTHMICAL_WAVE]: 35
-	};
-	SkillTreeView[JobConst_default.ABYSS_CHASER] = {
-		list: 4,
-		beforeJob: JobConst_default.SHADOW_CHASER,
-		[SkillConst_default.ABC_DAGGER_AND_BOW_M]: 1,
-		[SkillConst_default.ABC_MAGIC_SWORD_M]: 5,
-		[SkillConst_default.ABC_ABYSS_DAGGER]: 8,
-		[SkillConst_default.ABC_CHAIN_REACTION_SHOT]: 10,
-		[SkillConst_default.ABC_FROM_THE_ABYSS]: 12,
-		[SkillConst_default.ABC_STRIP_SHADOW]: 14,
-		[SkillConst_default.ABC_UNLUCKY_RUSH]: 15,
-		[SkillConst_default.ABC_DEFT_STAB]: 16,
-		[SkillConst_default.ABC_FRENZY_SHOT]: 17,
-		[SkillConst_default.ABC_ABYSS_SQUARE]: 19,
-		[SkillConst_default.ABC_ABYSS_SLAYER]: 23,
-		[SkillConst_default.ABC_ABYSS_STRIKE]: 26,
-		[SkillConst_default.ABC_HIT_AND_SLIDING]: 28,
-		[SkillConst_default.ABC_CHASING_BREAK]: 29,
-		[SkillConst_default.ABC_CHASING_SHOT]: 30,
-		[SkillConst_default.ABC_ABYSS_FLAME]: 31
-	};
-	SkillTreeView[JobConst_default.MEISTER] = {
-		list: 4,
-		beforeJob: JobConst_default.MECHANIC,
-		[SkillConst_default.MT_TWOAXEDEF]: 1,
-		[SkillConst_default.MT_M_MACHINE]: 3,
-		[SkillConst_default.MT_AXE_STOMP]: 8,
-		[SkillConst_default.MT_A_MACHINE]: 9,
-		[SkillConst_default.MT_D_MACHINE]: 10,
-		[SkillConst_default.MT_ABR_M]: 11,
-		[SkillConst_default.MT_SPARK_BLASTER]: 13,
-		[SkillConst_default.MT_MIGHTY_SMASH]: 14,
-		[SkillConst_default.MT_RUSH_QUAKE]: 15,
-		[SkillConst_default.MT_SUMMON_ABR_BATTLE_WARIOR]: 18,
-		[SkillConst_default.MT_SUMMON_ABR_DUAL_CANNON]: 19,
-		[SkillConst_default.MT_TRIPLE_LASER]: 20,
-		[SkillConst_default.MT_SUMMON_ABR_MOTHER_NET]: 26,
-		[SkillConst_default.MT_SUMMON_ABR_INFINITY]: 33,
-		[SkillConst_default.MT_RUSH_STRIKE]: 35,
-		[SkillConst_default.MT_POWERFUL_SWING]: 36,
-		[SkillConst_default.MT_ENERGY_CANNONADE]: 37
-	};
-	SkillTreeView[JobConst_default.ELEMENTAL_MASTER] = {
-		list: 4,
-		beforeJob: JobConst_default.SORCERER,
-		[SkillConst_default.EM_MAGIC_BOOK_M]: 2,
-		[SkillConst_default.EM_ELEMENTAL_SPIRIT_M]: 5,
-		[SkillConst_default.EM_DIAMOND_STORM]: 7,
-		[SkillConst_default.EM_CONFLAGRATION]: 8,
-		[SkillConst_default.EM_LIGHTNING_LAND]: 9,
-		[SkillConst_default.EM_SPELL_ENCHANTING]: 10,
-		[SkillConst_default.EM_ELEMENTAL_VEIL]: 12,
-		[SkillConst_default.EM_TERRA_DRIVE]: 15,
-		[SkillConst_default.EM_VENOM_SWAMP]: 16,
-		[SkillConst_default.EM_ACTIVITY_BURN]: 17,
-		[SkillConst_default.EM_SUMMON_ELEMENTAL_DILUVIO]: 18,
-		[SkillConst_default.EM_SUMMON_ELEMENTAL_ARDOR]: 19,
-		[SkillConst_default.EM_SUMMON_ELEMENTAL_PROCELLA]: 20,
-		[SkillConst_default.EM_INCREASING_ACTIVITY]: 24,
-		[SkillConst_default.EM_SUMMON_ELEMENTAL_SERPENS]: 26,
-		[SkillConst_default.EM_SUMMON_ELEMENTAL_TERREMOTUS]: 27,
-		[SkillConst_default.EM_ELEMENTAL_BUSTER]: 33,
-		[SkillConst_default.EM_PSYCHIC_STREAM]: 35
-	};
-	SkillTreeView[JobConst_default.SKY_EMPEROR] = {
-		list: 3,
-		beforeJob: JobConst_default.STAR_EMPEROR,
-		[SkillConst_default.SKE_WAR_BOOK_MASTERY]: 1,
-		[SkillConst_default.SKE_SKY_MASTERY]: 3,
-		[SkillConst_default.SKE_RISING_SUN]: 8,
-		[SkillConst_default.SKE_RISING_MOON]: 10,
-		[SkillConst_default.SKE_TWINKLING_GALAXY]: 12,
-		[SkillConst_default.SKE_NOON_BLAST]: 15,
-		[SkillConst_default.SKE_MIDNIGHT_KICK]: 17,
-		[SkillConst_default.SKE_STAR_BURST]: 19,
-		[SkillConst_default.SKE_SUNSET_BLAST]: 22,
-		[SkillConst_default.SKE_DAWN_BREAK]: 24,
-		[SkillConst_default.SKE_STAR_CANNON]: 26,
-		[SkillConst_default.SKE_ALL_IN_THE_SKY]: 30,
-		[SkillConst_default.SKE_ENCHANTING_SKY]: 32,
-		[SkillConst_default.SKE_SKY_SUN]: 35,
-		[SkillConst_default.SKE_SKY_MOON]: 36,
-		[SkillConst_default.SKE_STAR_LIGHT_KICK]: 37
-	};
-	SkillTreeView[JobConst_default.SOUL_ASCETIC] = {
-		list: 3,
-		beforeJob: JobConst_default.SOUL_REAPER,
-		[SkillConst_default.SOA_SOUL_MASTERY]: 2,
-		[SkillConst_default.SOA_TALISMAN_MASTERY]: 4,
-		[SkillConst_default.SOA_SOUL_GATHERING]: 8,
-		[SkillConst_default.SOA_TALISMAN_OF_PROTECTION]: 11,
-		[SkillConst_default.SOA_TALISMAN_OF_WARRIOR]: 12,
-		[SkillConst_default.SOA_TALISMAN_OF_MAGICIAN]: 13,
-		[SkillConst_default.SOA_EXORCISM_OF_MALICIOUS_SOUL]: 14,
-		[SkillConst_default.SOA_TALISMAN_OF_SOUL_STEALING]: 16,
-		[SkillConst_default.SOA_TOTEM_OF_TUTELARY]: 17,
-		[SkillConst_default.SOA_TALISMAN_OF_FIVE_ELEMENTS]: 19,
-		[SkillConst_default.SOA_TALISMAN_OF_BLUE_DRAGON]: 22,
-		[SkillConst_default.SOA_TALISMAN_OF_WHITE_TIGER]: 23,
-		[SkillConst_default.SOA_TALISMAN_OF_RED_PHOENIX]: 24,
-		[SkillConst_default.SOA_TALISMAN_OF_BLACK_TORTOISE]: 25,
-		[SkillConst_default.SOA_TALISMAN_OF_FOUR_BEARING_GOD]: 31,
-		[SkillConst_default.SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS]: 38,
-		[SkillConst_default.SOA_SOUL_OF_HEAVEN_AND_EARTH]: 40
-	};
-	SkillTreeView[JobConst_default.NIGHT_WATCH] = {
-		list: 3,
-		beforeJob: JobConst_default.REBELLION,
-		[SkillConst_default.NW_P_F_I]: 2,
-		[SkillConst_default.NW_GRENADE_MASTERY]: 5,
-		[SkillConst_default.NW_INTENSIVE_AIM]: 9,
-		[SkillConst_default.NW_HIDDEN_CARD]: 10,
-		[SkillConst_default.NW_BASIC_GRENADE]: 12,
-		[SkillConst_default.NW_GRENADE_FRAGMENT]: 13,
-		[SkillConst_default.NW_THE_VIGILANTE_AT_NIGHT]: 14,
-		[SkillConst_default.NW_ONLY_ONE_BULLET]: 15,
-		[SkillConst_default.NW_SPIRAL_SHOOTING]: 16,
-		[SkillConst_default.NW_MAGAZINE_FOR_ONE]: 17,
-		[SkillConst_default.NW_WILD_FIRE]: 18,
-		[SkillConst_default.NW_HASTY_FIRE_IN_THE_HOLE]: 19,
-		[SkillConst_default.NW_GRENADES_DROPPING]: 26,
-		[SkillConst_default.NW_AUTO_FIRING_LAUNCHER]: 27,
-		[SkillConst_default.NW_MISSION_BOMBARD]: 33,
-		[SkillConst_default.NW_WILD_SHOT]: 35,
-		[SkillConst_default.NW_MIDNIGHT_FALLEN]: 36
-	};
-	SkillTreeView[JobConst_default.HYPER_NOVICE] = {
-		list: 3,
-		beforeJob: JobConst_default.SUPERNOVICE2,
-		[SkillConst_default.HN_SELFSTUDY_TATICS]: 0,
-		[SkillConst_default.HN_SELFSTUDY_SOCERY]: 3,
-		[SkillConst_default.HN_DOUBLEBOWLINGBASH]: 7,
-		[SkillConst_default.HN_SHIELD_CHAIN_RUSH]: 8,
-		[SkillConst_default.HN_METEOR_STORM_BUSTER]: 10,
-		[SkillConst_default.HN_JUPITEL_THUNDER_STORM]: 11,
-		[SkillConst_default.HN_JACK_FROST_NOVA]: 12,
-		[SkillConst_default.HN_HELLS_DRIVE]: 13,
-		[SkillConst_default.HN_MEGA_SONIC_BLOW]: 14,
-		[SkillConst_default.HN_SPIRAL_PIERCE_MAX]: 15,
-		[SkillConst_default.HN_GROUND_GRAVITATION]: 17,
-		[SkillConst_default.HN_NAPALM_VULCAN_STRIKE]: 18,
-		[SkillConst_default.HN_BREAKINGLIMIT]: 21,
-		[SkillConst_default.HN_RULEBREAK]: 24,
-		[SkillConst_default.HN_OVERCOMING_CRISIS]: 28
-	};
-	SkillTreeView[JobConst_default.SPIRIT_HANDLER] = {
-		list: 2,
-		beforeJob: JobConst_default.DO_SUMMONER,
-		[SkillConst_default.SH_MYSTICAL_CREATURE_MASTERY]: 3,
-		[SkillConst_default.SH_CHUL_HO_SONIC_CLAW]: 8,
-		[SkillConst_default.SH_KI_SUL_WATER_SPRAYING]: 10,
-		[SkillConst_default.SH_COLORS_OF_HYUN_ROK]: 12,
-		[SkillConst_default.SH_HOWLING_OF_CHUL_HO]: 15,
-		[SkillConst_default.SH_MARINE_FESTIVAL_OF_KI_SUL]: 17,
-		[SkillConst_default.SH_SANDY_FESTIVAL_OF_KI_SUL]: 18,
-		[SkillConst_default.SH_HYUN_ROKS_BREEZE]: 19,
-		[SkillConst_default.SH_HOGOGONG_STRIKE]: 22,
-		[SkillConst_default.SH_KI_SUL_RAMPAGE]: 24,
-		[SkillConst_default.SH_HYUN_ROK_CANNON]: 26,
-		[SkillConst_default.SH_COMMUNE_WITH_CHUL_HO]: 29,
-		[SkillConst_default.SH_COMMUNE_WITH_KI_SUL]: 31,
-		[SkillConst_default.SH_COMMUNE_WITH_HYUN_ROK]: 33,
-		[SkillConst_default.SH_TEMPORARY_COMMUNION]: 37,
-		[SkillConst_default.SH_BLESSING_OF_MYSTICAL_CREATURES]: 39,
-		[SkillConst_default.SH_CHUL_HO_BATTERING]: 42,
-		[SkillConst_default.SH_HYUN_ROK_SPIRIT_POWER]: 43
-	};
-	SkillTreeView[JobConst_default.SHIRANUI] = {
-		list: 3,
-		beforeJob: JobConst_default.OBORO,
-		[SkillConst_default.SS_SHINKIROU]: 0,
-		[SkillConst_default.SS_SEKIENHOU]: 6,
-		[SkillConst_default.SS_SHIMIRU]: 7,
-		[SkillConst_default.SS_KUNAIWAIKYOKU]: 9,
-		[SkillConst_default.SS_KAGEGARI]: 11,
-		[SkillConst_default.SS_REIKETSUHOU]: 13,
-		[SkillConst_default.SS_TOKEDASU]: 14,
-		[SkillConst_default.SS_KUNAIKAITEN]: 16,
-		[SkillConst_default.SS_FUUMASHOUAKU]: 17,
-		[SkillConst_default.SS_KAGENOMAI]: 18,
-		[SkillConst_default.SS_RAIDENPOU]: 20,
-		[SkillConst_default.SS_AKUMUKESU]: 21,
-		[SkillConst_default.SS_KUNAIKUSSETSU]: 23,
-		[SkillConst_default.SS_FUUMAKOUCHIKU]: 24,
-		[SkillConst_default.SS_KAGEGISSEN]: 25,
-		[SkillConst_default.SS_KINRYUUHOU]: 27,
-		[SkillConst_default.SS_HITOUAKUMU]: 30,
-		[SkillConst_default.SS_KAGEAKUMU]: 32,
-		[SkillConst_default.SS_ANTENPOU]: 34,
-		[SkillConst_default.SS_ANKOKURYUUAKUMU]: 41,
-		[SkillConst_default.SS_FOUR_CHARM]: 42
-	};
-	SkillTreeView[JobConst_default.SHINKIRO] = {
-		list: 3,
-		beforeJob: JobConst_default.KAGEROU,
-		[SkillConst_default.SS_SHINKIROU]: 0,
-		[SkillConst_default.SS_SEKIENHOU]: 6,
-		[SkillConst_default.SS_SHIMIRU]: 7,
-		[SkillConst_default.SS_KUNAIWAIKYOKU]: 9,
-		[SkillConst_default.SS_KAGEGARI]: 11,
-		[SkillConst_default.SS_REIKETSUHOU]: 13,
-		[SkillConst_default.SS_TOKEDASU]: 14,
-		[SkillConst_default.SS_KUNAIKAITEN]: 16,
-		[SkillConst_default.SS_FUUMASHOUAKU]: 17,
-		[SkillConst_default.SS_KAGENOMAI]: 18,
-		[SkillConst_default.SS_RAIDENPOU]: 20,
-		[SkillConst_default.SS_AKUMUKESU]: 21,
-		[SkillConst_default.SS_KUNAIKUSSETSU]: 23,
-		[SkillConst_default.SS_FUUMAKOUCHIKU]: 24,
-		[SkillConst_default.SS_KAGEGISSEN]: 25,
-		[SkillConst_default.SS_KINRYUUHOU]: 27,
-		[SkillConst_default.SS_HITOUAKUMU]: 30,
-		[SkillConst_default.SS_KAGEAKUMU]: 32,
-		[SkillConst_default.SS_ANTENPOU]: 34,
-		[SkillConst_default.SS_ANKOKURYUUAKUMU]: 41,
-		[SkillConst_default.SS_FOUR_CHARM]: 42
-	};
-	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.NOVICE_B);
-	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.SWORDMAN_B);
-	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.MAGICIAN_B);
-	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.ARCHER_B);
-	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.ACOLYTE_B);
-	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.MERCHANT_B);
-	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.THIEF_B);
-	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.KNIGHT_B);
-	duplicateEntry$6(JobConst_default.KNIGHT2, JobConst_default.KNIGHT2_B);
-	duplicateEntry$6(JobConst_default.PRIEST, JobConst_default.PRIEST_B);
-	duplicateEntry$6(JobConst_default.WIZARD, JobConst_default.WIZARD_B);
-	duplicateEntry$6(JobConst_default.BLACKSMITH, JobConst_default.BLACKSMITH_B);
-	duplicateEntry$6(JobConst_default.HUNTER, JobConst_default.HUNTER_B);
-	duplicateEntry$6(JobConst_default.ASSASSIN, JobConst_default.ASSASSIN_B);
-	duplicateEntry$6(JobConst_default.CRUSADER, JobConst_default.CRUSADER_B);
-	duplicateEntry$6(JobConst_default.CRUSADER2, JobConst_default.CRUSADER2_B);
-	duplicateEntry$6(JobConst_default.MONK, JobConst_default.MONK_B);
-	duplicateEntry$6(JobConst_default.SAGE, JobConst_default.SAGE_B);
-	duplicateEntry$6(JobConst_default.ROGUE, JobConst_default.ROGUE_B);
-	duplicateEntry$6(JobConst_default.ALCHEMIST, JobConst_default.ALCHEMIST_B);
-	duplicateEntry$6(JobConst_default.BARD, JobConst_default.BARD_B);
-	duplicateEntry$6(JobConst_default.DANCER, JobConst_default.DANCER_B);
-	duplicateEntry$6(JobConst_default.NINJA, JobConst_default.NINJA_B);
-	duplicateEntry$6(JobConst_default.KAGEROU, JobConst_default.KAGEROU_B);
-	duplicateEntry$6(JobConst_default.OBORO, JobConst_default.OBORO_B);
-	duplicateEntry$6(JobConst_default.TAEKWON, JobConst_default.TAEKWON_B);
-	duplicateEntry$6(JobConst_default.STAR_B, JobConst_default.STAR_B);
-	duplicateEntry$6(JobConst_default.STAR2_B, JobConst_default.STAR2_B);
-	duplicateEntry$6(JobConst_default.LINKER, JobConst_default.LINKER_B);
-	duplicateEntry$6(JobConst_default.GUNSLINGER, JobConst_default.GUNSLINGER_B);
-	duplicateEntry$6(JobConst_default.REBELLION, JobConst_default.REBELLION_B);
-	duplicateEntry$6(JobConst_default.STAR_EMPEROR, JobConst_default.EMPEROR_B);
-	duplicateEntry$6(JobConst_default.STAR_EMPEROR, JobConst_default.EMPEROR2_B);
-	duplicateEntry$6(JobConst_default.SOUL_REAPER, JobConst_default.REAPER_B);
-	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.NOVICE_H);
-	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.SWORDMAN_H);
-	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.MAGICIAN_H);
-	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.ARCHER_H);
-	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.ACOLYTE_H);
-	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.MERCHANT_H);
-	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.THIEF_H);
-	duplicateEntry$6(JobConst_default.RUNE_KNIGHT, JobConst_default.RUNE_KNIGHT_H, JobConst_default.RUNE_KNIGHT_B);
-	duplicateEntry$6(JobConst_default.RUNE_KNIGHT, JobConst_default.RUNE_KNIGHT2, JobConst_default.RUNE_KNIGHT2_H, JobConst_default.RUNE_KNIGHT2_B);
-	duplicateEntry$6(JobConst_default.WARLOCK, JobConst_default.WARLOCK_H, JobConst_default.WARLOCK_B);
-	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.RANGER_H, JobConst_default.RANGER_B);
-	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.RANGER2, JobConst_default.RANGER2_H, JobConst_default.RANGER2_B);
-	duplicateEntry$6(JobConst_default.ARCHBISHOP, JobConst_default.ARCHBISHOP_H, JobConst_default.ARCHBISHOP_B);
-	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.MECHANIC_H, JobConst_default.MECHANIC_B);
-	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.MECHANIC2, JobConst_default.MECHANIC2_H, JobConst_default.MECHANIC2_B);
-	duplicateEntry$6(JobConst_default.GUILLOTINE_CROSS, JobConst_default.GUILLOTINE_CROSS_H, JobConst_default.GUILLOTINE_CROSS_B);
-	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.ROYAL_GUARD_H, JobConst_default.ROYAL_GUARD_B);
-	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.ROYAL_GUARD2, JobConst_default.ROYAL_GUARD2_H, JobConst_default.ROYAL_GUARD2_B);
-	duplicateEntry$6(JobConst_default.SORCERER, JobConst_default.SORCERER_H, JobConst_default.SORCERER_B);
-	duplicateEntry$6(JobConst_default.MINSTREL, JobConst_default.MINSTREL_H, JobConst_default.MINSTREL_B);
-	duplicateEntry$6(JobConst_default.WANDERER, JobConst_default.WANDERER_H, JobConst_default.WANDERER_B);
-	duplicateEntry$6(JobConst_default.SURA, JobConst_default.SURA_H, JobConst_default.SURA_B);
-	duplicateEntry$6(JobConst_default.GENETIC, JobConst_default.GENETIC_H, JobConst_default.GENETIC_B);
-	duplicateEntry$6(JobConst_default.SHADOW_CHASER, JobConst_default.SHADOW_CHASER_H, JobConst_default.SHADOW_CHASER_B);
-	duplicateEntry$6(JobConst_default.DO_SUMMONER, JobConst_default.DO_SUMMONER_B);
-	duplicateEntry$6(JobConst_default.NOVICE, JobConst_default.PORING_NOVICE, JobConst_default.PORING_NOVICE_H, JobConst_default.PORING_NOVICE_B);
-	duplicateEntry$6(JobConst_default.ACOLYTE, JobConst_default.SHEEP_ACO, JobConst_default.SHEEP_ACO_H, JobConst_default.SHEEP_ACO_B);
-	duplicateEntry$6(JobConst_default.ARCHER, JobConst_default.OSTRICH_ARCHER, JobConst_default.OSTRICH_ARCHER_H, JobConst_default.OSTRICH_ARCHER_B);
-	duplicateEntry$6(JobConst_default.MAGICIAN, JobConst_default.FOX_MAGICIAN, JobConst_default.FOX_MAGICIAN_H, JobConst_default.FOX_MAGICIAN_B);
-	duplicateEntry$6(JobConst_default.MERCHANT, JobConst_default.PIG_MERCHANT, JobConst_default.PIG_MERCHANT_H, JobConst_default.PIG_MERCHANT_B);
-	duplicateEntry$6(JobConst_default.SWORDMAN, JobConst_default.PECO_SWORD, JobConst_default.PECO_SWORD_H, JobConst_default.PECO_SWORD_B);
-	duplicateEntry$6(JobConst_default.THIEF, JobConst_default.DOG_THIEF, JobConst_default.DOG_THIEF_H, JobConst_default.DOG_THIEF_B);
-	duplicateEntry$6(JobConst_default.PRIEST, JobConst_default.SHEEP_PRIEST, JobConst_default.SHEEP_PRIEST_B);
-	duplicateEntry$6(JobConst_default.HUNTER, JobConst_default.OSTRICH_HUNTER, JobConst_default.OSTRICH_HUNTER_B);
-	duplicateEntry$6(JobConst_default.WIZARD, JobConst_default.FOX_WIZ, JobConst_default.FOX_WIZ_B);
-	duplicateEntry$6(JobConst_default.BLACKSMITH, JobConst_default.PIG_BLACKSMITH, JobConst_default.PIG_BLACKSMITH_B);
-	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.LION_KNIGHT, JobConst_default.LION_KNIGHT_B);
-	duplicateEntry$6(JobConst_default.ASSASSIN, JobConst_default.DOG_ASSASSIN, JobConst_default.DOG_ASSASSIN_B);
-	duplicateEntry$6(JobConst_default.MONK, JobConst_default.SHEEP_MONK, JobConst_default.SHEEP_MONK_B);
-	duplicateEntry$6(JobConst_default.BARD, JobConst_default.OSTRICH_BARD, JobConst_default.OSTRICH_BARD_B);
-	duplicateEntry$6(JobConst_default.DANCER, JobConst_default.OSTRICH_DANCER, JobConst_default.OSTRICH_DANCER_B);
-	duplicateEntry$6(JobConst_default.SAGE, JobConst_default.FOX_SAGE, JobConst_default.FOX_SAGE_B);
-	duplicateEntry$6(JobConst_default.ALCHEMIST, JobConst_default.PIG_ALCHE, JobConst_default.PIG_ALCHE_B);
-	duplicateEntry$6(JobConst_default.CRUSADER, JobConst_default.LION_CRUSADER, JobConst_default.LION_CRUSADER_B);
-	duplicateEntry$6(JobConst_default.ROGUE, JobConst_default.DOG_ROGUE, JobConst_default.DOG_ROGUE_B);
-	duplicateEntry$6(JobConst_default.ARCHBISHOP, JobConst_default.SHEEP_ARCB, JobConst_default.SHEEP_ARCB_B);
-	duplicateEntry$6(JobConst_default.RANGER, JobConst_default.OSTRICH_RANGER, JobConst_default.OSTRICH_RANGER_B);
-	duplicateEntry$6(JobConst_default.WARLOCK, JobConst_default.FOX_WARLOCK, JobConst_default.FOX_WARLOCK_B);
-	duplicateEntry$6(JobConst_default.MECHANIC, JobConst_default.PIG_MECHANIC, JobConst_default.PIG_MECHANIC_B);
-	duplicateEntry$6(JobConst_default.KNIGHT, JobConst_default.LION_RUNE_KNIGHT, JobConst_default.LION_RUNE_KNIGHT_B);
-	duplicateEntry$6(JobConst_default.GUILLOTINE_CROSS, JobConst_default.DOG_G_CROSS, JobConst_default.DOG_G_CROSS_B);
-	duplicateEntry$6(JobConst_default.SURA, JobConst_default.SHEEP_SURA, JobConst_default.SHEEP_SURA_B);
-	duplicateEntry$6(JobConst_default.MINSTREL, JobConst_default.OSTRICH_MINSTREL, JobConst_default.OSTRICH_MINSTREL_B);
-	duplicateEntry$6(JobConst_default.WANDER, JobConst_default.OSTRICH_WANDER, JobConst_default.OSTRICH_WANDER_B);
-	duplicateEntry$6(JobConst_default.SORCERER, JobConst_default.FOX_SORCERER, JobConst_default.FOX_SORCERER_B);
-	duplicateEntry$6(JobConst_default.GENETIC, JobConst_default.PIG_GENETIC, JobConst_default.PIG_GENETIC_B);
-	duplicateEntry$6(JobConst_default.ROYAL_GUARD, JobConst_default.LION_ROYAL_GUARD, JobConst_default.LION_ROYAL_GUARD_B);
-	duplicateEntry$6(JobConst_default.SHADOW_CHASER, JobConst_default.DOG_CHASER, JobConst_default.DOG_CHASER_B);
-	duplicateEntry$6(JobConst_default.SUPERNOVICE, JobConst_default.PORING_SNOVICE, JobConst_default.PORING_SNOVICE_B, JobConst_default.PORING_SNOVICE2, JobConst_default.PORING_SNOVICE2_B);
-	duplicateEntry$6(JobConst_default.NINJA, JobConst_default.FROG_NINJA, JobConst_default.FROG_NINJA_B);
-	duplicateEntry$6(JobConst_default.GUNSLINGER, JobConst_default.PECO_GUNNER, JobConst_default.PECO_GUNNER_B);
-	duplicateEntry$6(JobConst_default.TAEKWON, JobConst_default.PORING_TAEKWON, JobConst_default.PORING_TAEKWON_B);
-	duplicateEntry$6(JobConst_default.STAR, JobConst_default.PORING_STAR, JobConst_default.PORING_STAR_B);
-	duplicateEntry$6(JobConst_default.LINKER, JobConst_default.FROG_LINKER, JobConst_default.FROG_LINKER_B);
-	duplicateEntry$6(JobConst_default.KAGEROU, JobConst_default.FROG_KAGEROU, JobConst_default.FROG_KAGEROU_B);
-	duplicateEntry$6(JobConst_default.OBORO, JobConst_default.FROG_OBORO, JobConst_default.FROG_OBORO_B);
-	duplicateEntry$6(JobConst_default.REBELLION, JobConst_default.PECO_REBELLION, JobConst_default.PECO_REBELLION_B);
-	duplicateEntry$6(JobConst_default.WINDHAWK, JobConst_default.WINDHAWK2);
-	duplicateEntry$6(JobConst_default.MEISTER, JobConst_default.MEISTER2);
-	duplicateEntry$6(JobConst_default.DRAGON_KNIGHT, JobConst_default.DRAGON_KNIGHT2);
-	duplicateEntry$6(JobConst_default.IMPERIAL_GUARD, JobConst_default.IMPERIAL_GUARD2);
-	duplicateEntry$6(JobConst_default.SKY_EMPEROR, JobConst_default.SKY_EMPEROR2);
-}));
-// src/DB/Skills/SkillTreeMerge.js
-/**
-* Put the tree back to the built-in layout, dropping every job and position a
-* previously loaded client file added.
-*
-* @param {object} tree - SkillTreeView, changed in place
-* @param {object} [builtIn] - the layout to restore
-*/
-function resetSkillTree(tree, builtIn = BuiltInSkillTreeView) {
-	for (const jobId of Object.keys(tree)) if (!(jobId in builtIn)) delete tree[jobId];
-	for (const [jobId, entry] of Object.entries(builtIn)) tree[jobId] = { ...entry };
-}
-/**
-* For each job a client file defined, put back the built-in position of any
-* skill the file leaves out, or the next free slot when the file has taken
-* that one. Positions the file set are never moved.
-*
-* @param {object} tree - SkillTreeView after the file was read, changed in place
-* @param {Iterable} jobIds - the jobs the file defined
-* @param {object} [builtIn] - the built-in layout
-*/
-function keepBuiltInSkills(tree, jobIds, builtIn = BuiltInSkillTreeView) {
-	for (const jobId of jobIds) {
-		const entry = tree[jobId];
-		const base = builtIn[jobId];
-		if (!entry || !base) continue;
-		const taken = new Set(Object.keys(entry).filter(isSkill).map((key) => entry[key]));
-		let next = Math.max(-1, ...taken) + 1;
-		for (const [skillId, pos] of Object.entries(base)) {
-			if (!isSkill(skillId) || skillId in entry) continue;
-			let slot = pos;
-			if (taken.has(slot)) {
-				while (taken.has(next)) next++;
-				slot = next;
-			}
-			entry[skillId] = slot;
-			taken.add(slot);
-		}
-	}
-}
-var isSkill, BuiltInSkillTreeView, BuiltInTreeGroup;
-var init_SkillTreeMerge = __esmMin((() => {
-	init_SkillTreeView();
-	isSkill = (key) => /^\d+$/.test(key);
-	BuiltInSkillTreeView = Object.freeze(Object.fromEntries(Object.entries(SkillTreeView).map(([jobId, entry]) => [jobId, Object.freeze({ ...entry })])));
-	BuiltInTreeGroup = (() => {
-		const first = /* @__PURE__ */ new Map();
-		const group = {};
-		for (const [jobId, entry] of Object.entries(SkillTreeView)) {
-			if (!first.has(entry)) first.set(entry, jobId);
-			group[jobId] = first.get(entry);
-		}
-		return Object.freeze(group);
-	})();
 }));
 // src/UI/Components/SkillList/SkillRequirements.js
 function getOwnedSkill(ownedSkills, skillId) {
@@ -239338,7 +241912,7 @@ function createQuest(config) {
 				item.addEventListener("click", (e) => onClickMenu(e));
 			});
 			const activeList = root.querySelector("#active-quest-list");
-			if (activeList) activeList.style.display = "";
+			if (activeList) activeList.style.display = "block";
 			const toggleBtn = root.querySelector(".toggle-quest-list");
 			if (toggleBtn) toggleBtn.addEventListener("click", () => onClickQuestCheckbox());
 			this.ui.hide();
@@ -239350,7 +241924,7 @@ function createQuest(config) {
 				item.addEventListener("click", (e) => onClickMenu(e));
 			});
 			const activeList = root.querySelector("#active-quest-list");
-			if (activeList) activeList.style.display = "";
+			if (activeList) activeList.style.display = "block";
 			this.draggable(".titlebar");
 		}
 	};
@@ -239382,7 +241956,7 @@ function createQuest(config) {
 				const el = root.querySelector(".quest-menu");
 				if (el) el.style.backgroundImage = `url(${data})`;
 			});
-			root.querySelector("#active-quest-list").style.display = "";
+			root.querySelector("#active-quest-list").style.display = "block";
 			root.querySelector("#inactive-quest-list").style.display = "none";
 			root.querySelector("#all-quest-list").style.display = "none";
 			if (!_preferences.show) this.ui.hide();
@@ -239398,7 +241972,7 @@ function createQuest(config) {
 		if (root) {
 			if (renewLayout) {
 				const activeList = root.querySelector("#active-quest-list");
-				if (activeList) activeList.style.display = "";
+				if (activeList) activeList.style.display = "block";
 				const inactiveList = root.querySelector("#inactive-quest-list");
 				if (inactiveList) inactiveList.style.display = "none";
 				const featureList = root.querySelector("#feature-quest-list");
@@ -239660,19 +242234,19 @@ function createQuest(config) {
 			switch (_active_menu) {
 				case "feature":
 					background_image = "bg_quest2";
-					root.querySelector("#feature-quest-list").style.display = "";
+					root.querySelector("#feature-quest-list").style.display = "block";
 					break;
 				case "inactive":
 					background_image = "bg_quest3";
-					root.querySelector("#inactive-quest-list").style.display = "";
+					root.querySelector("#inactive-quest-list").style.display = "block";
 					break;
 				case "cooldown":
 					background_image = "bg_quest4";
-					root.querySelector("#cooldown-quest-list").style.display = "";
+					root.querySelector("#cooldown-quest-list").style.display = "block";
 					break;
 				default:
 					background_image = "bg_quest1";
-					root.querySelector("#active-quest-list").style.display = "";
+					root.querySelector("#active-quest-list").style.display = "block";
 			}
 			Client.loadFile(`${DB.INTERFACE_PATH}renew_questui/${background_image}.bmp`, (data) => {
 				const titlebar = root.querySelector(".titlebar");
@@ -239686,15 +242260,15 @@ function createQuest(config) {
 			switch (_active_menu) {
 				case "inactive":
 					background_image = "tab_que_02";
-					root.querySelector("#inactive-quest-list").style.display = "";
+					root.querySelector("#inactive-quest-list").style.display = "block";
 					break;
 				case "all":
 					background_image = "tab_que_03";
-					root.querySelector("#all-quest-list").style.display = "";
+					root.querySelector("#all-quest-list").style.display = "block";
 					break;
 				default:
 					background_image = "tab_que_01";
-					root.querySelector("#active-quest-list").style.display = "";
+					root.querySelector("#active-quest-list").style.display = "block";
 			}
 			Client.loadFile(`${DB.INTERFACE_PATH}basic_interface/${background_image}.bmp`, (data) => {
 				const el = root.querySelector(".quest-menu");
@@ -251497,6 +254071,239 @@ var init_Group = __esmMin((() => {
 		}
 	};
 }));
+// src/UI/Components/GuildStorageLog/GuildStorageLogPages.js
+/**
+* Newest first, by the time the server wrote ("YYYY-MM-DD hh:mm:ss"), then
+* the entries put in (action 1) and those taken out (anything else)
+*
+* @param {Array<object>} logs - { action, time, ... }
+* @return {Array<Array<object>>} indexed by CATEGORY
+*/
+function splitLogs(logs) {
+	const all = logs.slice().sort((a, b) => a.time < b.time ? 1 : a.time > b.time ? -1 : 0);
+	return [
+		all,
+		all.filter((log) => log.action === 1),
+		all.filter((log) => log.action !== 1)
+	];
+}
+/**
+* @param {number} count - entries in a tab
+* @return {number} its pages, one at least ("01 / 01" for an empty tab)
+*/
+function pageCount(count) {
+	return Math.max(1, Math.ceil(count / 10));
+}
+/**
+* The client counts its way through the rows as it paints them, so from the
+* second page on it can show a row twice; here a page is just its slice.
+*
+* @param {Array<object>} list
+* @param {number} page - from 1
+* @return {Array<object>}
+*/
+function pageRows(list, page) {
+	return list.slice((page - 1) * 10, page * 10);
+}
+/**
+* @param {number} page
+* @param {number} pages
+* @return {string} "%02d / %02d"
+*/
+function pageText(page, pages) {
+	const two = (n) => String(n).padStart(2, "0");
+	return two(page) + " / " + two(pages);
+}
+var CATEGORY;
+var init_GuildStorageLogPages = __esmMin((() => {
+	CATEGORY = Object.freeze({
+		ALL: 0,
+		IN: 1,
+		OUT: 2
+	});
+}));
+// src/UI/Components/GuildStorageLog/GuildStorageLog.html?raw
+var GuildStorageLog_default$2;
+var init_GuildStorageLog$2 = __esmMin((() => {
+	GuildStorageLog_default$2 = "<div id=\"GuildStorageLog\">\r\n	<div class=\"body\"></div>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<div class=\"base\"><ui-image src=\"basic_interface/sys_base_off.bmp\"></ui-image></div>\r\n		<ui-text class=\"title\" msg=\"2547\">Guild Storage Logs</ui-text>\r\n	</div>\r\n\r\n	<div class=\"tabs\">\r\n		<div class=\"tab on\" data-category=\"0\"><ui-text msg=\"2544\">All</ui-text></div>\r\n		<div class=\"tab\" data-category=\"1\"><ui-text msg=\"2545\">In</ui-text></div>\r\n		<div class=\"tab\" data-category=\"2\"><ui-text msg=\"2546\">Out</ui-text></div>\r\n	</div>\r\n	<ui-text class=\"caution\" msg=\"2548\">Last 100 entries will be displayed.</ui-text>\r\n\r\n	<div class=\"head inout\"></div>\r\n	<ui-text class=\"head item\" msg=\"2538\">Item</ui-text>\r\n	<ui-text class=\"head count\" msg=\"2539\">Qty</ui-text>\r\n	<ui-text class=\"head name\" msg=\"2540\">Name</ui-text>\r\n	<ui-text class=\"head time\" msg=\"2541\">Time</ui-text>\r\n\r\n	<div class=\"rows\"></div>\r\n\r\n	<div class=\"btnbar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/btnbar_left2.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/btnbar_mid2.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/btnbar_right2.bmp\"></ui-image></div>\r\n	</div>\r\n	<ui-button\r\n		class=\"btn prev\"\r\n		bg=\"basic_interface/stickon.bmp\"\r\n		hover=\"basic_interface/stickon_a.bmp\"\r\n		down=\"basic_interface/stickon_b.bmp\"\r\n	></ui-button>\r\n	<div class=\"page\">01 / 01</div>\r\n	<ui-button\r\n		class=\"btn next\"\r\n		bg=\"basic_interface/stickoff.bmp\"\r\n		hover=\"basic_interface/stickoff_a.bmp\"\r\n		down=\"basic_interface/stickoff_b.bmp\"\r\n	></ui-button>\r\n	<ui-button\r\n		class=\"btn close\"\r\n		bg=\"basic_interface/btn_close.bmp\"\r\n		hover=\"basic_interface/btn_close_a.bmp\"\r\n		down=\"basic_interface/btn_close_b.bmp\"\r\n	></ui-button>\r\n</div>\r\n";
+}));
+// src/UI/Components/GuildStorageLog/GuildStorageLog.css?raw
+var GuildStorageLog_default$1;
+var init_GuildStorageLog$1 = __esmMin((() => {
+	GuildStorageLog_default$1 = "/*\r\n * UIGuild_Storage_Log: a 400x250 UIFrameWnd, its tabs and texts placed by\r\n * OnCreate and Paint.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#GuildStorageLog {\r\n	position: relative;\r\n	width: 400px;\r\n	height: 250px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#GuildStorageLog .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#GuildStorageLog .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#GuildStorageLog .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#GuildStorageLog .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#GuildStorageLog .titlebar .left {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#GuildStorageLog .titlebar .right {\r\n	right: 0;\r\n}\r\n#GuildStorageLog .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#GuildStorageLog .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 4px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UITabControl at (0, 17): three tabs of the same width, 20 high, the chosen\r\n   one filled with 0x2396C8 and open at the bottom */\r\n#GuildStorageLog .tab {\r\n	position: absolute;\r\n	top: 18px;\r\n	width: 67px;\r\n	height: 18px;\r\n	border: 1px solid #c6c6c6;\r\n	border-radius: 2px 2px 0 0;\r\n	background: white;\r\n	text-align: center;\r\n	line-height: 23px;\r\n	cursor: pointer;\r\n}\r\n#GuildStorageLog .tab[data-category='0'] {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .tab[data-category='1'] {\r\n	left: 68px;\r\n}\r\n#GuildStorageLog .tab[data-category='2'] {\r\n	left: 136px;\r\n}\r\n#GuildStorageLog .tab.on {\r\n	background: #2194ce;\r\n	border-bottom-color: #2194ce;\r\n}\r\n\r\n/* MSI_GUILD_STORAGE_LOG_CAUTION at (234, 23), red, 11px */\r\n#GuildStorageLog .caution {\r\n	position: absolute;\r\n	left: 234px;\r\n	top: 23px;\r\n	font-size: 11px;\r\n	color: red;\r\n	white-space: nowrap;\r\n}\r\n\r\n/* The column headings at y 47 */\r\n#GuildStorageLog .head {\r\n	position: absolute;\r\n	top: 48px;\r\n	white-space: nowrap;\r\n}\r\n#GuildStorageLog .head.inout {\r\n	left: 6px;\r\n}\r\n#GuildStorageLog .head.item {\r\n	left: 70px;\r\n}\r\n#GuildStorageLog .head.count {\r\n	left: 150px;\r\n}\r\n#GuildStorageLog .head.name {\r\n	left: 200px;\r\n}\r\n#GuildStorageLog .head.time {\r\n	left: 320px;\r\n}\r\n\r\n/* Ten rows from y 60, 15 apart: in.bmp or out.bmp at x 6, then the item\r\n   (x 50), the amount (x 150), who (x 190) and when (x 280), each cut to its\r\n   width */\r\n#GuildStorageLog .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 60px;\r\n	right: 0;\r\n	height: 150px;\r\n}\r\n#GuildStorageLog .row {\r\n	position: relative;\r\n	height: 15px;\r\n	line-height: 15px;\r\n}\r\n#GuildStorageLog .row.broken {\r\n	color: red;\r\n}\r\n#GuildStorageLog .row .icon {\r\n	position: absolute;\r\n	left: 6px;\r\n	top: 0;\r\n	width: 32px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n#GuildStorageLog .row .icon.out {\r\n	height: 10px;\r\n}\r\n#GuildStorageLog .row .cell {\r\n	position: absolute;\r\n	top: 1px;\r\n	overflow: hidden;\r\n	white-space: nowrap;\r\n	text-overflow: ellipsis;\r\n}\r\n#GuildStorageLog .row .item {\r\n	left: 50px;\r\n	width: 100px;\r\n}\r\n/* The client gives the amount 20px, which cuts \"120\" to \"1...\"; it gets\r\n   the room up to the next column here */\r\n#GuildStorageLog .row .count {\r\n	left: 150px;\r\n	width: 40px;\r\n}\r\n#GuildStorageLog .row .name {\r\n	left: 190px;\r\n	width: 80px;\r\n}\r\n#GuildStorageLog .row .time {\r\n	left: 280px;\r\n	width: 120px;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#GuildStorageLog .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#GuildStorageLog .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#GuildStorageLog .btnbar .left {\r\n	left: 0;\r\n}\r\n#GuildStorageLog .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n#GuildStorageLog .btnbar .right {\r\n	right: 0;\r\n}\r\n\r\n/* Previous at (160, 229), the page at (175, 228), next at (215, 229),\r\n   close at (350, 225) */\r\n#GuildStorageLog .btn {\r\n	position: absolute;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#GuildStorageLog .btn.prev {\r\n	left: 160px;\r\n	top: 229px;\r\n	width: 14px;\r\n	height: 9px;\r\n}\r\n#GuildStorageLog .btn.next {\r\n	left: 215px;\r\n	top: 229px;\r\n	width: 14px;\r\n	height: 9px;\r\n}\r\n#GuildStorageLog .btn.close {\r\n	left: 350px;\r\n	top: 225px;\r\n	width: 42px;\r\n	height: 20px;\r\n}\r\n#GuildStorageLog .page {\r\n	position: absolute;\r\n	left: 175px;\r\n	top: 229px;\r\n	white-space: nowrap;\r\n}\r\n";
+}));
+// src/UI/Components/GuildStorageLog/GuildStorageLog.js
+/**
+* getItemName marks up a forged weapon's maker (<font color>); the client
+* draws the whole row in one colour, so only its text is kept
+*
+* @param {string} html
+* @return {string}
+*/
+function plainText(html) {
+	const template = document.createElement("template");
+	template.innerHTML = html;
+	return template.content.textContent;
+}
+var MSI$3, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists, _category, _page$2, GuildStorageLog_default;
+var init_GuildStorageLog = __esmMin((() => {
+	init_DBManager();
+	init_Renderer();
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_ChatBox();
+	init_PacketVerManager();
+	init_GuildStorageLogPages();
+	init_Elements();
+	init_GuildStorageLog$2();
+	init_GuildStorageLog$1();
+	MSI$3 = {
+		ITEM_IN_OUT: 2542,
+		LOG_FINISH: 2543,
+		UNKNOWN_ERROR: 2571
+	};
+	GUILDSTORAGE_LOG = Object.freeze({
+		SUCCESS: 0,
+		FINAL_SUCCESS: 1,
+		EMPTY: 2,
+		FAILED: 3
+	});
+	GuildStorageLog = new GUIComponent("GuildStorageLog", GuildStorageLog_default$1);
+	GuildStorageLog.render = () => GuildStorageLog_default$2;
+	GuildStorageLog.captureKeyEvents = true;
+	_received = [];
+	_lists = [
+		[],
+		[],
+		[]
+	];
+	_category = CATEGORY.ALL;
+	_page$2 = 1;
+	GuildStorageLog.init = function init() {
+		const root = this.getRoot();
+		this.draggable(root.querySelector(".titlebar"));
+		root.querySelector(".head.inout").textContent = DB.getMessage(MSI$3.ITEM_IN_OUT, "") || "In/Out";
+		root.querySelectorAll(".tab").forEach((tab) => {
+			tab.addEventListener("mousedown", (event) => {
+				event.stopPropagation();
+				if (event.button === 0) this.select(Number(tab.dataset.category));
+			});
+		});
+		root.querySelector(".btn.prev").addEventListener("click", () => this.turn(-1));
+		root.querySelector(".btn.next").addEventListener("click", () => this.turn(1));
+		root.querySelector(".btn.close").addEventListener("click", () => this.remove());
+	};
+	/**
+	* CGameMode::ReceiveGuildStorageLog: entries come until a final packet,
+	* which opens the window on them
+	*
+	* @param {object} pkt - PACKET.ZC.ACK_GUILDSTORAGE_LOG
+	*/
+	GuildStorageLog.onLog = function onLog(pkt) {
+		if (PacketVerManager_default.value < 20131002) return;
+		switch (pkt.result) {
+			case GUILDSTORAGE_LOG.SUCCESS:
+				_received.push(...pkt.logs);
+				return;
+			case GUILDSTORAGE_LOG.FINAL_SUCCESS:
+				_received.push(...pkt.logs);
+				this.open(_received);
+				_received = [];
+				return;
+			case GUILDSTORAGE_LOG.EMPTY:
+				_received = [];
+				ChatBox_default.addText(DB.getMessage(MSI$3.LOG_FINISH), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				return;
+			default:
+				_received = [];
+				ChatBox_default.addText(DB.getMessage(MSI$3.UNKNOWN_ERROR), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+		}
+	};
+	/**
+	* EnsureWindow(WID_GUILD_STORAGE_LOG): at (middle - 300, middle - 225), on
+	* the All tab's first page
+	*
+	* @param {Array<object>} logs
+	*/
+	GuildStorageLog.open = function open(logs) {
+		_lists = splitLogs(logs);
+		_category = CATEGORY.ALL;
+		_page$2 = 1;
+		if (!this.__active) {
+			this.append();
+			this._host.style.left = Math.floor(Renderer.width * .5 - 300) + "px";
+			this._host.style.top = Math.floor(Renderer.height * .5 - 225) + "px";
+			this._fixPositionOverflow();
+		}
+		this.update();
+	};
+	/**
+	* UM_TAB: a tab, from its first page
+	*
+	* @param {number} category
+	*/
+	GuildStorageLog.select = function select(category) {
+		_category = category;
+		_page$2 = 1;
+		this.update();
+	};
+	/**
+	* ID_PREV, ID_NEXT: within the tab's pages
+	*
+	* @param {number} step - -1 or 1
+	*/
+	GuildStorageLog.turn = function turn(step) {
+		const page = _page$2 + step;
+		if (page < 1 || page > pageCount(_lists[_category].length)) return;
+		_page$2 = page;
+		this.update();
+	};
+	GuildStorageLog.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE && this.__active) {
+			this.remove();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/**
+	* Paint: the chosen tab, the page number and the page's rows
+	*/
+	GuildStorageLog.update = function update() {
+		const root = this.getRoot();
+		const list = _lists[_category];
+		root.querySelectorAll(".tab").forEach((tab) => {
+			tab.classList.toggle("on", Number(tab.dataset.category) === _category);
+		});
+		root.querySelector(".page").textContent = pageText(_page$2, pageCount(list.length));
+		const rows = root.querySelector(".rows");
+		rows.textContent = "";
+		pageRows(list, _page$2).forEach((log) => {
+			const row = document.createElement("div");
+			row.className = "row" + (log.attribute ? " broken" : "");
+			const icon = document.createElement("div");
+			const image = document.createElement("ui-image");
+			icon.className = "icon " + (log.action === 1 ? "in" : "out");
+			image.setAttribute("src", log.action === 1 ? "basic_interface/in.bmp" : "basic_interface/out.bmp");
+			icon.appendChild(image);
+			row.appendChild(icon);
+			[
+				["item", plainText(DB.getItemName(log))],
+				["count", String(Math.abs(log.count))],
+				["name", log.name],
+				["time", log.time]
+			].forEach(([name, text]) => {
+				const cell = document.createElement("div");
+				cell.className = "cell " + name;
+				cell.textContent = text;
+				row.appendChild(cell);
+			});
+			rows.appendChild(row);
+		});
+	};
+	GuildStorageLog_default = UIManager.addComponent(GuildStorageLog);
+}));
 // src/UI/Components/SkillListMH/SkillListMH.js
 /**
 * Build a Homunculus/Mercenary skill window on top of the shared SkillList
@@ -252892,6 +255699,7 @@ var init_Guild = __esmMin((() => {
 	init_ChatBox();
 	init_Guild$1();
 	init_GuildCompanion();
+	init_GuildStorageLog();
 	init_UIManager();
 	init_Configs();
 	init_MiniMap();
@@ -252956,6 +255764,7 @@ var init_Guild = __esmMin((() => {
 			Network.hookPacket(PACKET.ZC.ACK_REQ_ALLY_GUILD, onGuildAllianceResult);
 			Network.hookPacket(PACKET.ZC.ACK_REQ_HOSTILE_GUILD, onGuildHostilityResult);
 			Network.hookPacket(PACKET.ZC.GUILD_AGIT_INFO, onGuildCastleInfo);
+			Network.hookPacket(PACKET.ZC.ACK_GUILDSTORAGE_LOG, (pkt) => GuildStorageLog_default.onLog(pkt));
 			Guild_default.onGuildInfoRequest = GuildEngine.requestInfo;
 			Guild_default.onPositionUpdateRequest = GuildEngine.requestPositionUpdate;
 			Guild_default.onChangeMemberPosRequest = GuildEngine.requestChangeMemberPos;
@@ -257570,7 +260379,7 @@ var init_ProcessCommand = __esmMin((() => {
 			description: "Shows your character's location as a map name and set of coordinates",
 			callback: function() {
 				const currentMap = MapRenderer.currentMap;
-				this.addText(DB.getMapName(currentMap) + "(" + currentMap + ") : " + Math.floor(SessionStorage_default.Entity.position[0]) + ", " + Math.floor(SessionStorage_default.Entity.position[1]), this.TYPE.INFO, this.FILTER.PUBLIC_LOG);
+				this.addText(DB.getMapName(currentMap) + "(" + currentMap.replace(".gat", "") + ") : " + Math.floor(SessionStorage_default.Entity.position[0]) + ", " + Math.floor(SessionStorage_default.Entity.position[1]), this.TYPE.INFO, this.FILTER.PUBLIC_LOG);
 			}
 		},
 		who: {
@@ -261771,11 +264580,11 @@ function loadTexture$7(name, onSize) {
 		return name;
 	}
 	const gl = _gl$1;
-	const generation = _generation$2;
+	const generation = _generation$3;
 	_textures$7.set(name, null);
 	Client.loadFile("data/texture/" + name.replace(/\\/g, "/"), (buffer) => {
 		WebGL_default.paddedTexture(gl, buffer, (texture, width, height) => {
-			if (generation !== _generation$2 || !_textures$7.has(name)) {
+			if (generation !== _generation$3 || !_textures$7.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -262191,7 +265000,7 @@ function drawQueue(gl, queue, mode) {
 	if (mode.wrap && gl.bindSampler) gl.bindSampler(0, null);
 	if (!mode.keep) queue.clear();
 }
-var VERTEX_SHADER, FRAGMENT_SHADER, Queue$1, LIGHTMAP_STRIDE, _auxiliary, _queues, WHITE_TEXTURE, _textures$7, _sizes, _sizeWaiters, _gl$1, _generation$2, _deferred, _images, _program$29, _buffer$17, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
+var VERTEX_SHADER, FRAGMENT_SHADER, Queue$1, LIGHTMAP_STRIDE, _auxiliary, _queues, WHITE_TEXTURE, _textures$7, _sizes, _sizeWaiters, _gl$1, _generation$3, _deferred, _images, _program$29, _buffer$17, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
 var init_PrimRenderQueue = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -262334,7 +265143,7 @@ void main(void) {
 	_sizes = /* @__PURE__ */ new Map();
 	_sizeWaiters = /* @__PURE__ */ new Map();
 	_gl$1 = null;
-	_generation$2 = 0;
+	_generation$3 = 0;
 	_deferred = /* @__PURE__ */ new Set();
 	_images = /* @__PURE__ */ new Map([[WHITE_TEXTURE, {
 		width: 1,
@@ -262535,11 +265344,11 @@ function makeAction(act, sprite) {
 function request(map, name) {
 	if (map.has(name) || !_load) return map.get(name) || null;
 	map.set(name, null);
-	_loading$1.add(name);
+	_loading$2.add(name);
 	_pending$2.push(new Promise((resolve) => {
 		const done = (data) => {
 			map.set(name, data || null);
-			_loading$1.delete(name);
+			_loading$2.delete(name);
 			resolve();
 		};
 		_load("data/sprite/" + name.replace(/\\/g, "/"), done, () => done(null));
@@ -262558,7 +265367,7 @@ function pendingSprites() {
 * @return {boolean} whether the sprite or the action is still loading
 */
 function spriteLoading(actionName, spriteName) {
-	return _loading$1.has(actionName) || _loading$1.has(spriteName);
+	return _loading$2.has(actionName) || _loading$2.has(spriteName);
 }
 /**
 * CRenderObject::GetSprite
@@ -262598,7 +265407,7 @@ function getAction(actionName, spriteName) {
 	}
 	return null;
 }
-var PALETTE, _sprites, _actions, _load, _texture$5, _frameImage, TYPE_PAL, EMPTY_FRAME$1, _loading$1, _pending$2, LOADING_ACTION;
+var PALETTE, _sprites, _actions, _load, _texture$5, _frameImage, TYPE_PAL, EMPTY_FRAME$1, _loading$2, _pending$2, LOADING_ACTION;
 var init_SpriteResource = __esmMin((() => {
 	PALETTE = /* @__PURE__ */ new Uint32Array(256);
 	_sprites = /* @__PURE__ */ new Map();
@@ -262613,7 +265422,7 @@ var init_SpriteResource = __esmMin((() => {
 			return null;
 		}
 	};
-	_loading$1 = /* @__PURE__ */ new Set();
+	_loading$2 = /* @__PURE__ */ new Set();
 	_pending$2 = [];
 	LOADING_ACTION = {
 		animations: [],
@@ -330654,7 +333463,7 @@ function screenAngle$4(from, to, sign) {
 	const dy = f32$14(to.y - from.y);
 	return f32$14(f32$14(f32$14(Math.acos(f32$14(sign * dx / f32$14(Math.sqrt(f32$14(f32$14(dy * dy) + f32$14(dx * dx))))))) / PI$10) * 180);
 }
-var f32$14, PI$10, byId, FILES, SOUNDS$1, OFFSETS_X, OFFSETS_Y, ON_HEAD, KEPT, HATS, LOOPING$1, RETAINED, DIM_SLOWLY, DIM_FAST, BEFORE_CHARACTER, Ez2ScreenEffect;
+var f32$14, PI$10, byId, FILES$1, SOUNDS$1, OFFSETS_X, OFFSETS_Y, ON_HEAD, KEPT, HATS, LOOPING$1, RETAINED, DIM_SLOWLY, DIM_FAST, BEFORE_CHARACTER, Ez2ScreenEffect;
 var init_Ez2ScreenEffect = __esmMin((() => {
 	init_ClientEffect();
 	init_RagEffectData();
@@ -330664,7 +333473,7 @@ var init_Ez2ScreenEffect = __esmMin((() => {
 	f32$14 = Math.fround;
 	PI$10 = 3.141592025756836;
 	byId = (table) => new Map(Object.entries(table).map(([id, value]) => [Number(id), value]));
-	FILES = byId(STR_FILES);
+	FILES$1 = byId(STR_FILES);
 	SOUNDS$1 = byId(EVENTS);
 	OFFSETS_X = byId(HAT_OFFSET_X);
 	OFFSETS_Y = byId(HAT_OFFSET_Y);
@@ -330728,8 +333537,8 @@ var init_Ez2ScreenEffect = __esmMin((() => {
 				const number = String(id - 1244).padStart(2, "0");
 				particle.Open(`test_effect\\${number}\\${number}.str`);
 			} else if (id === EF.EF_NEW_RANGEDATTACK) particle.Open(this.name);
-			else if (FILES.has(id)) {
-				let [kind, ...files] = FILES.get(id);
+			else if (FILES$1.has(id)) {
+				let [kind, ...files] = FILES$1.get(id);
 				const minimum = g_serviceOptions.Get(229);
 				if (kind === "m") [kind, files] = minimum ? [files[0][0], [files[0][1]]] : [files[1][0], [files[1][1]]];
 				else if (kind === "f") [kind, files] = minimum ? [null, []] : [files[0][0], [files[0][1]]];
@@ -353562,10 +356371,10 @@ function setEmitterCommon(effect, key, a) {
 			return true;
 		}
 		case MSG.COLOR:
-			effect.red = Math.min(int(a[0]), 255);
-			effect.green = Math.min(int(a[1]), 255);
-			effect.blue = Math.min(int(a[2]), 255);
-			effect.alpha = Math.min(int(a[3]), 255);
+			effect.red = Math.min(int$1(a[0]), 255);
+			effect.green = Math.min(int$1(a[1]), 255);
+			effect.blue = Math.min(int$1(a[2]), 255);
+			effect.alpha = Math.min(int$1(a[3]), 255);
 			return true;
 		case MSG.EMITRATE:
 		case MSG.SIZE:
@@ -353588,16 +356397,16 @@ function setEmitterCommon(effect, key, a) {
 			effect.SetParticleSpeed(float(a[0]));
 			return true;
 		case MSG.SRCMODE:
-			effect.sourceBlend = int(a[0]);
+			effect.sourceBlend = int$1(a[0]);
 			return true;
 		case MSG.DESTMODE:
-			effect.destinationBlend = int(a[0]);
+			effect.destinationBlend = int$1(a[0]);
 			return true;
 		case MSG.MAXPARTICLE:
-			effect.SetCount(int(a[0]));
+			effect.SetCount(int$1(a[0]));
 			return true;
 		case MSG.ZENABLE:
-			effect.depth = int(a[0]) !== 0 ? 1 : 0;
+			effect.depth = int$1(a[0]) !== 0 ? 1 : 0;
 			return true;
 	}
 	return false;
@@ -353615,18 +356424,18 @@ function setFloor(effect, key, a) {
 			effect.scaleParameter = float(a[0]);
 			break;
 		case MSG.ANGLE:
-			effect.baseAngle = int(a[0]);
+			effect.baseAngle = int$1(a[0]);
 			break;
 		case MSG.RISEANGLE:
-			effect.rotationParameter = f32$3(int(a[0]));
+			effect.rotationParameter = f32$3(int$1(a[0]));
 			break;
 		case MSG.ALPHA:
-			effect.baseAlpha = int(a[0]);
+			effect.baseAlpha = int$1(a[0]);
 			break;
 		case MSG.FDA:
-			effect.fadeAlpha = int(a[0]);
+			effect.fadeAlpha = int$1(a[0]);
 			break;
-		default: if (key >= MSG.HEIGHT0 && key <= MSG.HEIGHT20) effect.heights[key - MSG.HEIGHT0] = f32$3(int(a[0]));
+		default: if (key >= MSG.HEIGHT0 && key <= MSG.HEIGHT20) effect.heights[key - MSG.HEIGHT0] = f32$3(int$1(a[0]));
 	}
 }
 /** CurrentMapScriptName: the RSW's name, its instance number taken out, without extension */
@@ -353702,7 +356511,7 @@ async function createEffectToolScript(createLua, readFile) {
 		}
 	};
 }
-var MSG, f32$3, int, float, text, mapOrigin, EFFECT_TOOL_FUNCTIONS, SCRIPT_DIR, BASE_SCRIPTS;
+var MSG, f32$3, int$1, float, text, mapOrigin, EFFECT_TOOL_FUNCTIONS, SCRIPT_DIR, BASE_SCRIPTS;
 var init_EffectTool = __esmMin((() => {
 	init_ClientEffect();
 	init_RagEffectData();
@@ -353743,7 +356552,7 @@ var init_EffectTool = __esmMin((() => {
 		NUMBER: 53
 	};
 	f32$3 = Math.fround;
-	int = (value) => Math.trunc(Number(value)) | 0;
+	int$1 = (value) => Math.trunc(Number(value)) | 0;
 	float = (value) => f32$3(Number(value));
 	text = (value) => {
 		if (value instanceof Uint8Array) {
@@ -353759,13 +356568,13 @@ var init_EffectTool = __esmMin((() => {
 	};
 	EFFECT_TOOL_FUNCTIONS = {
 		SetEmitterInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_EMITTER, int(index));
+			const effect = effectLists.At(EF.EF_EMITTER, int$1(index));
 			if (!effect) return;
-			key = int(key);
+			key = int$1(key);
 			if (setEmitterCommon(effect, key, a)) return;
 			switch (key) {
 				case MSG.BILLBOARD_OFF:
-					effect.billboard = int(a[0]) !== 0 ? 1 : 0;
+					effect.billboard = int$1(a[0]) !== 0 ? 1 : 0;
 					break;
 				case MSG.ROTATE_ANGLE:
 					effect.rotation[0] = float(a[0]);
@@ -353773,7 +356582,7 @@ var init_EffectTool = __esmMin((() => {
 					effect.rotation[2] = float(a[2]);
 					break;
 				case MSG.ETERNITY:
-					effect.fixedAlpha = int(a[0]) === 1 ? 1 : 0;
+					effect.fixedAlpha = int$1(a[0]) === 1 ? 1 : 0;
 					break;
 				case MSG.SCALE:
 					effect.width = float(a[0]);
@@ -353781,21 +356590,21 @@ var init_EffectTool = __esmMin((() => {
 			}
 		},
 		SetAnimatedEmitterInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_ANIMATED_EMITTER, int(index));
-			if (effect) setEmitterCommon(effect, int(key), a);
+			const effect = effectLists.At(EF.EF_ANIMATED_EMITTER, int$1(index));
+			if (effect) setEmitterCommon(effect, int$1(key), a);
 		},
 		SetMagicFloorInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_MAGIC_FLOOR, int(index));
-			if (effect) setFloor(effect, int(key), a);
+			const effect = effectLists.At(EF.EF_MAGIC_FLOOR, int$1(index));
+			if (effect) setFloor(effect, int$1(key), a);
 		},
 		SetOtherEffectInfo(id, index, key, ...a) {
-			const effect = effectLists.At(int(id), int(index));
-			if (effect) setFloor(effect, int(key), a);
+			const effect = effectLists.At(int$1(id), int$1(index));
+			if (effect) setFloor(effect, int$1(key), a);
 		},
 		SetEvilsPawInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_EVILS_PAW, int(index));
+			const effect = effectLists.At(EF.EF_EVILS_PAW, int$1(index));
 			if (!effect) return;
-			switch (int(key)) {
+			switch (int$1(key)) {
 				case MSG.INIT:
 					effect.ResetParticles();
 					break;
@@ -353805,16 +356614,16 @@ var init_EffectTool = __esmMin((() => {
 					effect.offset.z = float(a[2]);
 					break;
 				case MSG.SIZE:
-					effect.size = int(float(a[0]));
+					effect.size = int$1(float(a[0]));
 					break;
-				case MSG.SPEED: effect.frameDelay = int(float(a[0]));
+				case MSG.SPEED: effect.frameDelay = int$1(float(a[0]));
 			}
 		},
 		/** a map's EF_NEW_RANGEDATTACK (CEZ2STRScreenEffect): its .str, flags, scale and alpha (ba_bath's splashes) */
 		SetEZ2STRInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_NEW_RANGEDATTACK, int(index));
+			const effect = effectLists.At(EF.EF_NEW_RANGEDATTACK, int$1(index));
 			if (!effect) return;
-			switch (int(key)) {
+			switch (int$1(key)) {
 				case MSG.STR_FILENAME:
 					effect.SetResource(text(a[0]));
 					break;
@@ -353832,9 +356641,9 @@ var init_EffectTool = __esmMin((() => {
 			}
 		},
 		SetWindEffectInfo(index, key, ...a) {
-			const effect = effectLists.At(EF.EF_WIND_EFFECT, int(index));
+			const effect = effectLists.At(EF.EF_WIND_EFFECT, int$1(index));
 			if (!effect) return;
-			switch (int(key)) {
+			switch (int$1(key)) {
 				case MSG.INIT:
 					effect.ResetParticles();
 					break;
@@ -353844,13 +356653,13 @@ var init_EffectTool = __esmMin((() => {
 					effect.position[2] = f32$3(float(a[2]) + mapOrigin.z);
 					break;
 				case MSG.NUMBER:
-					effect.ringCount = int(a[0]) & 65535;
+					effect.ringCount = int$1(a[0]) & 65535;
 					break;
 				case MSG.COLOR:
-					effect.maxAlpha = int(a[0]) & 255;
-					effect.red = int(a[1]) & 255;
-					effect.green = int(a[2]) & 255;
-					effect.blue = int(a[3]) & 255;
+					effect.maxAlpha = int$1(a[0]) & 255;
+					effect.red = int$1(a[1]) & 255;
+					effect.green = int$1(a[2]) & 255;
+					effect.blue = int$1(a[3]) & 255;
 					break;
 				case MSG.SIZE:
 					effect.particleScale = float(a[0]);
@@ -353865,7 +356674,7 @@ var init_EffectTool = __esmMin((() => {
 					effect.angleSpeed = float(a[0]);
 					break;
 				case MSG.FDA:
-					effect.arcLength = int(a[0]) & 65535;
+					effect.arcLength = int$1(a[0]) & 65535;
 					break;
 				case MSG.ROTATE_ANGLE:
 					effect.rotation.x = float(a[0]);
@@ -353873,10 +356682,10 @@ var init_EffectTool = __esmMin((() => {
 					effect.rotation.z = float(a[1]);
 					break;
 				case MSG.SRCMODE:
-					effect.sourceBlend = int(a[0]);
+					effect.sourceBlend = int$1(a[0]);
 					break;
 				case MSG.DESTMODE:
-					effect.destinationBlend = int(a[0]);
+					effect.destinationBlend = int$1(a[0]);
 					break;
 				case MSG.TEXTURE: effect.SetTexture(text(a[0]));
 			}
@@ -355406,7 +358215,7 @@ function corner$5(point, view, color, u, v) {
 	vertex.v = v;
 	return vertex;
 }
-var f$6, TEXTURES$2, SHEETS$1, ROWS, ROW, ROW_SHARE, HALF_WIDTH, SLOW, FAST, ALPHA$1, COLOR$1, WALL_TEXTURE, WALL_ALPHA, WALL_COLOR, SOURCE_BLEND$5, DESTINATION_BLEND$3, BlueFallSheets, KINDS$3, MapBlueFall;
+var f$6, TEXTURES$2, SHEETS$1, ROWS$1, ROW, ROW_SHARE, HALF_WIDTH, SLOW, FAST, ALPHA$1, COLOR$1, WALL_TEXTURE, WALL_ALPHA, WALL_COLOR, SOURCE_BLEND$5, DESTINATION_BLEND$3, BlueFallSheets, KINDS$3, MapBlueFall;
 var init_MapBlueFall = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -355420,7 +358229,7 @@ var init_MapBlueFall = __esmMin((() => {
 		"effect\\waterfall13.tga"
 	];
 	SHEETS$1 = 4;
-	ROWS = 5;
+	ROWS$1 = 5;
 	ROW = 40;
 	ROW_SHARE = .02500000037252903;
 	HALF_WIDTH = 36;
@@ -355503,7 +358312,7 @@ var init_MapBlueFall = __esmMin((() => {
 				const right = f$6(halfWidth * g_depthAverageHalf);
 				const depth = f$6(f$6(sheet * .25) - 1);
 				const at = this.turned ? (across, up) => vec3$3(depth, up, across) : (across, up) => vec3$3(across, up, depth);
-				for (let row = 0; row < (this.still ? 1 : ROWS); ++row) {
+				for (let row = 0; row < (this.still ? 1 : ROWS$1); ++row) {
 					let top = f$6(scroll - row * ROW);
 					let bottom = f$6(scroll - (row + 1) * ROW);
 					let [vTop, vBottom] = [0, 1];
@@ -357877,7 +360686,7 @@ var init_EntitySignboard = __esmMin((() => {
 	EntitySignboard_default = UIManager.addComponent(EntitySignboard);
 }));
 // src/Renderer/SignboardManager.js
-var signboards, mat4$13, vec4$6, _matrix$3, _vector, _pos$7, _size$6, SignboardManager;
+var signboards, mat4$13, vec4$6, _matrix$3, _vector, _pos$7, _size$7, SignboardManager;
 var init_SignboardManager = __esmMin((() => {
 	init_gl_matrix();
 	init_Renderer();
@@ -357891,7 +360700,7 @@ var init_SignboardManager = __esmMin((() => {
 	_matrix$3 = mat4$13.create();
 	_vector = vec4$6.create();
 	_pos$7 = /* @__PURE__ */ new Float32Array(4);
-	_size$6 = /* @__PURE__ */ new Float32Array(2);
+	_size$7 = /* @__PURE__ */ new Float32Array(2);
 	SignboardManager = class {
 		/**
 		* Adds a new signboard to the manager.
@@ -357920,8 +360729,8 @@ var init_SignboardManager = __esmMin((() => {
 		}
 		static render(gl, modelView, projection) {
 			if (!signboards.length || !Renderer.width || !Renderer.height) return;
-			_size$6[0] = Renderer.width / 2;
-			_size$6[1] = Renderer.height / 2;
+			_size$7[0] = Renderer.width / 2;
+			_size$7[1] = Renderer.height / 2;
 			signboards.forEach((signboard) => {
 				const ui = signboard.ui.ui[0];
 				_vector[0] = signboard.x + .5;
@@ -357948,8 +360757,8 @@ var init_SignboardManager = __esmMin((() => {
 					return;
 				}
 				const z = 1 / _pos$7[3];
-				_pos$7[0] = _size$6[0] + Math.round(_size$6[0] * (_pos$7[0] * z));
-				_pos$7[1] = _size$6[1] - Math.round(_size$6[1] * (_pos$7[1] * z));
+				_pos$7[0] = _size$7[0] + Math.round(_size$7[0] * (_pos$7[0] * z));
+				_pos$7[1] = _size$7[1] - Math.round(_size$7[1] * (_pos$7[1] * z));
 				if (VerticalFlip.isActive()) _pos$7[1] = Renderer.height - _pos$7[1];
 				const left = _pos$7[0] - signboard.posY | 0;
 				const top = _pos$7[1] | 0;
@@ -357988,7 +360797,7 @@ function weatherEffect(sky) {
 * @param {object} gl context
 * @param {string} mapname
 */
-function init$7(gl, mapname, fog) {
+function init$8(gl, mapname, fog) {
 	let i;
 	const sky = MapSkyData_default.get(mapname);
 	_sky = sky || null;
@@ -358232,7 +361041,7 @@ var init_Sky = __esmMin((() => {
 		15: 1145
 	};
 	Sky_default = {
-		init: init$7,
+		init: init$8,
 		applyClearColor,
 		setUpCloudData,
 		render: render$6,
@@ -365504,63 +368313,112 @@ function createSystemDatabase(DB, getUserCharpage) {
 	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
 	function loadAttendanceFile(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
+			let wasSuccessful = false;
 			try {
-				const buffer = new Uint8Array(file);
-				const ctx = lua.ctx;
-				ctx.InsertCheckAttendanceConfig = (EvendOnOff, StartDate, EndDate) => {
-					CheckAttendanceTable.Config.StartDate = StartDate;
-					CheckAttendanceTable.Config.EndDate = EndDate;
-					return 1;
-				};
-				ctx.InsertCheckAttendanceReward = (day, item_id, quantity) => {
-					CheckAttendanceTable.Rewards[day - 1] = {
-						day,
-						item_id,
-						quantity
-					};
-					return 1;
-				};
-				lua.mountFile("CheckAttendance.lub", buffer);
-				await lua.doFile("CheckAttendance.lub");
-				lua.doStringSync("main()");
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "checkAttendance",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: "default",
+					parserVersion: SYSTEM_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const result = {
+							Config: {},
+							Rewards: []
+						};
+						const ctx = lua.ctx;
+						ctx.InsertCheckAttendanceConfig = (EvendOnOff, StartDate, EndDate) => {
+							result.Config.StartDate = StartDate;
+							result.Config.EndDate = EndDate;
+							return 1;
+						};
+						ctx.InsertCheckAttendanceReward = (day, item_id, quantity) => {
+							result.Rewards[day - 1] = {
+								day,
+								item_id,
+								quantity
+							};
+							return 1;
+						};
+						try {
+							lua.mountFile("CheckAttendance.lub", buffer);
+							await lua.doFile("CheckAttendance.lub");
+							lua.doStringSync("main()");
+						} finally {
+							lua.unmountFile("CheckAttendance.lub");
+						}
+						return result;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) {
+					Object.assign(CheckAttendanceTable.Config, parsed.Config);
+					CheckAttendanceTable.Rewards.length = 0;
+					for (let i = 0; i < parsed.Rewards.length; ++i) CheckAttendanceTable.Rewards[i] = parsed.Rewards[i];
+					wasSuccessful = true;
+				}
 			} catch (error) {
 				console.error("[loadAttendanceFile] Error: ", error);
 			} finally {
-				lua.unmountFile("CheckAttendance.lub");
-				onEnd();
+				if (typeof onEnd === "function") onEnd(wasSuccessful);
 			}
-		}, onEnd);
+		}, () => {
+			if (typeof onEnd === "function") onEnd(false);
+		});
 	}
 	function loadTitleTable(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddTitle = function(titleID, titleName) {
-					TitleTable[titleID] = userStringDecoder.decode(titleName, resolveUserCharpage());
-					return 1;
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync(`  
-						function main_title()  
-							if title_tbl then  
-								for titleID, titleName in pairs(title_tbl) do  
-									result, msg = AddTitle(titleID, titleName)  
-									if not result then  
-										return false, msg  
-									end  
-								end  
-							end  
-						return true, "success"  
-						end
-						main_title()  
-					`);
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const userCharpage = resolveUserCharpage();
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "titleTable",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: SYSTEM_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const titles = {};
+						const ctx = lua.ctx;
+						ctx.AddTitle = function(titleID, titleName) {
+							titles[titleID] = userStringDecoder.decode(titleName, userCharpage);
+							return 1;
+						};
+						try {
+							lua.mountFile(filename, buffer);
+							await lua.doFile(filename);
+							lua.doStringSync(`
+									function main_title()
+										if title_tbl then
+											for titleID, titleName in pairs(title_tbl) do
+												result, msg = AddTitle(titleID, titleName)
+												if not result then
+													return false, msg
+												end
+											end
+										end
+										return true, "success"
+									end
+									main_title()
+								`);
+						} finally {
+							lua.unmountFile(filename);
+						}
+						return titles;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) Object.assign(TitleTable, parsed);
 			} catch (error) {
 				console.error("[loadTitleTable] Error: ", error);
 			} finally {
-				lua.unmountFile(filename);
 				onEnd();
 			}
 		}, onEnd);
@@ -365569,103 +368427,126 @@ function createSystemDatabase(DB, getUserCharpage) {
 		new Promise((resolve, reject) => {
 			Client.loadFile(filename, resolve, reject);
 		}).then(async (file) => {
-			console.log("Loading file \"" + filename + "\"...");
+			let wasSuccessful = false;
 			try {
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddQuestInfo = (QuestID, Title, Summary, IconName, NpcSpr, NpcNavi, NpcPosX, NpcPosY, RewardEXP, RewardJEXP) => {
-					const userCharpage = resolveUserCharpage();
-					QuestInfo[QuestID] = {
-						Title: userStringDecoder.decode(Title, userCharpage),
-						Summary: userStringDecoder.decode(Summary, userCharpage),
-						IconName: userStringDecoder.decode(IconName),
-						Description: [],
-						NpcSpr: NpcSpr instanceof Uint8Array ? userStringDecoder.decode(NpcSpr) : null,
-						NpcNavi: NpcNavi instanceof Uint8Array ? userStringDecoder.decode(NpcNavi) : null,
-						NpcPosX,
-						NpcPosY,
-						RewardItemList: [],
-						RewardEXP,
-						RewardJEXP
-					};
-					return 1;
-				};
-				ctx.AddQuestDescription = (QuestID, QuestDescription) => {
-					QuestInfo[QuestID].Description.push(userStringDecoder.decode(QuestDescription, resolveUserCharpage()));
-					return 1;
-				};
-				ctx.AddQuestRewardItem = (QuestID, ItemID, ItemNum) => {
-					QuestInfo[QuestID].RewardItemList.push({
-						ItemID,
-						ItemNum
-					});
-					return 1;
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync(`
-					function main_quest()
-					-- Check if QuestInfoList is a table and not nil
-					if type(QuestInfoList) ~= "table" or QuestInfoList == nil then
-						return false, "Error: Quest table is nil or not a table"
-					end
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const userCharpage = resolveUserCharpage();
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "questInfo",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: SYSTEM_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const quests = {};
+						const ctx = lua.ctx;
+						ctx.AddQuestInfo = (QuestID, Title, Summary, IconName, NpcSpr, NpcNavi, NpcPosX, NpcPosY, RewardEXP, RewardJEXP) => {
+							quests[QuestID] = {
+								Title: userStringDecoder.decode(Title, userCharpage),
+								Summary: userStringDecoder.decode(Summary, userCharpage),
+								IconName: userStringDecoder.decode(IconName),
+								Description: [],
+								NpcSpr: NpcSpr instanceof Uint8Array ? userStringDecoder.decode(NpcSpr) : null,
+								NpcNavi: NpcNavi instanceof Uint8Array ? userStringDecoder.decode(NpcNavi) : null,
+								NpcPosX,
+								NpcPosY,
+								RewardItemList: [],
+								RewardEXP,
+								RewardJEXP
+							};
+							return 1;
+						};
+						ctx.AddQuestDescription = (QuestID, QuestDescription) => {
+							quests[QuestID].Description.push(userStringDecoder.decode(QuestDescription, userCharpage));
+							return 1;
+						};
+						ctx.AddQuestRewardItem = (QuestID, ItemID, ItemNum) => {
+							quests[QuestID].RewardItemList.push({
+								ItemID,
+								ItemNum
+							});
+							return 1;
+						};
+						try {
+							try {
+								lua.doStringSync("QuestInfoList = nil");
+							} catch (_e) {}
+							lua.mountFile(filename, buffer);
+							await lua.doFile(filename);
+							lua.doStringSync(`
+									function main_quest()
+										if type(QuestInfoList) ~= "table" or QuestInfoList == nil then
+											return false, "Error: Quest table is nil or not a table"
+										end
 
-					for QuestID, DESC in pairs(QuestInfoList) do
-						-- Ensure DESC is a table, use empty table if nil
-						DESC = type(DESC) == "table" and DESC or {}
+										for QuestID, DESC in pairs(QuestInfoList) do
+											DESC = type(DESC) == "table" and DESC or {}
+											local questData = {
+												Title = DESC.Title or "Unknown Quest",
+												Summary = DESC.Summary or "Unknown Quest",
+												IconName = DESC.IconName or "",
+												NpcSpr = DESC.NpcSpr or "",
+												NpcNavi = DESC.NpcNavi or "",
+												NpcPosX = DESC.NpcPosX or 0,
+												NpcPosY = DESC.NpcPosY or 0,
+												RewardItemList = DESC.RewardItemList or {},
+												RewardEXP = tonumber(DESC.RewardEXP) or 0,
+												RewardJEXP = tonumber(DESC.RewardJEXP) or 0,
+												Description = type(DESC.Description) == "table" and DESC.Description or {}
+											}
 
-						-- Provide default values for DESC fields if they are nil
-						local questData = {
-							Title = DESC.Title or "Unknown Quest",
-							Summary = DESC.Summary or "Unknown Quest",
-							IconName = DESC.IconName or "",
-							NpcSpr = DESC.NpcSpr or "",
-							NpcNavi = DESC.NpcNavi or "",
-							NpcPosX = DESC.NpcPosX or 0,
-							NpcPosY = DESC.NpcPosY or 0,
-							RewardItemList = DESC.RewardItemList or {},
-							RewardEXP = tonumber(DESC.RewardEXP) or 0,
-							RewardJEXP = tonumber(DESC.RewardJEXP) or 0,
-
-							Description = type(DESC.Description) == "table" and DESC.Description or {}
-						}
-
-						result, msg = AddQuestInfo(QuestID, questData.Title, questData.Summary, questData.IconName, 
-												questData.NpcSpr, questData.NpcNavi, questData.NpcPosX, 
-												questData.NpcPosY, questData.RewardEXP, 
+											result, msg = AddQuestInfo(QuestID, questData.Title, questData.Summary, questData.IconName,
+												questData.NpcSpr, questData.NpcNavi, questData.NpcPosX,
+												questData.NpcPosY, questData.RewardEXP,
 												questData.RewardJEXP)
-						if not result then
-							return false, msg
-						end
+											if not result then
+												return false, msg
+											end
 
-						-- Iterate over RewardItemList table, use empty table if nil
-						for k, v in pairs(questData.RewardItemList) do
-							result, msg = AddQuestRewardItem(QuestID, v.ItemID, v.ItemNum)
-							if not result then
-								return false, msg
-							end
-						end
+											for k, v in pairs(questData.RewardItemList) do
+												result, msg = AddQuestRewardItem(QuestID, v.ItemID, v.ItemNum)
+												if not result then
+													return false, msg
+												end
+											end
 
-						-- Iterate over Description table, use empty table if nil
-						for k, v in pairs(questData.Description) do
-							result, msg = AddQuestDescription(QuestID, v or "No description available")
-							if not result then
-								return false, msg
-							end
-						end
-					end
-					return true, "good"
-				end
-
-				main_quest()
-					`);
+											for k, v in pairs(questData.Description) do
+												result, msg = AddQuestDescription(QuestID, v or "No description available")
+												if not result then
+													return false, msg
+												end
+											end
+										end
+										return true, "good"
+									end
+									local ok, err = main_quest()
+									if not ok then
+										error(err)
+									end
+								`);
+						} finally {
+							lua.unmountFile(filename);
+							try {
+								lua.doStringSync("QuestInfoList = nil");
+							} catch (_e) {}
+						}
+						return quests;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) {
+					Object.assign(QuestInfo, parsed);
+					wasSuccessful = true;
+				}
 			} catch (error) {
 				console.error("[loadQuestInfo] Error: ", error);
 			} finally {
-				lua.unmountFile(filename);
-				onEnd(true);
+				if (typeof onEnd === "function") onEnd(wasSuccessful);
 			}
-		}).catch((error) => {
+		}).catch((_error) => {
 			if (typeof onEnd === "function") onEnd(false);
 		});
 	}
@@ -365680,29 +368561,45 @@ function createSystemDatabase(DB, getUserCharpage) {
 	function loadCashShopBanner(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.add_cashshop_banner = function(bitmap_name, url) {
-					const decoded_bmp = userStringDecoder.decode(bitmap_name);
-					const decoded_url = userStringDecoder.decode(url);
-					CashShopBannerTable.push({
-						bmp: decoded_bmp,
-						url: decoded_url
-					});
-					return 1;
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync(`
-						if set_cashshop_banner then
-							set_cashshop_banner()
-						end
-					`);
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const { data: banners, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "cashShopBanner",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: "default",
+					parserVersion: SYSTEM_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const list = [];
+						const ctx = lua.ctx;
+						ctx.add_cashshop_banner = function(bitmap_name, url) {
+							list.push({
+								bmp: userStringDecoder.decode(bitmap_name),
+								url: userStringDecoder.decode(url)
+							});
+							return 1;
+						};
+						try {
+							lua.mountFile(filename, buffer);
+							await lua.doFile(filename);
+							lua.doStringSync(`
+									if set_cashshop_banner then
+										set_cashshop_banner()
+									end
+								`);
+						} finally {
+							lua.unmountFile(filename);
+						}
+						return list;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (Array.isArray(banners)) for (let i = 0; i < banners.length; ++i) CashShopBannerTable.push(banners[i]);
 			} catch (error) {
 				console.error("[loadCashShopBanner] Error: ", error);
 			} finally {
-				lua.unmountFile(filename);
 				onEnd(true);
 			}
 		}, function() {
@@ -365795,11 +368692,13 @@ function createSystemDatabase(DB, getUserCharpage) {
 		loadCashShopBanner
 	};
 }
-var MsgStringTable, MsgStringNames, JokeTable, ScreamTable, CheckAttendanceTable, QuestInfo, TitleTable, ReputeGroup, ReputeInfo, AchievementTable, MsgEmotionCSV, CashShopBannerTable, effectJokeResolver, effectScreamResolver;
+var SYSTEM_LUA_PARSER_VERSION, MsgStringTable, MsgStringNames, JokeTable, ScreamTable, CheckAttendanceTable, QuestInfo, TitleTable, ReputeGroup, ReputeInfo, AchievementTable, MsgEmotionCSV, CashShopBannerTable, effectJokeResolver, effectScreamResolver;
 var init_SystemDatabase = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_Client();
+	SYSTEM_LUA_PARSER_VERSION = 1;
 	MsgStringTable = [];
 	MsgStringNames = {};
 	JokeTable = [];
@@ -369696,10 +372595,10 @@ var init_BoltRainSim = __esmMin((() => {
 function loadTexture$2(gl, name) {
 	if (_textures$1.has(name)) return;
 	_textures$1.set(name, null);
-	const generation = _generation$1;
+	const generation = _generation$2;
 	Client.loadFile(`data/texture/effect/${name}`, (buffer) => {
 		WebGL_default.texture(gl, buffer, (texture) => {
-			if (generation !== _generation$1 || !_textures$1.has(name)) {
+			if (generation !== _generation$2 || !_textures$1.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -369707,7 +372606,7 @@ function loadTexture$2(gl, name) {
 		});
 	});
 }
-var _program$4, _textures$1, _generation$1, RING_VERTICES, BoltRain;
+var _program$4, _textures$1, _generation$2, RING_VERTICES, BoltRain;
 var init_BoltRain = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -369718,7 +372617,7 @@ var init_BoltRain = __esmMin((() => {
 	init_EffectPrim$1();
 	_program$4 = null;
 	_textures$1 = /* @__PURE__ */ new Map();
-	_generation$1 = 0;
+	_generation$2 = 0;
 	RING_VERTICES = primVertexCount(BOLT_RING);
 	BoltRain = class {
 		/**
@@ -369811,7 +372710,7 @@ var init_BoltRain = __esmMin((() => {
 			this.renderBeforeEntities = false;
 		}
 		static free(gl) {
-			_generation$1++;
+			_generation$2++;
 			if (_program$4) {
 				gl.deleteProgram(_program$4);
 				_program$4 = null;
@@ -370023,7 +372922,7 @@ var init_IceSpikesSim = __esmMin((() => {
 	];
 }));
 // src/Renderer/Effects/IceSpikes.js
-var TEXTURE$1, _program$3, _texture$2, _loading, _generation, IceSpikes;
+var TEXTURE$1, _program$3, _texture$2, _loading$1, _generation$1, IceSpikes;
 var init_IceSpikes = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -370034,8 +372933,8 @@ var init_IceSpikes = __esmMin((() => {
 	TEXTURE$1 = "ice.tga";
 	_program$3 = null;
 	_texture$2 = null;
-	_loading = false;
-	_generation = 0;
+	_loading$1 = false;
+	_generation$1 = 0;
 	IceSpikes = class {
 		/**
 		* @param {vec3} position effect position (kept by reference: a spike follows it)
@@ -370058,12 +372957,12 @@ var init_IceSpikes = __esmMin((() => {
 		}
 		init(gl) {
 			this.buffer = gl.createBuffer();
-			if (!_texture$2 && !_loading) {
-				_loading = true;
-				const generation = _generation;
+			if (!_texture$2 && !_loading$1) {
+				_loading$1 = true;
+				const generation = _generation$1;
 				Client.loadFile(`data/texture/effect/${TEXTURE$1}`, (buffer) => {
 					WebGL_default.texture(gl, buffer, (texture) => {
-						if (generation !== _generation) {
+						if (generation !== _generation$1) {
 							gl.deleteTexture(texture);
 							return;
 						}
@@ -370120,8 +373019,8 @@ var init_IceSpikes = __esmMin((() => {
 				gl.deleteTexture(_texture$2);
 				_texture$2 = null;
 			}
-			_loading = false;
-			_generation++;
+			_loading$1 = false;
+			_generation$1++;
 			this.ready = false;
 		}
 		static beforeRender(gl, modelView, projection, fog) {
@@ -391448,9 +394347,10 @@ var init_EffectTable = __esmMin((() => {
 }));
 // src/DB/Bootstrap/DBLoadPlan.js
 function createDBLoadPlan(DB, context) {
-	const { mergeAchievements, Configs, Ez2streffect, mergeAccessoryNames, legacyItemRows, setJokeRow, setLegacyMapMusic, setLegacyMapName, setMapAlias, mergeMonsterNames, MsgEmotionCSV, MsgStringTable, MsgStringNames, setMsgStringTable, mergeSkillIds, NaviLinkDistanceTable, NaviLinkTable, NaviMapTable, NaviMobTable, NaviNpcDistanceTable, NaviNpcTable, Network, PACKET, PACKETVER, PrivateAirship, ExternalSettings, loadExternalSettings, mergeRandomOptions, ReputeGroup, ReputeInfo, mergeRobeNames, setScreamRow, parseBuyingStoreItem, fillNaviTable, getSystemAliases, loadAttendanceFile, loadBSONFile, loadCSV, loadCashShopBanner, loadEnchantListFile, loadFontFromClient, loadHatEffectInfo, loadItemDBTable, loadItemInfo, loadItemReformFile, loadLaphineSysFile, loadLaphineUpgFile, loadLuaTable, loadLuaValue, loadMapTbl, loadMoveInfoTable, loadPetEvolution, loadPetInfo, loadPrivateAirship, loadQuestInfo, loadSignBoardData, loadSignBoardList, loadSkillInfoList, loadSkillTreeView, loadStateIconInfo, loadTable, loadTitleTable, loadTownInfoFile, loadWeaponTable, loadWorldMapInfo, loadXMLFile, mergeEz2Effects, mergeMapSkyData, ownerNames, parseFogEntry, parseIndoorEntry, parseQuestEntry, parseLegacySkillDescription, setPetTalkTable, setSkillDescription, tryLoadLuaAliases, getUserCharpage, userCharpage } = context;
+	const { mergeAchievements, Configs, Ez2streffect, mergeAccessoryNames, legacyItemRows, setJokeRow, setLegacyMapMusic, setLegacyMapName, setMapAlias, mergeMonsterNames, MsgEmotionCSV, MsgStringTable, MsgStringNames, setMsgStringTable, mergeSkillIds, NaviLinkDistanceTable, NaviLinkTable, NaviMapTable, NaviMobTable, NaviNpcDistanceTable, NaviNpcTable, Network, PACKET, PACKETVER, PrivateAirship, ExternalSettings, loadExternalSettings, mergeRandomOptions, ReputeGroup, ReputeInfo, mergeRobeNames, setScreamRow, parseBuyingStoreItem, fillNaviTable, getEnglishProjectAliases, getSystemAliases, getSystemFileCandidates, loadAttendanceFile, loadBSONFile, loadCSV, loadCashShopBanner, loadEnchantListFile, loadFontFromClient, loadHatEffectInfo, loadItemDBTable, loadItemInfo, loadItemInfoList, loadItemReformFile, loadLaphineSysFile, loadLaphineUpgFile, loadLuaTable, loadLuaValue, loadMapTbl, loadMoveInfoTable, loadPetEvolution, loadPetInfo, loadPrivateAirship, loadQuestInfo, loadSignBoardData, loadSignBoardList, loadSkillInfoList, loadSkillTreeView, loadStateIconInfo, loadTable, loadTitleTable, loadTownInfoFile, loadWeaponTable, loadWorldMapInfo, loadXMLFile, mergeEz2Effects, mergeMapSkyData, ownerNames, parseFogEntry, parseIndoorEntry, parseQuestEntry, parseLegacySkillDescription, setPetTalkTable, setSkillDescription, tryLoadLuaAliases, getUserCharpage, userCharpage } = context;
 	const resolveUserCharpage = getUserCharpage ?? userCharpage;
 	function loadLazy(onLoad) {
+		const usingEnglishProject = Boolean(Configs.get("usingEnglishProject", false));
 		loadFontFromClient("System/Font/");
 		loadTable("data/mp3nametable.txt", "#", 2, function(_index, key, val) {
 			setLegacyMapMusic(_index, key, val);
@@ -391477,9 +394377,10 @@ function createDBLoadPlan(DB, context) {
 			const customII = Configs.get("customItemInfo", []);
 			if (Array.isArray(customII) && customII.length > 0) {
 				iteminfoNames = iteminfoNames.concat(customII);
-				tryLoadLuaAliases(loadItemInfo, iteminfoNames, null, onLoad(), true);
+				if (typeof loadItemInfoList === "function") loadItemInfoList(iteminfoNames, null, onLoad());
+				else tryLoadLuaAliases(loadItemInfo, iteminfoNames, null, onLoad(), true);
 			} else {
-				iteminfoNames = iteminfoNames.concat(getSystemAliases("System/itemInfo.lub"));
+				iteminfoNames = iteminfoNames.concat(getSystemAliases("System/itemInfo.lub", usingEnglishProject));
 				tryLoadLuaAliases(loadItemInfo, iteminfoNames, null, onLoad());
 			}
 			loadLuaTable([DB.LUA_PATH + "datainfo/accessoryid.lub", DB.LUA_PATH + "datainfo/accname.lub"], "AccNameTable", mergeAccessoryNames, onLoad(), null, false);
@@ -391500,12 +394401,16 @@ function createDBLoadPlan(DB, context) {
 						return;
 					}
 					loadPetInfo(DB.LUA_PATH + "datainfo/petinfo.lub", null, function() {
-						tryLoadLuaAliases(loadPetEvolution, getSystemAliases("System/PetEvolutionCln.lub"), null, onMonsterEnd);
+						tryLoadLuaAliases(loadPetEvolution, getSystemAliases("System/PetEvolutionCln.lub", usingEnglishProject), null, onMonsterEnd);
 					});
 				}, null, false);
 			} else loadLuaTable([DB.LUA_PATH + "datainfo/npcidentity.lub", DB.LUA_PATH + "datainfo/jobname.lub"], "JobNameTable", mergeMonsterNames, onLoad(), null, false);
 			loadLuaTable([DB.LUA_PATH + "datainfo/enumvar.lub", DB.LUA_PATH + "datainfo/addrandomoptionnametable.lub"], "NameTable_VAR", mergeRandomOptions, onLoad());
-			loadItemDBTable(DB.LUA_PATH + "ItemDBNameTbl.lub", null, onLoad());
+			const onItemDBEnd = onLoad();
+			loadItemDBTable(DB.LUA_PATH + "ItemDBNameTbl.lub", null, () => {
+				if (PACKETVER.value >= 20200916) loadItemReformFile(DB.LUA_PATH + "ItemReform/ItemReformSystem.lub", null, onItemDBEnd);
+				else onItemDBEnd();
+			});
 			loadWeaponTable(DB.LUA_PATH + "datainfo/weapontable.lub", null, onLoad());
 			if (PACKETVER.value >= 20170208) loadTitleTable(DB.LUA_PATH + "datainfo/titletable.lub", null, onLoad());
 			const onSkillLuaEnd = onLoad();
@@ -391514,8 +394419,15 @@ function createDBLoadPlan(DB, context) {
 					onSkillLuaEnd();
 					return;
 				}
-				Object.assign(lua.ctx, SKILL_DELAY_LUA_GLOBALS);
-				loadLuaValue(DB.LUA_PATH + "skillinfoz/skilldelaylist.lub", "SKILL_DELAY_LIST", setSkillDelayList, onSkillLuaEnd);
+				const skidSnapshot = { ...SkillConst_default };
+				const skidBytes = encodeSkidFingerprint(skidSnapshot);
+				loadLuaValue(DB.LUA_PATH + "skillinfoz/skilldelaylist.lub", "SKILL_DELAY_LIST", setSkillDelayList, onSkillLuaEnd, {
+					extraBuffers: [skidBytes],
+					beforeParse: async (instance) => {
+						Object.assign(instance.ctx, SKILL_DELAY_LUA_GLOBALS);
+						await bindSkidToLua(instance, skidSnapshot);
+					}
+				});
 			};
 			loadLuaValue(DB.LUA_PATH + "skillinfoz/skillid.lub", "SKID", (json) => {
 				mergeSkillIds(json);
@@ -391570,19 +394482,22 @@ function createDBLoadPlan(DB, context) {
 			if (PACKETVER.value >= 20150507) loadHatEffectInfo(DB.LUA_PATH, onLoad());
 			if (PACKETVER.value >= 20160601) loadLaphineSysFile(DB.LUA_PATH + "datainfo/lapineddukddakbox.lub", null, onLoad());
 			if (PACKETVER.value >= 20170726) loadLaphineUpgFile(DB.LUA_PATH + "datainfo/lapineupgradebox.lub", null, onLoad());
-			if (PACKETVER.value >= 20200916) loadItemReformFile(DB.LUA_PATH + "ItemReform/ItemReformSystem.lub", null, onLoad());
 			if (PACKETVER.value >= 20211103) loadEnchantListFile(DB.LUA_PATH + "Enchant/EnchantList", onLoad());
-			if (Configs.get("enableMapName")) tryLoadLuaAliases(loadMapTbl, getSystemAliases("System/mapInfo.lub"), null, onLoad());
+			if (Configs.get("enableMapName")) tryLoadLuaAliases(loadMapTbl, getSystemAliases("System/mapInfo.lub", usingEnglishProject), null, onLoad());
 			const onSignBoardEnd = onLoad();
 			loadSignBoardList(DB.LUA_PATH + "SignBoardList.lub", null, () => {
-				loadSignBoardData("SystemEN/Sign_Data.lub", null, onSignBoardEnd);
+				tryLoadLuaAliases(loadSignBoardData, getSystemFileCandidates("System/Sign_Data.lub", usingEnglishProject), null, onSignBoardEnd);
 			});
-			if (Configs.get("enableCheckAttendance") && PACKETVER.value >= 20180307) loadAttendanceFile("System/CheckAttendance.lub", null, onLoad());
+			if (Configs.get("enableCheckAttendance") && PACKETVER.value >= 20180307) tryLoadLuaAliases(loadAttendanceFile, getSystemFileCandidates("System/CheckAttendance.lub", usingEnglishProject), null, onLoad());
 			const onQuestEnd = onLoad();
-			tryLoadLuaAliases(loadQuestInfo, getSystemAliases("System/OngoingQuestInfoList.lub"), null, () => {
-				loadQuestInfo("SystemEN/OngoingQuests.lub", null, onQuestEnd);
-			});
-			if (Configs.get("enableAchievements") && PACKETVER.value >= 20150513) loadLuaValue("System/achievement_list.lub", "achievement_tbl", mergeAchievements, onLoad());
+			const standardQuestAliases = getSystemAliases("System/OngoingQuestInfoList.lub", false);
+			if (usingEnglishProject) {
+				const englishQuestAliases = getEnglishProjectAliases("System/OngoingQuestInfoList.lub");
+				tryLoadLuaAliases(loadQuestInfo, standardQuestAliases, null, () => {
+					tryLoadLuaAliases(loadQuestInfo, englishQuestAliases, null, onQuestEnd);
+				});
+			} else tryLoadLuaAliases(loadQuestInfo, standardQuestAliases, null, onQuestEnd);
+			if (Configs.get("enableAchievements") && PACKETVER.value >= 20150513) tryLoadLuaAliases((filename, cb, done) => loadLuaValue(filename, "achievement_tbl", cb, done), getSystemFileCandidates("System/achievement_list.lub", usingEnglishProject), mergeAchievements, onLoad());
 			if (Configs.get("enableCashShop") && PACKETVER.value >= 2018e4) loadCashShopBanner(DB.LUA_PATH + "datainfo/tb_cashshop_banner.lub", null, onLoad());
 		} else {
 			loadTable("data/num2itemdisplaynametable.txt", "#", 2, legacyItemRows.unidentifiedDisplayName, onLoad(), true);
@@ -391600,11 +394515,15 @@ function createDBLoadPlan(DB, context) {
 		ExternalSettings.reset();
 		loadExternalSettings(DB.LUA_PATH + "service_korea/externalsettings_kr.lub", null, onLoad());
 		PrivateAirship.reset();
-		if (PACKETVER.value >= 20180321) tryLoadLuaAliases(loadPrivateAirship, ["System/PrivateAirplane_True.lub", ...getSystemAliases("System/PrivateAirplane.lub")], null, onLoad());
+		if (PACKETVER.value >= 20180321) tryLoadLuaAliases(loadPrivateAirship, getSystemAliases("System/PrivateAirplane.lub", usingEnglishProject, ["System/PrivateAirplane_True.lub"]), null, onLoad());
 		const onTownInfoEnd = onLoad();
-		loadTownInfoFile("System/Towninfo.lub", null, () => {
-			loadTownInfoFile("SystemEN/Towninfo.lub", null, onTownInfoEnd);
-		});
+		const standardTownFiles = getSystemFileCandidates("System/Towninfo.lub", false);
+		if (usingEnglishProject) {
+			const englishTownFiles = getEnglishProjectAliases("System/Towninfo.lub");
+			tryLoadLuaAliases(loadTownInfoFile, standardTownFiles, null, () => {
+				tryLoadLuaAliases(loadTownInfoFile, englishTownFiles, null, onTownInfoEnd);
+			});
+		} else tryLoadLuaAliases(loadTownInfoFile, standardTownFiles, null, onTownInfoEnd);
 		loadTable("data/metalprocessitemlist.txt", "#", 2, legacyItemRows.processitemlist, onLoad(), true);
 		loadTable("data/num2cardillustnametable.txt", "#", 2, legacyItemRows.illustResourcesName, onLoad());
 		loadTable("data/cardprefixnametable.txt", "#", 2, legacyItemRows.prefixName, onLoad(), true);
@@ -391641,7 +394560,8 @@ var init_DBLoadPlan = __esmMin((() => {
 	init_ShadowFactor();
 	init_ViewPointTable();
 	init_SkillDelayList();
-	init_LuaRuntime();
+	init_SkillConst();
+	init_SkillLoaders();
 	init_preload_helper();
 }));
 // src/DB/Bootstrap/DBBootstrap.js
@@ -406016,6 +408936,64 @@ var init_ItemRandomOptionTable = __esmMin((() => {
 	};
 }));
 // src/DB/Items/ItemDatabase.js
+function buildMainItemLua(allowMissingTbl) {
+	return `
+	function main_item()
+		if type(tbl) ~= "table" then
+			${allowMissingTbl ? "return true, \"direct\"" : "error(\"tbl not defined\")"}
+		end
+		local _fileProcessed = {}
+		for ItemID, DESC in pairs(tbl) do
+			if not _roItemInfoProcessed[ItemID] and not _fileProcessed[ItemID] and DESC.identifiedDescriptionName and #DESC.identifiedDescriptionName > 0 then
+				_fileProcessed[ItemID] = true
+				result, msg = AddItem(ItemID, DESC.unidentifiedDisplayName, DESC.unidentifiedResourceName, DESC.identifiedDisplayName, DESC.identifiedResourceName, DESC.slotCount, DESC.ClassNum)
+				if not result then
+					error(msg or "AddItem failed")
+				end
+				for k, v in pairs(DESC.unidentifiedDescriptionName) do
+					result, msg = AddItemUnidentifiedDesc(ItemID, v)
+					if not result then
+						error(msg or "AddItemUnidentifiedDesc failed")
+					end
+				end
+				for k, v in pairs(DESC.identifiedDescriptionName) do
+					result, msg = AddItemIdentifiedDesc(ItemID, v)
+					if not result then
+						error(msg or "AddItemIdentifiedDesc failed")
+					end
+				end
+				if nil ~= DESC.EffectID then
+					result, msg = AddItemEffectInfo(ItemID, DESC.EffectID)
+					if not result then
+						error(msg or "AddItemEffectInfo failed")
+					end
+				end
+				if nil ~= DESC.costume then
+					result, msg = AddItemIsCostume(ItemID, DESC.costume)
+					if not result then
+						error(msg or "AddItemIsCostume failed")
+					end
+				end
+				if nil ~= DESC.PackageID then
+					result, msg = AddItemPackageID(ItemID, DESC.PackageID)
+					if not result then
+						error(msg or "AddItemPackageID failed")
+					end
+				end
+			end
+		end
+		for ItemID, _ in pairs(_fileProcessed) do
+			_roItemInfoProcessed[ItemID] = true
+		end
+		return true, "good"
+	end
+	main_item()
+`;
+}
+function normalizeItemInfoPath(filename) {
+	if (filename.indexOf("System/") !== 0 && filename.indexOf("SystemEN/") !== 0 && filename.indexOf("System\\") !== 0 && filename.indexOf("SystemEN\\") !== 0) return "System/" + filename;
+	return filename;
+}
 function clearTable(table) {
 	for (const key of Object.keys(table)) delete table[key];
 	if (Array.isArray(table)) table.length = 0;
@@ -406035,6 +409013,7 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 		ReformItemList: {}
 	};
 	const EnchantListTable = {};
+	const processedItemIds = /* @__PURE__ */ new Set();
 	const unknownItem = {
 		unidentifiedDisplayName: "Unknown Item",
 		unidentifiedResourceName: "»ç°ú",
@@ -406052,6 +409031,7 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 			clearTable(ItemTable_default[id]);
 			Object.assign(ItemTable_default[id], defaults);
 		}
+		processedItemIds.clear();
 		for (const table of [
 			buyingStoreItemList,
 			LaphineSysTable,
@@ -406062,166 +409042,313 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 			EnchantListTable
 		]) clearTable(table);
 	}
+	function bindItemInfoLuaContext(ctx, stagingState, userCharpage, committedItems = null) {
+		function getMutableItem(ItemID) {
+			const targetItems = stagingState.current;
+			if (targetItems && Object.prototype.hasOwnProperty.call(targetItems, ItemID)) return targetItems[ItemID];
+			if (committedItems && Object.prototype.hasOwnProperty.call(committedItems, ItemID)) return null;
+			throw new Error("Item " + ItemID + " was not registered before metadata callback");
+		}
+		const callbacks = {
+			AddItem: (ItemID, unidentifiedDisplayName, unidentifiedResourceName, identifiedDisplayName, identifiedResourceName, slotCount, ClassNum) => {
+				const targetItems = stagingState.current;
+				if (!targetItems) throw new Error("Item registration callback called outside active parse");
+				targetItems[ItemID] = {
+					unidentifiedDisplayName: userStringDecoder.decode(unidentifiedDisplayName, userCharpage),
+					unidentifiedResourceName: userStringDecoder.decode(unidentifiedResourceName),
+					identifiedDisplayName: userStringDecoder.decode(identifiedDisplayName, userCharpage),
+					identifiedResourceName: userStringDecoder.decode(identifiedResourceName),
+					unidentifiedDescriptionName: [],
+					identifiedDescriptionName: [],
+					EffectID: null,
+					costume: null,
+					PackageID: null,
+					slotCount,
+					ClassNum
+				};
+				return 1;
+			},
+			AddItemUnidentifiedDesc: (ItemID, v) => {
+				const item = getMutableItem(ItemID);
+				if (item) item.unidentifiedDescriptionName.push(userStringDecoder.decode(v, userCharpage));
+				return 1;
+			},
+			AddItemIdentifiedDesc: (ItemID, v) => {
+				const item = getMutableItem(ItemID);
+				if (item) item.identifiedDescriptionName.push(userStringDecoder.decode(v, userCharpage));
+				return 1;
+			},
+			AddItemEffectInfo: (ItemID, EffectID) => {
+				const item = getMutableItem(ItemID);
+				if (item) item.EffectID = EffectID;
+				return 1;
+			},
+			AddItemIsCostume: (ItemID, costume) => {
+				const item = getMutableItem(ItemID);
+				if (item) item.costume = costume;
+				return 1;
+			},
+			AddItemPackageID: (ItemID, PackageID) => {
+				const item = getMutableItem(ItemID);
+				if (item) item.PackageID = PackageID;
+				return 1;
+			}
+		};
+		function restoreCallbacks() {
+			ctx.AddItem = callbacks.AddItem;
+			ctx.AddItemUnidentifiedDesc = callbacks.AddItemUnidentifiedDesc;
+			ctx.AddItemIdentifiedDesc = callbacks.AddItemIdentifiedDesc;
+			ctx.AddItemEffectInfo = callbacks.AddItemEffectInfo;
+			ctx.AddItemIsCostume = callbacks.AddItemIsCostume;
+			ctx.AddItemPackageID = callbacks.AddItemPackageID;
+		}
+		restoreCallbacks();
+		return restoreCallbacks;
+	}
+	function applyParsedItemMap(parsedItems) {
+		if (parsedItems && typeof parsedItems === "object") for (const [itemId, item] of Object.entries(parsedItems)) {
+			if (processedItemIds.has(itemId)) continue;
+			processedItemIds.add(itemId);
+			ItemTable_default[itemId] = {
+				...typeof ItemTable_default[itemId] === "object" && ItemTable_default[itemId],
+				...item
+			};
+		}
+	}
 	function loadItemInfo(filename, callback, onEnd) {
 		new Promise((resolve, reject) => {
 			Client.loadFile(filename, resolve, reject);
 		}).then(async (file) => {
 			let wasSuccessful = false;
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
+				if (!buffer || !(buffer.byteLength > 0)) return;
 				const userCharpage = resolveUserCharpage();
-				ctx.AddItem = (ItemID, unidentifiedDisplayName, unidentifiedResourceName, identifiedDisplayName, identifiedResourceName, slotCount, ClassNum) => {
-					ItemTable_default[ItemID] = {
-						...typeof ItemTable_default[ItemID] === "object" && ItemTable_default[ItemID],
-						unidentifiedDisplayName: userStringDecoder.decode(unidentifiedDisplayName, userCharpage),
-						unidentifiedResourceName: userStringDecoder.decode(unidentifiedResourceName),
-						identifiedDisplayName: userStringDecoder.decode(identifiedDisplayName, userCharpage),
-						identifiedResourceName: userStringDecoder.decode(identifiedResourceName),
-						unidentifiedDescriptionName: [],
-						identifiedDescriptionName: [],
-						EffectID: null,
-						costume: null,
-						PackageID: null,
-						slotCount,
-						ClassNum
-					};
-					return 1;
-				};
-				ctx.AddItemUnidentifiedDesc = (ItemID, v) => {
-					ItemTable_default[ItemID].unidentifiedDescriptionName.push(userStringDecoder.decode(v, userCharpage));
-					return 1;
-				};
-				ctx.AddItemIdentifiedDesc = (ItemID, v) => {
-					ItemTable_default[ItemID].identifiedDescriptionName.push(userStringDecoder.decode(v, userCharpage));
-					return 1;
-				};
-				ctx.AddItemEffectInfo = (ItemID, EffectID) => {
-					ItemTable_default[ItemID].EffectID = EffectID;
-					return 1;
-				};
-				ctx.AddItemIsCostume = (ItemID, costume) => {
-					ItemTable_default[ItemID].costume = costume;
-					return 1;
-				};
-				ctx.AddItemPackageID = (ItemID, PackageID) => {
-					ItemTable_default[ItemID].PackageID = PackageID;
-					return 1;
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync(`
-						function main_item()
-							_processedItems = _processedItems or {} 
-							for ItemID, DESC in pairs(tbl) do
-								if not _processedItems[ItemID] and #DESC.identifiedDescriptionName > 0 then
-									_processedItems[ItemID] = true 
-									result, msg = AddItem(ItemID, DESC.unidentifiedDisplayName, DESC.unidentifiedResourceName, DESC.identifiedDisplayName, DESC.identifiedResourceName, DESC.slotCount, DESC.ClassNum)
-									if not result then
-										return false, msg
-									end
-									for k, v in pairs(DESC.unidentifiedDescriptionName) do
-										result, msg = AddItemUnidentifiedDesc(ItemID, v)
-										if not result then
-											return false, msg
-										end
-									end
-									for k, v in pairs(DESC.identifiedDescriptionName) do
-										result, msg = AddItemIdentifiedDesc(ItemID, v)
-										if not result then
-											return false, msg
-										end
-									end
-									if nil ~= DESC.EffectID then
-										result, msg = AddItemEffectInfo(ItemID, DESC.EffectID)
-										if not result then
-											return false, msg
-										end
-									end
-									if nil ~= DESC.costume then
-										result, msg = AddItemIsCostume(ItemID, DESC.costume)
-										if not result then
-											return false, msg
-										end
-									end
-									if nil ~= DESC.PackageID then
-										result, msg = AddItemPackageID(ItemID, DESC.PackageID)
-										if not result then
-											return false, msg
-										end
-									end
-								end
-							end
-							return true, "good"
-							end
-						main_item()
-						`);
+				const { data: parsedItems, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "itemInfo",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: ITEM_INFO_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const fileItems = {};
+						const stagingState = { current: fileItems };
+						bindItemInfoLuaContext(lua.ctx, stagingState, userCharpage);
+						let mounted = false;
+						try {
+							try {
+								lua.doStringSync("tbl = nil; _roItemInfoProcessed = {}");
+							} catch (_e) {}
+							lua.mountFile(filename, buffer);
+							mounted = true;
+							await lua.doFile(filename);
+							const hasDirectRegistrations = Object.keys(fileItems).length > 0;
+							lua.doStringSync(hasDirectRegistrations ? MAIN_ITEM_ALLOW_NO_TBL_LUA : MAIN_ITEM_LUA);
+						} finally {
+							stagingState.current = null;
+							if (mounted) try {
+								lua.unmountFile(filename);
+							} catch (_e) {}
+							try {
+								lua.doStringSync("tbl = nil; _roItemInfoProcessed = nil");
+							} catch (_e) {}
+						}
+						if (Object.keys(fileItems).length === 0) throw new Error("No usable item records found in \"" + filename + "\"");
+						return fileItems;
+					}
+				});
+				if (!parsedItems || typeof parsedItems !== "object" || Object.keys(parsedItems).length === 0) return;
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				applyParsedItemMap(parsedItems);
 				wasSuccessful = true;
 			} catch (error) {
 				console.error("[loadItemInfo] Error: ", error);
 			} finally {
-				lua.unmountFile(filename);
-				onEnd(wasSuccessful);
+				if (typeof onEnd === "function") onEnd(wasSuccessful);
 			}
-		}).catch((error) => {
+		}).catch((_error) => {
 			if (typeof onEnd === "function") onEnd(false);
+		});
+	}
+	/**
+	* Load an ordered list of custom item-info Lua files as a single cacheable unit,
+	* preserving shared Lua `tbl` state and first-file-wins precedence across the list.
+	*
+	* @param {string[]} files
+	* @param {Function|null} _callback
+	* @param {Function} [onEnd]
+	*/
+	function loadItemInfoList(files, _callback, onEnd) {
+		if (!Array.isArray(files) || files.length === 0) {
+			if (typeof onEnd === "function") onEnd();
+			return;
+		}
+		const normalizedFiles = files.map(normalizeItemInfoPath);
+		Promise.all(normalizedFiles.map((path) => new Promise((resolve) => {
+			Client.loadFile(path, (file) => {
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				resolve({
+					path,
+					buffer: buffer && buffer.byteLength > 0 ? buffer : null
+				});
+			}, () => resolve({
+				path,
+				buffer: null
+			}));
+		}))).then(async (entries) => {
+			const loadedEntries = entries.filter((entry) => entry.buffer);
+			if (loadedEntries.length === 0) {
+				console.error(`[tryLoadLuaAliases] ERROR: All ${normalizedFiles.length} tryes to find ${normalizedFiles[0]} failed. Verify your ${normalizedFiles[0]} filename.`);
+				return;
+			}
+			const userCharpage = resolveUserCharpage();
+			const sourceKey = entries.map((entry) => entry.buffer ? entry.path : entry.path + "#missing");
+			const buffers = loadedEntries.map((entry) => entry.buffer);
+			try {
+				const { data: parsedItems, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "itemInfo",
+					sourceKey,
+					buffers,
+					charpage: userCharpage,
+					parserVersion: ITEM_INFO_PARSER_VERSION,
+					parse: async () => {
+						const combinedItems = {};
+						const stagingState = { current: null };
+						bindItemInfoLuaContext(lua.ctx, stagingState, userCharpage, combinedItems);
+						let anySucceeded = false;
+						try {
+							try {
+								lua.doStringSync(INIT_ITEM_LIST_LUA);
+							} catch (_e) {}
+							for (let i = 0; i < loadedEntries.length; ++i) {
+								const { path, buffer } = loadedEntries[i];
+								console.log("Loading file \"" + path + "\"...");
+								const fileItems = {};
+								stagingState.current = fileItems;
+								let mounted = false;
+								try {
+									try {
+										lua.doStringSync(SNAPSHOT_TBL_LUA);
+									} catch (_e) {}
+									lua.mountFile(path, buffer);
+									mounted = true;
+									await lua.doFile(path);
+									const hasDirectRegistrations = Object.keys(fileItems).length > 0;
+									lua.doStringSync(hasDirectRegistrations ? MAIN_ITEM_ALLOW_NO_TBL_LUA : MAIN_ITEM_LUA);
+									const newlyCommittedDirectIds = [];
+									for (const [itemId, item] of Object.entries(fileItems)) if (!Object.prototype.hasOwnProperty.call(combinedItems, itemId)) {
+										combinedItems[itemId] = item;
+										if (hasDirectRegistrations && /^\d+$/.test(itemId)) newlyCommittedDirectIds.push(itemId);
+									}
+									if (newlyCommittedDirectIds.length > 0) try {
+										lua.doStringSync(newlyCommittedDirectIds.map((id) => `_roItemInfoProcessed[${id}] = true`).join("\n"));
+									} catch (_e) {}
+									anySucceeded = true;
+								} catch (error) {
+									console.error("[loadItemInfo] Error loading " + path + ": ", error);
+									try {
+										lua.doStringSync(RESTORE_TBL_LUA);
+									} catch (_e) {}
+								} finally {
+									stagingState.current = null;
+									if (mounted) try {
+										lua.unmountFile(path);
+									} catch (_e) {}
+								}
+							}
+							if (!anySucceeded) throw new Error("All custom itemInfo files failed to parse");
+						} finally {
+							stagingState.current = null;
+							try {
+								lua.doStringSync("tbl = nil; _roItemInfoProcessed = nil; _roSavedTblRef = nil; _roSavedTblEntries = nil; _roSavedTblMt = nil; _roSavedCallbacks = nil; _roNativeCallbacks = nil");
+							} catch (_e) {}
+						}
+						return combinedItems;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + loadedEntries.map((e) => e.path).join(", ") + "\" from parsed cache.");
+				applyParsedItemMap(parsedItems);
+			} catch (error) {
+				console.error("[loadItemInfo] Error: ", error);
+			}
+		}).finally(() => {
+			if (typeof onEnd === "function") onEnd();
 		});
 	}
 	function loadLaphineSysFile(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
+				if (!buffer || !(buffer.byteLength > 0)) return;
 				const userCharpage = resolveUserCharpage();
-				ctx.AddLaphineSysItem = (key, ItemID, NeedCount, NeedRefineMin, NeedRefineMax, NeedSource_String) => {
-					const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
-					const decoded_NeedSource_String = NeedSource_String && NeedSource_String.length > 1 ? userStringDecoder.decode(NeedSource_String, userCharpage) : "";
-					LaphineSysTable[decoded_key] = {
-						ItemID,
-						NeedCount,
-						NeedRefineMin,
-						NeedRefineMax,
-						SourceItems: new Array(),
-						NeedSource_String: decoded_NeedSource_String
-					};
-					return 1;
-				};
-				ctx.AddLaphineSysSourceItem = (key, name, count, ItemID) => {
-					const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
-					const decoded_name = name && name.length > 1 ? userStringDecoder.decode(name) : "";
-					LaphineSysTable[decoded_key].SourceItems.push({
-						name: decoded_name,
-						count,
-						id: ItemID
-					});
-					return 1;
-				};
-				lua.mountFile("lapineddukddakbox.lub", buffer);
-				await lua.doFile("lapineddukddakbox.lub");
-				lua.doStringSync(`
-						function main_laphynesys()
-                            for key, value in pairs(tblLapineDdukddakBox.sources) do
-                                result, msg = AddLaphineSysItem(key, value.ItemID, value.NeedCount, value.NeedRefineMin, value.NeedRefineMax, value.NeedSource_String)
-                                if not result then
-                                    return false, msg
-                                end
-                                for _, item in ipairs(value.SourceItems) do
-                                    result, msg = AddLaphineSysSourceItem(key, item[1], item[2], item[3])
-                                    if not result then
-                                        return false, msg
-                                    end
-
-                                end
-                            end
-                        end
-                        main_laphynesys()
-					`);
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "laphineSys",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: ITEM_INFO_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const result = {};
+						const ctx = lua.ctx;
+						ctx.AddLaphineSysItem = (key, ItemID, NeedCount, NeedRefineMin, NeedRefineMax, NeedSource_String) => {
+							const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
+							const decoded_NeedSource_String = NeedSource_String && NeedSource_String.length > 1 ? userStringDecoder.decode(NeedSource_String, userCharpage) : "";
+							result[decoded_key] = {
+								ItemID,
+								NeedCount,
+								NeedRefineMin,
+								NeedRefineMax,
+								SourceItems: [],
+								NeedSource_String: decoded_NeedSource_String
+							};
+							return 1;
+						};
+						ctx.AddLaphineSysSourceItem = (key, name, count, ItemID) => {
+							const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
+							const decoded_name = name && name.length > 1 ? userStringDecoder.decode(name) : "";
+							result[decoded_key].SourceItems.push({
+								name: decoded_name,
+								count,
+								id: ItemID
+							});
+							return 1;
+						};
+						try {
+							lua.mountFile("lapineddukddakbox.lub", buffer);
+							await lua.doFile("lapineddukddakbox.lub");
+							lua.doStringSync(`
+									function main_laphynesys()
+										for key, value in pairs(tblLapineDdukddakBox.sources) do
+											result, msg = AddLaphineSysItem(key, value.ItemID, value.NeedCount, value.NeedRefineMin, value.NeedRefineMax, value.NeedSource_String)
+											if not result then
+												return false, msg
+											end
+											for _, item in ipairs(value.SourceItems) do
+												result, msg = AddLaphineSysSourceItem(key, item[1], item[2], item[3])
+												if not result then
+													return false, msg
+												end
+											end
+										end
+									end
+									main_laphynesys()
+								`);
+						} finally {
+							lua.unmountFile("lapineddukddakbox.lub");
+						}
+						return result;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) Object.assign(LaphineSysTable, parsed);
 			} catch (error) {
 				console.error("[loadLaphineSysFile] Error: ", error);
 			} finally {
-				lua.unmountFile("lapineddukddakbox.lub");
 				onEnd();
 			}
 		}, onEnd);
@@ -406229,91 +409356,140 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 	function loadLaphineUpgFile(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
+				if (!buffer || !(buffer.byteLength > 0)) return;
 				const userCharpage = resolveUserCharpage();
-				ctx.AddLaphineUpgradeItem = (key, ItemID, NeedCount, NeedRefineMin, NeedRefineMax, NeedSource_String, NeedOptionNumMin, NotSocketEnchantItem) => {
-					const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
-					const decoded_NeedSource_String = NeedSource_String && NeedSource_String.length > 1 ? userStringDecoder.decode(NeedSource_String, userCharpage) : "";
-					LaphineUpgTable[decoded_key] = {
-						ItemID,
-						NeedCount,
-						NeedRefineMin,
-						NeedRefineMax,
-						NeedOptionNumMin,
-						NotSocketEnchantItem,
-						TargetItems: new Array(),
-						NeedSource_String: decoded_NeedSource_String
-					};
-					return 1;
-				};
-				ctx.AddLaphineUpgradeTargetItem = (key, name, ItemID) => {
-					const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
-					const decoded_name = name && name.length > 1 ? userStringDecoder.decode(name) : "";
-					LaphineUpgTable[decoded_key].TargetItems.push({
-						name: decoded_name,
-						id: ItemID
-					});
-					return 1;
-				};
-				lua.mountFile("lapineupgradebox.lub", buffer);
-				await lua.doFile("lapineupgradebox.lub");
-				lua.doStringSync(`
-						function main_laphyneupg()
-                            for key, value in pairs(tblLapineUpgradeBox.targets) do
-                                result, msg = AddLaphineUpgradeItem(key, value.ItemID, value.NeedCount, value.NeedRefineMin, value.NeedRefineMax, value.NeedSource_String, value.NeedOptionNumMin, value.NotSocketEnchantItem)
-                                if not result then
-                                    return false, msg
-                                end
-                                for _, item in ipairs(value.TargetItems) do
-                                    result, msg = AddLaphineUpgradeTargetItem(key, item[1], item[2])
-                                    if not result then
-                                        return false, msg
-                                    end
-
-                                end
-                            end
-                        end
-                        main_laphyneupg()
-					`);
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "laphineUpg",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: ITEM_INFO_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const result = {};
+						const ctx = lua.ctx;
+						ctx.AddLaphineUpgradeItem = (key, ItemID, NeedCount, NeedRefineMin, NeedRefineMax, NeedSource_String, NeedOptionNumMin, NotSocketEnchantItem) => {
+							const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
+							const decoded_NeedSource_String = NeedSource_String && NeedSource_String.length > 1 ? userStringDecoder.decode(NeedSource_String, userCharpage) : "";
+							result[decoded_key] = {
+								ItemID,
+								NeedCount,
+								NeedRefineMin,
+								NeedRefineMax,
+								NeedOptionNumMin,
+								NotSocketEnchantItem,
+								TargetItems: [],
+								NeedSource_String: decoded_NeedSource_String
+							};
+							return 1;
+						};
+						ctx.AddLaphineUpgradeTargetItem = (key, name, ItemID) => {
+							const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
+							const decoded_name = name && name.length > 1 ? userStringDecoder.decode(name) : "";
+							result[decoded_key].TargetItems.push({
+								name: decoded_name,
+								id: ItemID
+							});
+							return 1;
+						};
+						try {
+							lua.mountFile("lapineupgradebox.lub", buffer);
+							await lua.doFile("lapineupgradebox.lub");
+							lua.doStringSync(`
+									function main_laphyneupg()
+										for key, value in pairs(tblLapineUpgradeBox.targets) do
+											result, msg = AddLaphineUpgradeItem(key, value.ItemID, value.NeedCount, value.NeedRefineMin, value.NeedRefineMax, value.NeedSource_String, value.NeedOptionNumMin, value.NotSocketEnchantItem)
+											if not result then
+												return false, msg
+											end
+											for _, item in ipairs(value.TargetItems) do
+												result, msg = AddLaphineUpgradeTargetItem(key, item[1], item[2])
+												if not result then
+													return false, msg
+												end
+											end
+										end
+									end
+									main_laphyneupg()
+								`);
+						} finally {
+							lua.unmountFile("lapineupgradebox.lub");
+						}
+						return result;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) Object.assign(LaphineUpgTable, parsed);
 			} catch (error) {
 				console.error("[loadLaphineUpgFile] Error: ", error);
 			} finally {
-				lua.unmountFile("lapineupgradebox.lub");
 				onEnd();
 			}
 		}, onEnd);
 	}
+	function refreshItemReformIds() {
+		for (const info of Object.values(ItemReformTable.ReformInfo)) {
+			if (!info || typeof info !== "object") continue;
+			if (info.BaseItem && info.BaseItemId === void 0) info.BaseItemId = DB.getItemIdfromBase(info.BaseItem);
+			if (info.ResultItem && info.ResultItemId === void 0) info.ResultItemId = DB.getItemIdfromBase(info.ResultItem);
+			if (Array.isArray(info.Materials)) for (let i = 0; i < info.Materials.length; ++i) {
+				const mat = info.Materials[i];
+				if (mat && mat.Material && mat.MaterialItemID === void 0) mat.MaterialItemID = DB.getItemIdfromBase(mat.Material);
+			}
+		}
+	}
 	function loadItemDBTable(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddDBItemName = (baseItem, itemID) => {
-					const decoded_baseItem = baseItem && baseItem.length > 1 ? userStringDecoder.decode(baseItem) : null;
-					ItemDBNameTbl[decoded_baseItem] = itemID;
-					return 1;
-				};
-				lua.mountFile("ItemDBNameTbl.lub", buffer);
-				await lua.doFile("ItemDBNameTbl.lub");
-				lua.doStringSync(`
-						function main_itemDBTable()
-                            for key, value in pairs(ItemDBNameTbl) do
-                                result, msg = AddDBItemName(key, value)
-                                if not result then
-                                    return false, msg
-                                end
-                        	end
-						end
-                        main_itemDBTable()
-					`);
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "itemDBNameTbl",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: "default",
+					parserVersion: ITEM_INFO_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const names = {};
+						const ctx = lua.ctx;
+						ctx.AddDBItemName = (baseItem, itemID) => {
+							const decoded_baseItem = baseItem && baseItem.length > 1 ? userStringDecoder.decode(baseItem) : null;
+							names[decoded_baseItem] = itemID;
+							return 1;
+						};
+						try {
+							lua.mountFile("ItemDBNameTbl.lub", buffer);
+							await lua.doFile("ItemDBNameTbl.lub");
+							lua.doStringSync(`
+									function main_itemDBTable()
+										for key, value in pairs(ItemDBNameTbl) do
+											result, msg = AddDBItemName(key, value)
+											if not result then
+												return false, msg
+											end
+										end
+									end
+									main_itemDBTable()
+								`);
+						} finally {
+							lua.unmountFile("ItemDBNameTbl.lub");
+						}
+						return names;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) {
+					Object.assign(ItemDBNameTbl, parsed);
+					refreshItemReformIds();
+				}
 			} catch (error) {
 				console.error("[loadItemDBTable] Error: ", error);
 			} finally {
-				lua.unmountFile("ItemDBNameTbl.lub");
-				onEnd();
+				if (typeof onEnd === "function") onEnd();
 			}
 		}, onEnd);
 	}
@@ -406962,6 +410138,7 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 		buyingStoreItemList,
 		parseBuyingStoreItem,
 		loadItemInfo,
+		loadItemInfoList,
 		loadLaphineSysFile,
 		loadLaphineUpgFile,
 		loadItemDBTable,
@@ -406969,13 +410146,97 @@ function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 		loadEnchantListFile
 	};
 }
-var defaultItems;
+var ITEM_INFO_PARSER_VERSION, MAIN_ITEM_LUA, MAIN_ITEM_ALLOW_NO_TBL_LUA, INIT_ITEM_LIST_LUA, SNAPSHOT_TBL_LUA, RESTORE_TBL_LUA, defaultItems;
 var init_ItemDatabase = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_ItemTable();
 	init_ItemRandomOptionTable();
 	init_Client();
+	ITEM_INFO_PARSER_VERSION = 13;
+	MAIN_ITEM_LUA = buildMainItemLua(false);
+	MAIN_ITEM_ALLOW_NO_TBL_LUA = buildMainItemLua(true);
+	INIT_ITEM_LIST_LUA = `
+	tbl = nil
+	_roItemInfoProcessed = {}
+	_roNativeCallbacks = {
+		AddItem = rawget(_G, "AddItem"),
+		AddItemUnidentifiedDesc = rawget(_G, "AddItemUnidentifiedDesc"),
+		AddItemIdentifiedDesc = rawget(_G, "AddItemIdentifiedDesc"),
+		AddItemEffectInfo = rawget(_G, "AddItemEffectInfo"),
+		AddItemIsCostume = rawget(_G, "AddItemIsCostume"),
+		AddItemPackageID = rawget(_G, "AddItemPackageID")
+	}
+`;
+	SNAPSHOT_TBL_LUA = `
+	_roSavedTblRef = nil
+	_roSavedTblEntries = nil
+	_roSavedTblMt = nil
+	if _roNativeCallbacks ~= nil then
+		local cbName, cbFn = next(_roNativeCallbacks, nil)
+		while cbName ~= nil do
+			if rawget(_G, cbName) == nil then
+				rawset(_G, cbName, cbFn)
+			end
+			cbName, cbFn = next(_roNativeCallbacks, cbName)
+		end
+	end
+	_roSavedCallbacks = {
+		AddItem = rawget(_G, "AddItem"),
+		AddItemUnidentifiedDesc = rawget(_G, "AddItemUnidentifiedDesc"),
+		AddItemIdentifiedDesc = rawget(_G, "AddItemIdentifiedDesc"),
+		AddItemEffectInfo = rawget(_G, "AddItemEffectInfo"),
+		AddItemIsCostume = rawget(_G, "AddItemIsCostume"),
+		AddItemPackageID = rawget(_G, "AddItemPackageID")
+	}
+	if type(tbl) == "table" then
+		_roSavedTblRef = tbl
+		local _getmt = (debug and debug.getmetatable) or getmetatable
+		_roSavedTblMt = _getmt(tbl)
+		_roSavedTblEntries = {}
+		local k, v = next(tbl, nil)
+		while k ~= nil do
+			rawset(_roSavedTblEntries, k, v)
+			k, v = next(tbl, k)
+		end
+	end
+`;
+	RESTORE_TBL_LUA = `
+	if _roSavedCallbacks ~= nil then
+		rawset(_G, "AddItem", _roSavedCallbacks.AddItem)
+		rawset(_G, "AddItemUnidentifiedDesc", _roSavedCallbacks.AddItemUnidentifiedDesc)
+		rawset(_G, "AddItemIdentifiedDesc", _roSavedCallbacks.AddItemIdentifiedDesc)
+		rawset(_G, "AddItemEffectInfo", _roSavedCallbacks.AddItemEffectInfo)
+		rawset(_G, "AddItemIsCostume", _roSavedCallbacks.AddItemIsCostume)
+		rawset(_G, "AddItemPackageID", _roSavedCallbacks.AddItemPackageID)
+	end
+	if _roSavedTblRef ~= nil then
+		local _setmt = (debug and debug.setmetatable) or setmetatable
+		pcall(_setmt, _roSavedTblRef, nil)
+		local k = next(_roSavedTblRef, nil)
+		while k ~= nil do
+			local nextK = next(_roSavedTblRef, k)
+			if rawget(_roSavedTblEntries, k) == nil then
+				rawset(_roSavedTblRef, k, nil)
+			end
+			k = nextK
+		end
+		local sk, sv = next(_roSavedTblEntries, nil)
+		while sk ~= nil do
+			rawset(_roSavedTblRef, sk, sv)
+			sk, sv = next(_roSavedTblEntries, sk)
+		end
+		pcall(_setmt, _roSavedTblRef, _roSavedTblMt)
+		tbl = _roSavedTblRef
+	else
+		tbl = nil
+	end
+	_roSavedTblRef = nil
+	_roSavedTblEntries = nil
+	_roSavedTblMt = nil
+	_roSavedCallbacks = nil
+`;
 	defaultItems = Object.fromEntries(Object.entries(ItemTable_default).map(([id, item]) => [id, { ...item }]));
 }));
 // src/DB/Monsters/MonsterNameTable.js
@@ -409509,1603 +412770,94 @@ var init_ResourceTableRows = __esmMin((() => {
 function loadWeaponTable(filename, callback, onEnd) {
 	Client.loadFile(filename, async function(file) {
 		try {
-			console.log("Loading file \"" + filename + "\"...");
 			const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-			const ctx = lua.ctx;
-			ctx.AddWeaponName = (weaponID, weaponName) => {
-				const decoded_weaponName = weaponName && weaponName.length > 0 ? userStringDecoder$2.decode(weaponName) : "";
-				WeaponName[weaponID] = decoded_weaponName;
-				return 1;
-			};
-			ctx.AddWeaponHitSound = (weaponID, soundFile) => {
-				const decoded_soundFile = soundFile && soundFile.length > 0 ? userStringDecoder$2.decode(soundFile) : "";
-				WeaponSound[weaponID] = decoded_soundFile;
-				return 1;
-			};
-			ctx.AddExpansionWeapon = (weaponID, expansionWeaponID) => {
-				WeaponTypeExpansion[weaponID] = expansionWeaponID;
-				return 1;
-			};
-			lua.mountFile("weapontable.lub", buffer);
-			await lua.doFile("weapontable.lub");
-			lua.doStringSync(`  
-						function main_weapontable()  
-							-- Process WeaponNameTable  
-							if type(WeaponNameTable) == "table" then  
-								for weaponID, weaponName in pairs(WeaponNameTable) do  
-									result, msg = AddWeaponName(weaponID, weaponName)  
-									if not result then  
-										return false, msg  
-									end  
-								end  
-							end  
-							
-							-- Process WeaponHitWaveNameTable  (seems like gravity is still using the hardcoded sound files)
-							-- uncomment this if you want to use the custom sound files
-							--if type(WeaponHitWaveNameTable) == "table" then  
-							--	for weaponID, soundFile in pairs(WeaponHitWaveNameTable) do  
-							--		result, msg = AddWeaponHitSound(weaponID, soundFile)  
-							--		if not result then  
-							--			return false, msg  
-							--		end  
-							--	end  
-							--end  
+			if (!buffer || !(buffer.byteLength > 0)) return;
+			const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+				lua,
+				tableId: "weaponTable",
+				sourceKey: filename,
+				buffers: [buffer],
+				charpage: "default",
+				parserVersion: WEAPON_TABLE_PARSER_VERSION,
+				parse: async () => {
+					console.log("Loading file \"" + filename + "\"...");
+					const weapons = {};
+					const hitSounds = {};
+					const expansions = {};
+					const ctx = lua.ctx;
+					ctx.AddWeaponName = (weaponID, weaponName) => {
+						weapons[weaponID] = weaponName && weaponName.length > 0 ? userStringDecoder$2.decode(weaponName) : "";
+						return 1;
+					};
+					ctx.AddWeaponHitSound = (weaponID, soundFile) => {
+						hitSounds[weaponID] = soundFile && soundFile.length > 0 ? userStringDecoder$2.decode(soundFile) : "";
+						return 1;
+					};
+					ctx.AddExpansionWeapon = (weaponID, expansionWeaponID) => {
+						expansions[weaponID] = expansionWeaponID;
+						return 1;
+					};
+					try {
+						lua.mountFile("weapontable.lub", buffer);
+						await lua.doFile("weapontable.lub");
+						lua.doStringSync(`
+								function main_weapontable()
+									if type(WeaponNameTable) == "table" then
+										for weaponID, weaponName in pairs(WeaponNameTable) do
+											result, msg = AddWeaponName(weaponID, weaponName)
+											if not result then
+												return false, msg
+											end
+										end
+									end
 
-							-- Process WeaponTypeExpansionTable
-							if type(Expansion_Weapon_IDs) == "table" then  
-								for weaponID, expansionWeaponID in pairs(Expansion_Weapon_IDs) do  
-									result, msg = AddExpansionWeapon(weaponID, expansionWeaponID)  
-									if not result then  
-										return false, msg  
-									end  
-								end  
-							end  
-							
-							return true, "success"  
-						end  
-						main_weapontable()  
-					`);
+									if type(Expansion_Weapon_IDs) == "table" then
+										for weaponID, expansionWeaponID in pairs(Expansion_Weapon_IDs) do
+											result, msg = AddExpansionWeapon(weaponID, expansionWeaponID)
+											if not result then
+												return false, msg
+											end
+										end
+									end
+
+									return true, "success"
+								end
+								main_weapontable()
+							`);
+					} finally {
+						lua.unmountFile("weapontable.lub");
+					}
+					return {
+						weapons,
+						hitSounds,
+						expansions
+					};
+				}
+			});
+			if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+			if (parsed) {
+				Object.assign(WeaponName, parsed.weapons);
+				Object.assign(WeaponSound, parsed.hitSounds);
+				Object.assign(WeaponTypeExpansion, parsed.expansions);
+			}
 		} catch (error) {
 			console.error("[loadWeaponTable] Error: ", error);
 		} finally {
-			lua.unmountFile("weapontable.lub");
 			onEnd();
 		}
 	}, onEnd);
 }
-var userStringDecoder$2;
+var WEAPON_TABLE_PARSER_VERSION, userStringDecoder$2;
 var init_WeaponTableLoader = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_WeaponTable();
 	init_WeaponHitSoundTable();
 	init_WeaponTypeExpansion();
 	init_Client();
+	WEAPON_TABLE_PARSER_VERSION = 1;
 	userStringDecoder$2 = CodepageManager;
-}));
-// src/DB/TownInfo.js
-var exports$1;
-var init_TownInfo = __esmMin((() => {
-	exports$1 = {};
-	exports$1["einbech"] = [
-		{
-			Name: "Kafra Employee",
-			X: 181,
-			Y: 132,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 67,
-			Y: 37,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 48,
-			Y: 214,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 176,
-			Y: 136,
-			Type: 0
-		}
-	];
-	exports$1["morocc"] = [
-		{
-			Name: "Kafra Employee",
-			X: 160,
-			Y: 258,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 156,
-			Y: 97,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 153,
-			Y: 286,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 154,
-			Y: 38,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 296,
-			Y: 213,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 28,
-			Y: 170,
-			Type: 4
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 253,
-			Y: 56,
-			Type: 1
-		},
-		{
-			Name: "Blacksmith",
-			X: 47,
-			Y: 47,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 197,
-			Y: 66,
-			Type: 5
-		},
-		{
-			Name: "Inn",
-			X: 273,
-			Y: 269,
-			Type: 5
-		}
-	];
-	exports$1["pay_arche"] = [
-		{
-			Name: "Kafra Employee",
-			X: 55,
-			Y: 123,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 86,
-			Y: 33,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 71,
-			Y: 156,
-			Type: 0
-		}
-	];
-	exports$1["aldebaran"] = [
-		{
-			Name: "Kafra Employee",
-			X: 143,
-			Y: 119,
-			Type: 6
-		},
-		{
-			Name: "Soldier",
-			X: 139,
-			Y: 63,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 243,
-			Y: 143,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 135,
-			Y: 243,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 36,
-			Y: 135,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 197,
-			Y: 70,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 72,
-			Y: 197,
-			Type: 1
-		}
-	];
-	exports$1["xmas"] = [
-		{
-			Name: "Lutie Guide",
-			X: 140,
-			Y: 137,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 122,
-			Y: 131,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 171,
-			Y: 158,
-			Type: 1
-		}
-	];
-	exports$1["gef_fild10"] = [{
-		Name: "Kafra Employee",
-		X: 73,
-		Y: 340,
-		Type: 6
-	}];
-	exports$1["mjolnir_02"] = [{
-		Name: "Kafra Employee",
-		X: 82,
-		Y: 362,
-		Type: 6
-	}];
-	exports$1["comodo"] = [
-		{
-			Name: "Kafra Employee",
-			X: 195,
-			Y: 150,
-			Type: 6
-		},
-		{
-			Name: "Comodo Tour Leader",
-			X: 322,
-			Y: 178,
-			Type: 4
-		},
-		{
-			Name: "Comodo Guide",
-			X: 197,
-			Y: 149,
-			Type: 4
-		},
-		{
-			Name: "Comodo Tour Leader",
-			X: 37,
-			Y: 219,
-			Type: 4
-		},
-		{
-			Name: "Comodo Guide",
-			X: 181,
-			Y: 347,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 92,
-			Y: 128,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 266,
-			Y: 74,
-			Type: 1
-		}
-	];
-	exports$1["gonryun"] = [
-		{
-			Name: "Kafra Employee",
-			X: 159,
-			Y: 122,
-			Type: 6
-		},
-		{
-			Name: "Kunroon Guide",
-			X: 163,
-			Y: 60,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 147,
-			Y: 84,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 174,
-			Y: 101,
-			Type: 1
-		},
-		{
-			Name: "Armor Dealer",
-			X: 173,
-			Y: 84,
-			Type: 2
-		}
-	];
-	exports$1["payon"] = [
-		{
-			Name: "Kafra Employee",
-			X: 181,
-			Y: 104,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 175,
-			Y: 226,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 160,
-			Y: 67,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 151,
-			Y: 182,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 221,
-			Y: 85,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 233,
-			Y: 324,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 144,
-			Y: 85,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 139,
-			Y: 159,
-			Type: 1
-		},
-		{
-			Name: "Antonio",
-			X: 144,
-			Y: 173,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 220,
-			Y: 117,
-			Type: 5
-		}
-	];
-	exports$1["hugel"] = [
-		{
-			Name: "Cool Event Corp. Staff",
-			X: 88,
-			Y: 168,
-			Type: 6
-		},
-		{
-			Name: "Hugel Guide Granny",
-			X: 98,
-			Y: 56,
-			Type: 4
-		},
-		{
-			Name: "Guide Rich King",
-			X: 187,
-			Y: 172,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 93,
-			Y: 167,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 70,
-			Y: 158,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 104,
-			Y: 79,
-			Type: 5
-		}
-	];
-	exports$1["moc_ruins"] = [
-		{
-			Name: "Kafra Employee",
-			X: 59,
-			Y: 157,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 159,
-			Y: 53,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 70,
-			Y: 164,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 65,
-			Y: 44,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 91,
-			Y: 128,
-			Type: 0
-		},
-		{
-			Name: "Tool Dealer",
-			X: 114,
-			Y: 63,
-			Type: 0
-		}
-	];
-	exports$1["umbala"] = [
-		{
-			Name: "Kafra Employee",
-			X: 87,
-			Y: 160,
-			Type: 6
-		},
-		{
-			Name: "Explorer",
-			X: 128,
-			Y: 94,
-			Type: 4
-		},
-		{
-			Name: "Umbala Guide",
-			X: 99,
-			Y: 158,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 136,
-			Y: 127,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 126,
-			Y: 154,
-			Type: 1
-		}
-	];
-	exports$1["brasilis"] = [
-		{
-			Name: "Kafra Employee",
-			X: 197,
-			Y: 221,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 219,
-			Y: 97,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 252,
-			Y: 257,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 244,
-			Y: 243,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 274,
-			Y: 151,
-			Type: 5
-		}
-	];
-	exports$1["veins"] = [
-		{
-			Name: "Cool Event Corp. Staff",
-			X: 208,
-			Y: 128,
-			Type: 6
-		},
-		{
-			Name: "Veins Guide",
-			X: 210,
-			Y: 345,
-			Type: 4
-		},
-		{
-			Name: "Veins Guide",
-			X: 189,
-			Y: 101,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 230,
-			Y: 165,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 149,
-			Y: 180,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 131,
-			Y: 280,
-			Type: 5
-		}
-	];
-	exports$1["izlu2dun"] = [{
-		Name: "Kafra Employee",
-		X: 106,
-		Y: 58,
-		Type: 6
-	}];
-	exports$1["malangdo"] = [
-		{
-			Name: "Kafra Employee",
-			X: 184,
-			Y: 138,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 218,
-			Y: 101,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 232,
-			Y: 163,
-			Type: 0
-		},
-		{
-			Name: "Inn",
-			X: 147,
-			Y: 120,
-			Type: 5
-		}
-	];
-	exports$1["prt_fild05"] = [{
-		Name: "Kafra Employee",
-		X: 290,
-		Y: 224,
-		Type: 6
-	}, {
-		Name: "Tool Dealer",
-		X: 290,
-		Y: 221,
-		Type: 0
-	}];
-	exports$1["amatsu"] = [
-		{
-			Name: "Kafra Employee",
-			X: 102,
-			Y: 149,
-			Type: 6
-		},
-		{
-			Name: "Amatsu Guide",
-			X: 202,
-			Y: 91,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 96,
-			Y: 118,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 129,
-			Y: 117,
-			Type: 1
-		}
-	];
-	exports$1["yuno"] = [
-		{
-			Name: "Kafra Employee",
-			X: 327,
-			Y: 108,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 277,
-			Y: 221,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 152,
-			Y: 187,
-			Type: 6
-		},
-		{
-			Name: "Juno Guide",
-			X: 153,
-			Y: 47,
-			Type: 4
-		},
-		{
-			Name: "Yuno Guide",
-			X: 59,
-			Y: 212,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 193,
-			Y: 142,
-			Type: 0
-		},
-		{
-			Name: "Blacksmith",
-			X: 120,
-			Y: 138,
-			Type: 3
-		}
-	];
-	exports$1["einbroch"] = [
-		{
-			Name: "Kafra Employee",
-			X: 59,
-			Y: 203,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 242,
-			Y: 205,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 72,
-			Y: 202,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 155,
-			Y: 43,
-			Type: 4
-		},
-		{
-			Name: "Einbroch Guide",
-			X: 252,
-			Y: 320,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 162,
-			Y: 317,
-			Type: 4
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 215,
-			Y: 212,
-			Type: 1
-		},
-		{
-			Name: "Blacksmith",
-			X: 255,
-			Y: 109,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 260,
-			Y: 201,
-			Type: 5
-		}
-	];
-	exports$1["alb2trea"] = [{
-		Name: "Kafra Employee",
-		X: 59,
-		Y: 69,
-		Type: 6
-	}];
-	exports$1["malaya"] = [
-		{
-			Name: "Kafra Employee",
-			X: 71,
-			Y: 79,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 234,
-			Y: 204,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 71,
-			Y: 72,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 250,
-			Y: 83,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 224,
-			Y: 204,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 298,
-			Y: 167,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 114,
-			Y: 212,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 178,
-			Y: 211,
-			Type: 5
-		}
-	];
-	exports$1["dicastes01"] = [{
-		Name: "Kafra Employee",
-		X: 136,
-		Y: 106,
-		Type: 6
-	}, {
-		Name: "Traveler Ichack",
-		X: 189,
-		Y: 191,
-		Type: 4
-	}];
-	exports$1["mora"] = [
-		{
-			Name: "Kafra Employee",
-			X: 48,
-			Y: 127,
-			Type: 6
-		},
-		{
-			Name: "Raffle Guide",
-			X: 115,
-			Y: 138,
-			Type: 4
-		},
-		{
-			Name: "Raffle Guide",
-			X: 72,
-			Y: 51,
-			Type: 4
-		},
-		{
-			Name: "Raffle Guide",
-			X: 25,
-			Y: 158,
-			Type: 4
-		},
-		{
-			Name: "Raffle Guide",
-			X: 167,
-			Y: 76,
-			Type: 4
-		},
-		{
-			Name: "Raffle Guide",
-			X: 167,
-			Y: 76,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 112,
-			Y: 110,
-			Type: 0
-		},
-		{
-			Name: "Inn",
-			X: 44,
-			Y: 127,
-			Type: 5
-		}
-	];
-	exports$1["lighthalzen"] = [
-		{
-			Name: "Kafra Employee",
-			X: 191,
-			Y: 320,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 164,
-			Y: 100,
-			Type: 6
-		},
-		{
-			Name: "Cool Event Corp. Staff",
-			X: 94,
-			Y: 248,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 207,
-			Y: 310,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 220,
-			Y: 311,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 154,
-			Y: 100,
-			Type: 4
-		},
-		{
-			Name: "Lighthalzen Guide",
-			X: 247,
-			Y: 82,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 307,
-			Y: 224,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 199,
-			Y: 163,
-			Type: 0
-		},
-		{
-			Name: "Tool Dealer",
-			X: 324,
-			Y: 301,
-			Type: 0
-		},
-		{
-			Name: "Inn",
-			X: 159,
-			Y: 133,
-			Type: 5
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 196,
-			Y: 46,
-			Type: 1
-		}
-	];
-	exports$1["geffen"] = [
-		{
-			Name: "Kafra Employee",
-			X: 120,
-			Y: 62,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 203,
-			Y: 123,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 203,
-			Y: 116,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 118,
-			Y: 62,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 36,
-			Y: 123,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 123,
-			Y: 203,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 44,
-			Y: 86,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 99,
-			Y: 140,
-			Type: 1
-		},
-		{
-			Name: "Blacksmith",
-			X: 182,
-			Y: 59,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 172,
-			Y: 174,
-			Type: 5
-		}
-	];
-	exports$1["moscovia"] = [
-		{
-			Name: "Kafra Staff",
-			X: 223,
-			Y: 191,
-			Type: 6
-		},
-		{
-			Name: "Moscovia Guide",
-			X: 161,
-			Y: 76,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 223,
-			Y: 174,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 185,
-			Y: 189,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 229,
-			Y: 208,
-			Type: 5
-		},
-		{
-			Name: "Armor Dealer",
-			X: 203,
-			Y: 170,
-			Type: 2
-		}
-	];
-	exports$1["ayothaya"] = [
-		{
-			Name: "Kafra Employee",
-			X: 212,
-			Y: 169,
-			Type: 6
-		},
-		{
-			Name: "Noi",
-			X: 203,
-			Y: 169,
-			Type: 4
-		},
-		{
-			Name: "Ayothaya Guide Noa",
-			X: 146,
-			Y: 86,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 131,
-			Y: 86,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 165,
-			Y: 90,
-			Type: 1
-		}
-	];
-	exports$1["alberta"] = [
-		{
-			Name: "Kafra Employee",
-			X: 28,
-			Y: 229,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 113,
-			Y: 60,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 23,
-			Y: 238,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 184,
-			Y: 143,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 120,
-			Y: 60,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 98,
-			Y: 154,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 117,
-			Y: 37,
-			Type: 1
-		},
-		{
-			Name: "Blacksmith",
-			X: 35,
-			Y: 41,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 65,
-			Y: 233,
-			Type: 5
-		}
-	];
-	exports$1["louyang"] = [
-		{
-			Name: "Kafra Employee",
-			X: 210,
-			Y: 104,
-			Type: 6
-		},
-		{
-			Name: "Information Envoy",
-			X: 224,
-			Y: 104,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 135,
-			Y: 98,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 145,
-			Y: 172,
-			Type: 1
-		}
-	];
-	exports$1["dewata"] = [
-		{
-			Name: "Kafra Employee",
-			X: 202,
-			Y: 184,
-			Type: 6
-		},
-		{
-			Name: "Dewata Guide",
-			X: 202,
-			Y: 106,
-			Type: 4
-		},
-		{
-			Name: "Dewata Guide",
-			X: 197,
-			Y: 184,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 182,
-			Y: 164,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 218,
-			Y: 164,
-			Type: 1
-		},
-		{
-			Name: "Armor Dealer",
-			X: 158,
-			Y: 182,
-			Type: 2
-		}
-	];
-	exports$1["prontera"] = [
-		{
-			Name: "Kafra Employee",
-			X: 146,
-			Y: 89,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 151,
-			Y: 29,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 282,
-			Y: 200,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 29,
-			Y: 207,
-			Type: 6
-		},
-		{
-			Name: "Kafra Employee",
-			X: 152,
-			Y: 326,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 154,
-			Y: 187,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 282,
-			Y: 208,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 29,
-			Y: 200,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 160,
-			Y: 29,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 151,
-			Y: 330,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 134,
-			Y: 221,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 175,
-			Y: 220,
-			Type: 1
-		},
-		{
-			Name: "Blacksmith",
-			X: 179,
-			Y: 184,
-			Type: 3
-		},
-		{
-			Name: "Inn",
-			X: 204,
-			Y: 191,
-			Type: 5
-		},
-		{
-			Name: "Inn",
-			X: 107,
-			Y: 218,
-			Type: 5
-		}
-	];
-	exports$1["rachel"] = [
-		{
-			Name: "Cool Event Corp. Staff",
-			X: 109,
-			Y: 138,
-			Type: 6
-		},
-		{
-			Name: "Rachel Guide",
-			X: 138,
-			Y: 146,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 83,
-			Y: 78,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 42,
-			Y: 87,
-			Type: 1
-		},
-		{
-			Name: "Inn",
-			X: 115,
-			Y: 149,
-			Type: 5
-		}
-	];
-	exports$1["niflheim"] = [
-		{
-			Name: "Kafra Employee",
-			X: 202,
-			Y: 180,
-			Type: 6
-		},
-		{
-			Name: "Niflheim Guide",
-			X: 201,
-			Y: 187,
-			Type: 4
-		},
-		{
-			Name: "Tool Dealer",
-			X: 217,
-			Y: 196,
-			Type: 0
-		},
-		{
-			Name: "Weapon Dealer",
-			X: 216,
-			Y: 171,
-			Type: 1
-		}
-	];
-	exports$1["izlude"] = [
-		{
-			Name: "Kafra Employee",
-			X: 128,
-			Y: 148,
-			Type: 6
-		},
-		{
-			Name: "Guide",
-			X: 129,
-			Y: 175,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 133,
-			Y: 113,
-			Type: 4
-		},
-		{
-			Name: "Guide",
-			X: 120,
-			Y: 206,
-			Type: 4
-		},
-		{
-			Name: "Store",
-			X: 112,
-			Y: 179,
-			Type: 0
-		},
-		{
-			Name: "Blacksmith",
-			X: 162,
-			Y: 125,
-			Type: 3
-		}
-	];
-}));
-// src/DB/Map/MapLoaders.js
-function createMapLoaders(getUserCharpage) {
-	const userStringDecoder = CodepageManager;
-	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
-	function loadWorldMapInfo(basePath, onEnd) {
-		const files = [
-			"worldviewdata_language.lub",
-			"worldviewdata_list.lub",
-			"worldviewdata_table.lub"
-		];
-		const dirPath = basePath.endsWith("/") ? basePath : basePath + "/";
-		const loadedBuffers = [];
-		function loadNext(index) {
-			if (index >= files.length) {
-				processWorldMapLua();
-				return;
-			}
-			const fullPath = dirPath + files[index];
-			console.log("Loading file \"" + fullPath + "\"...");
-			Client.loadFile(fullPath, function(data) {
-				loadedBuffers.push({
-					name: files[index],
-					data
-				});
-				loadNext(index + 1);
-			}, function() {
-				console.error("[loadWorldMapInfo] - Failed to load " + fullPath);
-				if (onEnd) onEnd();
-			});
-		}
-		async function processWorldMapLua() {
-			try {
-				const ctx = lua.ctx;
-				ctx.AddWorldMapCategory = (id, name, tableKey) => {
-					const decodedName = userStringDecoder.decode(name);
-					const decodedId = userStringDecoder.decode(id);
-					const decodedTableKey = userStringDecoder.decode(tableKey);
-					WorldMap_default$3.push({
-						id: decodedId || decodedTableKey,
-						ep_from: 0,
-						ep_to: 99,
-						name: decodedName,
-						maps: [],
-						_tableKey: decodedTableKey
-					});
-					return 1;
-				};
-				ctx.AddMapToWorld = (dgIndex, worldTableKey, rswName, left, top, right, bottom, nameDisplay, level, mapType) => {
-					const decodedTableKey = userStringDecoder.decode(worldTableKey);
-					let decodedRsw = userStringDecoder.decode(rswName);
-					const decodedName = userStringDecoder.decode(nameDisplay, resolveUserCharpage());
-					const decodedLevel = level ? userStringDecoder.decode(level) : "";
-					const world = WorldMap_default$3.find((w) => w._tableKey === decodedTableKey);
-					if (mapType === 1) {
-						const originalMap = world.maps.find((m) => m.index === dgIndex && m.type === 0);
-						if (originalMap) decodedRsw = originalMap.id;
-					}
-					if (world) {
-						const mapId = decodedRsw.toLowerCase().replace(".rsw", "").replace(".gat", "");
-						world.maps.push({
-							index: dgIndex,
-							id: mapId,
-							ep_from: 0,
-							ep_to: 99,
-							name: decodedName,
-							top,
-							left,
-							width: right - left,
-							height: bottom - top,
-							moblevel: decodedLevel,
-							type: mapType
-						});
-					}
-					return 1;
-				};
-				for (let i = 0; i < loadedBuffers.length; i++) {
-					const f = loadedBuffers[i];
-					const buffer = f.data instanceof ArrayBuffer ? new Uint8Array(f.data) : f.data;
-					lua.mountFile(f.name, buffer);
-					await lua.doFile(f.name);
-				}
-				WorldMap_default$3.splice(0, WorldMap_default$3.length);
-				lua.doStringSync(`
-					function main_worldmap_process()
-						if World_List == nil then return end
-
-						for _, worldData in ipairs(World_List) do
-							-- worldData structure: { Name, MainTableName, DungeonTableName, BgImage }
-							local worldName = worldData[1]
-							local mainTableStr = worldData[2]
-							local dgTableStr = worldData[3]
-							local resourceStr = worldData[4]
-
-							-- Add the world category
-							AddWorldMapCategory(resourceStr, worldName, mainTableStr)
-
-							-- Fetch the actual table using the string name (global variable)
-							local mapTable = _G[mainTableStr]
-
-							if mapTable ~= nil then
-								for _, mapEntry in ipairs(mapTable) do
-									-- mapEntry structure: { Index, "map.rsw", left, top, right, bottom, LocalizedName, ... }
-									local index = mapEntry[1]
-									local rswName = mapEntry[2]
-									local left = mapEntry[3]
-									local top = mapEntry[4]
-									local right = mapEntry[5]
-									local bottom = mapEntry[6]
-									local nameDisplay = mapEntry[7] or "" -- This is resolved from WORLD_MSGID by Lua automatically
-									local level = mapEntry[8] or 0
-
-									AddMapToWorld(index, mainTableStr, rswName, left, top, right, bottom, nameDisplay, level, 0)
-								end
-							end
-
-							mapTable = _G[dgTableStr]
-
-							if mapTable ~= nil then
-								for _, mapEntry in ipairs(mapTable) do
-									local index = mapEntry[1]
-									local left = mapEntry[2]
-									local top = mapEntry[3]
-									local right = mapEntry[4]
-									local bottom = mapEntry[5]
-									local nameDisplay = mapEntry[6] or ""
-									local level = mapEntry[7] or 0
-
-									AddMapToWorld(index, mainTableStr, "", left, top, right, bottom, nameDisplay, level, 1)
-								end
-							end
-
-						end
-					end
-					main_worldmap_process()
-				`);
-				WorldMap_default$3.forEach((w) => delete w._tableKey);
-			} catch (e) {
-				console.error("[loadWorldMapInfo] Lua Error:", e);
-			} finally {
-				loadedBuffers.forEach((f) => lua.unmountFile(f.name));
-				if (onEnd) onEnd();
-			}
-		}
-		loadNext(0);
-	}
-	function loadTownInfoFile(filename, callback, onEnd) {
-		Client.loadFile(filename, async function(file) {
-			console.log("Loading file \"" + filename + "\"...");
-			try {
-				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddTownInfo = function AddTownInfo(mapName, name, X, Y, TYPE) {
-					mapName = userStringDecoder.decode(mapName);
-					exports$1[mapName] = [];
-					exports$1[mapName].push({
-						Name: userStringDecoder.decode(name, resolveUserCharpage()),
-						X,
-						Y,
-						Type: TYPE
-					});
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync("main()");
-			} catch (error) {
-				console.error("[loadTownInfoFile] Error: ", error);
-			} finally {
-				lua.unmountFile(filename);
-				onEnd();
-			}
-		}, onEnd);
-	}
-	function loadPrivateAirship(filename, callback, onEnd) {
-		Client.loadFile(filename, async function(file) {
-			console.log("Loading file \"" + filename + "\"...");
-			let success = false;
-			try {
-				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				PrivateAirship$1.reset();
-				ctx.InsertStartableMap = (mapName) => {
-					PrivateAirship$1.addStartableMap(userStringDecoder.decode(mapName));
-					return 1;
-				};
-				ctx.InsertEndableMap = (mapName) => {
-					PrivateAirship$1.addEndableMap(userStringDecoder.decode(mapName));
-					return 1;
-				};
-				ctx.InsertNeedItem = (itemId) => {
-					PrivateAirship$1.addNeedItem(itemId);
-					return 1;
-				};
-				lua.mountFile(filename, buffer);
-				await lua.doFile(filename);
-				lua.doStringSync("main()");
-				success = PrivateAirship$1.isLoaded();
-			} catch (error) {
-				console.error("[loadPrivateAirship] Error: ", error);
-				PrivateAirship$1.reset();
-			} finally {
-				lua.unmountFile(filename);
-				onEnd(success);
-			}
-		}, () => onEnd(false));
-	}
-	return {
-		loadWorldMapInfo,
-		loadTownInfoFile,
-		loadPrivateAirship
-	};
-}
-var init_MapLoaders = __esmMin((() => {
-	init_CodepageManager();
-	init_LuaRuntime();
-	init_WorldMap$3();
-	init_TownInfo();
-	init_PrivateAirship$3();
-	init_Client();
 }));
 // src/DB/Map/MapTable.js
 var MapInfo;
@@ -418022,9 +419774,1325 @@ var init_MapTable = __esmMin((() => {
 		"que_dan01.rsw": { displayName: "Hugel Field" }
 	};
 }));
+// src/DB/TownInfo.js
+var exports$1;
+var init_TownInfo = __esmMin((() => {
+	exports$1 = {};
+	exports$1["einbech"] = [
+		{
+			Name: "Kafra Employee",
+			X: 181,
+			Y: 132,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 67,
+			Y: 37,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 48,
+			Y: 214,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 176,
+			Y: 136,
+			Type: 0
+		}
+	];
+	exports$1["morocc"] = [
+		{
+			Name: "Kafra Employee",
+			X: 160,
+			Y: 258,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 156,
+			Y: 97,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 153,
+			Y: 286,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 154,
+			Y: 38,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 296,
+			Y: 213,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 28,
+			Y: 170,
+			Type: 4
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 253,
+			Y: 56,
+			Type: 1
+		},
+		{
+			Name: "Blacksmith",
+			X: 47,
+			Y: 47,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 197,
+			Y: 66,
+			Type: 5
+		},
+		{
+			Name: "Inn",
+			X: 273,
+			Y: 269,
+			Type: 5
+		}
+	];
+	exports$1["pay_arche"] = [
+		{
+			Name: "Kafra Employee",
+			X: 55,
+			Y: 123,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 86,
+			Y: 33,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 71,
+			Y: 156,
+			Type: 0
+		}
+	];
+	exports$1["aldebaran"] = [
+		{
+			Name: "Kafra Employee",
+			X: 143,
+			Y: 119,
+			Type: 6
+		},
+		{
+			Name: "Soldier",
+			X: 139,
+			Y: 63,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 243,
+			Y: 143,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 135,
+			Y: 243,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 36,
+			Y: 135,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 197,
+			Y: 70,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 72,
+			Y: 197,
+			Type: 1
+		}
+	];
+	exports$1["xmas"] = [
+		{
+			Name: "Lutie Guide",
+			X: 140,
+			Y: 137,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 122,
+			Y: 131,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 171,
+			Y: 158,
+			Type: 1
+		}
+	];
+	exports$1["gef_fild10"] = [{
+		Name: "Kafra Employee",
+		X: 73,
+		Y: 340,
+		Type: 6
+	}];
+	exports$1["mjolnir_02"] = [{
+		Name: "Kafra Employee",
+		X: 82,
+		Y: 362,
+		Type: 6
+	}];
+	exports$1["comodo"] = [
+		{
+			Name: "Kafra Employee",
+			X: 195,
+			Y: 150,
+			Type: 6
+		},
+		{
+			Name: "Comodo Tour Leader",
+			X: 322,
+			Y: 178,
+			Type: 4
+		},
+		{
+			Name: "Comodo Guide",
+			X: 197,
+			Y: 149,
+			Type: 4
+		},
+		{
+			Name: "Comodo Tour Leader",
+			X: 37,
+			Y: 219,
+			Type: 4
+		},
+		{
+			Name: "Comodo Guide",
+			X: 181,
+			Y: 347,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 92,
+			Y: 128,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 266,
+			Y: 74,
+			Type: 1
+		}
+	];
+	exports$1["gonryun"] = [
+		{
+			Name: "Kafra Employee",
+			X: 159,
+			Y: 122,
+			Type: 6
+		},
+		{
+			Name: "Kunroon Guide",
+			X: 163,
+			Y: 60,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 147,
+			Y: 84,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 174,
+			Y: 101,
+			Type: 1
+		},
+		{
+			Name: "Armor Dealer",
+			X: 173,
+			Y: 84,
+			Type: 2
+		}
+	];
+	exports$1["payon"] = [
+		{
+			Name: "Kafra Employee",
+			X: 181,
+			Y: 104,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 175,
+			Y: 226,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 160,
+			Y: 67,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 151,
+			Y: 182,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 221,
+			Y: 85,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 233,
+			Y: 324,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 144,
+			Y: 85,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 139,
+			Y: 159,
+			Type: 1
+		},
+		{
+			Name: "Antonio",
+			X: 144,
+			Y: 173,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 220,
+			Y: 117,
+			Type: 5
+		}
+	];
+	exports$1["hugel"] = [
+		{
+			Name: "Cool Event Corp. Staff",
+			X: 88,
+			Y: 168,
+			Type: 6
+		},
+		{
+			Name: "Hugel Guide Granny",
+			X: 98,
+			Y: 56,
+			Type: 4
+		},
+		{
+			Name: "Guide Rich King",
+			X: 187,
+			Y: 172,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 93,
+			Y: 167,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 70,
+			Y: 158,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 104,
+			Y: 79,
+			Type: 5
+		}
+	];
+	exports$1["moc_ruins"] = [
+		{
+			Name: "Kafra Employee",
+			X: 59,
+			Y: 157,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 159,
+			Y: 53,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 70,
+			Y: 164,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 65,
+			Y: 44,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 91,
+			Y: 128,
+			Type: 0
+		},
+		{
+			Name: "Tool Dealer",
+			X: 114,
+			Y: 63,
+			Type: 0
+		}
+	];
+	exports$1["umbala"] = [
+		{
+			Name: "Kafra Employee",
+			X: 87,
+			Y: 160,
+			Type: 6
+		},
+		{
+			Name: "Explorer",
+			X: 128,
+			Y: 94,
+			Type: 4
+		},
+		{
+			Name: "Umbala Guide",
+			X: 99,
+			Y: 158,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 136,
+			Y: 127,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 126,
+			Y: 154,
+			Type: 1
+		}
+	];
+	exports$1["brasilis"] = [
+		{
+			Name: "Kafra Employee",
+			X: 197,
+			Y: 221,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 219,
+			Y: 97,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 252,
+			Y: 257,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 244,
+			Y: 243,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 274,
+			Y: 151,
+			Type: 5
+		}
+	];
+	exports$1["veins"] = [
+		{
+			Name: "Cool Event Corp. Staff",
+			X: 208,
+			Y: 128,
+			Type: 6
+		},
+		{
+			Name: "Veins Guide",
+			X: 210,
+			Y: 345,
+			Type: 4
+		},
+		{
+			Name: "Veins Guide",
+			X: 189,
+			Y: 101,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 230,
+			Y: 165,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 149,
+			Y: 180,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 131,
+			Y: 280,
+			Type: 5
+		}
+	];
+	exports$1["izlu2dun"] = [{
+		Name: "Kafra Employee",
+		X: 106,
+		Y: 58,
+		Type: 6
+	}];
+	exports$1["malangdo"] = [
+		{
+			Name: "Kafra Employee",
+			X: 184,
+			Y: 138,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 218,
+			Y: 101,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 232,
+			Y: 163,
+			Type: 0
+		},
+		{
+			Name: "Inn",
+			X: 147,
+			Y: 120,
+			Type: 5
+		}
+	];
+	exports$1["prt_fild05"] = [{
+		Name: "Kafra Employee",
+		X: 290,
+		Y: 224,
+		Type: 6
+	}, {
+		Name: "Tool Dealer",
+		X: 290,
+		Y: 221,
+		Type: 0
+	}];
+	exports$1["amatsu"] = [
+		{
+			Name: "Kafra Employee",
+			X: 102,
+			Y: 149,
+			Type: 6
+		},
+		{
+			Name: "Amatsu Guide",
+			X: 202,
+			Y: 91,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 96,
+			Y: 118,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 129,
+			Y: 117,
+			Type: 1
+		}
+	];
+	exports$1["yuno"] = [
+		{
+			Name: "Kafra Employee",
+			X: 327,
+			Y: 108,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 277,
+			Y: 221,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 152,
+			Y: 187,
+			Type: 6
+		},
+		{
+			Name: "Juno Guide",
+			X: 153,
+			Y: 47,
+			Type: 4
+		},
+		{
+			Name: "Yuno Guide",
+			X: 59,
+			Y: 212,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 193,
+			Y: 142,
+			Type: 0
+		},
+		{
+			Name: "Blacksmith",
+			X: 120,
+			Y: 138,
+			Type: 3
+		}
+	];
+	exports$1["einbroch"] = [
+		{
+			Name: "Kafra Employee",
+			X: 59,
+			Y: 203,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 242,
+			Y: 205,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 72,
+			Y: 202,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 155,
+			Y: 43,
+			Type: 4
+		},
+		{
+			Name: "Einbroch Guide",
+			X: 252,
+			Y: 320,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 162,
+			Y: 317,
+			Type: 4
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 215,
+			Y: 212,
+			Type: 1
+		},
+		{
+			Name: "Blacksmith",
+			X: 255,
+			Y: 109,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 260,
+			Y: 201,
+			Type: 5
+		}
+	];
+	exports$1["alb2trea"] = [{
+		Name: "Kafra Employee",
+		X: 59,
+		Y: 69,
+		Type: 6
+	}];
+	exports$1["malaya"] = [
+		{
+			Name: "Kafra Employee",
+			X: 71,
+			Y: 79,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 234,
+			Y: 204,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 71,
+			Y: 72,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 250,
+			Y: 83,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 224,
+			Y: 204,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 298,
+			Y: 167,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 114,
+			Y: 212,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 178,
+			Y: 211,
+			Type: 5
+		}
+	];
+	exports$1["dicastes01"] = [{
+		Name: "Kafra Employee",
+		X: 136,
+		Y: 106,
+		Type: 6
+	}, {
+		Name: "Traveler Ichack",
+		X: 189,
+		Y: 191,
+		Type: 4
+	}];
+	exports$1["mora"] = [
+		{
+			Name: "Kafra Employee",
+			X: 48,
+			Y: 127,
+			Type: 6
+		},
+		{
+			Name: "Raffle Guide",
+			X: 115,
+			Y: 138,
+			Type: 4
+		},
+		{
+			Name: "Raffle Guide",
+			X: 72,
+			Y: 51,
+			Type: 4
+		},
+		{
+			Name: "Raffle Guide",
+			X: 25,
+			Y: 158,
+			Type: 4
+		},
+		{
+			Name: "Raffle Guide",
+			X: 167,
+			Y: 76,
+			Type: 4
+		},
+		{
+			Name: "Raffle Guide",
+			X: 167,
+			Y: 76,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 112,
+			Y: 110,
+			Type: 0
+		},
+		{
+			Name: "Inn",
+			X: 44,
+			Y: 127,
+			Type: 5
+		}
+	];
+	exports$1["lighthalzen"] = [
+		{
+			Name: "Kafra Employee",
+			X: 191,
+			Y: 320,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 164,
+			Y: 100,
+			Type: 6
+		},
+		{
+			Name: "Cool Event Corp. Staff",
+			X: 94,
+			Y: 248,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 207,
+			Y: 310,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 220,
+			Y: 311,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 154,
+			Y: 100,
+			Type: 4
+		},
+		{
+			Name: "Lighthalzen Guide",
+			X: 247,
+			Y: 82,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 307,
+			Y: 224,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 199,
+			Y: 163,
+			Type: 0
+		},
+		{
+			Name: "Tool Dealer",
+			X: 324,
+			Y: 301,
+			Type: 0
+		},
+		{
+			Name: "Inn",
+			X: 159,
+			Y: 133,
+			Type: 5
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 196,
+			Y: 46,
+			Type: 1
+		}
+	];
+	exports$1["geffen"] = [
+		{
+			Name: "Kafra Employee",
+			X: 120,
+			Y: 62,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 203,
+			Y: 123,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 203,
+			Y: 116,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 118,
+			Y: 62,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 36,
+			Y: 123,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 123,
+			Y: 203,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 44,
+			Y: 86,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 99,
+			Y: 140,
+			Type: 1
+		},
+		{
+			Name: "Blacksmith",
+			X: 182,
+			Y: 59,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 172,
+			Y: 174,
+			Type: 5
+		}
+	];
+	exports$1["moscovia"] = [
+		{
+			Name: "Kafra Staff",
+			X: 223,
+			Y: 191,
+			Type: 6
+		},
+		{
+			Name: "Moscovia Guide",
+			X: 161,
+			Y: 76,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 223,
+			Y: 174,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 185,
+			Y: 189,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 229,
+			Y: 208,
+			Type: 5
+		},
+		{
+			Name: "Armor Dealer",
+			X: 203,
+			Y: 170,
+			Type: 2
+		}
+	];
+	exports$1["ayothaya"] = [
+		{
+			Name: "Kafra Employee",
+			X: 212,
+			Y: 169,
+			Type: 6
+		},
+		{
+			Name: "Noi",
+			X: 203,
+			Y: 169,
+			Type: 4
+		},
+		{
+			Name: "Ayothaya Guide Noa",
+			X: 146,
+			Y: 86,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 131,
+			Y: 86,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 165,
+			Y: 90,
+			Type: 1
+		}
+	];
+	exports$1["alberta"] = [
+		{
+			Name: "Kafra Employee",
+			X: 28,
+			Y: 229,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 113,
+			Y: 60,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 23,
+			Y: 238,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 184,
+			Y: 143,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 120,
+			Y: 60,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 98,
+			Y: 154,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 117,
+			Y: 37,
+			Type: 1
+		},
+		{
+			Name: "Blacksmith",
+			X: 35,
+			Y: 41,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 65,
+			Y: 233,
+			Type: 5
+		}
+	];
+	exports$1["louyang"] = [
+		{
+			Name: "Kafra Employee",
+			X: 210,
+			Y: 104,
+			Type: 6
+		},
+		{
+			Name: "Information Envoy",
+			X: 224,
+			Y: 104,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 135,
+			Y: 98,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 145,
+			Y: 172,
+			Type: 1
+		}
+	];
+	exports$1["dewata"] = [
+		{
+			Name: "Kafra Employee",
+			X: 202,
+			Y: 184,
+			Type: 6
+		},
+		{
+			Name: "Dewata Guide",
+			X: 202,
+			Y: 106,
+			Type: 4
+		},
+		{
+			Name: "Dewata Guide",
+			X: 197,
+			Y: 184,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 182,
+			Y: 164,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 218,
+			Y: 164,
+			Type: 1
+		},
+		{
+			Name: "Armor Dealer",
+			X: 158,
+			Y: 182,
+			Type: 2
+		}
+	];
+	exports$1["prontera"] = [
+		{
+			Name: "Kafra Employee",
+			X: 146,
+			Y: 89,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 151,
+			Y: 29,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 282,
+			Y: 200,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 29,
+			Y: 207,
+			Type: 6
+		},
+		{
+			Name: "Kafra Employee",
+			X: 152,
+			Y: 326,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 154,
+			Y: 187,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 282,
+			Y: 208,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 29,
+			Y: 200,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 160,
+			Y: 29,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 151,
+			Y: 330,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 134,
+			Y: 221,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 175,
+			Y: 220,
+			Type: 1
+		},
+		{
+			Name: "Blacksmith",
+			X: 179,
+			Y: 184,
+			Type: 3
+		},
+		{
+			Name: "Inn",
+			X: 204,
+			Y: 191,
+			Type: 5
+		},
+		{
+			Name: "Inn",
+			X: 107,
+			Y: 218,
+			Type: 5
+		}
+	];
+	exports$1["rachel"] = [
+		{
+			Name: "Cool Event Corp. Staff",
+			X: 109,
+			Y: 138,
+			Type: 6
+		},
+		{
+			Name: "Rachel Guide",
+			X: 138,
+			Y: 146,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 83,
+			Y: 78,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 42,
+			Y: 87,
+			Type: 1
+		},
+		{
+			Name: "Inn",
+			X: 115,
+			Y: 149,
+			Type: 5
+		}
+	];
+	exports$1["niflheim"] = [
+		{
+			Name: "Kafra Employee",
+			X: 202,
+			Y: 180,
+			Type: 6
+		},
+		{
+			Name: "Niflheim Guide",
+			X: 201,
+			Y: 187,
+			Type: 4
+		},
+		{
+			Name: "Tool Dealer",
+			X: 217,
+			Y: 196,
+			Type: 0
+		},
+		{
+			Name: "Weapon Dealer",
+			X: 216,
+			Y: 171,
+			Type: 1
+		}
+	];
+	exports$1["izlude"] = [
+		{
+			Name: "Kafra Employee",
+			X: 128,
+			Y: 148,
+			Type: 6
+		},
+		{
+			Name: "Guide",
+			X: 129,
+			Y: 175,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 133,
+			Y: 113,
+			Type: 4
+		},
+		{
+			Name: "Guide",
+			X: 120,
+			Y: 206,
+			Type: 4
+		},
+		{
+			Name: "Store",
+			X: 112,
+			Y: 179,
+			Type: 0
+		},
+		{
+			Name: "Blacksmith",
+			X: 162,
+			Y: 125,
+			Type: 3
+		}
+	];
+}));
 // src/DB/Map/MapDatabase.js
+function getMapInfoEntry(mapname) {
+	if (Object.prototype.hasOwnProperty.call(LoadedMapInfo, mapname)) return LoadedMapInfo[mapname];
+	return MapInfo[mapname] || null;
+}
 function resetLoadedMapNames() {
 	loadedDisplayNames.clear();
+	for (const key of Object.keys(LoadedMapInfo)) delete LoadedMapInfo[key];
+}
+function mergeLoadedTownInfo(parsedTowns) {
+	if (parsedTowns && typeof parsedTowns === "object") Object.assign(LoadedTownInfo, parsedTowns);
+}
+function resetLoadedTownInfo() {
+	for (const key of Object.keys(LoadedTownInfo)) delete LoadedTownInfo[key];
 }
 function ensureMap(key) {
 	return MapTable[key] || (MapTable[key] = {});
@@ -418037,10 +421105,10 @@ function attachMapName(key, map) {
 		enumerable: true,
 		configurable: true,
 		get() {
-			return loadedDisplayNames.has(key) && MapInfo[key] && MapInfo[key].displayName || state.legacyName || builtInDisplayNames.get(key);
+			return loadedDisplayNames.has(key) && LoadedMapInfo[key] && LoadedMapInfo[key].displayName || state.legacyName || builtInDisplayNames.get(key);
 		},
 		set(value) {
-			if (loadedDisplayNames.has(key) && MapInfo[key] && MapInfo[key].displayName) MapInfo[key].displayName = value;
+			if (loadedDisplayNames.has(key) && LoadedMapInfo[key] && LoadedMapInfo[key].displayName) LoadedMapInfo[key].displayName = value;
 			else state.legacyName = value;
 		}
 	});
@@ -418070,9 +421138,24 @@ function createMapDatabase(DB, getUserCharpage) {
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
 				const ctx = instance.ctx;
 				const userCharpage = resolveUserCharpage();
+				const parsedMapInfo = {};
+				const parsedDisplayNames = /* @__PURE__ */ new Set();
+				function ensureParsedMapInfo(decodedName) {
+					if (parsedMapInfo[decodedName]) return parsedMapInfo[decodedName];
+					const existing = getMapInfoEntry(decodedName);
+					if (!existing) return null;
+					parsedMapInfo[decodedName] = {
+						...existing,
+						signName: existing.signName ? { ...existing.signName } : {
+							subTitle: null,
+							mainTitle: null
+						}
+					};
+					return parsedMapInfo[decodedName];
+				}
 				ctx.AddMapDisplayName = (name, displayName, notify_enter) => {
 					const decoded_name = userStringDecoder.decode(name);
-					MapInfo[decoded_name] = {
+					parsedMapInfo[decoded_name] = {
 						displayName: userStringDecoder.decode(displayName, userCharpage),
 						notifyEnter: notify_enter,
 						signName: {
@@ -418081,27 +421164,27 @@ function createMapDatabase(DB, getUserCharpage) {
 						},
 						backgroundBmp: null
 					};
-					loadedDisplayNames.add(decoded_name);
+					parsedDisplayNames.add(decoded_name);
 					return 1;
 				};
 				ctx.AddMapSignName = (name, subTitle, mainTitle) => {
-					const decoded_name = userStringDecoder.decode(name);
-					const decoded_subTitle = subTitle && subTitle.length > 1 ? userStringDecoder.decode(subTitle, userCharpage) : null;
-					const decoded_mainTitle = mainTitle && mainTitle.length > 1 ? userStringDecoder.decode(mainTitle, userCharpage) : null;
-					MapInfo[decoded_name].signName = {
-						subTitle: decoded_subTitle,
-						mainTitle: decoded_mainTitle
+					const entry = ensureParsedMapInfo(userStringDecoder.decode(name));
+					if (entry) entry.signName = {
+						subTitle: subTitle && subTitle.length > 1 ? userStringDecoder.decode(subTitle, userCharpage) : null,
+						mainTitle: mainTitle && mainTitle.length > 1 ? userStringDecoder.decode(mainTitle, userCharpage) : null
 					};
 					return 1;
 				};
 				ctx.AddMapBackgroundBmp = (name, backgroundBmp) => {
-					const decoded_name = userStringDecoder.decode(name);
-					MapInfo[decoded_name].backgroundBmp = backgroundBmp ? userStringDecoder.decode(backgroundBmp) : "field";
+					const entry = ensureParsedMapInfo(userStringDecoder.decode(name));
+					if (entry) entry.backgroundBmp = backgroundBmp ? userStringDecoder.decode(backgroundBmp) : "field";
 					return 1;
 				};
 				instance.mountFile(filename, buffer);
 				await instance.doFile(filename);
 				instance.doStringSync("main()");
+				for (const [key, info] of Object.entries(parsedMapInfo)) LoadedMapInfo[key] = info;
+				for (const key of parsedDisplayNames) loadedDisplayNames.add(key);
 				updateMapTable();
 				success = true;
 			} catch (error) {
@@ -418139,6 +421222,7 @@ function createMapDatabase(DB, getUserCharpage) {
 	}
 	class MapDatabase {
 		static getTownInfo(mapname) {
+			if (Object.prototype.hasOwnProperty.call(LoadedTownInfo, mapname)) return LoadedTownInfo[mapname];
 			return exports$1[mapname] || null;
 		}
 		static getMap(mapname) {
@@ -418157,7 +421241,7 @@ function createMapDatabase(DB, getUserCharpage) {
 			return name;
 		}
 		static getMapInfo(mapname) {
-			return MapInfo[mapname] || null;
+			return getMapInfoEntry(mapname);
 		}
 		static isIndoor(mapname) {
 			if (mapname === void 0) return -1;
@@ -418177,7 +421261,7 @@ function createMapDatabase(DB, getUserCharpage) {
 		setMapAlias
 	};
 }
-var MapTable, mapNames, loadedDisplayNames, builtInDisplayNames;
+var MapTable, LoadedMapInfo, LoadedTownInfo, mapNames, loadedDisplayNames, builtInDisplayNames;
 var init_MapDatabase = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
@@ -418185,9 +421269,299 @@ var init_MapDatabase = __esmMin((() => {
 	init_MapTable();
 	init_TownInfo();
 	MapTable = {};
+	LoadedMapInfo = {};
+	LoadedTownInfo = {};
 	mapNames = /* @__PURE__ */ new WeakMap();
 	loadedDisplayNames = /* @__PURE__ */ new Set();
 	builtInDisplayNames = new Map(Object.entries(MapInfo).map(([key, info]) => [key, info.displayName]));
+}));
+// src/DB/Map/MapLoaders.js
+function createMapLoaders(getUserCharpage) {
+	const userStringDecoder = CodepageManager;
+	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
+	function loadWorldMapInfo(basePath, onEnd) {
+		const files = [
+			"worldviewdata_language.lub",
+			"worldviewdata_list.lub",
+			"worldviewdata_table.lub"
+		];
+		const dirPath = basePath.endsWith("/") ? basePath : basePath + "/";
+		const loadedBuffers = [];
+		function loadNext(index) {
+			if (index >= files.length) {
+				processWorldMapLua();
+				return;
+			}
+			const fullPath = dirPath + files[index];
+			console.log("Loading file \"" + fullPath + "\"...");
+			Client.loadFile(fullPath, function(data) {
+				loadedBuffers.push({
+					name: files[index],
+					data
+				});
+				loadNext(index + 1);
+			}, function() {
+				console.error("[loadWorldMapInfo] - Failed to load " + fullPath);
+				if (onEnd) onEnd();
+			});
+		}
+		async function processWorldMapLua() {
+			try {
+				const userCharpage = resolveUserCharpage();
+				const sourceKeys = loadedBuffers.map((f) => dirPath + f.name);
+				const rawBuffers = loadedBuffers.map((f) => f.data instanceof ArrayBuffer ? new Uint8Array(f.data) : f.data);
+				const { data: parsedWorlds, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "worldMapInfo",
+					sourceKey: sourceKeys,
+					buffers: rawBuffers,
+					charpage: userCharpage,
+					parserVersion: MAP_LUA_PARSER_VERSION,
+					parse: async () => {
+						const worlds = [];
+						const ctx = lua.ctx;
+						ctx.AddWorldMapCategory = (id, name, tableKey) => {
+							const decodedName = userStringDecoder.decode(name);
+							const decodedId = userStringDecoder.decode(id);
+							const decodedTableKey = userStringDecoder.decode(tableKey);
+							worlds.push({
+								id: decodedId || decodedTableKey,
+								ep_from: 0,
+								ep_to: 99,
+								name: decodedName,
+								maps: [],
+								_tableKey: decodedTableKey
+							});
+							return 1;
+						};
+						ctx.AddMapToWorld = (dgIndex, worldTableKey, rswName, left, top, right, bottom, nameDisplay, level, mapType) => {
+							const decodedTableKey = userStringDecoder.decode(worldTableKey);
+							let decodedRsw = userStringDecoder.decode(rswName);
+							const decodedName = userStringDecoder.decode(nameDisplay, userCharpage);
+							const decodedLevel = level ? userStringDecoder.decode(level) : "";
+							const world = worlds.find((w) => w._tableKey === decodedTableKey);
+							if (mapType === 1 && world) {
+								const originalMap = world.maps.find((m) => m.index === dgIndex && m.type === 0);
+								if (originalMap) decodedRsw = originalMap.id;
+							}
+							if (world) {
+								const mapId = decodedRsw.toLowerCase().replace(".rsw", "").replace(".gat", "");
+								world.maps.push({
+									index: dgIndex,
+									id: mapId,
+									ep_from: 0,
+									ep_to: 99,
+									name: decodedName,
+									top,
+									left,
+									width: right - left,
+									height: bottom - top,
+									moblevel: decodedLevel,
+									type: mapType
+								});
+							}
+							return 1;
+						};
+						try {
+							for (let i = 0; i < loadedBuffers.length; i++) {
+								lua.mountFile(loadedBuffers[i].name, rawBuffers[i]);
+								await lua.doFile(loadedBuffers[i].name);
+							}
+							lua.doStringSync(`
+								function main_worldmap_process()
+									if World_List == nil then return end
+
+									for _, worldData in ipairs(World_List) do
+										local worldName = worldData[1]
+										local mainTableStr = worldData[2]
+										local dgTableStr = worldData[3]
+										local resourceStr = worldData[4]
+
+										AddWorldMapCategory(resourceStr, worldName, mainTableStr)
+
+										local mapTable = _G[mainTableStr]
+
+										if mapTable ~= nil then
+											for _, mapEntry in ipairs(mapTable) do
+												local index = mapEntry[1]
+												local rswName = mapEntry[2]
+												local left = mapEntry[3]
+												local top = mapEntry[4]
+												local right = mapEntry[5]
+												local bottom = mapEntry[6]
+												local nameDisplay = mapEntry[7] or ""
+												local level = mapEntry[8] or 0
+
+												AddMapToWorld(index, mainTableStr, rswName, left, top, right, bottom, nameDisplay, level, 0)
+											end
+										end
+
+										mapTable = _G[dgTableStr]
+
+										if mapTable ~= nil then
+											for _, mapEntry in ipairs(mapTable) do
+												local index = mapEntry[1]
+												local left = mapEntry[2]
+												local top = mapEntry[3]
+												local right = mapEntry[4]
+												local bottom = mapEntry[5]
+												local nameDisplay = mapEntry[6] or ""
+												local level = mapEntry[7] or 0
+
+												AddMapToWorld(index, mainTableStr, "", left, top, right, bottom, nameDisplay, level, 1)
+											end
+										end
+
+									end
+								end
+								main_worldmap_process()
+							`);
+						} finally {
+							loadedBuffers.forEach((f) => lua.unmountFile(f.name));
+						}
+						worlds.forEach((w) => delete w._tableKey);
+						return worlds;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + dirPath + "worldviewdata_*.lub\" from parsed cache.");
+				if (Array.isArray(parsedWorlds)) WorldMap_default$3.splice(0, WorldMap_default$3.length, ...parsedWorlds);
+			} catch (e) {
+				console.error("[loadWorldMapInfo] Lua Error:", e);
+			} finally {
+				if (onEnd) onEnd();
+			}
+		}
+		loadNext(0);
+	}
+	function loadTownInfoFile(filename, callback, onEnd) {
+		Client.loadFile(filename, async function(file) {
+			let wasSuccessful = false;
+			try {
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const userCharpage = resolveUserCharpage();
+				const { data: parsedTowns, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "townInfo",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: MAP_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const towns = {};
+						const ctx = lua.ctx;
+						ctx.AddTownInfo = function AddTownInfo(mapName, name, X, Y, TYPE) {
+							mapName = userStringDecoder.decode(mapName);
+							towns[mapName] = [];
+							towns[mapName].push({
+								Name: userStringDecoder.decode(name, userCharpage),
+								X,
+								Y,
+								Type: TYPE
+							});
+						};
+						try {
+							lua.mountFile(filename, buffer);
+							await lua.doFile(filename);
+							lua.doStringSync("main()");
+						} finally {
+							lua.unmountFile(filename);
+						}
+						return towns;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsedTowns) {
+					mergeLoadedTownInfo(parsedTowns);
+					wasSuccessful = true;
+				}
+			} catch (error) {
+				console.error("[loadTownInfoFile] Error: ", error);
+			} finally {
+				if (typeof onEnd === "function") onEnd(wasSuccessful);
+			}
+		}, () => {
+			if (typeof onEnd === "function") onEnd(false);
+		});
+	}
+	function loadPrivateAirship(filename, callback, onEnd) {
+		Client.loadFile(filename, async function(file) {
+			let success = false;
+			try {
+				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const { data: parsedAirship, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "privateAirship",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: "default",
+					parserVersion: MAP_LUA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const startable = [];
+						const endable = [];
+						const needItems = [];
+						const ctx = lua.ctx;
+						ctx.InsertStartableMap = (mapName) => {
+							startable.push(userStringDecoder.decode(mapName));
+							return 1;
+						};
+						ctx.InsertEndableMap = (mapName) => {
+							endable.push(userStringDecoder.decode(mapName));
+							return 1;
+						};
+						ctx.InsertNeedItem = (itemId) => {
+							needItems.push(itemId);
+							return 1;
+						};
+						try {
+							lua.mountFile(filename, buffer);
+							await lua.doFile(filename);
+							lua.doStringSync("main()");
+						} finally {
+							lua.unmountFile(filename);
+						}
+						return {
+							startable,
+							endable,
+							needItems
+						};
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				PrivateAirship$1.reset();
+				if (parsedAirship) {
+					for (let i = 0; i < parsedAirship.startable.length; ++i) PrivateAirship$1.addStartableMap(parsedAirship.startable[i]);
+					for (let i = 0; i < parsedAirship.endable.length; ++i) PrivateAirship$1.addEndableMap(parsedAirship.endable[i]);
+					for (let i = 0; i < parsedAirship.needItems.length; ++i) PrivateAirship$1.addNeedItem(parsedAirship.needItems[i]);
+				}
+				success = PrivateAirship$1.isLoaded();
+			} catch (error) {
+				console.error("[loadPrivateAirship] Error: ", error);
+				PrivateAirship$1.reset();
+			} finally {
+				onEnd(success);
+			}
+		}, () => onEnd(false));
+	}
+	return {
+		loadWorldMapInfo,
+		loadTownInfoFile,
+		loadPrivateAirship
+	};
+}
+var MAP_LUA_PARSER_VERSION;
+var init_MapLoaders = __esmMin((() => {
+	init_CodepageManager();
+	init_LuaRuntime();
+	init_ParsedTableCache();
+	init_WorldMap$3();
+	init_MapDatabase();
+	init_PrivateAirship$3();
+	init_Client();
+	MAP_LUA_PARSER_VERSION = 1;
 }));
 // src/DB/Map/SignBoardDatabase.js
 function createSignBoardDatabase(getUserCharpage) {
@@ -418195,89 +421569,134 @@ function createSignBoardDatabase(getUserCharpage) {
 	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
 	const SignBoardTranslatedTable = {};
 	let SignBoardTable = {};
+	function resetSignBoardData() {
+		for (const key of Object.keys(SignBoardTranslatedTable)) delete SignBoardTranslatedTable[key];
+		SignBoardTable = {};
+	}
 	function loadSignBoardData(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
+			let wasSuccessful = false;
 			try {
-				console.log("Loading file \"" + filename + "\"...");
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddSignBoardData = (key, translation) => {
-					const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
-					const decoded_translation = translation && translation.length > 1 ? userStringDecoder.decode(translation) : null;
-					SignBoardTranslatedTable[decoded_key] = decoded_translation;
-					return 1;
-				};
-				lua.mountFile("Sign_Data.lub", buffer);
-				await lua.doFile("Sign_Data.lub");
-				lua.doStringSync(`
-						function main_SignBoardData()
-                            for key, value in pairs(SignBoardData) do
-                                result, msg = AddSignBoardData(key, value)
-                                if not result then
-                                    return false, msg
-                                end
-                        	end
-						end
-                        main_SignBoardData()
-					`);
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "signBoardData",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: "default",
+					parserVersion: SIGNBOARD_DATA_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const result = {};
+						const ctx = lua.ctx;
+						ctx.AddSignBoardData = (key, translation) => {
+							const decoded_key = key && key.length > 1 ? userStringDecoder.decode(key) : null;
+							const decoded_translation = translation && translation.length > 1 ? userStringDecoder.decode(translation) : null;
+							result[decoded_key] = decoded_translation;
+							return 1;
+						};
+						try {
+							lua.mountFile("Sign_Data.lub", buffer);
+							await lua.doFile("Sign_Data.lub");
+							lua.doStringSync(`
+									function main_SignBoardData()
+										for key, value in pairs(SignBoardData) do
+											result, msg = AddSignBoardData(key, value)
+											if not result then
+												return false, msg
+											end
+										end
+									end
+									main_SignBoardData()
+								`);
+						} finally {
+							lua.unmountFile("Sign_Data.lub");
+						}
+						return result;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsed) {
+					Object.assign(SignBoardTranslatedTable, parsed);
+					wasSuccessful = true;
+				}
 			} catch (error) {
 				console.error("[loadSignBoardData] Error: ", error);
 			} finally {
-				lua.unmountFile("Sign_Data.lub");
-				onEnd();
+				if (typeof onEnd === "function") onEnd(wasSuccessful);
 			}
-		}, onEnd);
+		}, () => {
+			if (typeof onEnd === "function") onEnd(false);
+		});
 	}
 	function loadSignBoardList(filename, callback, onEnd) {
 		Client.loadFile(filename, async function(file) {
 			try {
-				console.log("Loading file \"" + filename + "\"...");
-				const signBoardList = [];
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				ctx.AddSignBoard = (mapname, x, y, height, type, icon_location, description, color) => {
-					const decoded_mapname = mapname && mapname.length > 1 ? userStringDecoder.decode(mapname) : null;
-					const decoded_icon_location = icon_location && icon_location.length > 1 ? userStringDecoder.decode(icon_location) : null;
-					const decoded_description = description && description.length > 1 ? userStringDecoder.decode(description, resolveUserCharpage()) : null;
-					const decoded_color = color && color.length > 1 ? userStringDecoder.decode(color) : null;
-					signBoardList.push({
-						mapname: decoded_mapname,
-						x,
-						y,
-						height,
-						type,
-						icon_location: decoded_icon_location,
-						description: decoded_description,
-						color: decoded_color
-					});
-					return 1;
-				};
-				lua.mountFile("SignBoardList.lub", buffer);
-				await lua.doFile("SignBoardList.lub");
-				lua.doStringSync(`
-						function main_SignBoardList()
-                            for key, value in pairs(SignBoardList) do
-								local description = "";
-								local color = "";
-								if value[7] ~= nil then
-									description = value[7];
-								end
-								if value[8] ~= nil then
-									color = value[8];
-								end
-                                result, msg = AddSignBoard(value[1], value[2], value[3], value[4], value[5], value[6], description, color)
-                                if not result then
-                                    return false, msg
-                                end
-                        	end
-						end
-                        main_SignBoardList()
-					`);
-				SignBoardTable = preprocessSignboardData(signBoardList);
+				if (!buffer || !(buffer.byteLength > 0)) return;
+				const userCharpage = resolveUserCharpage();
+				const { data: parsedTable, fromCache } = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "signBoardList",
+					sourceKey: filename,
+					buffers: [buffer],
+					charpage: userCharpage,
+					parserVersion: SIGNBOARD_LIST_PARSER_VERSION,
+					parse: async () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const signBoardList = [];
+						const ctx = lua.ctx;
+						ctx.AddSignBoard = (mapname, x, y, height, type, icon_location, description, color) => {
+							const decoded_mapname = mapname && mapname.length > 1 ? userStringDecoder.decode(mapname) : null;
+							const decoded_icon_location = icon_location && icon_location.length > 1 ? userStringDecoder.decode(icon_location) : null;
+							const decoded_description = description && description.length > 1 ? userStringDecoder.decode(description, userCharpage) : null;
+							const decoded_color = color && color.length > 1 ? userStringDecoder.decode(color) : null;
+							signBoardList.push({
+								mapname: decoded_mapname,
+								x,
+								y,
+								height,
+								type,
+								icon_location: decoded_icon_location,
+								description: decoded_description,
+								color: decoded_color
+							});
+							return 1;
+						};
+						try {
+							lua.mountFile("SignBoardList.lub", buffer);
+							await lua.doFile("SignBoardList.lub");
+							lua.doStringSync(`
+									function main_SignBoardList()
+										for key, value in pairs(SignBoardList) do
+											local description = "";
+											local color = "";
+											if value[7] ~= nil then
+												description = value[7];
+											end
+											if value[8] ~= nil then
+												color = value[8];
+											end
+											result, msg = AddSignBoard(value[1], value[2], value[3], value[4], value[5], value[6], description, color)
+											if not result then
+												return false, msg
+											end
+										end
+									end
+									main_SignBoardList()
+								`);
+						} finally {
+							lua.unmountFile("SignBoardList.lub");
+						}
+						return preprocessSignboardData(signBoardList);
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (parsedTable) SignBoardTable = parsedTable;
 			} catch (error) {
 				console.error("[loadSignBoardList] Error: ", error);
 			} finally {
-				lua.unmountFile("SignBoardList.lub");
 				onEnd();
 			}
 		}, onEnd);
@@ -418313,13 +421732,18 @@ function createSignBoardDatabase(getUserCharpage) {
 	return {
 		SignBoardDatabase,
 		loadSignBoardData,
-		loadSignBoardList
+		loadSignBoardList,
+		resetSignBoardData
 	};
 }
+var SIGNBOARD_DATA_PARSER_VERSION, SIGNBOARD_LIST_PARSER_VERSION;
 var init_SignBoardDatabase = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_Client();
+	SIGNBOARD_DATA_PARSER_VERSION = 1;
+	SIGNBOARD_LIST_PARSER_VERSION = 1;
 }));
 // src/DB/Map/NavigationSystem.js
 /**
@@ -418396,7 +421820,7 @@ function findWorldMapEntry(mapName) {
 }
 function getNavigationMapDisplayName(mapName) {
 	const normalizedMap = normalizeNaviMapName(mapName);
-	const mapInfo = MapInfo[normalizedMap + ".rsw"] || MapInfo[normalizedMap] || null;
+	const mapInfo = getMapInfoEntry(normalizedMap + ".rsw") || getMapInfoEntry(normalizedMap);
 	if (mapInfo && mapInfo.displayName) return mapInfo.displayName;
 	const worldMapEntry = findWorldMapEntry(normalizedMap);
 	if (worldMapEntry && worldMapEntry.name) return worldMapEntry.name;
@@ -418726,7 +422150,7 @@ var NaviMapTable, NaviMobTable, navigationMobRowsByMap, NaviNpcTable, NaviLinkTa
 var init_NavigationSystem = __esmMin((() => {
 	init_Configs();
 	init_WorldMap$3();
-	init_MapTable();
+	init_MapDatabase();
 	init_NavigationEra();
 	NaviMapTable = [];
 	NaviMobTable = [];
@@ -418764,264 +422188,6 @@ var init_SkillDescriptions = __esmMin((() => {
 	init_SkillInfo();
 	init_SkillConst();
 	SkillDescription = {};
-}));
-// src/DB/Skills/SkillLoaders.js
-function createSkillLoaders(DB, getUserCharpage) {
-	const userStringDecoder = CodepageManager;
-	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
-	function loadSkillInfoList(filename, callback, onEnd) {
-		Client.loadFile(filename, async function(file) {
-			try {
-				console.log("Loading file \"" + filename + "\"...");
-				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				const jobIdWithJT = { ...JobConst_default };
-				for (const [key, value] of Object.entries(JobConst_default)) jobIdWithJT[`JT_${key}`] = value;
-				ctx.JOBID = jobIdWithJT;
-				await lua.doString(`
-						if JOBID then
-							__JOBID_ORIGINAL = JOBID
-							JOBID = setmetatable({}, {
-								__index = function(t, k)
-									local id = __JOBID_ORIGINAL[k]
-									return id ~= nil and id or 0
-								end
-							})
-						end
-					`);
-				ctx.AddSkillInfo = (skillId, resName, skillName, maxLv, spAmount, bSeperateLv, attackRange, skillScale) => {
-					const toArray = (v) => {
-						if (Array.isArray(v)) return v;
-						if (typeof v === "object" && v !== null) return Object.keys(v).map(Number).sort((a, b) => a - b).map((k) => v[k]);
-						return [];
-					};
-					SkillInfo[skillId] = {
-						Name: userStringDecoder.decode(resName),
-						SkillName: userStringDecoder.decode(skillName, resolveUserCharpage()),
-						MaxLv: maxLv,
-						SpAmount: toArray(spAmount),
-						bSeperateLv,
-						AttackRange: toArray(attackRange),
-						SkillScale: skillScale,
-						NeedSkillList: {},
-						_NeedSkillList: []
-					};
-					return 1;
-				};
-				ctx.SetSkillPassive = (skillId) => {
-					if (SkillInfo[skillId]) SkillInfo[skillId].IsPassive = true;
-					return 1;
-				};
-				ctx.AddSkillRequirement = (skillId, requiredSkillId, requiredLevel) => {
-					SkillInfo[skillId]._NeedSkillList.push([requiredSkillId, requiredLevel]);
-					return 1;
-				};
-				ctx.AddJobSkillRequirement = (skillId, jobId, requiredSkillId, requiredLevel) => {
-					if (!SkillInfo[skillId].NeedSkillList[jobId]) SkillInfo[skillId].NeedSkillList[jobId] = [];
-					SkillInfo[skillId].NeedSkillList[jobId].push([requiredSkillId, requiredLevel]);
-					return 1;
-				};
-				ctx.SKID = SkillConst_default;
-				await lua.doString(`
-						if SKID then
-							__SKID_ORIGINAL = SKID 
-
-							SKID = setmetatable({}, {
-								__index = function(t, k)
-								local id = __SKID_ORIGINAL[k]
-								return id ~= nil and id or 0 
-								end
-							})
-						end
-					`);
-				lua.mountFile("skillinfolist.lub", buffer);
-				await lua.doFile("skillinfolist.lub");
-				lua.doStringSync(`  
-						function main_skillInfoList()  
-							if not SKILL_INFO_LIST then  
-								return false, "Error: SKILL_INFO_LIST is nil or not a table"  
-							end  
-						
-							for skillId, skillData in pairs(SKILL_INFO_LIST) do 
-								local resName = skillData[1] or "" 
-								local skillName = skillData.SkillName or ""  
-								local maxLv = skillData.MaxLv or 1  
-								local spAmount = skillData.SpAmount or {}  
-								local bSeperateLv = skillData.bSeperateLv or false  
-								local attackRange = skillData.AttackRange or {}  
-								local skillScale = skillData.SkillScale or {}  
-
-								result, msg = AddSkillInfo(skillId, resName, skillName, maxLv, spAmount, bSeperateLv, attackRange, skillScale)  
-								if not result then  
-									return false, msg  
-								end
-
-								if skillData.IsPassive == true then
-									SetSkillPassive(skillId)
-								end
-								
-								if skillData._NeedSkillList then  
-									for _, req in ipairs(skillData._NeedSkillList) do  
-										if req[1] and req[2] then  
-											AddSkillRequirement(skillId, req[1], req[2])  
-										end  
-									end  
-								end  
-								
-								if skillData.NeedSkillList then  
-									for jobId, reqList in pairs(skillData.NeedSkillList) do  
-										if reqList then  
-											for _, req in ipairs(reqList) do  
-												if req[1] and req[2] then  
-													AddJobSkillRequirement(skillId, jobId, req[1], req[2])  
-												end  
-											end  
-										end  
-									end  
-								end 
-
-							end  
-							return true, "good"  
-							end
-						main_skillInfoList()  
-					`);
-			} catch (error) {
-				console.error("[loadSkillInfoList] Error: ", error);
-			} finally {
-				lua.unmountFile("skillinfolist.lub");
-				onEnd();
-			}
-		}, onEnd);
-	}
-	function loadSkillTreeView(filename, callback, onEnd) {
-		Client.loadFile(DB.LUA_PATH + "skillinfoz/jobinheritlist.lub", async function(file) {
-			try {
-				console.log(`Loading file "${DB.LUA_PATH}skillinfoz/jobinheritlist.lub"...`);
-				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				lua.mountFile("jobinheritlist.lub", buffer);
-				await lua.doFile("jobinheritlist.lub");
-				loadSkillTreeViewData(filename, callback, onEnd);
-			} catch (error) {
-				console.error("[loadSkillTreeView - jobinheritlist] Error: ", error);
-				onEnd();
-			}
-		}, onEnd);
-	}
-	function loadSkillTreeViewData(filename, callback, onEnd) {
-		resetSkillTree(SkillTreeView);
-		const fileJobs = /* @__PURE__ */ new Set();
-		Client.loadFile(filename, async function(file) {
-			try {
-				console.log("Loading file \"" + filename + "\"...");
-				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				const ctx = lua.ctx;
-				const jobIdWithJT = { ...JobConst_default };
-				for (const [key, value] of Object.entries(JobConst_default)) jobIdWithJT[`JT_${key}`] = value;
-				ctx.JOBID = jobIdWithJT;
-				ctx.AddSkillTreeView = function(jobId, beforeJob) {
-					let list = 1;
-					if (jobId === JobConst_default.NOVICE) list = 1;
-					else if (jobId < JobConst_default.KNIGHT || jobId === JobConst_default.TAEKWON || jobId >= JobConst_default.SUPERNOVICE && jobId <= JobConst_default.NINJA || jobId == JobConst_default.DO_SUMMONER || jobId == JobConst_default.DRUID) list = 1;
-					else if (jobId < JobConst_default.NOVICE_H || jobId == JobConst_default.STAR || jobId == JobConst_default.LINKER || jobId >= JobConst_default.KAGEROU && jobId <= JobConst_default.REBELLION || jobId == JobConst_default.SUPERNOVICE2 || jobId == JobConst_default.SPIRIT_HANDLER || jobId == JobConst_default.KARNOS) list = 2;
-					else if (jobId <= JobConst_default.THIEF_H && jobId >= JobConst_default.NOVICE_H || jobId >= JobConst_default.NOVICE_B && jobId <= JobConst_default.THIEF_B || jobId == JobConst_default.DO_SUMMONER_B || jobId == JobConst_default.NINJA_B || jobId == JobConst_default.TAEKWON_B || jobId == JobConst_default.GUNSLINGER_B) list = 1;
-					else if (jobId < JobConst_default.RUNE_KNIGHT || jobId >= JobConst_default.KNIGHT_B && jobId <= JobConst_default.DANCER_B || jobId >= JobConst_default.KAGEROU_B && jobId <= JobConst_default.REBELLION_B) list = 2;
-					else if (jobId < JobConst_default.DRAGON_KNIGHT || jobId == JobConst_default.STAR_EMPEROR || jobId == JobConst_default.SOUL_REAPER || jobId >= JobConst_default.RUNE_KNIGHT_B && jobId <= JobConst_default.SHADOW_CHASER_B || jobId === JobConst_default.EMPEROR_B || jobId === JobConst_default.REAPER_B || jobId == JobConst_default.ALITEA) list = 3;
-					else if (jobId <= JobConst_default.TROUVERE || jobId >= JobConst_default.SKY_EMPEROR && jobId <= JobConst_default.HYPER_NOVICE) list = 4;
-					else {
-						list = 1;
-						console.error(`[loadSkillTreeViewData] Failed to find inherith list job: (${jobId})`);
-					}
-					const entry = {
-						list,
-						beforeJob
-					};
-					fileJobs.add(jobId);
-					SkillTreeView[jobId] = entry;
-					return 1;
-				};
-				ctx.AddSkillToJob = function(jobId, pos, skillId) {
-					if (SkillTreeView[jobId]) SkillTreeView[jobId][skillId] = Number(pos);
-					return 1;
-				};
-				lua.doStringSync(`
-						JobSkillTab = {}
-					
-						function JobSkillTab.ChangeSkillTabName(in_job, in_1sttab, in_2ndtab, in_3rdtab, in_4thtab)
-							local tbl = {
-								job = in_job,
-								TabName1st = in_1sttab,
-								TabName2nd = in_2ndtab,
-								TabName3rd = in_3rdtab,
-								TabName4th = in_4thtab
-							}
-							JobSkillTab[#JobSkillTab + 1] = tbl
-							return true
-						end
-					`);
-				ctx.SKID = SkillConst_default;
-				await lua.doString(`
-						if SKID then
-							__SKID_ORIGINAL = SKID 
-
-							SKID = setmetatable({}, {
-								__index = function(t, k)
-								local id = __SKID_ORIGINAL[k]
-								return id ~= nil and id or 0 
-								end
-							})
-						end
-					`);
-				lua.mountFile("skilltreeview.lub", buffer);
-				await lua.doFile("skilltreeview.lub");
-				lua.doStringSync(`    
-						function main_skillTreeView()    
-							if not SKILL_TREEVIEW_FOR_JOB then    
-								return false, "Error: SKILL_TREEVIEW_FOR_JOB is nil or not a table"    
-							end    
-					
-							for jobId, skillData in pairs(SKILL_TREEVIEW_FOR_JOB) do      
-								local beforeJob = JOB_INHERIT_LIST[jobId] or nil  
-								result, msg = AddSkillTreeView(jobId, beforeJob)      
-								if not result then      
-									return false, msg      
-								end   
-								
-								for pos, skillId in pairs(skillData) do    
-									result, msg = AddSkillToJob(jobId, pos, skillId)    
-									if not result then    
-										return false, msg    
-									end    
-								end  
-							end    
-							return true, "good"    
-						end    
-						
-						main_skillTreeView()    
-					`);
-				keepBuiltInSkills(SkillTreeView, fileJobs);
-			} catch (error) {
-				console.error("[loadSkillTreeView] Error: ", error);
-			} finally {
-				lua.unmountFile("skilltreeview.lub");
-				lua.unmountFile("jobinheritlist.lub");
-				onEnd();
-			}
-		}, onEnd);
-	}
-	return {
-		loadSkillInfoList,
-		loadSkillTreeView
-	};
-}
-var init_SkillLoaders = __esmMin((() => {
-	init_CodepageManager();
-	init_LuaRuntime();
-	init_JobConst();
-	init_SkillConst();
-	init_SkillInfo();
-	init_SkillTreeView();
-	init_SkillTreeMerge();
-	init_Client();
 }));
 // src/DB/Status/StatusEffectTable.js
 var StatusEffectTable_default;
@@ -419304,22 +422470,41 @@ function loadExternalSettings(filenames, callback, onEnd) {
 		}
 		const filename = candidates[index];
 		Client.loadFile(filename, async function(file) {
-			console.log("Loading file \"" + filename + "\"...");
 			let success = false;
-			let mounted = false;
 			try {
 				const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-				lua.mountFile(filename, buffer);
-				mounted = true;
-				await lua.doFile(filename);
-				const parsed = ExternalSettings.extractFromLua(lua);
-				success = !!parsed;
-				if (success) console.log("[ExternalSettings] Loaded MaxLevelTable:", _maxLevelTable);
-				if (typeof callback === "function") callback(parsed);
+				if (buffer && buffer.byteLength > 0) {
+					const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+						lua,
+						tableId: "externalSettings",
+						sourceKey: filename,
+						buffers: [buffer],
+						charpage: "default",
+						parserVersion: EXTERNAL_SETTINGS_PARSER_VERSION,
+						shouldCache: (data) => !!data,
+						parse: async () => {
+							console.log("Loading file \"" + filename + "\"...");
+							let mounted = false;
+							try {
+								lua.mountFile(filename, buffer);
+								mounted = true;
+								await lua.doFile(filename);
+								return ExternalSettings.extractFromLua(lua);
+							} finally {
+								if (mounted) lua.unmountFile(filename);
+							}
+						}
+					});
+					if (fromCache) {
+						console.log("Loaded \"" + filename + "\" from parsed cache.");
+						if (parsed) ExternalSettings.apply(parsed);
+					}
+					success = !!parsed;
+					if (success) console.log("[ExternalSettings] Loaded MaxLevelTable:", _maxLevelTable);
+					if (typeof callback === "function") callback(parsed);
+				}
 			} catch (error) {
 				console.error("[ExternalSettings] Error loading \"" + filename + "\":", error);
-			} finally {
-				if (mounted) lua.unmountFile(filename);
 			}
 			if (success) {
 				if (typeof onEnd === "function") onEnd(true);
@@ -419328,11 +422513,13 @@ function loadExternalSettings(filenames, callback, onEnd) {
 	}
 	tryNext(0);
 }
-var DEFAULT_MAX_LEVEL, DEFAULT_LEVEL99_AURA, DEFAULT_MAX_LEVEL_AURA, DEFAULT_MAKEABLE_RACE, _maxLevelTable, _level99AuraTable, _maxLevelAuraTable, _makeableRace, _loaded, ExternalSettings;
+var EXTERNAL_SETTINGS_PARSER_VERSION, DEFAULT_MAX_LEVEL, DEFAULT_LEVEL99_AURA, DEFAULT_MAX_LEVEL_AURA, DEFAULT_MAKEABLE_RACE, _maxLevelTable, _level99AuraTable, _maxLevelAuraTable, _makeableRace, _loaded, ExternalSettings;
 var init_ExternalSettings = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
+	init_ParsedTableCache();
 	init_LuaRuntime();
+	EXTERNAL_SETTINGS_PARSER_VERSION = 1;
 	DEFAULT_MAX_LEVEL = Object.freeze({
 		BaseLevel: 99,
 		BaseLevel3rd: 200,
@@ -419532,129 +422719,161 @@ function loadStateIconInfo(basePath, callback, onEnd, getUserCharpage) {
 	}
 	async function processLuaData() {
 		try {
-			const ctx = lua.ctx;
-			ctx.mergeSC = (key, value) => {
-				const safeKey = typeof key === "string" ? key : key instanceof Uint8Array ? userStringDecoder$1.decode(key) : key;
-				if (typeof safeKey === "string" && typeof value === "number" && value >= 0 && safeKey.startsWith("EFST_")) {
-					const jsKey = safeKey.replace("EFST_", "");
-					StatusConst_default[jsKey] = value;
-				}
-				if (!StatusConst_default.BLANK) StatusConst_default.BLANK = -1;
-				return 1;
-			};
-			ctx.SetStatusInfo = (id, haveTimeLimit, posTimeLimitStr) => {
-				if (!StatusInfo[id]) StatusInfo[id] = {};
-				StatusInfo[id].haveTimeLimit = haveTimeLimit;
-				StatusInfo[id].posTimeLimitStr = posTimeLimitStr;
-				StatusInfo[id].descript = [];
-				return 1;
-			};
-			ctx.AddStatusDesc = (id, desc, r, g, b) => {
-				if (!StatusInfo[id]) return 0;
-				const text = userStringDecoder$1.decode(desc, resolveUserCharpage());
-				let color = null;
-				if (r >= 0 && g >= 0 && b >= 0) color = `rgb(${r}, ${g}, ${b})`;
-				StatusInfo[id].descript.push([text, color]);
-				return 1;
-			};
-			ctx.SetStatusIcon = (id, iconName, priority) => {
-				const icon = userStringDecoder$1.decode(iconName);
-				if (!StatusInfo[id]) StatusInfo[id] = { descript: [] };
-				StatusInfo[id].icon = icon;
-				if (typeof priority === "number") StatusInfo[id].iconPriority = priority;
-				return 1;
-			};
-			for (let i = 0; i < loadedBuffers.length; i++) {
-				const f = loadedBuffers[i];
-				const buffer = f.data instanceof ArrayBuffer ? new Uint8Array(f.data) : f.data;
-				lua.mountFile(f.name, buffer);
-				await lua.doFile(f.name);
-				if (f.name === "efstids.lub") await lua.doString(`
-							if EFST_IDs then
-								__EFST_IDS_ORIGINAL = EFST_IDs 
+			const userCharpage = resolveUserCharpage();
+			const sourceKeys = loadedBuffers.map((f) => dirPath + f.name);
+			const rawBuffers = loadedBuffers.map((f) => f.data instanceof ArrayBuffer ? new Uint8Array(f.data) : f.data);
+			const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+				lua,
+				tableId: "stateIconInfo",
+				sourceKey: sourceKeys,
+				buffers: rawBuffers,
+				charpage: userCharpage,
+				parserVersion: STATE_ICON_PARSER_VERSION,
+				parse: async () => {
+					const scUpdates = {};
+					const statusUpdates = {};
+					const ctx = lua.ctx;
+					ctx.mergeSC = (key, value) => {
+						const safeKey = typeof key === "string" ? key : key instanceof Uint8Array ? userStringDecoder$1.decode(key) : key;
+						if (typeof safeKey === "string" && typeof value === "number" && value >= 0 && safeKey.startsWith("EFST_")) {
+							const jsKey = safeKey.replace("EFST_", "");
+							scUpdates[jsKey] = value;
+						}
+						return 1;
+					};
+					ctx.SetStatusInfo = (id, haveTimeLimit, posTimeLimitStr) => {
+						if (!statusUpdates[id]) statusUpdates[id] = {};
+						statusUpdates[id].haveTimeLimit = haveTimeLimit;
+						statusUpdates[id].posTimeLimitStr = posTimeLimitStr;
+						statusUpdates[id].descript = [];
+						return 1;
+					};
+					ctx.AddStatusDesc = (id, desc, r, g, b) => {
+						if (!statusUpdates[id]) return 0;
+						const text = userStringDecoder$1.decode(desc, userCharpage);
+						let color = null;
+						if (r >= 0 && g >= 0 && b >= 0) color = `rgb(${r}, ${g}, ${b})`;
+						statusUpdates[id].descript.push([text, color]);
+						return 1;
+					};
+					ctx.SetStatusIcon = (id, iconName, priority) => {
+						const icon = userStringDecoder$1.decode(iconName);
+						if (!statusUpdates[id]) statusUpdates[id] = {};
+						statusUpdates[id].icon = icon;
+						if (typeof priority === "number") statusUpdates[id].iconPriority = priority;
+						return 1;
+					};
+					try {
+						for (let i = 0; i < loadedBuffers.length; i++) {
+							const f = loadedBuffers[i];
+							lua.mountFile(f.name, rawBuffers[i]);
+							await lua.doFile(f.name);
+							if (f.name === "efstids.lub") await lua.doString(`
+									if EFST_IDs then
+										__EFST_IDS_ORIGINAL = EFST_IDs
 
-								EFST_IDs = setmetatable({}, {
-									__index = function(t, k)
-										local id = __EFST_IDS_ORIGINAL[k]
-										return id ~= nil and id or -1
+										EFST_IDs = setmetatable({}, {
+											__index = function(t, k)
+												local id = __EFST_IDS_ORIGINAL[k]
+												return id ~= nil and id or -1
+											end
+										})
 									end
-								})
-							end
-						`);
-			}
-			lua.doStringSync(`
-					function extract_status_info()
-						-- Sync StatusConst (SC) with the full list of EFST_IDs from the original table
-						if type(__EFST_IDS_ORIGINAL) == "table" then
-							for k, v in pairs(__EFST_IDS_ORIGINAL) do
-								if type(k) == "string" and type(v) == "number" then
-									mergeSC(k, v)
-								end
-							end
-							
-							local mt = getmetatable(__EFST_IDS_ORIGINAL)
-							if mt and type(mt.__index) == "table" then
-								for k, v in pairs(mt.__index) do
-									if type(k) == "string" and type(v) == "number" then
-										mergeSC(k, v)
-									end
-								end
-							end
-						end
-
-						-- Process Basic Info & Descriptions
-						if StateIconList ~= nil then
-							for id, info in pairs(StateIconList) do
-								SetStatusInfo(id, info.haveTimeLimit, info.posTimeLimitStr)
-
-								if info.descript ~= nil then
-									for _, descLine in ipairs(info.descript) do
-										local text = descLine[1]
-										local colorData = descLine[2]
-										local r, g, b = -1, -1, -1
-
-										if type(colorData) == "table" and #colorData >= 3 then
-											r = colorData[1]
-											g = colorData[2]
-											b = colorData[3]
+								`);
+						}
+						lua.doStringSync(`
+							function extract_status_info()
+								if type(__EFST_IDS_ORIGINAL) == "table" then
+									for k, v in pairs(__EFST_IDS_ORIGINAL) do
+										if type(k) == "string" and type(v) == "number" then
+											mergeSC(k, v)
 										end
+									end
 
-										AddStatusDesc(id, text, r, g, b)
+									local mt = getmetatable(__EFST_IDS_ORIGINAL)
+									if mt and type(mt.__index) == "table" then
+										for k, v in pairs(mt.__index) do
+											if type(k) == "string" and type(v) == "number" then
+												mergeSC(k, v)
+											end
+										end
+									end
+								end
+
+								if StateIconList ~= nil then
+									for id, info in pairs(StateIconList) do
+										SetStatusInfo(id, info.haveTimeLimit, info.posTimeLimitStr)
+
+										if info.descript ~= nil then
+											for _, descLine in ipairs(info.descript) do
+												local text = descLine[1]
+												local colorData = descLine[2]
+												local r, g, b = -1, -1, -1
+
+												if type(colorData) == "table" and #colorData >= 3 then
+													r = colorData[1]
+													g = colorData[2]
+													b = colorData[3]
+												end
+
+												AddStatusDesc(id, text, r, g, b)
+											end
+										end
+									end
+								end
+
+								if StateIconImgList ~= nil then
+									for priorityId, list in pairs(StateIconImgList) do
+										if type(list) == "table" then
+											for id, iconName in pairs(list) do
+												SetStatusIcon(id, iconName, priorityId)
+											end
+										end
 									end
 								end
 							end
-						end
 
-						-- Process Icons 
-						if StateIconImgList ~= nil then
-							for priorityId, list in pairs(StateIconImgList) do 
-								if type(list) == "table" then
-									for id, iconName in pairs(list) do
-										SetStatusIcon(id, iconName, priorityId)
-									end
-								end
-							end
-						end
-					end
-
-					extract_status_info()
-				`);
+							extract_status_info()
+						`);
+					} finally {
+						loadedBuffers.forEach((f) => lua.unmountFile(f.name));
+					}
+					return {
+						scUpdates,
+						statusUpdates
+					};
+				}
+			});
+			if (fromCache) console.log("Loaded \"" + dirPath + "stateiconinfo.lub\" from parsed cache.");
+			if (parsed) {
+				Object.assign(StatusConst_default, parsed.scUpdates);
+				if (!StatusConst_default.BLANK) StatusConst_default.BLANK = -1;
+				for (const [id, info] of Object.entries(parsed.statusUpdates)) {
+					const merged = {
+						...StatusInfo[id] || {},
+						...info
+					};
+					if (!merged.descript) merged.descript = [];
+					StatusInfo[id] = merged;
+				}
+			}
 		} catch (e) {
 			console.error("[loadStateIconInfo] Lua Error:", e);
 		} finally {
-			loadedBuffers.forEach((f) => lua.unmountFile(f.name));
 			if (onEnd) onEnd();
 		}
 	}
 	loadNext(0);
 }
-var userStringDecoder$1;
+var STATE_ICON_PARSER_VERSION, userStringDecoder$1;
 var init_StatusInfoLoader = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_StatusConst();
 	init_StatusInfo();
 	init_Client();
+	STATE_ICON_PARSER_VERSION = 2;
 	userStringDecoder$1 = CodepageManager;
 }));
 // src/Vendors/xmlparse.js
@@ -421086,7 +424305,7 @@ function deserializeStream(data, startIndex, numberOfDocuments, documents, docSt
 	}
 	return index;
 }
-var TypedArrayPrototypeGetSymbolToStringTag, BSON_MAJOR_VERSION, BSON_VERSION_SYMBOL, BSON_INT32_MAX, BSON_INT32_MIN, BSON_INT64_MAX, BSON_INT64_MIN, JS_INT_MAX, JS_INT_MIN, BSON_DATA_NUMBER, BSON_DATA_STRING, BSON_DATA_OBJECT, BSON_DATA_ARRAY, BSON_DATA_BINARY, BSON_DATA_UNDEFINED, BSON_DATA_OID, BSON_DATA_BOOLEAN, BSON_DATA_DATE, BSON_DATA_NULL, BSON_DATA_REGEXP, BSON_DATA_DBPOINTER, BSON_DATA_CODE, BSON_DATA_SYMBOL, BSON_DATA_CODE_W_SCOPE, BSON_DATA_INT, BSON_DATA_TIMESTAMP, BSON_DATA_LONG, BSON_DATA_DECIMAL128, BSON_DATA_MIN_KEY, BSON_DATA_MAX_KEY, BSON_BINARY_SUBTYPE_DEFAULT, BSON_BINARY_SUBTYPE_UUID_NEW, BSONType, BSONError, BSONVersionError, BSONRuntimeError, BSONOffsetError, TextDecoderFatal, TextDecoderNonFatal, nodeJsByteUtils, webRandomBytes, HEX_DIGIT, webByteUtils, ByteUtils, bsonType, BSONValue, FLOAT, FLOAT_BYTES, isBigEndian, NumberUtils, Binary, UUID_BYTE_LENGTH, UUID_WITHOUT_DASHES, UUID_WITH_DASHES, UUID, Code, DBRef, wasm, TWO_PWR_16_DBL, TWO_PWR_24_DBL, TWO_PWR_32_DBL, TWO_PWR_64_DBL, TWO_PWR_63_DBL, INT_CACHE, UINT_CACHE, MAX_INT64_STRING_LENGTH, DECIMAL_REG_EX, Long, PARSE_STRING_REGEXP, PARSE_INF_REGEXP, PARSE_NAN_REGEXP, EXPONENT_MAX, EXPONENT_MIN, EXPONENT_BIAS, MAX_DIGITS, NAN_BUFFER, INF_NEGATIVE_BUFFER, INF_POSITIVE_BUFFER, EXPONENT_REGEX, COMBINATION_MASK, EXPONENT_MASK, COMBINATION_INFINITY, COMBINATION_NAN, Decimal128, Double, Int32, MaxKey, MinKey, __idCache, byteToHex, hexCharCodeToNibble, ObjectId, BSONRegExp, BSONSymbol, LongWithoutOverridesClass, Timestamp, JS_INT_MAX_LONG, JS_INT_MIN_LONG, allowedDBRefKeys, regexp, ignoreKeys, keysToCodecs, BSON_TYPE_MAPPINGS, EJSON, BSONElementType, onDemand, MAXSIZE, buffer, bson;
+var TypedArrayPrototypeGetSymbolToStringTag, BSON_MAJOR_VERSION, BSON_VERSION_SYMBOL, BSON_INT32_MAX, BSON_INT32_MIN, BSON_INT64_MAX, BSON_INT64_MIN, JS_INT_MAX, JS_INT_MIN, BSON_DATA_NUMBER, BSON_DATA_STRING, BSON_DATA_OBJECT, BSON_DATA_ARRAY, BSON_DATA_BINARY, BSON_DATA_UNDEFINED, BSON_DATA_OID, BSON_DATA_BOOLEAN, BSON_DATA_DATE, BSON_DATA_NULL, BSON_DATA_REGEXP, BSON_DATA_DBPOINTER, BSON_DATA_CODE, BSON_DATA_SYMBOL, BSON_DATA_CODE_W_SCOPE, BSON_DATA_INT, BSON_DATA_TIMESTAMP, BSON_DATA_LONG, BSON_DATA_DECIMAL128, BSON_DATA_MIN_KEY, BSON_DATA_MAX_KEY, BSON_BINARY_SUBTYPE_DEFAULT, BSON_BINARY_SUBTYPE_UUID_NEW, BSONType, BSONError, BSONVersionError, BSONRuntimeError, BSONOffsetError, TextDecoderFatal, TextDecoderNonFatal, nodeJsByteUtils, webRandomBytes, HEX_DIGIT, webByteUtils, ByteUtils, bsonType, BSONValue, FLOAT, INT64, BYTES, isBigEndian, NumberUtils, Binary, UUID_BYTE_LENGTH, UUID_WITHOUT_DASHES, UUID_WITH_DASHES, UUID, Code, DBRef, wasm, TWO_PWR_16_DBL, TWO_PWR_24_DBL, TWO_PWR_32_DBL, TWO_PWR_64_DBL, TWO_PWR_63_DBL, INT_CACHE, UINT_CACHE, MAX_INT64_STRING_LENGTH, DECIMAL_REG_EX, Long, PARSE_STRING_REGEXP, PARSE_INF_REGEXP, PARSE_NAN_REGEXP, EXPONENT_MAX, EXPONENT_MIN, EXPONENT_BIAS, MAX_DIGITS, NAN_BUFFER, INF_NEGATIVE_BUFFER, INF_POSITIVE_BUFFER, EXPONENT_REGEX, COMBINATION_MASK, EXPONENT_MASK, COMBINATION_INFINITY, COMBINATION_NAN, Decimal128, Double, Int32, MaxKey, MinKey, __idCache, byteToHex, hexCharCodeToNibble, ObjectId, BSONRegExp, BSONSymbol, LongWithoutOverridesClass, Timestamp, JS_INT_MAX_LONG, JS_INT_MIN_LONG, allowedDBRefKeys, regexp, ignoreKeys, keysToCodecs, BSON_TYPE_MAPPINGS, EJSON, BSONElementType, onDemand, MAXSIZE, buffer, bson;
 var init_bson = __esmMin((() => {
 	TypedArrayPrototypeGetSymbolToStringTag = (() => {
 		const g = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype), Symbol.toStringTag).get;
@@ -421414,9 +424633,10 @@ var init_bson = __esmMin((() => {
 		}
 	};
 	FLOAT = /* @__PURE__ */ new Float64Array(1);
-	FLOAT_BYTES = new Uint8Array(FLOAT.buffer, 0, 8);
-	FLOAT[0] = -1;
-	isBigEndian = FLOAT_BYTES[7] === 0;
+	INT64 = new BigInt64Array(FLOAT.buffer, 0, 1);
+	BYTES = new Uint8Array(FLOAT.buffer, 0, 8);
+	INT64[0] = 72623859790382856n;
+	isBigEndian = BYTES[7] === 8;
 	NumberUtils = {
 		isBigEndian,
 		getNonnegativeInt32LE(source, offset) {
@@ -421432,30 +424652,52 @@ var init_bson = __esmMin((() => {
 		getUint32BE(source, offset) {
 			return source[offset + 3] + source[offset + 2] * 256 + source[offset + 1] * 65536 + source[offset] * 16777216;
 		},
-		getBigInt64LE(source, offset) {
-			const hi = BigInt(source[offset + 4] + source[offset + 5] * 256 + source[offset + 6] * 65536 + (source[offset + 7] << 24));
-			const lo = BigInt(source[offset] + source[offset + 1] * 256 + source[offset + 2] * 65536 + source[offset + 3] * 16777216);
-			return (hi << 32n) + lo;
+		getBigInt64LE: isBigEndian ? (source, offset) => {
+			const first = source[offset];
+			const final = source[offset + 7];
+			if (first === void 0 || final === void 0) throw new BSONError("Attempt to access memory outside buffer bounds");
+			BYTES[7] = first;
+			BYTES[6] = source[offset + 1];
+			BYTES[5] = source[offset + 2];
+			BYTES[4] = source[offset + 3];
+			BYTES[3] = source[offset + 4];
+			BYTES[2] = source[offset + 5];
+			BYTES[1] = source[offset + 6];
+			BYTES[0] = final;
+			return INT64[0];
+		} : (source, offset) => {
+			const first = source[offset];
+			const final = source[offset + 7];
+			if (first === void 0 || final === void 0) throw new BSONError("Attempt to access memory outside buffer bounds");
+			BYTES[0] = first;
+			BYTES[1] = source[offset + 1];
+			BYTES[2] = source[offset + 2];
+			BYTES[3] = source[offset + 3];
+			BYTES[4] = source[offset + 4];
+			BYTES[5] = source[offset + 5];
+			BYTES[6] = source[offset + 6];
+			BYTES[7] = final;
+			return INT64[0];
 		},
 		getFloat64LE: isBigEndian ? (source, offset) => {
-			FLOAT_BYTES[7] = source[offset];
-			FLOAT_BYTES[6] = source[offset + 1];
-			FLOAT_BYTES[5] = source[offset + 2];
-			FLOAT_BYTES[4] = source[offset + 3];
-			FLOAT_BYTES[3] = source[offset + 4];
-			FLOAT_BYTES[2] = source[offset + 5];
-			FLOAT_BYTES[1] = source[offset + 6];
-			FLOAT_BYTES[0] = source[offset + 7];
+			BYTES[7] = source[offset];
+			BYTES[6] = source[offset + 1];
+			BYTES[5] = source[offset + 2];
+			BYTES[4] = source[offset + 3];
+			BYTES[3] = source[offset + 4];
+			BYTES[2] = source[offset + 5];
+			BYTES[1] = source[offset + 6];
+			BYTES[0] = source[offset + 7];
 			return FLOAT[0];
 		} : (source, offset) => {
-			FLOAT_BYTES[0] = source[offset];
-			FLOAT_BYTES[1] = source[offset + 1];
-			FLOAT_BYTES[2] = source[offset + 2];
-			FLOAT_BYTES[3] = source[offset + 3];
-			FLOAT_BYTES[4] = source[offset + 4];
-			FLOAT_BYTES[5] = source[offset + 5];
-			FLOAT_BYTES[6] = source[offset + 6];
-			FLOAT_BYTES[7] = source[offset + 7];
+			BYTES[0] = source[offset];
+			BYTES[1] = source[offset + 1];
+			BYTES[2] = source[offset + 2];
+			BYTES[3] = source[offset + 3];
+			BYTES[4] = source[offset + 4];
+			BYTES[5] = source[offset + 5];
+			BYTES[6] = source[offset + 6];
+			BYTES[7] = source[offset + 7];
 			return FLOAT[0];
 		},
 		setInt32BE(destination, offset, value) {
@@ -421478,47 +424720,50 @@ var init_bson = __esmMin((() => {
 			destination[offset + 3] = value;
 			return 4;
 		},
-		setBigInt64LE(destination, offset, value) {
-			const mask32bits = 4294967295n;
-			let lo = Number(value & mask32bits);
-			destination[offset] = lo;
-			lo >>= 8;
-			destination[offset + 1] = lo;
-			lo >>= 8;
-			destination[offset + 2] = lo;
-			lo >>= 8;
-			destination[offset + 3] = lo;
-			let hi = Number(value >> 32n & mask32bits);
-			destination[offset + 4] = hi;
-			hi >>= 8;
-			destination[offset + 5] = hi;
-			hi >>= 8;
-			destination[offset + 6] = hi;
-			hi >>= 8;
-			destination[offset + 7] = hi;
+		setBigInt64LE: isBigEndian ? (destination, offset, value) => {
+			INT64[0] = value;
+			destination[offset] = BYTES[7];
+			destination[offset + 1] = BYTES[6];
+			destination[offset + 2] = BYTES[5];
+			destination[offset + 3] = BYTES[4];
+			destination[offset + 4] = BYTES[3];
+			destination[offset + 5] = BYTES[2];
+			destination[offset + 6] = BYTES[1];
+			destination[offset + 7] = BYTES[0];
+			return 8;
+		} : (destination, offset, value) => {
+			INT64[0] = value;
+			destination[offset] = BYTES[0];
+			destination[offset + 1] = BYTES[1];
+			destination[offset + 2] = BYTES[2];
+			destination[offset + 3] = BYTES[3];
+			destination[offset + 4] = BYTES[4];
+			destination[offset + 5] = BYTES[5];
+			destination[offset + 6] = BYTES[6];
+			destination[offset + 7] = BYTES[7];
 			return 8;
 		},
 		setFloat64LE: isBigEndian ? (destination, offset, value) => {
 			FLOAT[0] = value;
-			destination[offset] = FLOAT_BYTES[7];
-			destination[offset + 1] = FLOAT_BYTES[6];
-			destination[offset + 2] = FLOAT_BYTES[5];
-			destination[offset + 3] = FLOAT_BYTES[4];
-			destination[offset + 4] = FLOAT_BYTES[3];
-			destination[offset + 5] = FLOAT_BYTES[2];
-			destination[offset + 6] = FLOAT_BYTES[1];
-			destination[offset + 7] = FLOAT_BYTES[0];
+			destination[offset] = BYTES[7];
+			destination[offset + 1] = BYTES[6];
+			destination[offset + 2] = BYTES[5];
+			destination[offset + 3] = BYTES[4];
+			destination[offset + 4] = BYTES[3];
+			destination[offset + 5] = BYTES[2];
+			destination[offset + 6] = BYTES[1];
+			destination[offset + 7] = BYTES[0];
 			return 8;
 		} : (destination, offset, value) => {
 			FLOAT[0] = value;
-			destination[offset] = FLOAT_BYTES[0];
-			destination[offset + 1] = FLOAT_BYTES[1];
-			destination[offset + 2] = FLOAT_BYTES[2];
-			destination[offset + 3] = FLOAT_BYTES[3];
-			destination[offset + 4] = FLOAT_BYTES[4];
-			destination[offset + 5] = FLOAT_BYTES[5];
-			destination[offset + 6] = FLOAT_BYTES[6];
-			destination[offset + 7] = FLOAT_BYTES[7];
+			destination[offset] = BYTES[0];
+			destination[offset + 1] = BYTES[1];
+			destination[offset + 2] = BYTES[2];
+			destination[offset + 3] = BYTES[3];
+			destination[offset + 4] = BYTES[4];
+			destination[offset + 5] = BYTES[5];
+			destination[offset + 6] = BYTES[6];
+			destination[offset + 7] = BYTES[7];
 			return 8;
 		}
 	};
@@ -423767,21 +427012,46 @@ var init_bson = __esmMin((() => {
 function createTableLoaders(getUserCharpage) {
 	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
 	function loadTable(filename, separator, size, callback, onEnd, useCharPage = false) {
-		Client.loadFile(filename, function(buffer) {
-			console.log("Loading file \"" + filename + "\"...");
-			let data = buffer instanceof ArrayBuffer ? new Uint8Array(buffer) : buffer;
-			data = CodepageManager.decode(data, useCharPage ? resolveUserCharpage() : null);
-			const elements = ("\n" + data).replace(/\n(\/\/[^\n]+)/g, "").split(separator);
-			const count = elements.length;
-			const args = new Array(size + 1);
-			for (let i = 0; i < count; i++) {
-				if (i % size === 0) {
-					if (i) callback.apply(null, args);
-					args[i % size] = i;
+		Client.loadFile(filename, async function(buffer) {
+			try {
+				const rawBytes = buffer instanceof ArrayBuffer ? new Uint8Array(buffer) : buffer;
+				if (!rawBytes || !(rawBytes.byteLength > 0)) {
+					onEnd();
+					return;
 				}
-				args[i % size + 1] = elements[i].replace(/^\s+|\s+$/g, "");
+				const charpage = useCharPage ? resolveUserCharpage() : "default";
+				const { data: rows, fromCache } = await ParsedTableCache.getOrParse({
+					tableId: "txtTable",
+					sourceKey: `${filename}|sep=${separator}|size=${size}`,
+					buffers: [rawBytes],
+					charpage,
+					parserVersion: TXT_TABLE_PARSER_VERSION,
+					parse: () => {
+						console.log("Loading file \"" + filename + "\"...");
+						const elements = ("\n" + CodepageManager.decode(rawBytes, useCharPage ? charpage : null)).replace(/\n(\/\/[^\n]+)/g, "").split(separator);
+						const count = elements.length;
+						const parsedRows = [];
+						let args = new Array(size + 1);
+						for (let i = 0; i < count; i++) {
+							if (i % size === 0) {
+								if (i) {
+									parsedRows.push(args);
+									args = new Array(size + 1);
+								}
+								args[i % size] = i;
+							}
+							args[i % size + 1] = elements[i].replace(/^\s+|\s+$/g, "");
+						}
+						return parsedRows;
+					}
+				});
+				if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+				if (Array.isArray(rows)) for (let r = 0; r < rows.length; ++r) callback.apply(null, rows[r]);
+			} catch (err) {
+				console.error("[loadTable] Error loading \"" + filename + "\":", err);
+			} finally {
+				onEnd();
 			}
-			onEnd();
 		}, onEnd);
 	}
 	/**
@@ -423897,11 +427167,14 @@ function createTableLoaders(getUserCharpage) {
 		loadBSONFile
 	};
 }
+var TXT_TABLE_PARSER_VERSION;
 var init_TableLoader = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
+	init_ParsedTableCache();
 	init_xmlparse();
 	init_bson();
+	TXT_TABLE_PARSER_VERSION = 1;
 }));
 // src/DB/Loaders/ClientFont.js
 function loadFontFromClient(fontPath) {
@@ -423973,8 +427246,39 @@ var init_ClientFont = __esmMin((() => {
 	init_Client();
 }));
 // src/DB/Loaders/LuaAliases.js
-function getSystemAliases(basePath) {
-	basePath = basePath.replace(/\.(lub|lua)$/i, "");
+function expandExtensionPair(path) {
+	if (/\.lua$/i.test(path)) return [path, path.replace(/\.lua$/i, ".lub")];
+	if (/\.lub$/i.test(path)) return [path, path.replace(/\.lub$/i, ".lua")];
+	return [path + ".lub", path + ".lua"];
+}
+function dedupePaths(paths) {
+	const seen = /* @__PURE__ */ new Set();
+	const result = [];
+	for (let i = 0; i < paths.length; i++) {
+		const p = paths[i];
+		if (p && !seen.has(p)) {
+			seen.add(p);
+			result.push(p);
+		}
+	}
+	return result;
+}
+function getEnglishProjectAliases(basePath) {
+	const normalized = basePath.replace(/\\/g, "/");
+	const withoutExt = normalized.replace(/\.(lub|lua)$/i, "");
+	const mapped = ENGLISH_PROJECT_PATHS[withoutExt.toLowerCase()];
+	if (mapped) return expandExtensionPair(mapped);
+	if (/^system\//i.test(normalized)) return expandExtensionPair(normalized.replace(/^system\//i, "SystemEN/"));
+	return [];
+}
+function getSystemFileCandidates(basePath, useEnglishProject = false) {
+	const normalized = basePath.replace(/\\/g, "/");
+	const standard = expandExtensionPair(normalized);
+	if (useEnglishProject) return dedupePaths([...getEnglishProjectAliases(normalized), ...standard]);
+	return standard;
+}
+function getSystemAliases(basePath, useEnglishProject = false, extraFallbacks = []) {
+	const normalizedBase = basePath.replace(/\\/g, "/").replace(/\.(lub|lua)$/i, "");
 	const suffixes = [
 		"",
 		"_true",
@@ -423983,8 +427287,10 @@ function getSystemAliases(basePath) {
 	];
 	const extensions = [".lub", ".lua"];
 	const fileList = [];
-	for (let s = 0; s < suffixes.length; s++) for (let e = 0; e < extensions.length; e++) fileList.push(basePath + suffixes[s] + extensions[e]);
-	return fileList;
+	if (useEnglishProject) fileList.push(...getEnglishProjectAliases(basePath));
+	if (Array.isArray(extraFallbacks) && extraFallbacks.length > 0) fileList.push(...extraFallbacks);
+	for (let s = 0; s < suffixes.length; s++) for (let e = 0; e < extensions.length; e++) fileList.push(normalizedBase + suffixes[s] + extensions[e]);
+	return dedupePaths(fileList);
 }
 function tryLoadLuaAliases(rFunc, files, callBack, onEnd, loadAll = false) {
 	const totalFiles = files.length;
@@ -423992,26 +427298,56 @@ function tryLoadLuaAliases(rFunc, files, callBack, onEnd, loadAll = false) {
 		if (typeof onEnd === "function") onEnd();
 		return;
 	}
+	const normalizedFiles = files.slice();
 	let finishedCount = 0;
 	let failedCount = 0;
 	const trackedOnEnd = (isSuccess) => {
 		finishedCount++;
 		if (!isSuccess) failedCount++;
 		if (finishedCount === totalFiles || isSuccess && !loadAll) {
-			if (failedCount === totalFiles) console.error(`[tryLoadLuaAliases] ERROR: All ${totalFiles} tryes to find ${files[0]} failed. Verify your ${files[0]} filename.`);
+			if (failedCount === totalFiles) console.error(`[tryLoadLuaAliases] ERROR: All ${totalFiles} tryes to find ${normalizedFiles[0]} failed. Verify your ${normalizedFiles[0]} filename.`);
 			if (typeof onEnd === "function") onEnd();
 		}
 	};
 	function tryNext(index) {
 		if (index >= totalFiles) return;
-		if (files[index].indexOf("System/") !== 0 && files[index].indexOf("SystemEN/") !== 0 && files[index].indexOf("System\\") !== 0 && files[index].indexOf("SystemEN\\") !== 0) files[index] = "System/" + files[index];
-		rFunc(files[index], callBack, (isSuccess) => {
+		if (normalizedFiles[index].indexOf("System/") !== 0 && normalizedFiles[index].indexOf("SystemEN/") !== 0 && normalizedFiles[index].indexOf("System\\") !== 0 && normalizedFiles[index].indexOf("SystemEN\\") !== 0) normalizedFiles[index] = "System/" + normalizedFiles[index];
+		rFunc(normalizedFiles[index], callBack, (isSuccess) => {
 			trackedOnEnd(isSuccess);
 			if (isSuccess && loadAll || !isSuccess) tryNext(index + 1);
 		});
 	}
 	tryNext(0);
 }
+var ENGLISH_PROJECT_PATHS;
+var init_LuaAliases = __esmMin((() => {
+	ENGLISH_PROJECT_PATHS = Object.freeze({
+		"system/iteminfo": "SystemEN/iteminfo.lua",
+		"system/achievement_list": "SystemEN/achievements.lub",
+		"system/monster_size_effect": "SystemEN/monster_size_effect.lub",
+		"system/towninfo": "SystemEN/Towninfo.lub",
+		"system/petevolutioncln": "SystemEN/PetEvolution.lub",
+		"system/tipbox": "SystemEN/tipbox.lub",
+		"system/checkattendance": "SystemEN/CheckAttendance.lub",
+		"system/privateairplane": "SystemEN/PrivateAirplane.lub",
+		"system/mapinfo": "SystemEN/mapInfo.lub",
+		"system/ongoingquestinfolist": "SystemEN/OngoingQuests",
+		"system/recommendedquestinfolist": "SystemEN/RecommendedQuests",
+		"system/spopup": "SystemEN/spopup.lub",
+		"system/changematerial": "SystemEN/ChangeMaterial.lub",
+		"system/questclassificationinfo": "SystemEN/QuestClassificationInfo.lub",
+		"system/sign_data": "SystemEN/Sign_Data.lub",
+		"system/rune/rune_desc": "SystemEN/Rune/desc.lub",
+		"system/rune/runeset_desc": "SystemEN/Rune/set_desc.lub",
+		"system/rune/itemdecom": "SystemEN/Rune/itemDecom.lub",
+		"system/rune/rune_info": "SystemEN/Rune/info.lub",
+		"system/rune/runeset_info": "SystemEN/Rune/set_info.lub",
+		"system/rune/runesystem_table": "SystemEN/Rune/System_table.lub",
+		"system/rune/runesystemid": "SystemEN/Rune/systemid.lub",
+		"system/rune/runesysteminfo": "SystemEN/Rune/systemInfo",
+		"system/rune/runeset_reward": "SystemEN/Rune/set_reward.lub"
+	});
+}));
 // src/DB/Loaders/LuaTableLoader.js
 function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 	const userStringDecoder = CodepageManager;
@@ -424031,71 +427367,89 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 			if (onEnd) onEnd(success);
 		}
 		try {
-			console.log("Loading file \"" + id_filename + "\"...");
-			Client.loadFile(id_filename, async function(file) {
+			Client.loadFile(id_filename, function(idFile) {
 				if (finished) return;
-				try {
-					const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-					instance.mountFile(id_filename, buffer);
-					idMounted = true;
-					await instance.doFile(id_filename);
-					loadValueTable();
-				} catch (hException) {
-					console.error(`(${id_filename}) error: `, hException);
-					finish(false);
-				}
-			}, () => finish(false));
-			function loadValueTable() {
-				console.log("Loading file \"" + value_table_filename + "\"...");
-				Client.loadFile(value_table_filename, async function(file) {
+				const idBuffer = idFile instanceof ArrayBuffer ? new Uint8Array(idFile) : idFile;
+				Client.loadFile(value_table_filename, async function(valFile) {
 					if (finished) return;
 					try {
-						const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-						instance.mountFile(value_table_filename, buffer);
-						valueMounted = true;
-						await instance.doFile(value_table_filename);
-						parseTable();
+						const valBuffer = valFile instanceof ArrayBuffer ? new Uint8Array(valFile) : valFile;
+						const charpage = useCharPage ? resolveUserCharpage() : grfCharpage;
+						const runLuaParse = async () => {
+							console.log("Loading file \"" + id_filename + "\"...");
+							console.log("Loading file \"" + value_table_filename + "\"...");
+							try {
+								instance.mountFile(id_filename, idBuffer);
+								idMounted = true;
+								await instance.doFile(id_filename);
+								instance.mountFile(value_table_filename, valBuffer);
+								valueMounted = true;
+								await instance.doFile(value_table_filename);
+								const table = {};
+								const ctx = instance.ctx;
+								ctx.addKeyAndValueToTable = (key, value) => {
+									table[key] = userStringDecoder.decode(value, charpage);
+									return 1;
+								};
+								ctx.addKeyAndMoreValuesToTable = (key, value) => {
+									if (!table[key]) table[key] = "";
+									table[key] += userStringDecoder.decode(value, charpage) + "\n";
+									return 1;
+								};
+								instance.doStringSync(`
+											function main_table()
+												for key, value in pairs(${table_name}) do
+													if type(value) == "table" then
+														for k, v in pairs(value) do
+															result, msg = addKeyAndMoreValuesToTable(key, v)
+														end
+													else
+														result, msg = addKeyAndValueToTable(key, value)
+													end
+													if not result then
+														return false, msg
+													end
+												end
+												return true, "good"
+											end
+											main_table()
+										`);
+								if (typeof contextFunc === "function") contextFunc();
+								return table;
+							} finally {
+								if (valueMounted) {
+									instance.unmountFile(value_table_filename);
+									valueMounted = false;
+								}
+								if (idMounted) {
+									instance.unmountFile(id_filename);
+									idMounted = false;
+								}
+							}
+						};
+						let table;
+						if (typeof contextFunc === "function") table = await runLuaParse();
+						else {
+							const { data, fromCache } = await ParsedTableCache.getOrParseLua({
+								lua: instance,
+								tableId: "luaTable:" + table_name,
+								sourceKey: [id_filename, value_table_filename],
+								buffers: [idBuffer, valBuffer],
+								charpage,
+								parserVersion: LUA_TABLE_PARSER_VERSION,
+								parse: runLuaParse
+							});
+							if (fromCache) console.log("Loaded \"" + value_table_filename + "\" from parsed cache.");
+							table = data;
+						}
+						callback.call(null, table);
+						finish(true);
 					} catch (hException) {
 						console.error(`(${value_table_filename}) error: `, hException);
 						finish(false);
 					}
 				}, () => finish(false));
-			}
-			function parseTable() {
-				const table = {};
-				const ctx = instance.ctx;
-				const charpage = useCharPage ? resolveUserCharpage() : grfCharpage;
-				ctx.addKeyAndValueToTable = (key, value) => {
-					table[key] = userStringDecoder.decode(value, charpage);
-					return 1;
-				};
-				ctx.addKeyAndMoreValuesToTable = (key, value) => {
-					if (!table[key]) table[key] = "";
-					table[key] += userStringDecoder.decode(value, charpage) + "\n";
-					return 1;
-				};
-				instance.doStringSync(`
-							function main_table()
-								for key, value in pairs(${table_name}) do
-									if type(value) == "table" then
-										for k, v in pairs(value) do
-											result, msg = addKeyAndMoreValuesToTable(key, v)
-										end
-									else
-										result, msg = addKeyAndValueToTable(key, value)
-									end
-									if not result then
-										return false, msg
-									end
-								end
-								return true, "good"
-							end
-							main_table()
-						`);
-				if (typeof contextFunc === "function") contextFunc();
-				callback.call(null, table);
-				finish(true);
-			}
+			}, () => finish(false));
 		} catch (e) {
 			console.error("error: ", e);
 			finish(false);
@@ -424110,7 +427464,7 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 	*
 	* @author guicaulada
 	*/
-	function loadLuaValue(file_path, variable_name, callback, onEnd) {
+	function loadLuaValue(file_path, variable_name, callback, onEnd, options = null) {
 		const instance = lua;
 		let settled = false;
 		try {
@@ -424120,69 +427474,90 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 				settled = true;
 				let mounted = false;
 				let called = false;
+				let success = false;
 				try {
 					const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-					instance.mountFile(file_path, buffer);
-					mounted = true;
-					await instance.doFile(file_path);
-					const ctx = instance.ctx;
-					let result = null;
-					ctx.extractValue = (value) => {
-						result = JSON.parse(userStringDecoder.decode(value));
-					};
-					instance.doStringSync(String.raw`
-								local function escape_str(str)
-									return str:gsub("\\", "\\\\"):gsub("\"", "\\\"")
-								end
-
-								local function to_json(value)
-									if type(value) == "boolean" then
-										return tostring(value)
-									elseif type(value) == "number" then
-										return value
-									elseif type(value) == "string" then
-										return "\"" .. escape_str(value) .. "\""
-									elseif type(value) == "table" then
-										-- pairs() visits keys in no set order, so count them rather than
-										-- expect 1, 2, 3...: an array is keys 1..n with none missing
-										local is_array = true
-										local count, highest = 0, 0
-										for k, _ in pairs(value) do
-											if type(k) ~= "number" or k < 1 or k % 1 ~= 0 then
-												is_array = false
-												break
+					const buffers = Array.isArray(options?.extraBuffers) ? [buffer, ...options.extraBuffers] : [buffer];
+					const { data: result, fromCache } = await ParsedTableCache.getOrParseLua({
+						lua: instance,
+						tableId: "luaValue:" + variable_name,
+						sourceKey: file_path,
+						buffers,
+						charpage: "default",
+						parserVersion: LUA_VALUE_PARSER_VERSION,
+						parse: async () => {
+							let extracted = null;
+							try {
+								if (typeof options?.beforeParse === "function") await options.beforeParse(instance);
+								instance.mountFile(file_path, buffer);
+								mounted = true;
+								await instance.doFile(file_path);
+								const ctx = instance.ctx;
+								ctx.extractValue = (value) => {
+									extracted = JSON.parse(userStringDecoder.decode(value));
+								};
+								instance.doStringSync(String.raw`
+											local function escape_str(str)
+												return str:gsub("\\", "\\\\"):gsub("\"", "\\\"")
 											end
-											count = count + 1
-											highest = math.max(highest, k)
-										end
-										is_array = is_array and count == highest
 
-										local result = {}
-										if is_array then
-											for _, v in ipairs(value) do
-												table.insert(result, to_json(v))
-											end
-											return "[" .. table.concat(result, ",") .. "]"
-										else
-											for k, v in pairs(value) do
-												if type(k) == "string" then
-													table.insert(result, "\"" .. escape_str(k) .. "\":" .. to_json(v))
-												elseif type(k) == "number" then
-													table.insert(result, "\"" .. tostring(k) .. "\":" .. to_json(v))
+											local function to_json(value)
+												if type(value) == "boolean" then
+													return tostring(value)
+												elseif type(value) == "number" then
+													return value
+												elseif type(value) == "string" then
+													return "\"" .. escape_str(value) .. "\""
+												elseif type(value) == "table" then
+													-- pairs() visits keys in no set order, so count them rather than
+													-- expect 1, 2, 3...: an array is keys 1..n with none missing
+													local is_array = true
+													local count, highest = 0, 0
+													for k, _ in pairs(value) do
+														if type(k) ~= "number" or k < 1 or k % 1 ~= 0 then
+															is_array = false
+															break
+														end
+														count = count + 1
+														highest = math.max(highest, k)
+													end
+													is_array = is_array and count == highest
+
+													local result = {}
+													if is_array then
+														for _, v in ipairs(value) do
+															table.insert(result, to_json(v))
+														end
+														return "[" .. table.concat(result, ",") .. "]"
+													else
+														for k, v in pairs(value) do
+															if type(k) == "string" then
+																table.insert(result, "\"" .. escape_str(k) .. "\":" .. to_json(v))
+															elseif type(k) == "number" then
+																table.insert(result, "\"" .. tostring(k) .. "\":" .. to_json(v))
+															end
+														end
+														return "{" .. table.concat(result, ",") .. "}"
+													end
+												else
+													return "null"
 												end
 											end
-											return "{" .. table.concat(result, ",") .. "}"
-										end
-									else
-										return "null"
-									end
-								end
-							` + `
-								extractValue(to_json(${variable_name}))
-							`);
-					instance.unmountFile(file_path);
-					mounted = false;
+										` + `
+											extractValue(to_json(${variable_name}))
+										`);
+							} finally {
+								if (mounted) {
+									instance.unmountFile(file_path);
+									mounted = false;
+								}
+							}
+							return extracted;
+						}
+					});
+					if (fromCache) console.log("Loaded \"" + file_path + "\" from parsed cache.");
 					called = true;
+					success = result !== null && result !== void 0;
 					callback.call(null, result);
 				} catch (hException) {
 					console.error(`(${file_path}) error: `, hException);
@@ -424192,20 +427567,20 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 					}
 				} finally {
 					if (mounted) instance.unmountFile(file_path);
-					if (onEnd) onEnd.call();
+					if (onEnd) onEnd.call(null, success);
 				}
 			}, function() {
 				if (settled) return;
 				settled = true;
 				callback.call(null, null);
-				if (onEnd) onEnd.call();
+				if (onEnd) onEnd.call(null, false);
 			});
 		} catch (e) {
 			if (settled) return;
 			settled = true;
 			console.error("error: ", e);
 			callback.call(null, null);
-			if (onEnd) onEnd.call();
+			if (onEnd) onEnd.call(null, false);
 		}
 	}
 	return {
@@ -424213,10 +427588,14 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 		loadLuaValue
 	};
 }
+var LUA_TABLE_PARSER_VERSION, LUA_VALUE_PARSER_VERSION;
 var init_LuaTableLoader = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
+	LUA_TABLE_PARSER_VERSION = 1;
+	LUA_VALUE_PARSER_VERSION = 1;
 }));
 // src/DB/System/OwnerNameResolver.js
 function createOwnerNameResolver(DB) {
@@ -424702,57 +428081,96 @@ function setPetTalkTable(table) {
 function loadPetInfo(filename, callback, onEnd) {
 	Client.loadFile(filename, async function(file) {
 		try {
-			console.log("Loading file \"" + filename + "\"...");
 			const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-			lua.mountFile(filename, buffer);
-			await lua.doFile(filename);
-			const readLuaTable = (tableName) => {
-				const result = {};
-				const ctx = lua.ctx;
-				ctx.__push_kv = (k, v) => {
-					const key = k instanceof Uint8Array ? userStringDecoder.decode(k) : k;
-					const val = v instanceof Uint8Array ? userStringDecoder.decode(v) : v;
-					result[key] = val;
-					return 1;
-				};
-				lua.doStringSync(`
-							for k, v in pairs(${tableName}) do
-								__push_kv(k, v)
-							end
-						`);
-				return result;
+			if (!buffer || !(buffer.byteLength > 0)) return;
+			const npcIdentityPath = filename.replace(/[^/\\]+$/, "npcidentity.lub");
+			const npcIdentityBuf = await ParsedTableCache.loadLuaDependencyBytes(npcIdentityPath);
+			const parsePetInfo = async () => {
+				console.log("Loading file \"" + filename + "\"...");
+				let npcIdentityMounted = false;
+				try {
+					if (npcIdentityBuf) {
+						lua.mountFile(npcIdentityPath, npcIdentityBuf);
+						npcIdentityMounted = true;
+						await lua.doFile(npcIdentityPath);
+					}
+					lua.mountFile(filename, buffer);
+					await lua.doFile(filename);
+					const readLuaTable = (tableName) => {
+						const result = {};
+						const ctx = lua.ctx;
+						ctx.__push_kv = (k, v) => {
+							const key = k instanceof Uint8Array ? userStringDecoder.decode(k) : k;
+							const val = v instanceof Uint8Array ? userStringDecoder.decode(v) : v;
+							result[key] = val;
+							return 1;
+						};
+						lua.doStringSync(`
+								for k, v in pairs(${tableName}) do
+									__push_kv(k, v)
+								end
+							`);
+						return result;
+					};
+					const eggMap = readLuaTable("PetEggItemID_PetJobID");
+					const petNames = readLuaTable("PetNameTable");
+					const petStrings = readLuaTable("PetStringTable");
+					const petIllusts = readLuaTable("PetIllustNameTable_Eng");
+					const petAccIDs = readLuaTable("PetAccIDs");
+					const petAccNames = readLuaTable("PetAccActNameTable");
+					const dbTable = {};
+					for (const eggId in eggMap) {
+						const jobId = Number(eggMap[eggId]);
+						const petName = petNames[jobId] || null;
+						const accKey = petName ? `ACC_${petName.toUpperCase()}` : null;
+						const accId = accKey ? petAccIDs[accKey] || null : null;
+						dbTable[jobId] = {
+							PetJobID: jobId,
+							PetEggID: Number(eggId),
+							PetName: petName,
+							PetString: petStrings[jobId] || null,
+							PetIllust: petIllusts[jobId] || null,
+							PetAcc_ID: accId,
+							PetAcc_Name: accId ? petAccNames[accId] || null : null
+						};
+					}
+					const eggToJob = {};
+					for (const jobID in dbTable) {
+						const pet = dbTable[jobID];
+						eggToJob[pet.PetEggID] = Number(jobID);
+					}
+					return {
+						dbTable,
+						eggToJob
+					};
+				} finally {
+					lua.unmountFile(filename);
+					if (npcIdentityMounted) lua.unmountFile(npcIdentityPath);
+				}
 			};
-			const eggMap = readLuaTable("PetEggItemID_PetJobID");
-			const petNames = readLuaTable("PetNameTable");
-			const petStrings = readLuaTable("PetStringTable");
-			const petIllusts = readLuaTable("PetIllustNameTable_Eng");
-			const petAccIDs = readLuaTable("PetAccIDs");
-			const petAccNames = readLuaTable("PetAccActNameTable");
-			PetDBTable = {};
-			for (const eggId in eggMap) {
-				const jobId = Number(eggMap[eggId]);
-				const petName = petNames[jobId] || null;
-				const accKey = petName ? `ACC_${petName.toUpperCase()}` : null;
-				const accId = accKey ? petAccIDs[accKey] || null : null;
-				PetDBTable[jobId] = {
-					PetJobID: jobId,
-					PetEggID: Number(eggId),
-					PetName: petName,
-					PetString: petStrings[jobId] || null,
-					PetIllust: petIllusts[jobId] || null,
-					PetAcc_ID: accId,
-					PetAcc_Name: accId ? petAccNames[accId] || null : null
-				};
-			}
-			EggIDToJobID = {};
-			for (const jobID in PetDBTable) {
-				const pet = PetDBTable[jobID];
-				EggIDToJobID[pet.PetEggID] = Number(jobID);
+			let parsed;
+			let fromCache = false;
+			if (npcIdentityBuf) {
+				const result = await ParsedTableCache.getOrParseLua({
+					lua,
+					tableId: "petInfo",
+					sourceKey: [npcIdentityPath, filename],
+					buffers: [npcIdentityBuf, buffer],
+					charpage: "default",
+					parserVersion: PET_INFO_PARSER_VERSION,
+					parse: parsePetInfo
+				});
+				parsed = result.data;
+				fromCache = result.fromCache;
+			} else parsed = await parsePetInfo();
+			if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+			if (parsed) {
+				PetDBTable = parsed.dbTable;
+				EggIDToJobID = parsed.eggToJob;
 			}
 		} catch (error) {
 			console.error("[loadPetInfo] Error: ", error);
 		} finally {
-			lua.unmountFile(filename);
 			onEnd();
 		}
 	}, onEnd);
@@ -424763,44 +428181,80 @@ function loadPetEvolution(filename, callback, onEnd) {
 	}).then(async (file) => {
 		let wasSuccessful = false;
 		try {
-			console.log("Loading file \"" + filename + "\"...");
 			const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-			lua.mountFile(filename, buffer);
-			const ctx = lua.ctx;
-			ctx.InsertEvolutionRecipeLGU = (baseEggID, targetEggID, matID, amt) => {
-				const baseJobID = EggIDToJobID[baseEggID];
-				if (!baseJobID || !PetDBTable[baseJobID]) {
-					console.warn(`[PetEvolution] Unknown base EggID ${baseEggID}`);
-					return 1;
+			if (!buffer || !(buffer.byteLength > 0)) return;
+			const { data: parsed, fromCache } = await ParsedTableCache.getOrParseLua({
+				lua,
+				tableId: "petEvolution",
+				sourceKey: filename,
+				buffers: [buffer],
+				charpage: "default",
+				parserVersion: PET_EVOLUTION_PARSER_VERSION,
+				parse: async () => {
+					console.log("Loading file \"" + filename + "\"...");
+					const recipes = [];
+					const autoFeeding = [];
+					const ctx = lua.ctx;
+					ctx.InsertEvolutionRecipeLGU = (baseEggID, targetEggID, matID, amt) => {
+						recipes.push([
+							baseEggID,
+							targetEggID,
+							Number(matID),
+							Number(amt)
+						]);
+						return 1;
+					};
+					ctx.InsertPetAutoFeeding = (eggID) => {
+						autoFeeding.push(eggID);
+						return 1;
+					};
+					try {
+						lua.mountFile(filename, buffer);
+						await lua.doFile(filename);
+						lua.doStringSync("main()");
+					} finally {
+						lua.unmountFile(filename);
+					}
+					return {
+						recipes,
+						autoFeeding
+					};
 				}
-				const pet = PetDBTable[baseJobID];
-				if (!pet.Evolution) pet.Evolution = {};
-				if (!pet.Evolution[targetEggID]) pet.Evolution[targetEggID] = [];
-				pet.Evolution[targetEggID].push({
-					MaterialID: Number(matID),
-					Amount: Number(amt)
-				});
-				return 1;
-			};
-			ctx.InsertPetAutoFeeding = (eggID) => {
-				const jobID = EggIDToJobID[eggID];
-				if (!jobID || !PetDBTable[jobID]) {
-					console.warn(`[PetAutoFeeding] Unknown EggID ${eggID}`);
-					return 1;
+			});
+			if (fromCache) console.log("Loaded \"" + filename + "\" from parsed cache.");
+			if (parsed) {
+				for (let i = 0; i < parsed.recipes.length; ++i) {
+					const [baseEggID, targetEggID, matID, amt] = parsed.recipes[i];
+					const baseJobID = EggIDToJobID[baseEggID];
+					if (!baseJobID || !PetDBTable[baseJobID]) {
+						console.warn(`[PetEvolution] Unknown base EggID ${baseEggID}`);
+						continue;
+					}
+					const pet = PetDBTable[baseJobID];
+					if (!pet.Evolution) pet.Evolution = {};
+					if (!pet.Evolution[targetEggID]) pet.Evolution[targetEggID] = [];
+					pet.Evolution[targetEggID].push({
+						MaterialID: matID,
+						Amount: amt
+					});
 				}
-				PetDBTable[jobID].AutoFeeding = true;
-				return 1;
-			};
-			await lua.doFile(filename);
-			lua.doStringSync("main()");
+				for (let i = 0; i < parsed.autoFeeding.length; ++i) {
+					const eggID = parsed.autoFeeding[i];
+					const jobID = EggIDToJobID[eggID];
+					if (!jobID || !PetDBTable[jobID]) {
+						console.warn(`[PetAutoFeeding] Unknown EggID ${eggID}`);
+						continue;
+					}
+					PetDBTable[jobID].AutoFeeding = true;
+				}
+			}
 			wasSuccessful = true;
 		} catch (error) {
 			console.error("[loadPetEvolutionFile] Error: ", error);
 		} finally {
-			lua.unmountFile(filename);
 			onEnd(wasSuccessful);
 		}
-	}).catch((error) => {
+	}).catch((_error) => {
 		if (typeof onEnd === "function") onEnd(false);
 	});
 }
@@ -424899,16 +428353,19 @@ function createPetDatabase(DB) {
 		}
 	};
 }
-var userStringDecoder, PetTalkTable, PetDBTable, EggIDToJobID;
+var PET_INFO_PARSER_VERSION, PET_EVOLUTION_PARSER_VERSION, userStringDecoder, PetTalkTable, PetDBTable, EggIDToJobID;
 var init_PetDatabase = __esmMin((() => {
 	init_CodepageManager();
 	init_LuaRuntime();
+	init_ParsedTableCache();
 	init_MonsterTable();
 	init_PetEmotionTable();
 	init_PetHungryState();
 	init_PetFriendlyState();
 	init_PetMessageConst();
 	init_Client();
+	PET_INFO_PARSER_VERSION = 2;
+	PET_EVOLUTION_PARSER_VERSION = 1;
 	userStringDecoder = CodepageManager;
 	PetTalkTable = {};
 	PetDBTable = {};
@@ -424938,7 +428395,7 @@ function createDBServices(DB) {
 	const systemDatabase = createSystemDatabase(DB, getUserCharpage);
 	const { loadAttendanceFile, loadTitleTable, loadQuestInfo, parseQuestEntry, loadCashShopBanner } = systemDatabase;
 	const itemDatabase = createItemDatabase(DB, getUserCharpage, MsgStringTable);
-	const { parseBuyingStoreItem, loadItemInfo, loadLaphineSysFile, loadLaphineUpgFile, loadItemDBTable, loadItemReformFile, loadEnchantListFile } = itemDatabase;
+	const { parseBuyingStoreItem, loadItemInfo, loadItemInfoList, loadLaphineSysFile, loadLaphineUpgFile, loadItemDBTable, loadItemReformFile, loadEnchantListFile } = itemDatabase;
 	const mapDatabase = createMapDatabase(DB, getUserCharpage);
 	const { loadMapTbl, parseFogEntry, parseIndoorEntry, setMapAlias } = mapDatabase;
 	const ownerNames = createOwnerNameResolver(DB);
@@ -424972,6 +428429,8 @@ function createDBServices(DB) {
 			resetClientData: () => {
 				itemDatabase.resetItemData();
 				resetSystemData();
+				resetLoadedTownInfo();
+				signBoards.resetSignBoardData();
 				resetMapSkyData();
 				ExternalSettings.reset();
 			},
@@ -425003,7 +428462,9 @@ function createDBServices(DB) {
 			parseBuyingStoreItem,
 			clearNavigationMobIndex,
 			fillNaviTable,
+			getEnglishProjectAliases,
 			getSystemAliases,
+			getSystemFileCandidates,
 			loadAttendanceFile,
 			loadBSONFile,
 			loadCSV,
@@ -425013,6 +428474,7 @@ function createDBServices(DB) {
 			loadHatEffectInfo,
 			loadItemDBTable,
 			loadItemInfo,
+			loadItemInfoList,
 			loadItemReformFile,
 			loadLaphineSysFile,
 			loadLaphineUpgFile,
@@ -425080,6 +428542,7 @@ var init_DBServices = __esmMin((() => {
 	init_StatusInfoLoader();
 	init_TableLoader();
 	init_ClientFont();
+	init_LuaAliases();
 	init_LuaTableLoader();
 	init_LuaRuntime();
 	init_OwnerNameResolver();
@@ -425484,6 +428947,7 @@ var init_DBManager = __esmMin((() => {
 	init_SkillDescriptions();
 	init_ItemLink();
 	init_ExternalSettings();
+	init_ParsedTableCache();
 	initialJobGroups = createJobGroups();
 	DB = class DB {
 		/**
@@ -425509,8 +428973,20 @@ var init_DBManager = __esmMin((() => {
 		static isLoaded = false;
 		static count = 0;
 		static index = 0;
+		/**
+		* @type {number} how many times the client's data was (re)loaded: after a server switch it
+		* may come from another archive, so what was built from the previous one is stale
+		*/
+		static generation = 0;
 		static async lazyInit() {
+			DB.generation++;
 			return await bootstrap.lazyInit(...arguments);
+		}
+		static clearParsedTableCache(tableId = null) {
+			return ParsedTableCache.clear(tableId);
+		}
+		static getParsedTableCacheStats(tableId = null) {
+			return ParsedTableCache.getStats(tableId);
 		}
 		static getAllTitles() {
 			return systemDatabase.SystemDatabase.getAllTitles(...arguments);
@@ -426837,7 +430313,7 @@ var init_Trade$2 = __esmMin((() => {
 * @param {string} text
 * @returns {string}
 */
-function escapeHtml$1(text) {
+function escapeHtml$2(text) {
 	const div = document.createElement("div");
 	div.appendChild(document.createTextNode(text));
 	return div.innerHTML;
@@ -427137,7 +430613,7 @@ var init_Trade$1 = __esmMin((() => {
 		const itemDiv = document.createElement("div");
 		itemDiv.className = "item";
 		itemDiv.setAttribute("data-index", idx);
-		itemDiv.innerHTML = `<div class="icon"></div><div class="amount"><span class="count">${_tmpCount[index] || 1}</span></div><span class="name">${escapeHtml$1(DB.getItemName(item))}</span>`;
+		itemDiv.innerHTML = `<div class="icon"></div><div class="amount"><span class="count">${_tmpCount[index] || 1}</span></div><span class="name">${escapeHtml$2(DB.getItemName(item))}</span>`;
 		box.appendChild(itemDiv);
 		Client.loadFile(`${DB.INTERFACE_PATH}item/${item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName}.bmp`, (data) => {
 			const icon = root.querySelector(`.item[data-index="${idx}"] .icon`);
@@ -427162,7 +430638,7 @@ var init_Trade$1 = __esmMin((() => {
 		const itemDiv = document.createElement("div");
 		itemDiv.className = "item";
 		itemDiv.setAttribute("data-index", idx);
-		itemDiv.innerHTML = `<div class="icon"></div><div class="amount">${item.count}</div><span class="name">${escapeHtml$1(DB.getItemName(item))}</span>`;
+		itemDiv.innerHTML = `<div class="icon"></div><div class="amount">${item.count}</div><span class="name">${escapeHtml$2(DB.getItemName(item))}</span>`;
 		box.appendChild(itemDiv);
 		Client.loadFile(`${DB.INTERFACE_PATH}item/${item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName}.bmp`, (data) => {
 			const icon = root.querySelector(`.item[data-index="${idx}"] .icon`);
@@ -428151,13 +431627,13 @@ var init_EntityOverlay = __esmMin((() => {
 function Init$7() {
 	this.cast = new Cast();
 }
-var vec4$5, _pos$5, _size$5, Cast;
+var vec4$5, _pos$5, _size$6, Cast;
 var init_EntityCast = __esmMin((() => {
 	init_gl_matrix();
 	init_EntityOverlay();
 	vec4$5 = gl_matrix_default.vec4;
 	_pos$5 = /* @__PURE__ */ new Float32Array(4);
-	_size$5 = /* @__PURE__ */ new Float32Array(2);
+	_size$6 = /* @__PURE__ */ new Float32Array(2);
 	Cast = class {
 		constructor() {
 			this.tick = 0;
@@ -428240,12 +431716,12 @@ var init_EntityCast = __esmMin((() => {
 			_pos$5[1] = 90 / 35;
 			_pos$5[2] = 0;
 			_pos$5[3] = 1;
-			_size$5[0] = window.innerWidth / 2;
-			_size$5[1] = window.innerHeight / 2;
+			_size$6[0] = window.innerWidth / 2;
+			_size$6[1] = window.innerHeight / 2;
 			vec4$5.transformMat4(_pos$5, _pos$5, matrix);
 			const z = _pos$5[3] === 0 ? 1 : 1 / _pos$5[3];
-			_pos$5[0] = _size$5[0] + Math.round(_size$5[0] * (_pos$5[0] * z));
-			_pos$5[1] = _size$5[1] - Math.round(_size$5[1] * (_pos$5[1] * z));
+			_pos$5[0] = _size$6[0] + Math.round(_size$6[0] * (_pos$5[0] * z));
+			_pos$5[1] = _size$6[1] - Math.round(_size$6[1] * (_pos$5[1] * z));
 			canvas.style.top = (_pos$5[1] | 0) + "px";
 			canvas.style.left = (_pos$5[0] - canvas.width / 2 | 0) + "px";
 			EntityOverlay.append(canvas);
@@ -428260,14 +431736,14 @@ function Init$6() {
 	this.life = new Life();
 	this.life.entity = this;
 }
-var vec4$4, _pos$4, _size$4, Life;
+var vec4$4, _pos$4, _size$5, Life;
 var init_EntityLife = __esmMin((() => {
 	init_gl_matrix();
 	init_JobClassification();
 	init_EntityOverlay();
 	vec4$4 = gl_matrix_default.vec4;
 	_pos$4 = /* @__PURE__ */ new Float32Array(4);
-	_size$4 = /* @__PURE__ */ new Float32Array(2);
+	_size$5 = /* @__PURE__ */ new Float32Array(2);
 	Life = class {
 		constructor() {
 			this.hp = -1;
@@ -428363,14 +431839,14 @@ var init_EntityLife = __esmMin((() => {
 			_pos$4[1] = 0;
 			_pos$4[2] = 0;
 			_pos$4[3] = 1;
-			_size$4[0] = window.innerWidth / 2;
-			_size$4[1] = window.innerHeight / 2;
+			_size$5[0] = window.innerWidth / 2;
+			_size$5[1] = window.innerHeight / 2;
 			vec4$4.transformMat4(_pos$4, _pos$4, matrix);
 			const z = _pos$4[3] === 0 ? 1 : 1 / _pos$4[3];
-			_pos$4[0] = Math.trunc(_size$4[0] + _size$4[0] * (_pos$4[0] * z));
-			_pos$4[1] = Math.trunc(_size$4[1] - _size$4[1] * (_pos$4[1] * z));
+			_pos$4[0] = Math.trunc(_size$5[0] + _size$5[0] * (_pos$4[0] * z));
+			_pos$4[1] = Math.trunc(_size$5[1] - _size$5[1] * (_pos$4[1] * z));
 			const rows = window.innerHeight;
-			const distanceScale = _size$4[1] / Math.tan(7.5 * Math.PI / 180) * (z / 5 / 7) / (rows * 1.34 / 768);
+			const distanceScale = _size$5[1] / Math.tan(7.5 * Math.PI / 180) * (z / 5 / 7) / (rows * 1.34 / 768);
 			_pos$4[1] = Math.trunc(Math.trunc(rows * 12 / 480) * distanceScale + _pos$4[1]);
 			if (window.VerticalFlip && window.VerticalFlip.isActive()) _pos$4[1] = window.innerHeight - _pos$4[1];
 			canvas.style.top = (_pos$4[1] | 0) + "px";
@@ -428455,7 +431931,7 @@ function drawCrispOutlinedText(ctx, text, x, y, color, outline) {
 function Init$5() {
 	this.display = new Display();
 }
-var vec4$3, _pos$3, _size$3, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _segmenter, _isUglyShadow, Display;
+var vec4$3, _pos$3, _size$4, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _segmenter, _isUglyShadow, Display;
 var init_EntityDisplay = __esmMin((() => {
 	init_gl_matrix();
 	init_Map();
@@ -428463,7 +431939,7 @@ var init_EntityDisplay = __esmMin((() => {
 	init_Configs();
 	vec4$3 = gl_matrix_default.vec4;
 	_pos$3 = /* @__PURE__ */ new Float32Array(4);
-	_size$3 = /* @__PURE__ */ new Float32Array(2);
+	_size$4 = /* @__PURE__ */ new Float32Array(2);
 	dpr = window.devicePixelRatio || 1;
 	procCanvas = document.createElement("canvas");
 	procCtx = procCanvas.getContext("2d", { willReadFrequently: true });
@@ -428675,12 +432151,12 @@ var init_EntityDisplay = __esmMin((() => {
 			_pos$3[1] = -.5;
 			_pos$3[2] = 0;
 			_pos$3[3] = 1;
-			_size$3[0] = window.innerWidth / 2;
-			_size$3[1] = window.innerHeight / 2;
+			_size$4[0] = window.innerWidth / 2;
+			_size$4[1] = window.innerHeight / 2;
 			vec4$3.transformMat4(_pos$3, _pos$3, matrix);
 			const z = _pos$3[3] === 0 ? 1 : 1 / _pos$3[3];
-			_pos$3[0] = _size$3[0] + Math.round(_size$3[0] * (_pos$3[0] * z));
-			_pos$3[1] = _size$3[1] - Math.round(_size$3[1] * (_pos$3[1] * z));
+			_pos$3[0] = _size$4[0] + Math.round(_size$4[0] * (_pos$3[0] * z));
+			_pos$3[1] = _size$4[1] - Math.round(_size$4[1] * (_pos$3[1] * z));
 			canvas.style.top = (_pos$3[1] + 13 | 0) + "px";
 			canvas.style.left = (_pos$3[0] - canvas.width / dpr / 2 | 0) + "px";
 			canvas.style.width = canvas.width / dpr + "px";
@@ -428709,14 +432185,14 @@ function roundRect(ctx, x, y, width, height, radius) {
 function Init$4() {
 	this.dialog = new Dialog();
 }
-var vec4$2, _pos$2, _size$2, Dialog;
+var vec4$2, _pos$2, _size$3, Dialog;
 var init_EntityDialog = __esmMin((() => {
 	init_gl_matrix();
 	init_Events();
 	init_EntityOverlay();
 	vec4$2 = gl_matrix_default.vec4;
 	_pos$2 = /* @__PURE__ */ new Float32Array(4);
-	_size$2 = /* @__PURE__ */ new Float32Array(2);
+	_size$3 = /* @__PURE__ */ new Float32Array(2);
 	Dialog = class {
 		constructor() {
 			this.text = "";
@@ -428805,12 +432281,12 @@ var init_EntityDialog = __esmMin((() => {
 			_pos$2[1] = 90 / 35;
 			_pos$2[2] = 0;
 			_pos$2[3] = 1;
-			_size$2[0] = window.innerWidth / 2;
-			_size$2[1] = window.innerHeight / 2;
+			_size$3[0] = window.innerWidth / 2;
+			_size$3[1] = window.innerHeight / 2;
 			vec4$2.transformMat4(_pos$2, _pos$2, matrix);
 			const z = _pos$2[3] === 0 ? 1 : 1 / _pos$2[3];
-			_pos$2[0] = _size$2[0] + Math.round(_size$2[0] * (_pos$2[0] * z));
-			_pos$2[1] = _size$2[1] - Math.round(_size$2[1] * (_pos$2[1] * z));
+			_pos$2[0] = _size$3[0] + Math.round(_size$3[0] * (_pos$2[0] * z));
+			_pos$2[1] = _size$3[1] - Math.round(_size$3[1] * (_pos$2[1] * z));
 			canvas.style.top = (_pos$2[1] - canvas.height - 2 | 0) + "px";
 			canvas.style.left = (_pos$2[0] - canvas.width / 2 | 0) + "px";
 			EntityOverlay.append(canvas);
@@ -428821,7 +432297,7 @@ var init_EntityDialog = __esmMin((() => {
 /**
 * Initialize and export methods
 */
-function init$6() {
+function init$7() {
 	this.sound = new Sound();
 	this.sound.entity = this;
 }
@@ -429292,15 +432768,30 @@ function madogearShadowSize(job, madogearType, size) {
 	}
 }
 /**
-* CPlayer::LoadEquip: with the Mado armour the Madogear's body is the armour's, the sprite name's
-* MEISTER_MADOGEAR1 made MEISTER_MADOGEAR2 (the Meister) and 마도기어_ made 마도아머_ (the Mechanic)
+* Replaces the last `from` in a file name (std::string::rfind, as the client renames), case-insensitively.
 *
-* @param {string} path body path
-* @returns {string} the armour's body path, or the same path for any other body
+* @param {string} name
+* @param {string} from
+* @param {string} to
+* @returns {string}
+*/
+function replaceLast(name, from, to) {
+	const at = name.toLowerCase().lastIndexOf(from.toLowerCase());
+	return at === -1 ? name : name.slice(0, at) + to + name.slice(at + from.length);
+}
+/**
+* CPlayer::LoadEquip and EquipmentResourceMgr::GetBodyPalName: with the Mado armour the Madogear's body and
+* its palette are the armour's, MEISTER_MADOGEAR1 made MEISTER_MADOGEAR2 (the Meister) and 마도기어_ made
+* 마도아머_ (the Mechanic) wherever the name has it (the Mechanic's palette is 미케닉_마도기어_<sex>_<n>)
+*
+* @param {string} path body or body palette path
+* @returns {string} the armour's path, or the same path for any other body
 */
 function madogearArmorPath(path) {
 	const cut = path.lastIndexOf("/") + 1;
-	const name = path.slice(cut).replace(/^meister_madogear1/i, "meister_madogear2").replace(/^\xb8\xb6\xb5\xb5\xb1\xe2\xbe\xee_/, "¸¶µµ¾Æ¸Ó_");
+	let name = path.slice(cut);
+	name = replaceLast(name, "meister_madogear1", "meister_madogear2");
+	name = replaceLast(name, "¸¶µµ±â¾î_", "¸¶µµ¾Æ¸Ó_");
 	return path.slice(0, cut) + name;
 }
 /**
@@ -429615,7 +433106,8 @@ function UpdateBodyPalette(pal) {
 	if (this._job === -1) return;
 	const job = this._bodyStyleJob && !hasTransformation.call(this) ? this._bodyStyleJob : getEffectiveJob.call(this);
 	if (!AllMountJobs[job]) {
-		this.files.body.pal = DB.getBodyPalPath(job, pal, this._sex);
+		const path = DB.getBodyPalPath(job, pal, this._sex);
+		this.files.body.pal = path && (this._madogearType | 0) === MADOGEAR_TYPE_ARMOR ? madogearArmorPath(path) : path;
 		return;
 	}
 	const own = DB.hasMountPalettes(() => UpdateBodyPalette.call(this, this._bodypalette));
@@ -429971,7 +433463,7 @@ var init_EntityRoom$3 = __esmMin((() => {
 // src/UI/Components/EntityRoom/EntityRoom.css?raw
 var EntityRoom_default$1;
 var init_EntityRoom$2 = __esmMin((() => {
-	EntityRoom_default$1 = ":host {\r\n	width: 140px;\r\n	height: 26px;\r\n}\r\n\r\n.EntityRoom {\r\n	box-sizing: border-box;\r\n	position: absolute;\r\n	z-index: 45;\r\n	width: 140px;\r\n	max-height: 26px;\r\n	border-radius: 5px;\r\n	background-color: white;\r\n	padding: 2px;\r\n	letter-spacing: 0px;\r\n}\r\n\r\n.EntityRoom button {\r\n	width: 100%;\r\n	text-align: left;\r\n	padding: 0px;\r\n	border-radius: 5px;\r\n	border: 1px solid #c1c6c2;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	background-position: left center;\r\n	white-space: nowrap;\r\n	display: flex;\r\n	align-items: center;\r\n}\r\n\r\n.EntityRoom button::after {\r\n	content: '';\r\n	position: absolute;\r\n	bottom: -12px;\r\n	left: 50%;\r\n	margin-left: -10px;\r\n	z-index: -1;\r\n	width: 0;\r\n	height: 0;\r\n	border-style: solid;\r\n	border-width: 0 10.5px 26px 10.5px;\r\n	border-color: transparent transparent #fff transparent;\r\n	transform: rotate(220deg);\r\n}\r\n\r\n.EntityRoom .image {\r\n	width: 24px;\r\n	height: 24px;\r\n	margin-right: 5px;\r\n	margin-top: -1px;\r\n	margin-bottom: -3px;\r\n}\r\n\r\n.EntityRoom .title {\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n	white-space: nowrap;\r\n	min-width: 0;\r\n	flex: 1;\r\n}\r\n\r\n.EntityRoom .overlay {\r\n	display: none;\r\n	position: absolute;\r\n	top: 0;\r\n	left: 26px;\r\n	z-index: 900;\r\n	padding: 5px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	border: 1px solid #5a5a5a;\r\n	white-space: nowrap;\r\n}\r\n";
+	EntityRoom_default$1 = ":host {\r\n	width: 140px;\r\n	height: 26px;\r\n}\r\n\r\n.EntityRoom {\r\n	box-sizing: border-box;\r\n	position: absolute;\r\n	z-index: 45;\r\n	width: 140px;\r\n	max-height: 26px;\r\n	border-radius: 5px;\r\n	background-color: white;\r\n	padding: 2px;\r\n	letter-spacing: 0px;\r\n}\r\n\r\n.EntityRoom button {\r\n	width: 100%;\r\n	text-align: left;\r\n	padding: 0px;\r\n	border-radius: 5px;\r\n	border: 1px solid #c1c6c2;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	background-position: left center;\r\n	white-space: nowrap;\r\n	display: flex;\r\n	align-items: center;\r\n}\r\n\r\n.EntityRoom button::after {\r\n	content: '';\r\n	position: absolute;\r\n	bottom: -12px;\r\n	left: 50%;\r\n	margin-left: -10px;\r\n	z-index: -1;\r\n	width: 0;\r\n	height: 0;\r\n	border-style: solid;\r\n	border-width: 0 10.5px 26px 10.5px;\r\n	border-color: transparent transparent #fff transparent;\r\n	transform: rotate(220deg);\r\n}\r\n\r\n.EntityRoom .image {\r\n	width: 24px;\r\n	height: 24px;\r\n	margin-right: 5px;\r\n	margin-top: -1px;\r\n	margin-bottom: -3px;\r\n}\r\n\r\n.EntityRoom .title {\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n	white-space: nowrap;\r\n	min-width: 0;\r\n	flex: 1;\r\n}\r\n\r\n.EntityRoom .overlay {\r\n	display: none;\r\n	position: absolute;\r\n	top: 0;\r\n	left: 26px;\r\n	z-index: 900;\r\n	padding: 5px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	border: 1px solid #5a5a5a;\r\n	white-space: nowrap;\r\n}\r\n\r\n/* the vendor the store search pointed to (UIMerchantShopTitle: 0x7DFAFF) */\r\n.EntityRoom.search-target {\r\n	background-color: #fffa7d;\r\n}\r\n\r\n.EntityRoom.search-target button::after {\r\n	border-color: transparent transparent #fffa7d transparent;\r\n}\r\n";
 }));
 // src/UI/Components/EntityRoom/EntityRoom.js
 var EntityRoom, EntityRoom_default;
@@ -430059,6 +433551,15 @@ var init_EntityRoom$1 = __esmMin((() => {
 		titleEl.addEventListener("mouseleave", this._hoverLeave);
 	};
 	/**
+	* The title of the shop the store search pointed to, 0x7DFAFF instead of
+	* white (UIMerchantShopTitle::Paint)
+	*
+	* @param {boolean} on
+	*/
+	EntityRoom.setHighlight = function setHighlight(on) {
+		this.getRoot().querySelector(".EntityRoom").classList.toggle("search-target", on);
+	};
+	/**
 	* function to be hooked
 	*/
 	EntityRoom.onEnter = function onEnter() {};
@@ -430072,7 +433573,7 @@ var init_EntityRoom$1 = __esmMin((() => {
 function Init$2() {
 	this.room = new Room(this);
 }
-var vec4$1, _pos$1, _size$1, Room;
+var vec4$1, _pos$1, _size$2, Room;
 var init_EntityRoom = __esmMin((() => {
 	init_gl_matrix();
 	init_Client();
@@ -430080,7 +433581,7 @@ var init_EntityRoom = __esmMin((() => {
 	init_EntityRoom$1();
 	vec4$1 = gl_matrix_default.vec4;
 	_pos$1 = /* @__PURE__ */ new Float32Array(4);
-	_size$1 = /* @__PURE__ */ new Float32Array(2);
+	_size$2 = /* @__PURE__ */ new Float32Array(2);
 	Room = class Room {
 		/**
 		* Constants
@@ -430091,6 +433592,11 @@ var init_EntityRoom = __esmMin((() => {
 			PUBLIC_CHAT: 2,
 			PRIVATE_CHAT: 3
 		};
+		/**
+		* g_session.storeSearchOwnerAid: the vendor the store search pointed
+		* to, whose shop title is drawn yellow (UIMerchantShopTitle::Paint)
+		*/
+		static highlightedAID = -1;
 		/**
 		* @Constructor Room
 		*/
@@ -430134,7 +433640,10 @@ var init_EntityRoom = __esmMin((() => {
 				self.node.onEnter = clickable ? self.owner.onRoomEnter.bind(self.owner) : null;
 				Client.loadFile(DB.INTERFACE_PATH + filename + ".bmp", function(url) {
 					self.display = true;
-					if (self.node) self.node.setTitle(title, url);
+					if (self.node) {
+						self.node.setTitle(title, url);
+						self.updateHighlight();
+					}
 				});
 			}
 			if (this.node) {
@@ -430146,6 +433655,15 @@ var init_EntityRoom = __esmMin((() => {
 			this.node.init = init;
 			this.node.append();
 			if (this.owner.culled) this.node.ui[0].style.display = "none";
+		}
+		/**
+		* Draw a shop's title yellow while the store search points to its vendor
+		*/
+		updateHighlight() {
+			if (this.node) {
+				const shop = this.type === Room.Type.SELL_SHOP || this.type === Room.Type.BUY_SHOP;
+				this.node.setHighlight(shop && this.id === Room.highlightedAID);
+			}
 		}
 		/**
 		* Remove Room
@@ -430172,12 +433690,12 @@ var init_EntityRoom = __esmMin((() => {
 			_pos$1[1] = 120 / 35;
 			_pos$1[2] = 0;
 			_pos$1[3] = 1;
-			_size$1[0] = window.innerWidth / 2;
-			_size$1[1] = window.innerHeight / 2;
+			_size$2[0] = window.innerWidth / 2;
+			_size$2[1] = window.innerHeight / 2;
 			vec4$1.transformMat4(_pos$1, _pos$1, matrix);
 			const z = _pos$1[3] === 0 ? 1 : 1 / _pos$1[3];
-			_pos$1[0] = _size$1[0] + Math.round(_size$1[0] * (_pos$1[0] * z));
-			_pos$1[1] = _size$1[1] - Math.round(_size$1[1] * (_pos$1[1] * z));
+			_pos$1[0] = _size$2[0] + Math.round(_size$2[0] * (_pos$1[0] * z));
+			_pos$1[1] = _size$2[1] - Math.round(_size$2[1] * (_pos$1[1] * z));
 			ui.style.top = (_pos$1[1] | 0) + "px";
 			ui.style.left = (_pos$1[0] - ui.clientWidth / 2 | 0) + "px";
 		}
@@ -430639,7 +434157,7 @@ var init_EntityState = __esmMin((() => {
 /**
 * Export
 */
-function init$5() {
+function init$6() {
 	this.attachments = new AttachmentManager(this);
 }
 var _defaultFog, _effectColor, _position, AttachmentManager;
@@ -430891,7 +434409,7 @@ var init_EntityAttachments = __esmMin((() => {
 	};
 }));
 // src/Renderer/Entity/EntityAnimations.js
-function init$4() {
+function init$5() {
 	this.animations = new Animations(this);
 }
 var Animations;
@@ -430959,7 +434477,7 @@ function luaSettings() {
 function maxLevelAura(job, level, s = DEFAULT_SETTINGS) {
 	const level185 = () => [pick(s.Default185LvAura, EF.EF_LEVEL185), pick(s.Default185LvAura_sub, EF.EF_LEVEL185_SUB)];
 	const level160 = () => [pick(s.Default160LvAura, EF.EF_LEVEL160), pick(s.Default160LvAura_sub, EF.EF_LEVEL160_SUB)];
-	if (isTreeGroupTwo(job)) return level === s.BaseLevel3rd ? level185() : null;
+	if (isTreeGroupTwo$1(job)) return level === s.BaseLevel3rd ? level185() : null;
 	if (isTreeGroupThree(job)) return level === s.BaseLevel4th ? [s.MaxLevelEffect4th, s.MaxLevelEffect4th_sub] : null;
 	if (isSuperNovice2(job)) return level === s.BaseLevelExtend2 ? level160() : null;
 	if (EXPANDED.has(job)) return level === s.BaseLevelUpperJob ? level160() : null;
@@ -430991,10 +434509,10 @@ function level99(job, s) {
 /**
 * Export
 */
-function init$3() {
+function init$4() {
 	this.aura = new Aura(this);
 }
-var DEFAULT_SETTINGS, JT, TREE_GROUP_TWO, EXPANDED, DORAM, BABY, isTreeGroupTwo, isTreeGroupThree, isSuperNovice2, isSuperNovice, isMercenary, isNewMercenary, isBaby, isMonsterClass, pick, Aura;
+var DEFAULT_SETTINGS, JT, TREE_GROUP_TWO, EXPANDED, DORAM, BABY, isTreeGroupTwo$1, isTreeGroupThree, isSuperNovice2, isSuperNovice, isMercenary, isNewMercenary, isBaby, isMonsterClass, pick, Aura;
 var init_EntityAura = __esmMin((() => {
 	init_RagEffectData();
 	init_ClientEffectRenderer();
@@ -431168,7 +434686,7 @@ var init_EntityAura = __esmMin((() => {
 		4352,
 		4354
 	]);
-	isTreeGroupTwo = (job) => job >= JT.RUNE_KNIGHT && job <= JT.MADOGEAR_B || TREE_GROUP_TWO.has(job);
+	isTreeGroupTwo$1 = (job) => job >= JT.RUNE_KNIGHT && job <= JT.MADOGEAR_B || TREE_GROUP_TWO.has(job);
 	isTreeGroupThree = (job) => job >= JT.DRAGON_KNIGHT && job <= JT.FOURTH_JOB_END || job >= JT.SKY_EMPEROR && job <= JT.UPPER_EXTENDED_JOB2_END - 1 || job === JT.ALITEA || job === JT.ALITEA_RIDING;
 	isSuperNovice2 = (job) => job === JT.SUPERNOVICE2 || job === JT.SUPERNOVICE2_B || job === JT.PORING_SNOVICE2 || job === JT.PORING_SNOVICE2_B;
 	isSuperNovice = (job) => job === JT.SUPERNOVICE || job === JT.SUPERNOVICE_B || job === JT.PORING_SNOVICE || job === JT.PORING_SNOVICE_B;
@@ -431241,7 +434759,7 @@ var init_EntityAura = __esmMin((() => {
 /**
 * Export
 */
-function init$2() {
+function init$3() {
 	this.dropEffect = new DropEffect(this);
 }
 var dropEffects, DropEffect;
@@ -431311,13 +434829,13 @@ function Init() {
 	this.emblem = new Emblem();
 	this.emblem.entity = this;
 }
-var vec4, _pos, _size, Emblem;
+var vec4, _pos, _size$1, Emblem;
 var init_EntityEmblem = __esmMin((() => {
 	init_gl_matrix();
 	init_EntityOverlay();
 	vec4 = gl_matrix_default.vec4;
 	_pos = /* @__PURE__ */ new Float32Array(4);
-	_size = /* @__PURE__ */ new Float32Array(2);
+	_size$1 = /* @__PURE__ */ new Float32Array(2);
 	Emblem = class {
 		constructor() {
 			this.emblem = null;
@@ -431363,12 +434881,12 @@ var init_EntityEmblem = __esmMin((() => {
 			_pos[1] = 4;
 			_pos[2] = 0;
 			_pos[3] = 1;
-			_size[0] = window.innerWidth / 2;
-			_size[1] = window.innerHeight / 2;
+			_size$1[0] = window.innerWidth / 2;
+			_size$1[1] = window.innerHeight / 2;
 			vec4.transformMat4(_pos, _pos, matrix);
 			const z = _pos[3] === 0 ? 1 : 1 / _pos[3];
-			_pos[0] = _size[0] + Math.round(_size[0] * (_pos[0] * z));
-			_pos[1] = _size[1] - Math.round(_size[1] * (_pos[1] * z));
+			_pos[0] = _size$1[0] + Math.round(_size$1[0] * (_pos[0] * z));
+			_pos[1] = _size$1[1] - Math.round(_size$1[1] * (_pos[1] * z));
 			canvas.style.top = (_pos[1] | 0) + "px";
 			canvas.style.left = (_pos[0] - canvas.width / 2 | 0) + "px";
 			EntityOverlay.append(canvas);
@@ -431504,16 +435022,16 @@ var init_Entity$1 = __esmMin((() => {
 			Init$6.call(this);
 			Init$5.call(this);
 			Init$4.call(this);
-			init$6.call(this);
+			init$7.call(this);
 			Init$3.call(this);
 			Init$10.call(this);
 			Init$11.call(this);
 			Init$2.call(this);
 			Init$1.call(this);
+			init$6.call(this);
 			init$5.call(this);
 			init$4.call(this);
 			init$3.call(this);
-			init$2.call(this);
 			Init.call(this);
 			if (data) {
 				this.clean();
@@ -432790,7 +436308,7 @@ function createSpriteSheet() {
 	}
 	for (let i = 0; i < totalSprites; i++) drawSprite(i);
 }
-var _tick, _norepeat, _animation, _play, _lastStyleId, _lastX, _lastY, _compiledStyle, _sceneDriven, _loopId, _sprite$1, _action$1, _selector, Cursor, _type$3, ActionInformations;
+var _tick, _norepeat, _animation$1, _play, _lastStyleId, _lastX, _lastY, _compiledStyle, _sceneDriven, _loopId, _sprite$1, _action$1, _selector, Cursor, _type$3, ActionInformations;
 var init_CursorManager = __esmMin((() => {
 	init_Client();
 	init_MemoryManager();
@@ -432804,7 +436322,7 @@ var init_CursorManager = __esmMin((() => {
 	init_MouseEventHandler();
 	_tick = 0;
 	_norepeat = false;
-	_animation = 0;
+	_animation$1 = 0;
 	_play = true;
 	_lastStyleId = -1;
 	_lastX = 0;
@@ -432887,10 +436405,10 @@ var init_CursorManager = __esmMin((() => {
 			_tick = Date.now();
 			_norepeat = !!norepeat;
 			if (typeof animation !== "undefined") {
-				_animation = animation;
+				_animation$1 = animation;
 				_play = false;
 			} else {
-				_animation = 0;
+				_animation$1 = 0;
 				_play = true;
 			}
 		}
@@ -432925,7 +436443,7 @@ var init_CursorManager = __esmMin((() => {
 			if (_selector && _selector.style.display === "none") _selector.style.display = "block";
 			const info = ActionInformations[_type$3] || ActionInformations[Cursor.ACTION.DEFAULT];
 			const action = _action$1.actions[_type$3] || _action$1.actions[Cursor.ACTION.DEFAULT];
-			let anim = _animation;
+			let anim = _animation$1;
 			const delay = action.delay * info.delayMult;
 			let x = info.startX;
 			let y = info.startY;
@@ -438018,7 +441536,7 @@ var init_Vending$1 = __esmMin((() => {
 	Vending_default$1 = ":host {\r\n	width: 100%;\r\n	height: 100%;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#vending {\r\n	position: absolute;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n#vending .titlebar {\r\n	width: 100%;\r\n	height: 17px;\r\n	background-color: white;\r\n	background-repeat: repeat-x;\r\n	border-radius: 3px 3px 0px 0px;\r\n	text-shadow: 1px 1px white;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n}\r\n#vending .titlebar .text {\r\n	position: relative;\r\n	top: 2px;\r\n	left: 15px;\r\n	white-space: nowrap;\r\n}\r\n#vending .footer {\r\n	width: 100%;\r\n	height: 27px;\r\n	background-repeat: repeat-x;\r\n	background-color: transparent;\r\n	position: relative;\r\n	border-radius: 0px 0px 3px 3px;\r\n}\r\n#vending .resize {\r\n	position: absolute;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n	border: none;\r\n	background-repeat: no-repeat;\r\n	background-color: transparent;\r\n}\r\n#vending .btn {\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	margin: 0;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#vending .selectall {\r\n	vertical-align: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#vending .ask_quantity {\r\n	padding-top: 7px;\r\n	padding-left: 20px;\r\n}\r\n\r\n#vending .nstore {\r\n	position: absolute;\r\n	top: 24px;\r\n	border: none;\r\n	padding-left: 2px;\r\n	outline: none;\r\n}\r\n#vending .limit {\r\n	position: absolute;\r\n	top: 8px;\r\n	border: none;\r\n	padding-left: 5px;\r\n	outline: none;\r\n}\r\n#vending input.shopname {\r\n	position: absolute;\r\n	left: 55px;\r\n	width: 310px;\r\n	border: none;\r\n	background-color: #e9e9e9;\r\n	padding-left: 2px;\r\n	outline: none;\r\n}\r\n#vending input.shopname {\r\n	top: 22px;\r\n}\r\n#vending input.limitZeny {\r\n	top: 6px;\r\n}\r\n#vending input.limitZeny {\r\n	position: absolute;\r\n	left: 120px;\r\n	width: 100px;\r\n	border: none;\r\n	background-color: #e9e9e9;\r\n	padding-left: 2px;\r\n	outline: none;\r\n}\r\n\r\n#vending .content .item-container {\r\n	width: 32px;\r\n	height: 32px;\r\n	display: block;\r\n	float: left;\r\n	clear: both;\r\n}\r\n#vending .content .damaged {\r\n	background-color: red;\r\n	background-blend-mode: luminosity;\r\n}\r\n#vending .container {\r\n	padding-left: 16px;\r\n	border-right: 1px solid #ccc;\r\n	background: white;\r\n	background-repeat: repeat-y;\r\n	padding-right: 2px;\r\n	padding-top: 5px;\r\n	padding-bottom: 5px;\r\n}\r\n#vending .container .overlay {\r\n	position: absolute;\r\n	display: none;\r\n	white-space: nowrap;\r\n	z-index: 900;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	border-radius: 3px;\r\n	padding: 4px;\r\n	background: rgba(0, 0, 0, 0.7);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n}\r\n#vending .content {\r\n	overflow-y: auto;\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat-y;\r\n}\r\n#vending .content .add_shop {\r\n	margin-top: 10px;\r\n}\r\n#vending .content .item {\r\n	display: block;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#vending .content .item.selected {\r\n	background-color: #346ae180;\r\n}\r\n\r\n#vending .content.available {\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat;\r\n}\r\n#vending .content.available .item {\r\n	display: block;\r\n	float: left;\r\n	width: 28px;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#vending .content.available .item.selected {\r\n	background-color: transparent;\r\n}\r\n\r\n#vending .content .item .icon {\r\n	position: absolute;\r\n	top: 6px;\r\n	left: 4px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#vending .content .item .amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 18px;\r\n	left: 18px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n}\r\n#vending .content .item .amount_ {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 13px;\r\n	left: 200px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n}\r\n#vending .content .item .name {\r\n	position: absolute;\r\n	top: 13px;\r\n	left: 32px;\r\n	width: 115px;\r\n	white-space: nowrap;\r\n}\r\n#vending .content .item .price {\r\n	position: absolute;\r\n	top: 13px;\r\n	left: 260px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n}\r\n#vending .content .item .unity {\r\n	position: absolute;\r\n	top: 13px;\r\n	right: 2px;\r\n	width: 10px;\r\n}\r\n\r\n#vending .footer .total,\r\n#vending .footer .totalP,\r\n#vending .footer .cashuser {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#vending .footer .extend {\r\n	position: absolute;\r\n	right: 0px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n	border: none;\r\n	background-repeat: no-repeat;\r\n	background-color: transparent;\r\n}\r\n#vending .InputWindow {\r\n	width: 280px;\r\n	position: absolute;\r\n	z-index: 50;\r\n}\r\n#vending .OutputWindow {\r\n	width: 400px;\r\n	position: absolute;\r\n	z-index: 50;\r\n}\r\n#vending .btn.buy,\r\n#vending .btn.sell {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 62px;\r\n}\r\n#vending .zeny {\r\n	position: absolute;\r\n	top: 8px;\r\n	left: 230px;\r\n}\r\n#vending .btn.cancel {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 15px;\r\n}\r\n#vending .zenyLabel,\r\n#vending .zenySpan,\r\n#vending .weightLabel,\r\n#vending .weightSpan {\r\n	position: absolute;\r\n	top: 10px;\r\n}\r\n#vending .zenyLabel {\r\n	left: 5px;\r\n}\r\n#vending .zenySpan {\r\n	left: 40px;\r\n}\r\n#vending .weightLabel {\r\n	left: 215px;\r\n}\r\n#vending .weightSpan {\r\n	left: 260px;\r\n}\r\n";
 }));
 // src/UI/Components/Vending/Vending.js
-function escapeHtml(text) {
+function escapeHtml$1(text) {
 	const div = document.createElement("div");
 	div.appendChild(document.createTextNode(text));
 	return div.innerHTML;
@@ -438079,7 +441597,7 @@ function addItem$1(content, item, isinput) {
 		container.className = "item-container";
 		const amountText = _type$2 === Vending.Type.BUYING_STORE ? item.total : item.IsStackable ? item.count : "";
 		const eaHtml = _type$2 === Vending.Type.BUYING_STORE ? `<div class="amount_">${item.count} ea</div>` : "";
-		container.innerHTML = `<div class="item output" draggable="true" data-index="${item.index}"><div class="icon"></div><div class="amount">${amountText}</div>` + eaHtml + `<div class="name">${escapeHtml(DB.getItemName(item))}</div><div class="price">${textPrice} ${price}</div></div>`;
+		container.innerHTML = `<div class="item output" draggable="true" data-index="${item.index}"><div class="icon"></div><div class="amount">${amountText}</div>` + eaHtml + `<div class="name">${escapeHtml$1(DB.getItemName(item))}</div><div class="price">${textPrice} ${price}</div></div>`;
 		itemObj = container;
 		if (_type$2 === Vending.Type.BUYING_STORE) {
 			const limitInput = Vending.getRoot().querySelector(".limitZeny");
@@ -438104,7 +441622,7 @@ function requestMoveItem$1(index, fromContent, toContent, isAdding) {
 	const item_price = 0;
 	const item = isAdding ? _input$1[index] : _output$1[index];
 	if (isAdding) {
-		if (!(countSlotsUsed() < _slots)) return false;
+		if (!(countSlotsUsed() < _slots$1)) return false;
 		count = _input$1[index].count;
 	} else count = _output$1[index].count;
 	if ((item.count === 1 || !item.IsStackable) && _type$2 === Vending.Type.VENDING_STORE) {
@@ -438262,7 +441780,7 @@ function onItemOut$9() {
 	const overlay = Vending.getRoot().querySelector(".overlay");
 	if (overlay) overlay.style.display = "none";
 }
-var Vending, _preferences$16, _input$1, _output$1, _slots, _type$2, transferItem$1, Vending_default;
+var Vending, _preferences$16, _input$1, _output$1, _slots$1, _type$2, transferItem$1, Vending_default;
 var init_Vending = __esmMin((() => {
 	init_DBManager();
 	init_NetworkManager();
@@ -438307,7 +441825,7 @@ var init_Vending = __esmMin((() => {
 	}, 1);
 	_input$1 = [];
 	_output$1 = [];
-	_slots = 0;
+	_slots$1 = 0;
 	Vending.captureKeyEvents = true;
 	Vending.init = function init() {
 		const root = Vending.getRoot();
@@ -438518,10 +442036,10 @@ var init_Vending = __esmMin((() => {
 	})();
 	Vending.onVendingSkill = function onVendingSkill(pkt) {
 		if (Vending.isOpen) return;
-		_slots = pkt.itemcount;
+		_slots$1 = pkt.itemcount;
 		this.setList(CartItems_default.list);
 		const root = Vending.getRoot();
-		root.querySelector(".add_shop").style.height = `${32 * _slots}px`;
+		root.querySelector(".add_shop").style.height = `${32 * _slots$1}px`;
 		root.querySelector(".shopname").value = "";
 		this._host.style.display = "";
 		this._fixPositionOverflow();
@@ -438529,7 +442047,7 @@ var init_Vending = __esmMin((() => {
 	};
 	Vending.onBuyingSkill = function onBuyingSkill(pkt) {
 		if (Vending.isOpen) return;
-		_slots = pkt.itemcount;
+		_slots$1 = pkt.itemcount;
 		const buyable = [];
 		for (const key in InventoryController.list) {
 			const item = InventoryController.list[key];
@@ -438537,7 +442055,7 @@ var init_Vending = __esmMin((() => {
 		}
 		this.setList(buyable);
 		const root = Vending.getRoot();
-		root.querySelector(".add_shop").style.height = `${32 * _slots}px`;
+		root.querySelector(".add_shop").style.height = `${32 * _slots$1}px`;
 		root.querySelector(".shopname").value = "";
 		this._host.style.display = "";
 		this._fixPositionOverflow();
@@ -438784,7 +442302,7 @@ var init_VendingShop = __esmMin((() => {
 				if (e.target.closest(".item")) onItemOut$8(root);
 			});
 			content.addEventListener("dragstart", (e) => {
-				if (e.target.closest(".item"));
+				e.target.closest(".item");
 			});
 			content.addEventListener("dragend", (e) => {
 				if (e.target.closest(".item")) onItemDragEnd$5();
@@ -439711,7 +443229,7 @@ function onPlayEmoticon(canvas) {
 * @param {HTMLElement} contentEl
 */
 function refreshList(contentEl) {
-	let index = EMOTICONS_PER_PAGE * _page;
+	let index = EMOTICONS_PER_PAGE * _page$1;
 	const end = Math.min(EMOTICONS_COUNT, index + EMOTICONS_PER_PAGE);
 	const pos = [0, 0];
 	contentEl.innerHTML = "";
@@ -439733,7 +443251,7 @@ function refreshList(contentEl) {
 		index++;
 	}
 }
-var Emoticons, _page, EMOTICONS_PER_PAGE, TOTAL_PAGES, EMOTICONS_COUNT, _action, _sprite, _entity$1, _preferences$13, Emoticons_default;
+var Emoticons, _page$1, EMOTICONS_PER_PAGE, TOTAL_PAGES, EMOTICONS_COUNT, _action, _sprite, _entity$1, _preferences$13, Emoticons_default;
 var init_Emoticons = __esmMin((() => {
 	init_Emotions();
 	init_Client();
@@ -439753,7 +443271,7 @@ var init_Emoticons = __esmMin((() => {
 	* Render HTML
 	*/
 	Emoticons.render = () => Emoticons_default$2;
-	_page = 0;
+	_page$1 = 0;
 	EMOTICONS_PER_PAGE = 30;
 	TOTAL_PAGES = 0;
 	EMOTICONS_COUNT = Object.keys(Emotions_default.order).length;
@@ -439829,17 +443347,17 @@ var init_Emoticons = __esmMin((() => {
 		const nextBtn = root.querySelector(".next");
 		prevBtn.classList.remove("disabled");
 		nextBtn.classList.remove("disabled");
-		_page += direction;
-		if (_page <= 0) {
+		_page$1 += direction;
+		if (_page$1 <= 0) {
 			prevBtn.classList.add("disabled");
-			_page = 0;
+			_page$1 = 0;
 		}
-		if (_page >= TOTAL_PAGES) {
+		if (_page$1 >= TOTAL_PAGES) {
 			nextBtn.classList.add("disabled");
-			_page = TOTAL_PAGES;
+			_page$1 = TOTAL_PAGES;
 		}
 		const currentEl = root.querySelector(".current");
-		if (currentEl) currentEl.textContent = _page + 1;
+		if (currentEl) currentEl.textContent = _page$1 + 1;
 		refreshList(root.querySelector(".content"));
 	};
 	/**
@@ -456809,6 +460327,474 @@ var init_ItemListWindowSelection = __esmMin((() => {
 	ItemListWindowSelection.onItemListWindowSelected = function onItemListWindowSelected() {};
 	ItemListWindowSelection_default = UIManager.addComponent(ItemListWindowSelection);
 }));
+// src/UI/Components/MergeItem/MergeItemGrid.js
+/**
+* FitToGrid: the window's size for the one asked, whole cells from 5 to 10
+* columns and 3 to 6 rows
+*
+* @param {number} width
+* @param {number} height
+* @return {{width: number, height: number, columns: number, rows: number}}
+*/
+function fitToGrid(width, height) {
+	const { CELL, TOP, LEFT, MARGIN_RIGHT, MARGIN_BOTTOM } = GRID;
+	let gridWidth = width - MARGIN_RIGHT - LEFT;
+	gridWidth -= gridWidth % CELL;
+	gridWidth = Math.min(Math.max(gridWidth, CELL * 5), CELL * 10);
+	let gridHeight = height - MARGIN_BOTTOM - TOP;
+	gridHeight = gridHeight - gridHeight % CELL + TOP;
+	gridHeight = Math.min(Math.max(gridHeight, TOP + CELL * 3), TOP + CELL * 6);
+	return {
+		width: gridWidth + LEFT + MARGIN_RIGHT,
+		height: gridHeight + MARGIN_BOTTOM,
+		columns: gridWidth / CELL,
+		rows: (gridHeight - TOP) / CELL
+	};
+}
+/**
+* UpdateScroll: the rows the grid can scroll by. The client counts
+* floor(items / columns) + 1 rows, one more than needed when the items fill
+* their last row, and none when they don't fill the first; here it's the
+* rows the items take.
+*
+* @param {number} itemCount
+* @param {number} columns
+* @param {number} rows - shown at once
+* @return {number}
+*/
+function scrollMax(itemCount, columns, rows) {
+	return Math.max(0, Math.ceil(itemCount / columns) - rows);
+}
+/**
+* ItemAt: the item whose icon circle is under (x, y), in the window. Only
+* the rows shown count: below them, the client's test would find the next
+* row scrolled out of sight.
+*
+* @param {number} x
+* @param {number} y
+* @param {number} columns
+* @param {number} rows - shown at once
+* @param {number} scrollRow
+* @param {number} itemCount
+* @return {number} position in the list, or -1
+*/
+function itemAt(x, y, columns, rows, scrollRow, itemCount) {
+	const { CELL, TOP, LEFT, SLOT_X, SLOT_Y, RADIUS } = GRID;
+	const column = Math.trunc((x - LEFT) / CELL);
+	const row = Math.trunc((y - TOP) / CELL);
+	const position = (scrollRow + row) * columns + column;
+	if (x < LEFT || y < TOP || column >= columns || row >= rows || position >= itemCount) return -1;
+	const dx = x - CELL * column - SLOT_X - RADIUS - LEFT;
+	const dy = y - CELL * row - SLOT_Y - RADIUS - TOP;
+	return Math.sqrt(dx * dx + dy * dy) < RADIUS ? position : -1;
+}
+/**
+* SelectSameItems (with Ctrl held), after the click toggled its box: every
+* stack of the clicked item is checked, unless the clicked one was just
+* unchecked and the others were all checked, then none are; the other items
+* are unchecked.
+*
+* @param {Array<{itemId: number, checked: boolean}>} entries - changed in place
+* @param {number} clicked - position in the list, or -1
+*/
+function selectSameItems(entries, clicked) {
+	const itemId = clicked >= 0 ? entries[clicked].itemId : 0;
+	let checked = false;
+	for (let i = 0; i < entries.length; ++i) {
+		const entry = entries[i];
+		if (entry.itemId !== itemId) continue;
+		if (i === clicked ? entry.checked : !entry.checked) {
+			checked = true;
+			break;
+		}
+	}
+	for (const entry of entries) entry.checked = entry.itemId === itemId ? checked : false;
+}
+var GRID;
+var init_MergeItemGrid = __esmMin((() => {
+	GRID = Object.freeze({
+		CELL: 35,
+		TOP: 20,
+		LEFT: 10,
+		MARGIN_RIGHT: 10,
+		MARGIN_BOTTOM: 30,
+		SLOT_X: 5,
+		SLOT_Y: 2,
+		CHECK_X: 0,
+		CHECK_Y: 20,
+		RADIUS: 10,
+		MIN_SELECTION: 2
+	});
+}));
+// src/UI/Components/MergeItem/MergeItem.html?raw
+var MergeItem_default$2;
+var init_MergeItem$2 = __esmMin((() => {
+	MergeItem_default$2 = "<div id=\"MergeItem\">\r\n	<div class=\"body\"></div>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<div class=\"base\"><ui-image src=\"basic_interface/sys_base_off.bmp\"></ui-image></div>\r\n		<ui-text class=\"title\" msg=\"2169\">Item Merge</ui-text>\r\n		<ui-button\r\n			class=\"close\"\r\n			bg=\"basic_interface/sys_close_off.bmp\"\r\n			hover=\"basic_interface/sys_close_on.bmp\"\r\n			down=\"basic_interface/sys_close_on.bmp\"\r\n		></ui-button>\r\n	</div>\r\n\r\n	<div class=\"slots\"></div>\r\n	<div class=\"items\"></div>\r\n\r\n	<div class=\"btnbar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/btnbar_left2.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/btnbar_mid2.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/btnbar_right2.bmp\"></ui-image></div>\r\n	</div>\r\n	<ui-button class=\"btn ok\" bg=\"btn_ok.bmp\" hover=\"btn_ok_a.bmp\" down=\"btn_ok_b.bmp\"></ui-button>\r\n	<ui-button class=\"btn cancel\" bg=\"btn_cancel.bmp\" hover=\"btn_cancel_a.bmp\" down=\"btn_cancel_b.bmp\"></ui-button>\r\n\r\n	<div class=\"scroll\"><div class=\"spacer\"></div></div>\r\n	<div class=\"resizer\"><ui-image src=\"btn_resize.bmp\"></ui-image></div>\r\n	<div class=\"tooltip\"></div>\r\n</div>\r\n";
+}));
+// src/UI/Components/MergeItem/MergeItem.css?raw
+var MergeItem_default$1;
+var init_MergeItem$1 = __esmMin((() => {
+	MergeItem_default$1 = "/*\r\n * CMergeItemWnd: a UIFrameWnd drawn by its Paint. The size follows the grid\r\n * of 35px cells (FitToGrid), so JS sets it and moves the pieces that hang\r\n * off the right and bottom edges.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#MergeItem {\r\n	position: relative;\r\n	width: 195px;\r\n	height: 155px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n/* FillRegion(0, 17, width, height) in colorchip.bmp (2, 2): white */\r\n#MergeItem .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#MergeItem .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#MergeItem .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#MergeItem .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#MergeItem .titlebar .left {\r\n	left: 0;\r\n}\r\n#MergeItem .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#MergeItem .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); AddCloseButton at (width - 14, 3) */\r\n#MergeItem .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#MergeItem .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#MergeItem .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawItemSlotFrame: itemwin_mid.bmp at each cell of the grid */\r\n#MergeItem .slot {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawItemAndQuantity at (cell + 5, cell + 2) */\r\n#MergeItem .item {\r\n	position: absolute;\r\n	width: 35px;\r\n	height: 35px;\r\n	pointer-events: none;\r\n}\r\n#MergeItem .item .icon {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 2px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The amount in black over white copies one pixel around it, at x + 14\r\n   (x below 1000) and y + 15 from the icon */\r\n#MergeItem .item .amount {\r\n	position: absolute;\r\n	top: 17px;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n/* The check box, at (cell, cell + 20) */\r\n#MergeItem .item .check {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 20px;\r\n	width: 10px;\r\n	height: 10px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#MergeItem .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#MergeItem .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#MergeItem .btnbar .left {\r\n	left: 0;\r\n}\r\n#MergeItem .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n#MergeItem .btnbar .right {\r\n	right: 0;\r\n}\r\n\r\n/* OK at (width - 110, height - 25), cancel at (width - 60, height - 25) */\r\n#MergeItem .btn {\r\n	position: absolute;\r\n	bottom: 5px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#MergeItem .btn.ok {\r\n	right: 68px;\r\n}\r\n#MergeItem .btn.cancel {\r\n	right: 18px;\r\n}\r\n\r\n/* The scroll bar at (width - 15, 17), height - 38 high, drawn only when the\r\n   items don't fit */\r\n#MergeItem .scroll {\r\n	position: absolute;\r\n	top: 17px;\r\n	right: 2px;\r\n	width: 13px;\r\n	bottom: 21px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n	visibility: hidden;\r\n}\r\n#MergeItem .scroll.on {\r\n	visibility: visible;\r\n}\r\n#MergeItem .scroll .spacer {\r\n	width: 1px;\r\n}\r\n\r\n/* UIResizer at (width - 15, height - 15) */\r\n#MergeItem .resizer {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n\r\n/* CMode::ShowTooltip: a UITransBalloonText, 0x88000000 behind a 0x5C5C5C\r\n   rim, the text with a black shadow */\r\n#MergeItem .tooltip {\r\n	position: fixed;\r\n	display: none;\r\n	z-index: 10;\r\n	line-height: 15px;\r\n	padding: 4px 5px 2px;\r\n	white-space: pre;\r\n	border: 1px solid #5c5c5c;\r\n	border-radius: 3px;\r\n	background: rgba(0, 0, 0, 0.533);\r\n	color: white;\r\n	text-shadow: 1px 1px 0 black;\r\n	pointer-events: none;\r\n}\r\n";
+}));
+// src/UI/Components/MergeItem/MergeItem.js
+/**
+* @param {string} path - under the interface folder
+* @return {Promise<string>} its data URI
+*/
+function loadBitmap(path) {
+	if (!_bitmaps[path]) _bitmaps[path] = new Promise((resolve) => {
+		Client.loadFile(DB.INTERFACE_PATH + path, resolve, () => resolve(""));
+	});
+	return _bitmaps[path];
+}
+/**
+* The check box under (x, y): the 12px strip at the bottom of its cell
+* (a UICheckBox 120x12, which later boxes cover from their own cell)
+*
+* @param {number} x
+* @param {number} y
+* @return {number} position in the list, or -1
+*/
+function checkAt(x, y) {
+	const { CELL, TOP, LEFT, CHECK_X, CHECK_Y } = GRID;
+	const column = Math.floor((x - LEFT - CHECK_X) / CELL);
+	const row = Math.floor((y - TOP - CHECK_Y) / CELL);
+	const inside = y - TOP - CHECK_Y - row * CELL < 12;
+	const position = (_scrollRow + row) * _columns + column;
+	if (!inside || column < 0 || column >= _columns || row < 0 || row >= _rows || position >= _entries.length) return -1;
+	return position;
+}
+/**
+* @param {HTMLElement} base
+* @param {MouseEvent} event
+* @return {{x: number, y: number}} the point in the window
+*/
+function localPoint(base, event) {
+	const rect = base.getBoundingClientRect();
+	return {
+		x: Math.floor(event.clientX - rect.left),
+		y: Math.floor(event.clientY - rect.top)
+	};
+}
+var MSI$2, MERGE_ITEM_ACK, MergeItem, _entries, _columns, _rows, _scrollRow, _size, _bitmaps, MergeItem_default;
+var init_MergeItem = __esmMin((() => {
+	init_DBManager();
+	init_Client();
+	init_Renderer();
+	init_NetworkManager();
+	init_PacketStructure();
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_Inventory();
+	init_ChatBox();
+	init_MergeItemGrid();
+	init_Elements();
+	init_MergeItem$2();
+	init_MergeItem$1();
+	MSI$2 = {
+		EA2: 183,
+		SELECT_ITEM_TO_MERGE: 2170,
+		MERGE_ITEM_SUCCESS: 2171,
+		MERGE_ITEM_FAILED_NOT_MERGE: 2172,
+		MERGE_ITEM_FAILED_MAX_COUNT: 2173
+	};
+	MERGE_ITEM_ACK = Object.freeze({
+		SUCCESS: 0,
+		FAILED_NOT_MERGE: 1,
+		FAILED_MAX_COUNT: 2
+	});
+	MergeItem = new GUIComponent("MergeItem", MergeItem_default$1);
+	MergeItem.render = () => MergeItem_default$2;
+	MergeItem.captureKeyEvents = true;
+	_entries = [];
+	_columns = 5;
+	_rows = 3;
+	_scrollRow = 0;
+	_size = {
+		width: 195,
+		height: 155
+	};
+	_bitmaps = {};
+	MergeItem.init = function init() {
+		const root = this.getRoot();
+		const base = root.querySelector("#MergeItem");
+		this.draggable(root.querySelector(".titlebar"));
+		root.querySelector(".titlebar .close").addEventListener("click", () => this.cancel());
+		root.querySelector(".btn.cancel").addEventListener("click", () => this.cancel());
+		root.querySelector(".btn.ok").addEventListener("click", () => this.requestMerge());
+		base.addEventListener("mousedown", (event) => {
+			event.stopPropagation();
+			if (event.button !== 0 || event.target.closest("ui-button")) return;
+			const { x, y } = localPoint(base, event);
+			if (y >= 17) this.onClick(x, y, event.ctrlKey);
+		});
+		base.addEventListener("mousemove", (event) => this.onMouseHover(event));
+		base.addEventListener("mouseleave", () => {
+			root.querySelector(".tooltip").style.display = "none";
+		});
+		base.addEventListener("wheel", (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			const step = Math.min(_rows - 1, 3);
+			this.scrollTo(_scrollRow + (event.deltaY > 0 ? step : -step));
+		}, {
+			passive: false,
+			capture: true
+		});
+		const scroll = root.querySelector(".scroll");
+		scroll.addEventListener("scroll", () => {
+			const max = scrollMax(_entries.length, _columns, _rows);
+			const range = scroll.scrollHeight - scroll.clientHeight;
+			const row = range > 0 ? Math.round(scroll.scrollTop / range * max) : 0;
+			if (row !== _scrollRow) {
+				_scrollRow = row;
+				this.drawItems();
+			}
+		});
+		scroll.addEventListener("mousedown", (event) => event.stopPropagation());
+		this.bindResizer(root.querySelector(".resizer"));
+	};
+	/**
+	* Open the window on the server's list of inventory indexes
+	* (CGameMode::ReceiveWindow227Entries, UM_SETINFO)
+	*
+	* @param {Array<number>} indexes
+	*/
+	MergeItem.open = function open(indexes) {
+		_entries = indexes.map((index) => {
+			const item = InventoryController.getItemByIndex(index);
+			return {
+				index,
+				itemId: item ? item.ITID : 0,
+				checked: false
+			};
+		});
+		_scrollRow = 0;
+		if (!this.__active) {
+			this.append();
+			this.resize(1, 1);
+			this._host.style.left = Math.floor(Renderer.width * .5) + "px";
+			this._host.style.top = Math.floor(Renderer.height * .5) + "px";
+			this._fixPositionOverflow();
+		} else this.resize(_size.width, _size.height);
+	};
+	/**
+	* ID_CANCEL, ID_CLOSE: tell the server and close
+	*/
+	MergeItem.cancel = function cancel() {
+		Network.sendPacket(new PACKET.CZ.CANCEL_MERGE_ITEM());
+		this.remove();
+	};
+	MergeItem.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE && this.__active) {
+			this.cancel();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	MergeItem.onRemove = function onRemove() {
+		this.getRoot().querySelector(".tooltip").style.display = "none";
+		_entries = [];
+	};
+	/**
+	* RequestMerge: the checked stacks, at least two, in the server's order
+	*
+	* @return {boolean} sent
+	*/
+	MergeItem.requestMerge = function requestMerge() {
+		const indexes = _entries.filter((entry) => entry.checked).map((entry) => entry.index);
+		if (indexes.length < GRID.MIN_SELECTION) {
+			ChatBox_default.addText(DB.getMessage(MSI$2.SELECT_ITEM_TO_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+			return false;
+		}
+		const pkt = new PACKET.CZ.REQ_MERGE_ITEM();
+		pkt.indexes = indexes;
+		Network.sendPacket(pkt);
+		return true;
+	};
+	/**
+	* ZC_ACK_MERGE_ITEM (CGameMode::ReceiveWindow227Result): the merged stack
+	* takes the total, and the window closes whatever the result
+	*
+	* @param {object} pkt
+	*/
+	MergeItem.onResult = function onResult(pkt) {
+		switch (pkt.result) {
+			case MERGE_ITEM_ACK.SUCCESS:
+				ChatBox_default.addText(DB.getMessage(MSI$2.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
+				if (this.__active && pkt.count > 0) InventoryController.updateItem(pkt.index, pkt.count);
+				break;
+			case MERGE_ITEM_ACK.FAILED_NOT_MERGE:
+				ChatBox_default.addText(DB.getMessage(MSI$2.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+				break;
+			case MERGE_ITEM_ACK.FAILED_MAX_COUNT: ChatBox_default.addText(DB.getMessage(MSI$2.MERGE_ITEM_FAILED_MAX_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+		}
+		if (this.__active) this.remove();
+	};
+	/**
+	* OnLBtnDown: the icon's circle toggles its box, as the box itself does;
+	* with Ctrl, SelectSameItems
+	*
+	* @param {number} x
+	* @param {number} y
+	* @param {boolean} ctrl
+	*/
+	MergeItem.onClick = function onClick(x, y, ctrl) {
+		let position = itemAt(x, y, _columns, _rows, _scrollRow, _entries.length);
+		if (position < 0) position = checkAt(x, y);
+		if (position >= 0) _entries[position].checked = !_entries[position].checked;
+		if (ctrl) selectSameItems(_entries, position);
+		this.drawChecks();
+	};
+	/**
+	* OnMouseHover: "<name> : <amount> ea" over the icon
+	*
+	* @param {MouseEvent} event
+	*/
+	MergeItem.onMouseHover = function onMouseHover(event) {
+		const root = this.getRoot();
+		const tooltip = root.querySelector(".tooltip");
+		const { x, y } = localPoint(root.querySelector("#MergeItem"), event);
+		const position = y >= 17 ? itemAt(x, y, _columns, _rows, _scrollRow, _entries.length) : -1;
+		const item = position >= 0 ? InventoryController.getItemByIndex(_entries[position].index) : null;
+		if (!item) {
+			tooltip.style.display = "none";
+			return;
+		}
+		tooltip.textContent = DB.getMessage(MSI$2.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count || 1);
+		tooltip.style.color = item.IsIdentified ? "white" : "#AAAAAA";
+		tooltip.style.display = "block";
+		const left = Math.max(-3, Math.min(event.clientX, Renderer.width - tooltip.offsetWidth + 3));
+		const top = Math.max(-3, Math.min(event.clientY, Renderer.height - tooltip.offsetHeight + 3));
+		tooltip.style.left = left + "px";
+		tooltip.style.top = top + "px";
+	};
+	/**
+	* FitToGrid, then Resize: the size snaps to whole cells
+	*
+	* @param {number} width
+	* @param {number} height
+	*/
+	MergeItem.resize = function resize(width, height) {
+		const fit = fitToGrid(width, height);
+		_size = {
+			width: fit.width,
+			height: fit.height
+		};
+		_columns = fit.columns;
+		_rows = fit.rows;
+		const base = this.getRoot().querySelector("#MergeItem");
+		base.style.width = fit.width + "px";
+		base.style.height = fit.height + "px";
+		this.drawSlots();
+		this.scrollTo(_scrollRow);
+	};
+	/**
+	* UIResizer: drag the corner, the window snaps to the grid as it goes
+	*
+	* @param {HTMLElement} handle
+	*/
+	MergeItem.bindResizer = function bindResizer(handle) {
+		handle.addEventListener("mousedown", (event) => {
+			event.stopPropagation();
+			event.preventDefault();
+			const startX = event.clientX;
+			const startY = event.clientY;
+			const start = { ..._size };
+			const onMove = (moveEvent) => {
+				this.resize(start.width + moveEvent.clientX - startX, start.height + moveEvent.clientY - startY);
+			};
+			const onUp = () => {
+				window.removeEventListener("mousemove", onMove, true);
+				window.removeEventListener("mouseup", onUp, true);
+			};
+			window.addEventListener("mousemove", onMove, true);
+			window.addEventListener("mouseup", onUp, true);
+		});
+	};
+	/**
+	* UpdateScroll: keep the first row shown in range and the bar in step
+	*
+	* @param {number} row
+	*/
+	MergeItem.scrollTo = function scrollTo(row) {
+		const max = scrollMax(_entries.length, _columns, _rows);
+		_scrollRow = Math.max(0, Math.min(row, max));
+		const scroll = this.getRoot().querySelector(".scroll");
+		scroll.classList.toggle("on", max > 0);
+		scroll.querySelector(".spacer").style.height = Math.round(scroll.clientHeight * (max + _rows) / Math.max(_rows, 1)) + "px";
+		const range = scroll.scrollHeight - scroll.clientHeight;
+		scroll.scrollTop = max > 0 ? Math.round(range * _scrollRow / max) : 0;
+		this.drawItems();
+	};
+	/**
+	* Paint: an empty slot at every cell shown
+	*/
+	MergeItem.drawSlots = function drawSlots() {
+		const slots = this.getRoot().querySelector(".slots");
+		const { CELL, TOP, LEFT } = GRID;
+		let html = "";
+		for (let i = 0; i < _columns * _rows; ++i) {
+			const x = CELL * (i % _columns) + LEFT;
+			const y = CELL * Math.floor(i / _columns) + TOP;
+			html += `<div class="slot" style="left:${x}px;top:${y}px"></div>`;
+		}
+		slots.innerHTML = html;
+		loadBitmap("basic_interface/itemwin_mid.bmp").then((uri) => {
+			slots.querySelectorAll(".slot").forEach((slot) => slot.style.backgroundImage = `url(${uri})`);
+		});
+	};
+	/**
+	* Paint: the stacks from the first row shown, each with its amount and box
+	*/
+	MergeItem.drawItems = function drawItems() {
+		const container = this.getRoot().querySelector(".items");
+		const { CELL, TOP, LEFT } = GRID;
+		const first = _scrollRow * _columns;
+		container.textContent = "";
+		for (let i = 0; i < _columns * _rows && first + i < _entries.length; ++i) {
+			const entry = _entries[first + i];
+			const item = InventoryController.getItemByIndex(entry.index);
+			if (!item) continue;
+			const cell = document.createElement("div");
+			cell.className = "item";
+			cell.dataset.position = first + i;
+			cell.style.left = CELL * (i % _columns) + LEFT + "px";
+			cell.style.top = CELL * Math.floor(i / _columns) + TOP + "px";
+			const icon = document.createElement("div");
+			icon.className = "icon";
+			cell.appendChild(icon);
+			const count = item.count || 1;
+			const amount = document.createElement("div");
+			amount.className = "amount";
+			amount.style.left = GRID.SLOT_X + (count < 1e3 ? 14 : 0) + "px";
+			amount.textContent = count;
+			cell.appendChild(amount);
+			const check = document.createElement("div");
+			check.className = "check";
+			cell.appendChild(check);
+			container.appendChild(cell);
+			const it = DB.getItemInfo(item.ITID);
+			loadBitmap("item/" + (item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName) + ".bmp").then((uri) => icon.style.backgroundImage = `url(${uri})`);
+		}
+		this.drawChecks();
+	};
+	/**
+	* The boxes' state: checkbox_1 checked, checkbox_0 not
+	*/
+	MergeItem.drawChecks = function drawChecks() {
+		const root = this.getRoot();
+		Promise.all([loadBitmap("checkbox_1.bmp"), loadBitmap("checkbox_0.bmp")]).then(([on, off]) => {
+			root.querySelectorAll(".item").forEach((cell) => {
+				const entry = _entries[parseInt(cell.dataset.position, 10)];
+				if (entry) cell.querySelector(".check").style.backgroundImage = `url(${entry.checked ? on : off})`;
+			});
+		});
+	};
+	MergeItem_default = UIManager.addComponent(MergeItem);
+}));
 // src/Engine/MapEngine/Item.js
 /**
 * Spam an item on the map
@@ -457258,6 +461244,28 @@ function onSwitchEquipRemove(pkt) {
 	}
 }
 /**
+* The stacks that can be merged (CGameMode::ReceiveWindow227Entries): none
+* gives up at once, else the merge window opens on them
+*
+* @param {object} pkt - PACKET.ZC.MERGE_ITEM_OPEN
+*/
+function onMergeItemOpen(pkt) {
+	if (PacketVerManager_default.value < 20120228) return;
+	if (!pkt.indexes.length) {
+		Network.sendPacket(new PACKET.CZ.CANCEL_MERGE_ITEM());
+		return;
+	}
+	MergeItem_default.open(pkt.indexes);
+}
+/**
+* The merge's result (CGameMode::ReceiveWindow227Result)
+*
+* @param {object} pkt - PACKET.ZC.ACK_MERGE_ITEM
+*/
+function onMergeItemResult(pkt) {
+	MergeItem_default.onResult(pkt);
+}
+/**
 * Initialize
 */
 function ItemEngine() {
@@ -457328,6 +461336,8 @@ function ItemEngine() {
 	Network.hookPacket(PACKET.ZC.SEND_SWAP_EQUIPITEM_INFO, onSwitchEquipList);
 	Network.hookPacket(PACKET.ZC.REQ_WEAR_SWITCHEQUIP_ADD_RESULT, onSwitchEquipAdd);
 	Network.hookPacket(PACKET.ZC.REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT, onSwitchEquipRemove);
+	Network.hookPacket(PACKET.ZC.MERGE_ITEM_OPEN, onMergeItemOpen);
+	Network.hookPacket(PACKET.ZC.ACK_MERGE_ITEM, onMergeItemResult);
 	InventoryController.onUseCard = onUseCard;
 	InventoryController.reqMoveItemToCart = reqMoveItemToCart;
 }
@@ -457355,6 +461365,7 @@ var init_Item = __esmMin((() => {
 	init_MakeItemSelection();
 	init_ItemListWindowSelection();
 	init_EffectManager();
+	init_MergeItem();
 	init_preload_helper();
 	/**
 	* View other player's equipment - CZ_EQUIPWIN_MICROSCOPE
@@ -461576,6 +465587,713 @@ var init_Store = __esmMin((() => {
 	init_VendingShop();
 	init_ChatBox();
 }));
+// src/UI/Components/SearchStoreInfo/SearchStoreQuery.js
+/**
+* atoi: the leading integer, 0 without one
+*
+* @param {string} text
+* @return {number}
+*/
+function atoi(text) {
+	const match = /^\s*[+-]?\d+/.exec(text);
+	return match ? parseInt(match[0], 10) | 0 : 0;
+}
+/**
+* SearchItemIds: the items, by ascending id, whose name contains the query
+* (or is the query, without "Include similar items?"), and also those whose
+* card name (cardprefixnametable) does; with cardsOnly, only items that
+* have a card name
+*
+* @param {string} query
+* @param {boolean} cardsOnly
+* @param {boolean} partial
+* @param {object} [table] - ItemTable
+* @return {Array<number>}
+*/
+function searchItemIds(query, cardsOnly, partial, table = ItemTable_default) {
+	const result = [];
+	const match = (name) => partial && name.indexOf(query) !== -1 || name === query;
+	for (const key of Object.keys(table)) {
+		const item = table[key];
+		const cardName = item.prefixName || "";
+		if (cardsOnly && !cardName) continue;
+		if (!item.identifiedDisplayName) continue;
+		if (match(item.identifiedDisplayName) || cardName && match(cardName)) result.push(parseInt(key, 10));
+	}
+	return result;
+}
+/**
+* The price range as ID_FIND takes it: each price typed must read back the
+* same as "%d", and the lowest must not be over the highest
+*
+* @param {string} minText
+* @param {string} maxText
+* @return {{valid: boolean, minPrice: number, maxPrice: number}}
+*/
+function parsePrices(minText, maxText) {
+	const minPrice = atoi(minText);
+	const maxPrice = atoi(maxText);
+	return {
+		valid: !(minPrice < 0 || maxPrice < 0 || maxText.length && minPrice > maxPrice || minText.length && String(minPrice) !== minText || maxText.length && String(maxPrice) !== maxText),
+		minPrice,
+		maxPrice
+	};
+}
+/**
+* FormatGroupedInteger + " Z"
+*
+* @param {number} price
+* @return {string}
+*/
+function formatPrice(price) {
+	return `${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} Z`;
+}
+/**
+* UIWindow::DrawAmount: the colour by amount. An outlined amount is drawn
+* at x in its first colour, then at x - 1 in its second: here the second
+* colour with a shadow 1px right in the first.
+*
+* @param {number} price
+* @return {{color: string, shadow: string}}
+*/
+function priceStyle(price) {
+	const [, first, second] = [
+		[
+			1e9,
+			"#ff007f",
+			"#ff0000"
+		],
+		[
+			1e8,
+			"#c8c864",
+			"#000000"
+		],
+		[
+			1e7,
+			"#ff0000",
+			null
+		],
+		[
+			1e6,
+			"#00ff00",
+			"#000000"
+		],
+		[
+			1e5,
+			"#0000ff",
+			null
+		],
+		[
+			1e4,
+			"#ff1eff",
+			null
+		],
+		[
+			1e3,
+			"#ffff00",
+			"#ff0000"
+		],
+		[
+			100,
+			"#00ffff",
+			"#0000ff"
+		],
+		[
+			10,
+			"#c800c8",
+			"#0000ff"
+		],
+		[
+			-1e400,
+			"#00ffff",
+			"#000000"
+		]
+	].find(([min]) => price >= min);
+	return second ? {
+		color: second,
+		shadow: `1px 0 0 ${first}`
+	} : {
+		color: first,
+		shadow: "none"
+	};
+}
+var init_SearchStoreQuery = __esmMin((() => {
+	init_ItemTable();
+}));
+// src/UI/Components/SearchStoreInfo/SearchStoreInfo.html?raw
+var SearchStoreInfo_default$2;
+var init_SearchStoreInfo$2 = __esmMin((() => {
+	SearchStoreInfo_default$2 = "<div id=\"SearchStoreInfo\">\r\n	<div class=\"body\"></div>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<ui-button\r\n			class=\"base\"\r\n			bg=\"basic_interface/sys_base_off.bmp\"\r\n			hover=\"basic_interface/sys_base_on.bmp\"\r\n		></ui-button>\r\n		<ui-text class=\"title\" msg=\"1780\">Search for Venders</ui-text>\r\n		<ui-button\r\n			class=\"base close\"\r\n			bg=\"basic_interface/sys_close_off.bmp\"\r\n			hover=\"basic_interface/sys_close_on.bmp\"\r\n		></ui-button>\r\n	</div>\r\n\r\n	<div class=\"text label\" style=\"left: 5px\">Type</div>\r\n	<div class=\"text label\" style=\"left: 98px\">Item</div>\r\n	<div class=\"text label\" style=\"left: 185px\">Card</div>\r\n	<div class=\"text label\" style=\"left: 273px\">Zeny</div>\r\n\r\n	<div class=\"radio\" data-type=\"0\" style=\"left: 10px\">\r\n		<div class=\"bmp\"><ui-image src=\"radiobtn_on.bmp\"></ui-image></div>\r\n		<ui-text class=\"text\" msg=\"1778\">Sell</ui-text>\r\n	</div>\r\n	<div class=\"radio\" data-type=\"1\" style=\"left: 50px\">\r\n		<div class=\"bmp\"><ui-image src=\"radiobtn_off.bmp\"></ui-image></div>\r\n		<ui-text class=\"text\" msg=\"1779\">Buy</ui-text>\r\n	</div>\r\n\r\n	<input class=\"item\" type=\"text\" maxlength=\"50\" style=\"left: 100px\" />\r\n	<input class=\"card\" type=\"text\" maxlength=\"50\" style=\"left: 187px\" disabled />\r\n	<input class=\"min\" type=\"text\" maxlength=\"50\" style=\"left: 275px\" disabled />\r\n	<div class=\"text\" style=\"left: 353px; top: 38px\">~</div>\r\n	<input class=\"max\" type=\"text\" maxlength=\"50\" style=\"left: 364px\" disabled />\r\n\r\n	<div class=\"check\">\r\n		<div class=\"bmp\"><ui-image src=\"checkbox_1.bmp\"></ui-image></div>\r\n		<ui-text class=\"text\" msg=\"1788\">Include similar items?</ui-text>\r\n	</div>\r\n	<div class=\"text attempts\" style=\"right: 60px; top: 60px\"></div>\r\n	<ui-button class=\"find\" bg=\"btn_find.bmp\" hover=\"btn_find_a.bmp\" down=\"btn_find_b.bmp\"></ui-button>\r\n\r\n	<div class=\"table\">\r\n		<div class=\"header\">\r\n			<div class=\"col shop\"></div>\r\n			<div class=\"col qty\"></div>\r\n			<ui-text class=\"text head shop\" msg=\"1781\">Shop Name</ui-text>\r\n			<ui-text class=\"text head item\" msg=\"1060\">Item</ui-text>\r\n			<ui-text class=\"text head qty\" msg=\"1782\">Qty</ui-text>\r\n			<ui-text class=\"text head price\" msg=\"1783\">Price</ui-text>\r\n		</div>\r\n		<div class=\"rows\"></div>\r\n	</div>\r\n\r\n	<div class=\"text status\"></div>\r\n	<div class=\"text page\"></div>\r\n	<ui-text class=\"text pager prev\" msg=\"1053\">Prev</ui-text>\r\n	<ui-text class=\"text pager next\" msg=\"1054\">Next</ui-text>\r\n\r\n	<div class=\"tooltip\"></div>\r\n</div>\r\n";
+}));
+// src/UI/Components/SearchStoreInfo/SearchStoreInfo.css?raw
+var SearchStoreInfo_default$1;
+var init_SearchStoreInfo$1 = __esmMin((() => {
+	SearchStoreInfo_default$1 = "/*\r\n * UISerachStoreInfoWnd: 445x380, DrawPanelBackground (white, a 0xCECECE rim)\r\n * under the title bar, everything else drawn by its Paint at fixed\r\n * positions.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#SearchStoreInfo {\r\n	position: relative;\r\n	width: 445px;\r\n	height: 380px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#SearchStoreInfo .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 445px;\r\n	height: 17px;\r\n}\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#SearchStoreInfo .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#SearchStoreInfo .titlebar .left {\r\n	left: 0;\r\n}\r\n#SearchStoreInfo .titlebar .mid {\r\n	left: 12px;\r\n	width: 421px;\r\n}\r\n#SearchStoreInfo .titlebar .right {\r\n	left: 433px;\r\n}\r\n/* AddBaseButton at (3, 3), AddCloseButton at (width - 14, 3) */\r\n#SearchStoreInfo .titlebar .base {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#SearchStoreInfo .titlebar .close {\r\n	left: 431px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#SearchStoreInfo .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 400px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#SearchStoreInfo .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 445px;\r\n	height: 363px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n}\r\n\r\n/* DrawTextAt (x, y): the GDI cell's top at y, its capitals from y + 3 */\r\n#SearchStoreInfo .text {\r\n	position: absolute;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	white-space: pre;\r\n}\r\n\r\n/* DrawOutlinedText(x, 20, ..., 0x7F3CFF, 0xFFFFFF, 11px bold): its capitals\r\n   from y 23, as Ragexe draws them */\r\n#SearchStoreInfo .label {\r\n	top: 19px;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n	color: #ff3c7f;\r\n	text-shadow:\r\n		-1px 0 white,\r\n		1px 0 white,\r\n		0 -1px white,\r\n		0 1px white;\r\n}\r\n\r\n/* UIRadioBtn: radiobtn_off / radiobtn_on / radiobtn_on1 at (0, 0), the text at (13, 0) */\r\n#SearchStoreInfo .radio {\r\n	position: absolute;\r\n	top: 40px;\r\n	height: 12px;\r\n	cursor: pointer;\r\n}\r\n#SearchStoreInfo .bmp {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SearchStoreInfo .radio .text {\r\n	left: 13px;\r\n	top: 0;\r\n}\r\n\r\n/* UIEditCtrl 76x16: 0xC0C0C0 border, 0xE8E8E8 inside, 30 darker when disabled */\r\n#SearchStoreInfo input {\r\n	position: absolute;\r\n	top: 36px;\r\n	width: 76px;\r\n	height: 16px;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	padding: 0 1px;\r\n	border: 1px solid #c0c0c0;\r\n	border-radius: 0;\r\n	outline: none;\r\n	background-color: #e8e8e8;\r\n	font-family: inherit;\r\n	font-size: 12px;\r\n	line-height: 14px;\r\n	color: black;\r\n}\r\n#SearchStoreInfo input:disabled {\r\n	background-color: #cacaca;\r\n}\r\n\r\n/* UICheckBox 160x12 at (100, 60): the bitmap centred, the text at its width + 3 */\r\n#SearchStoreInfo .check {\r\n	position: absolute;\r\n	left: 100px;\r\n	top: 60px;\r\n	width: 160px;\r\n	height: 12px;\r\n	cursor: pointer;\r\n}\r\n/* checkbox_0/1 are 10x10: at y 1, the text at x 13 */\r\n#SearchStoreInfo .check .bmp {\r\n	top: 1px;\r\n	width: 10px;\r\n	height: 10px;\r\n}\r\n#SearchStoreInfo .check .text {\r\n	left: 13px;\r\n	top: 0;\r\n}\r\n\r\n/* btn_find at (width - 45, 56) */\r\n#SearchStoreInfo .find {\r\n	position: absolute;\r\n	left: 400px;\r\n	top: 56px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The list: a 0xFEFFDF header from y 80, 10 rows of 25 below it */\r\n#SearchStoreInfo .table {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 80px;\r\n	width: 435px;\r\n	height: 271px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #c0c0c0;\r\n	border-radius: 3px;\r\n	overflow: hidden;\r\n}\r\n/* Inside the outline, (6, 81) in the window: the header fill to y 99, the\r\n   line at y 100, the row of the result r from y 101 + 25r and its line at\r\n   y 125 + 25r */\r\n#SearchStoreInfo .table .header {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 433px;\r\n	height: 19px;\r\n	background-color: #feffdf;\r\n	border-bottom: 1px solid #c0c0c0;\r\n}\r\n/* DrawRectOutline(50, ..., 110, ...) and (330, ..., 30, ...) */\r\n#SearchStoreInfo .col {\r\n	position: absolute;\r\n	top: 0;\r\n	height: 100%;\r\n	box-sizing: border-box;\r\n	border-left: 1px solid #c0c0c0;\r\n	border-right: 1px solid #c0c0c0;\r\n}\r\n#SearchStoreInfo .col.shop {\r\n	left: 44px;\r\n	width: 110px;\r\n}\r\n#SearchStoreInfo .col.qty {\r\n	left: 324px;\r\n	width: 30px;\r\n}\r\n/* The headings centred in 50-160, 160-330, 330-360 and 360-435, at y 85 */\r\n#SearchStoreInfo .head {\r\n	top: 4px;\r\n	text-align: center;\r\n}\r\n#SearchStoreInfo .head.shop {\r\n	left: 44px;\r\n	width: 110px;\r\n}\r\n#SearchStoreInfo .head.item {\r\n	left: 154px;\r\n	width: 170px;\r\n}\r\n#SearchStoreInfo .head.qty {\r\n	left: 324px;\r\n	width: 30px;\r\n}\r\n#SearchStoreInfo .head.price {\r\n	left: 354px;\r\n	width: 75px;\r\n}\r\n\r\n#SearchStoreInfo .row {\r\n	position: absolute;\r\n	left: 0;\r\n	width: 433px;\r\n	height: 24px;\r\n}\r\n#SearchStoreInfo .row.hover {\r\n	background-color: #cadffb;\r\n}\r\n#SearchStoreInfo .row.lined {\r\n	border-bottom: 1px solid #c0c0c0;\r\n}\r\n#SearchStoreInfo .row .col {\r\n	height: 25px;\r\n}\r\n/* DrawItemIcon(13, top) and the grade icon at (13, top + 12) */\r\n#SearchStoreInfo .row .icon {\r\n	position: absolute;\r\n	left: 7px;\r\n	top: -1px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SearchStoreInfo .row .grade {\r\n	position: absolute;\r\n	left: 7px;\r\n	top: 11px;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The texts at y top + 7: the shop name at x 55 in 100 pixels, the item at\r\n   165 in 160, the amount centred in 330-360, the price ending at 435 */\r\n#SearchStoreInfo .row .text {\r\n	top: 6px;\r\n}\r\n#SearchStoreInfo .row .shop {\r\n	left: 49px;\r\n	width: 100px;\r\n}\r\n#SearchStoreInfo .row .name {\r\n	left: 159px;\r\n	width: 160px;\r\n}\r\n#SearchStoreInfo .row .clip {\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n}\r\n#SearchStoreInfo .row .qty {\r\n	left: 324px;\r\n	width: 30px;\r\n	text-align: center;\r\n}\r\n/* The client lets a long price run left over the amount column; here it\r\n   keeps to its own column and is narrowed to fit */\r\n#SearchStoreInfo .row .price {\r\n	left: 355px;\r\n	right: 5px;\r\n	text-align: right;\r\n}\r\n#SearchStoreInfo .row .price span {\r\n	display: inline-block;\r\n	/* a wider span overflows from the left edge, so it narrows towards it */\r\n	transform-origin: left center;\r\n}\r\n\r\n#SearchStoreInfo .status {\r\n	left: 5px;\r\n	top: 360px;\r\n	color: #ff0000;\r\n}\r\n\r\n#SearchStoreInfo .page {\r\n	left: 0;\r\n	top: 360px;\r\n	width: 445px;\r\n	text-align: center;\r\n}\r\n\r\n/* UITextButton: 0x8E8E8E, 0xEFB700 under the mouse, its text at (1, 1) */\r\n#SearchStoreInfo .pager {\r\n	top: 360px;\r\n	color: #8e8e8e;\r\n	cursor: pointer;\r\n}\r\n#SearchStoreInfo .pager:hover {\r\n	color: #00b7ef;\r\n}\r\n#SearchStoreInfo .pager.prev {\r\n	right: 242px;\r\n}\r\n#SearchStoreInfo .pager.next {\r\n	left: 243px;\r\n}\r\n\r\n/* CMode::ShowTooltip: a UITransBalloonText, 0x88000000 behind a 0x5C5C5C\r\n   rim, white text with a black shadow at (6, 4), the box the text's size\r\n   + 12 by + 8 */\r\n#SearchStoreInfo .tooltip {\r\n	position: absolute;\r\n	display: none;\r\n	z-index: 10;\r\n	line-height: 15px;\r\n	padding: 4px 5px 2px;\r\n	white-space: pre;\r\n	border: 1px solid #5c5c5c;\r\n	border-radius: 3px;\r\n	background: rgba(0, 0, 0, 0.533);\r\n	color: white;\r\n	text-shadow: 1px 1px 0 black;\r\n	pointer-events: none;\r\n}\r\n";
+}));
+// src/UI/Components/SearchStoreInfo/SearchStoreInfo.js
+/**
+* Draw the radios' state
+*/
+function updateRadios(root) {
+	root.querySelectorAll(".radio").forEach((radio) => {
+		const on = parseInt(radio.dataset.type, 10) === _searchType;
+		radio.querySelector("ui-image").setAttribute("src", on ? "radiobtn_on.bmp" : "radiobtn_off.bmp");
+	});
+}
+/**
+* UISerachStoreInfoWnd::Paint: the card and price boxes and the find button
+* work once an item name is typed
+*/
+function updateEdits(root) {
+	const empty = root.querySelector("input.item").value.length === 0;
+	root.querySelector("input.card").disabled = empty;
+	root.querySelector("input.min").disabled = empty;
+	root.querySelector("input.max").disabled = empty;
+	root.querySelector(".find").classList.toggle("disabled", empty);
+}
+/**
+* Narrow a price wider than its column (1,000,000,000 Z and up) to fit it
+*
+* @param {HTMLElement} cell - a row's .price
+*/
+function fitPrice(cell) {
+	const text = cell.firstElementChild;
+	const room = cell.clientWidth;
+	const width = text.offsetWidth;
+	text.style.transform = width > room && room > 0 ? `scaleX(${room / width})` : "";
+}
+/**
+* One result
+*
+* @param {object} entry - a ZC_SEARCH_STORE_INFO_ACK item
+* @param {number} row
+* @return {HTMLElement}
+*/
+function drawRow(entry, row) {
+	const element = document.createElement("div");
+	element.className = "row";
+	element.style.top = `${19 + row * ROW_HEIGHT + 1}px`;
+	element.classList.toggle("hover", row === _hoverRow);
+	element.classList.toggle("lined", row + 1 < ROWS);
+	const item = resultItem(entry);
+	const price = priceStyle(entry.price);
+	element.innerHTML = `<div class="col shop"></div><div class="col qty"></div><div class="icon"></div><div class="text clip shop">${escapeHtml$3(shopName(entry))}</div><div class="text clip name">${escapeHtml$3(DB.getItemName(item))}</div><div class="text qty">${entry.count}</div><div class="text price"><span style="color: ${price.color}; text-shadow: ${price.shadow}">${formatPrice(entry.price)}</span></div>`;
+	const it = DB.getItemInfo(entry.ITID);
+	Client.loadFile(`${DB.INTERFACE_PATH}item/${it.identifiedResourceName}.bmp`, (data) => {
+		element.querySelector(".icon").style.backgroundImage = `url(${data})`;
+	});
+	if (entry.enchantgrade > 0) {
+		const grade = document.createElement("div");
+		grade.className = "grade";
+		grade.innerHTML = `<ui-image src="grade_enchant/grade_icon${entry.enchantgrade}.bmp"></ui-image>`;
+		element.appendChild(grade);
+	}
+	return element;
+}
+/**
+* The shop's name up to its first line break
+*
+* @param {object} entry
+* @return {string}
+*/
+function shopName(entry) {
+	const end = entry.StoreName.indexOf("\r");
+	return end === -1 ? entry.StoreName : entry.StoreName.substring(0, end);
+}
+/**
+* The result as an item, for its name and ItemInfo
+*
+* @param {object} entry
+* @return {object}
+*/
+function resultItem(entry) {
+	return {
+		ITID: entry.ITID,
+		type: entry.ItemType,
+		count: entry.count,
+		IsIdentified: 1,
+		RefiningLevel: entry.RefiningLevel,
+		slot: entry.slot,
+		Options: entry.Options,
+		enchantgrade: entry.enchantgrade || 0
+	};
+}
+var MSI$1, SSI_REFRESH, ROW_HEIGHT, ROWS, MAX_IDS, SearchStoreInfo, _page, _hoverRow, _searchType, _searchPending, _matchOption, _statusText, SearchStoreInfo_default;
+var init_SearchStoreInfo = __esmMin((() => {
+	init_DBManager();
+	init_Client();
+	init_NetworkManager();
+	init_PacketStructure();
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_ItemInfo();
+	init_HtmlHelper();
+	init_SearchStoreQuery();
+	init_Elements();
+	init_SearchStoreInfo$2();
+	init_SearchStoreInfo$1();
+	MSI$1 = {
+		REST_OF_SEARCHES: 1802,
+		ENTER_ITEM_NAME: 1809,
+		ITEM_DOES_NOT_EXIST: 1799,
+		CARD_DOES_NOT_EXIST: 1812,
+		OVER_MAXCOUNT: 1784,
+		PRICE_INVALID: 1804,
+		NOTHING_FOUND: 1803,
+		SEARCH_CNT: 1798,
+		LIMIT_SEARCH_TIME: 1800,
+		FAIL_OPEN_STORE: 1797,
+		OPEN_SEARCH_STORE: 1785,
+		SEARCHING: 1102,
+		CARD_TOOLTIP: 1801
+	};
+	SSI_REFRESH = Object.freeze({
+		NOTHING_SEARCH_ITEM: 0,
+		OVER_MAXCOUNT: 1,
+		SEARCH_CNT: 2,
+		LIMIT_SEARCH_TIME: 3,
+		SSILIST_CLICK_TO_OPEN_STORE: 4,
+		RESULTS: 184,
+		FIRST_PAGE: 387
+	});
+	ROW_HEIGHT = 25;
+	ROWS = 10;
+	MAX_IDS = 20;
+	SearchStoreInfo = new GUIComponent("SearchStoreInfo", SearchStoreInfo_default$1);
+	SearchStoreInfo.render = () => SearchStoreInfo_default$2;
+	SearchStoreInfo.captureKeyEvents = true;
+	/**
+	* The search, as CSession keeps it
+	*/
+	SearchStoreInfo.state = {
+		results: [],
+		hasNext: false,
+		count: 0,
+		effect: 0,
+		x: -1,
+		y: -1,
+		ownerAID: -1
+	};
+	/**
+	* Called when the shop the server points to changes (the minimap mark, the
+	* vendor's title)
+	*/
+	SearchStoreInfo.onTargetChange = function onTargetChange() {};
+	_page = 1;
+	_hoverRow = -1;
+	_searchType = 0;
+	_searchPending = false;
+	_matchOption = true;
+	_statusText = "";
+	/**
+	* CSession::ClearStoreSearchResults, when the window is closed
+	*/
+	SearchStoreInfo.clearState = function clearState() {
+		const state = this.state;
+		state.results.length = 0;
+		state.hasNext = false;
+		state.count = 0;
+		this.setTarget(-1, -1, -1);
+	};
+	/**
+	* Point to a shop (ZC_SSILIST_ITEM_CLICK_ACK) or stop pointing to it
+	*
+	* @param {number} x
+	* @param {number} y
+	* @param {number} [ownerAID] - left as it is when not given
+	*/
+	SearchStoreInfo.setTarget = function setTarget(x, y, ownerAID) {
+		const state = this.state;
+		state.x = x;
+		state.y = y;
+		if (ownerAID !== void 0) state.ownerAID = ownerAID;
+		this.onTargetChange();
+	};
+	SearchStoreInfo.init = function init() {
+		const root = this.getRoot();
+		const base = root.querySelector("#SearchStoreInfo");
+		root.querySelector(".titlebar .close").addEventListener("click", () => this.close());
+		this.draggable(root.querySelector(".titlebar"));
+		root.querySelectorAll(".radio").forEach((radio) => {
+			radio.addEventListener("mousedown", (event) => {
+				event.stopPropagation();
+				_searchType = parseInt(radio.dataset.type, 10);
+				updateRadios(root);
+			});
+		});
+		root.querySelector(".check").addEventListener("mousedown", (event) => {
+			event.stopPropagation();
+			_matchOption = !_matchOption;
+			root.querySelector(".check ui-image").setAttribute("src", _matchOption ? "checkbox_1.bmp" : "checkbox_0.bmp");
+		});
+		root.querySelector(".find").addEventListener("click", (event) => {
+			if (!event.currentTarget.classList.contains("disabled")) this.find();
+		});
+		const card = root.querySelector("input.card");
+		card.title = DB.getMessage(MSI$1.CARD_TOOLTIP, "");
+		root.querySelectorAll("input").forEach((input) => {
+			input.addEventListener("input", () => updateEdits(root));
+			input.addEventListener("keydown", (event) => {
+				if (event.which === KEYS.ENTER) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					this.find();
+				}
+			});
+			input.addEventListener("mousedown", (event) => event.stopPropagation());
+		});
+		root.querySelector(".pager.prev").addEventListener("click", () => {
+			if (_page > 1) {
+				_hoverRow = -1;
+				--_page;
+				this.refresh(0);
+			}
+		});
+		root.querySelector(".pager.next").addEventListener("click", () => this.nextPage());
+		const table = root.querySelector(".table");
+		base.addEventListener("mousemove", (event) => this.onMouseHover(event));
+		base.addEventListener("mouseleave", () => {
+			root.querySelector(".tooltip").style.display = "none";
+		});
+		table.addEventListener("dblclick", (event) => this.onDoubleClick(event));
+		table.addEventListener("contextmenu", (event) => {
+			event.preventDefault();
+			event.stopImmediatePropagation();
+			this.onRightClick(event);
+		});
+	};
+	/**
+	* Open the window (CGameMode::ReceiveSearchStoreOpen: EnsureWindow)
+	*/
+	SearchStoreInfo.open = function open() {
+		if (this.__active) return;
+		_page = 1;
+		_hoverRow = -1;
+		_searchType = 0;
+		_searchPending = false;
+		_matchOption = true;
+		_statusText = "";
+		this.append();
+		const width = this._host.offsetWidth;
+		const height = this._host.offsetHeight;
+		this._host.style.left = Math.max(0, Math.min(300, window.innerWidth - width)) + "px";
+		this._host.style.top = Math.max(0, Math.min(100, window.innerHeight - height)) + "px";
+		const root = this.getRoot();
+		root.querySelectorAll("input").forEach((input) => input.value = "");
+		root.querySelector(".check ui-image").setAttribute("src", "checkbox_1.bmp");
+		updateRadios(root);
+		updateEdits(root);
+		this.refresh(0);
+		root.querySelector("input.item").focus();
+	};
+	/**
+	* ID_CLOSE: tell the server, forget the results and close
+	*/
+	SearchStoreInfo.close = function close() {
+		Network.sendPacket(new PACKET.CZ.CLOSE_SEARCH_STORE_INFO());
+		this.clearState();
+		this.remove();
+	};
+	SearchStoreInfo.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE && this.__active) {
+			this.close();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/**
+	* ID_FIND: check what was typed and send CZ_SEARCH_STORE_INFO
+	*/
+	SearchStoreInfo.find = function find() {
+		const root = this.getRoot();
+		const itemName = root.querySelector("input.item").value;
+		const cardName = root.querySelector("input.card").value;
+		const minText = root.querySelector("input.min").value;
+		const maxText = root.querySelector("input.max").value;
+		const fail = (message) => {
+			_searchPending = false;
+			_statusText = DB.getMessage(message, "");
+			this.refresh(0);
+		};
+		_searchPending = true;
+		if (!itemName.length) {
+			fail(MSI$1.ENTER_ITEM_NAME);
+			return;
+		}
+		const itemIds = searchItemIds(itemName, false, _matchOption);
+		let cardIds = [];
+		if (!itemIds.length) {
+			fail(MSI$1.ITEM_DOES_NOT_EXIST);
+			return;
+		}
+		if (cardName.length) {
+			cardIds = searchItemIds(cardName, true, _matchOption);
+			if (!cardIds.length) {
+				fail(MSI$1.CARD_DOES_NOT_EXIST);
+				return;
+			}
+		}
+		if (itemIds.length + cardIds.length > MAX_IDS) {
+			this.refresh(1, SSI_REFRESH.OVER_MAXCOUNT);
+			return;
+		}
+		const { valid, minPrice, maxPrice } = parsePrices(minText, maxText);
+		if (!valid) {
+			fail(MSI$1.PRICE_INVALID);
+			return;
+		}
+		const pkt = new PACKET.CZ.SEARCH_STORE_INFO();
+		pkt.StoreType = _searchType;
+		pkt.maxPrice = maxPrice;
+		pkt.minPrice = minPrice;
+		pkt.ItemIDList = itemIds;
+		pkt.CardIDList = cardIds;
+		Network.sendPacket(pkt);
+		this.refresh(0);
+	};
+	/**
+	* Next: a page already received, or the next one from the server
+	*/
+	SearchStoreInfo.nextPage = function nextPage() {
+		const state = this.state;
+		_hoverRow = -1;
+		if (_page * ROWS < state.results.length) {
+			++_page;
+			this.refresh(0);
+			return;
+		}
+		if (state.hasNext) {
+			++_page;
+			Network.sendPacket(new PACKET.CZ.SEARCH_STORE_INFO_NEXT_PAGE());
+		}
+	};
+	/**
+	* UM_REFRESH: with a reason from the server (or the window), and a redraw
+	*
+	* @param {number} fromServer - 0 for a redraw only
+	* @param {number} [reason] - SSI_REFRESH
+	*/
+	SearchStoreInfo.refresh = function refresh(fromServer, reason) {
+		if (!this.__active) return;
+		const state = this.state;
+		if (fromServer) {
+			_statusText = "";
+			switch (reason) {
+				case SSI_REFRESH.FIRST_PAGE:
+					_page = 1;
+					break;
+				case SSI_REFRESH.NOTHING_SEARCH_ITEM:
+					_page = 1;
+					state.results.length = 0;
+					state.hasNext = false;
+					_statusText = DB.getMessage(MSI$1.NOTHING_FOUND, "");
+					--state.count;
+					break;
+				case SSI_REFRESH.OVER_MAXCOUNT:
+					_statusText = DB.getMessage(MSI$1.OVER_MAXCOUNT, "");
+					break;
+				case SSI_REFRESH.SEARCH_CNT:
+					_statusText = DB.getMessage(MSI$1.SEARCH_CNT, "");
+					break;
+				case SSI_REFRESH.LIMIT_SEARCH_TIME:
+					UIManager.showMessageBox(DB.getMessage(MSI$1.LIMIT_SEARCH_TIME, ""), "ok");
+					return;
+				case SSI_REFRESH.SSILIST_CLICK_TO_OPEN_STORE:
+					this.setTarget(-1, -1, -1);
+					UIManager.showMessageBox(DB.getMessage(MSI$1.FAIL_OPEN_STORE, ""), "ok");
+					return;
+			}
+			_searchPending = false;
+		} else if (!state.results.length && _searchPending) _statusText = DB.getMessage(MSI$1.SEARCHING, "");
+		this.draw();
+	};
+	/**
+	* UISerachStoreInfoWnd::Paint
+	*/
+	SearchStoreInfo.draw = function draw() {
+		const root = this.getRoot();
+		const state = this.state;
+		const results = state.results;
+		root.querySelector(".attempts").textContent = DB.getMessage(MSI$1.REST_OF_SEARCHES, "Attempts: %d").replace("%d", state.count);
+		root.querySelector(".status").textContent = _statusText;
+		root.querySelector(".page").textContent = ` ${_page} `;
+		root.querySelector(".pager.prev").style.display = _page > 1 ? "" : "none";
+		root.querySelector(".pager.next").style.display = state.hasNext || _page * ROWS < results.length ? "" : "none";
+		const rows = root.querySelector(".rows");
+		rows.textContent = "";
+		const first = (_page - 1) * ROWS;
+		for (let row = 0; row < ROWS && first + row < results.length; ++row) rows.appendChild(drawRow(results[first + row], row));
+		rows.querySelectorAll(".price").forEach(fitPrice);
+	};
+	/**
+	* ItemAt: the row under the mouse, and its result
+	*
+	* @param {MouseEvent} event
+	* @return {{x: number, y: number, entry: object|null}}
+	*/
+	SearchStoreInfo.itemAt = function itemAt(event) {
+		const rect = this.getRoot().querySelector("#SearchStoreInfo").getBoundingClientRect();
+		const x = Math.floor(event.clientX - rect.left);
+		const y = Math.floor(event.clientY - rect.top);
+		const results = this.state.results;
+		let entry = null;
+		_hoverRow = -1;
+		if (results.length && x > 5 && x < 435 && y > 100 && y < 350) {
+			const row = Math.floor((y - 100) / ROW_HEIGHT);
+			_hoverRow = row;
+			entry = results[row + (_page - 1) * ROWS] || null;
+		}
+		return {
+			x,
+			y,
+			entry
+		};
+	};
+	/**
+	* OnMouseHover: highlight the row; the shop's name or the item's as a tooltip
+	*/
+	SearchStoreInfo.onMouseHover = function onMouseHover(event) {
+		const previous = _hoverRow;
+		const { x, y, entry } = this.itemAt(event);
+		const tooltip = this.getRoot().querySelector(".tooltip");
+		tooltip.style.display = "none";
+		if (entry && (x > 160 && x < 330 || x > 5 && x < 50 || x >= 51 && x <= 159)) {
+			const text = x >= 51 && x <= 159 ? shopName(entry) : DB.getItemName(resultItem(entry));
+			if (text) {
+				tooltip.textContent = text;
+				tooltip.style.left = `${Math.floor((x - 40) / 32) * 32 + 40}px`;
+				tooltip.style.top = `${Math.floor((y - 17) / 32) * 32 + 1}px`;
+				tooltip.style.display = "block";
+			}
+		}
+		if (previous !== _hoverRow) this.draw();
+	};
+	/**
+	* OnLBtnDblClk on a shop's name: ask the server where the shop is
+	* (CZ_SSILIST_ITEM_CLICK); a catalog that opens shops from afar asks first
+	*/
+	SearchStoreInfo.onDoubleClick = function onDoubleClick(event) {
+		const { x, entry } = this.itemAt(event);
+		if (!entry || x < 51 || x > 159) return;
+		const send = () => {
+			this.setTarget(-1, -1, -1);
+			const pkt = new PACKET.CZ.SSILIST_ITEM_CLICK();
+			pkt.AID = entry.AID;
+			pkt.SSI_ID = entry.SSI_ID;
+			pkt.ITID = entry.ITID;
+			Network.sendPacket(pkt);
+			this.setTarget(-1, -1, entry.AID);
+		};
+		if (this.state.effect) {
+			UIManager.showPromptBox(DB.getMessage(MSI$1.OPEN_SEARCH_STORE, ""), "ok", "cancel", send);
+			return;
+		}
+		send();
+	};
+	/**
+	* OnRBtnDown on an item: its description
+	*/
+	SearchStoreInfo.onRightClick = function onRightClick(event) {
+		const { x, entry } = this.itemAt(event);
+		if (!entry || !(x > 160 && x < 330 || x >= 6 && x <= 49)) return;
+		const item = resultItem(entry);
+		ItemInfo_default.append();
+		ItemInfo_default.uid = item.ITID;
+		ItemInfo_default.setItem(item);
+	};
+	SearchStoreInfo_default = UIManager.addComponent(SearchStoreInfo);
+}));
+// src/Engine/MapEngine/SearchStore.js
+/**
+* The window opens (CGameMode::ReceiveSearchStoreOpen)
+*
+* @param {object} pkt - PACKET.ZC.OPEN_SEARCH_STORE_INFO
+*/
+function onOpen(pkt) {
+	SearchStoreInfo_default.state.count = pkt.SearchCntMax;
+	SearchStoreInfo_default.state.effect = pkt.openType;
+	SearchStoreInfo_default.open();
+	SearchStoreInfo_default.refresh(0);
+}
+/**
+* A page of results (CGameMode::ReceiveSearchStoreItems / ...Old)
+*
+* @param {object} pkt - PACKET.ZC.SEARCH_STORE_INFO_ACK / ACK2
+*/
+function onResults(pkt) {
+	const state = SearchStoreInfo_default.state;
+	if (pkt.IsFirstPage) {
+		SearchStoreInfo_default.refresh(1, SSI_REFRESH.FIRST_PAGE);
+		state.results.length = 0;
+	}
+	state.hasNext = !!pkt.IsNexPage;
+	state.count = pkt.RemainedSearchCnt;
+	state.results.push(...pkt.SSI_List);
+	SearchStoreInfo_default.refresh(1, SSI_REFRESH.RESULTS);
+}
+/**
+* The search failed (CGameMode::ReceiveWindow181Message)
+*
+* @param {object} pkt - PACKET.ZC.SEARCH_STORE_INFO_FAILED
+*/
+function onFailed(pkt) {
+	SearchStoreInfo_default.refresh(1, pkt.Reason);
+}
+/**
+* Where the shop asked for is
+*
+* @param {object} pkt - PACKET.ZC.SSILIST_ITEM_CLICK_ACK
+*/
+function onClickAck(pkt) {
+	SearchStoreInfo_default.setTarget(pkt.x, pkt.y);
+}
+/**
+* The minimap mark and the vendor's title follow the shop pointed to
+*/
+function onTargetChange() {
+	const state = SearchStoreInfo_default.state;
+	Controller$5.setSearchStoreMark(state.x, state.y);
+	if (Room.highlightedAID !== state.ownerAID) {
+		Room.highlightedAID = state.ownerAID;
+		EntityManager.forEach((entity) => {
+			if (entity.room) entity.room.updateHighlight();
+		});
+	}
+}
+/**
+* The window closes on a map change, and the server forgets the search
+* when the player leaves the map (searchstore_close)
+*/
+function close() {
+	if (SearchStoreInfo_default.__active) SearchStoreInfo_default.remove();
+	SearchStoreInfo_default.clearState();
+}
+/**
+* Initialize
+*/
+function init$2() {
+	SearchStoreInfo_default.onTargetChange = onTargetChange;
+	Network.hookPacket(PACKET.ZC.OPEN_SEARCH_STORE_INFO, onOpen);
+	Network.hookPacket(PACKET.ZC.SEARCH_STORE_INFO_ACK, onResults);
+	Network.hookPacket(PACKET.ZC.SEARCH_STORE_INFO_ACK2, onResults);
+	Network.hookPacket(PACKET.ZC.SEARCH_STORE_INFO_FAILED, onFailed);
+	Network.hookPacket(PACKET.ZC.SSILIST_ITEM_CLICK_ACK, onClickAck);
+}
+var SearchStore_default;
+var init_SearchStore = __esmMin((() => {
+	init_NetworkManager();
+	init_PacketStructure();
+	init_EntityManager();
+	init_EntityRoom();
+	init_MiniMap();
+	init_SearchStoreInfo();
+	SearchStore_default = {
+		init: init$2,
+		close
+	};
+}));
 // src/Engine/MapEngine/Trade.js
 /**
 * Convert GID to a random string
@@ -461755,6 +466473,1667 @@ var init_Trade = __esmMin((() => {
 		Trade_default.title = name;
 	};
 }));
+// src/UI/Components/StylingShop/StylingShopLua.js
+function fetchFile(path) {
+	return new Promise((resolve) => {
+		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
+	});
+}
+async function createVm() {
+	const wasmUrl = (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default;
+	return (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
+}
+/**
+* Load the lua once for the client's data, again after a server switch reloads it
+*
+* @returns {Promise<boolean>} whether the functions are there
+*/
+function load$1() {
+	if (_loading && _generation === DB.generation) return _loading;
+	if (_vm) {
+		_vm.global.close();
+		_vm = null;
+	}
+	const generation = DB.generation;
+	_generation = generation;
+	_loading = (async () => {
+		const vm = await createVm();
+		for (const file of FILES) {
+			const path = DB.LUA_PATH + file;
+			const data = await fetchFile(path);
+			if (!data) {
+				console.warn(`[StylingShop] ${path} not found`);
+				continue;
+			}
+			vm.mountFile(path, data);
+			try {
+				await vm.doFile(path);
+			} catch (error) {
+				console.warn(`[StylingShop] ${path}: `, error);
+			} finally {
+				vm.unmountFile(path);
+			}
+		}
+		if (generation !== _generation) {
+			vm.global.close();
+			return false;
+		}
+		_vm = vm;
+		return typeof vm.global.get("StylingShop_GetSizeInTable") === "function";
+	})();
+	return _loading;
+}
+function luaValue(value) {
+	if (typeof value === "number") return String(value | 0);
+	return "\"" + String(value).replace(/[^\w]/g, "") + "\"";
+}
+function jsValue(text) {
+	if (text === "nil") return null;
+	if (text === "true" || text === "false") return text === "true";
+	const number = Number(text);
+	return Number.isNaN(number) ? text : number;
+}
+/**
+* Run one of the StylingShop_* functions, as CLuaScript::Call does
+*
+* @param {string} name
+* @param {...(number|string)} args
+* @returns {Array} its results (lua's nil as null), none if the lua is not there
+*/
+function call$1(name, ...args) {
+	if (!_vm || !/^StylingShop_\w+$/.test(name)) return [];
+	const code = `local r = {${name}(${args.map(luaValue).join(",")})} local o = {} for i = 1, table.maxn(r) do o[i] = tostring(r[i]) end return table.concat(o, "\\1")`;
+	try {
+		let text = _vm.doStringSync(code);
+		if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
+		return text ? String(text).split("").map(jsValue) : [];
+	} catch (error) {
+		console.warn(`[StylingShop] ${name}: `, error);
+		return [];
+	}
+}
+var FILES, _vm, _loading, _generation, StylingShopLua_default;
+var init_StylingShopLua = __esmMin((() => {
+	init_Client();
+	init_DBManager();
+	init_preload_helper();
+	FILES = ["stylingshop/stylingshopinfo_f.lub", "stylingshop/stylingshopinfo.lub"];
+	_vm = null;
+	_loading = null;
+	_generation = -1;
+	StylingShopLua_default = {
+		load: load$1,
+		call: call$1
+	};
+}));
+// src/UI/Components/StylingShop/StylingShopLogic.js
+/**
+* CSession::IsTreeGroupTwo: the 3rd classes and their mounts, without the 2nd-costume bodies
+*/
+function isTreeGroupTwo(job) {
+	return isThirdJob(job) && !(job >= 4332 && job <= 4348);
+}
+/**
+* CSession::IsThirdJobOrHigher
+*/
+function isThirdJobOrHigher(job) {
+	return isTreeGroupThree$1(job) || isTreeGroupTwo(job) || THIRD_OR_HIGHER.has(job);
+}
+/**
+* Whether the costume tab works for this job (UIStylingShopWnd::OnCreate, SendMsg)
+*/
+function hasCostumeTab(job) {
+	return isTreeGroupThree$1(job) || isTreeGroupTwo(job);
+}
+/**
+* UIDisplayCharacter::GetStyleTable: the lua table of a style kind, a Doram's own for hair and body
+*/
+function styleTable(type, displayJob) {
+	const name = {
+		[STYLE.HEAD_PALETTE]: "HeadPalette",
+		[STYLE.HEAD_STYLE]: "HeadStyle",
+		[STYLE.BODY_PALETTE]: "BodyPalette",
+		[STYLE.BODY_STYLE]: "BodyStyle",
+		[STYLE.TOP_ACCESSORY]: "TopAccessory",
+		[STYLE.MID_ACCESSORY]: "MidAccessory",
+		[STYLE.BOTTOM_ACCESSORY]: "BottomAccessory"
+	}[type];
+	switch (type) {
+		case STYLE.HEAD_PALETTE:
+		case STYLE.TOP_ACCESSORY:
+		case STYLE.MID_ACCESSORY:
+		case STYLE.BOTTOM_ACCESSORY: return name;
+		default: return isDoram(displayJob) ? "Doram" + name : name;
+	}
+}
+/**
+* The look a preview starts from (UIDisplayCharacter::LoadSessionStyle)
+*
+* @param {object} session - the character's look (see the component's sessionLook)
+*/
+function sessionStyle(session) {
+	return {
+		robe: session.robe,
+		head: session.head,
+		job: session.bodyCostume,
+		headPalette: session.headPalette,
+		bodyStyle: session.bodyPalette,
+		topAccessory: session.top,
+		middleAccessory: session.mid,
+		bottomAccessory: session.bottom
+	};
+}
+/**
+* A preview (UIDisplayCharacter)
+*/
+function createDisplay(session) {
+	return Object.assign({
+		slotNumber: 0,
+		direction: 0,
+		topAccessoryItemId: 0,
+		middleAccessoryItemId: 0,
+		bottomAccessoryItemId: 0,
+		jobs: []
+	}, sessionStyle(session));
+}
+/**
+* UIDisplayCharacter::CopyStyle
+*/
+function copyStyle(to, from) {
+	for (const key of [
+		"slotNumber",
+		"direction",
+		"robe",
+		"head",
+		"job",
+		"headPalette",
+		"bodyStyle",
+		"topAccessory",
+		"middleAccessory",
+		"bottomAccessory",
+		"topAccessoryItemId",
+		"middleAccessoryItemId",
+		"bottomAccessoryItemId"
+	]) to[key] = from[key];
+}
+/**
+* UIDisplayCharacter::LoadCostumes: the bodies the character's job can wear, kept by job
+* (a std::map, so walked in job order)
+*/
+function loadCostumes(call, display, session) {
+	display.job = session.bodyCostume;
+	const jobs = /* @__PURE__ */ new Map();
+	const count = int(call("StylingShop_GetCostumeSize", session.job)[0]);
+	let value = 0;
+	for (let i = 0; i < count; ++i) {
+		const result = call("StylingShop_GetChangeCostume", session.job, value);
+		const key = int(result[0]);
+		value = int(result[1]);
+		if (!jobs.has(key)) jobs.set(key, value);
+	}
+	display.jobs = [...jobs.entries()].sort((a, b) => a[0] - b[0]);
+}
+/**
+* The 1st-class High Novice to High Thief draw body palettes 0 and 1 the same: there the arrows
+* step over 0 when the character wears 1
+*/
+function isHighFirstClass(job) {
+	return job > 4e3 && job <= 4007;
+}
+/**
+* UIDisplayCharacter::SelectNextStyle
+*
+* @returns {number} the next goods
+*/
+function selectNextStyle(call, table, goods, session) {
+	let size = int(call("StylingShop_GetSizeInTable", table)[0]);
+	if (size === 0) return goods;
+	if (!isThirdJobOrHigher(session.displayJob) && (table === "BodyPalette" || table === "DoramBodyPalette")) size = 3;
+	const high = isHighFirstClass(session.displayJob) && session.bodyPalette === 1;
+	if (high && goods === 1 && table === "BodyPalette") goods = 0;
+	let sequence = int(call("StylingShop_GetSeqnumber_by_goods", table, goods)[0]);
+	++sequence;
+	if (size < sequence) sequence = 1;
+	goods = int(call("StylingShop_GetSeqnumber_by_goods", table, sequence)[0]);
+	if (high && goods === 0) goods = 1;
+	return goods;
+}
+/**
+* UIDisplayCharacter::SelectPreviousStyle
+*
+* @returns {number} the previous goods
+*/
+function selectPreviousStyle(call, table, goods, session) {
+	let size = int(call("StylingShop_GetSizeInTable", table)[0]);
+	if (size === 0) return goods;
+	if (!isThirdJobOrHigher(session.displayJob) && (table === "BodyPalette" || table === "DoramBodyPalette")) size = 3;
+	const high = isHighFirstClass(session.displayJob) && session.bodyPalette === 1;
+	if (high && goods === 1) goods = 0;
+	let sequence = int(call("StylingShop_GetSeqnumber_by_goods", table, goods)[0]);
+	--sequence;
+	if (sequence < 1) sequence = size;
+	if (sequence <= 0) sequence = 1;
+	goods = int(call("StylingShop_GetGoods", table, sequence)[0]);
+	if (high && goods === 0) goods = 1;
+	return goods;
+}
+/**
+* Step through the costume bodies (UICostumeChangeWnd::SendMsg, STYLINGSHOP_BUTTON_JOB_PREV/NEXT)
+*/
+function stepCostume(display, forward) {
+	const jobs = display.jobs;
+	if (jobs.length < 2) return;
+	let index = jobs.findIndex((entry) => entry[0] === display.job);
+	if (forward) index = index < 0 ? 0 : (index + 1) % jobs.length;
+	else index = index <= 0 ? jobs.length - 1 : index - 1;
+	display.job = jobs[index][0];
+}
+/**
+* The cost list's state (UIShowInfoWnd)
+*/
+function createInfo() {
+	return {
+		list: [],
+		changed: [
+			false,
+			false,
+			false,
+			false,
+			false,
+			false
+		],
+		costumeChanged: false,
+		checks: [
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false
+		],
+		buyable: false
+	};
+}
+/**
+* UIShowInfoWnd::ResetCheckBoxes / the reset in CheckColoringGoods
+*/
+function clearInfo(info) {
+	info.list.length = 0;
+	info.changed.fill(false);
+	info.costumeChanged = false;
+	info.checks.fill(false);
+}
+/**
+* UIShowInfoWnd::CheckColoringGoods: the list starts again once a style is put back
+*/
+function checkColoringGoods(call, info, display, session) {
+	let coloring = true;
+	if (isDoram(session.displayJob)) coloring = bool(call("StylingShop_GetIsColoring_by_goods", display.head)[0]);
+	const c = info.changed;
+	if (coloring && !(c[0] && display.headPalette === session.headPalette || c[1] && display.head === session.head || info.costumeChanged && display.job === session.bodyCostume || c[2] && display.bodyStyle === session.bodyPalette || c[3] && (display.topAccessory === session.top || display.topAccessory === 0) || c[4] && (display.middleAccessory === session.mid || display.middleAccessory === 0) || c[5] && (display.bottomAccessory === session.bottom || display.middleAccessory === 0))) return coloring;
+	clearInfo(info);
+	return coloring;
+}
+/**
+* UIShowInfoWnd::UpdateChangedStyles: add the styles that differ from the character's
+*/
+function updateChangedStyles(call, info, display, session) {
+	const coloring = checkColoringGoods(call, info, display, session);
+	const add = (type) => {
+		info.checks[info.list.length] = true;
+		info.list.push(type);
+	};
+	if (!info.changed[0] && display.headPalette !== session.headPalette && coloring) {
+		add(STYLE.HEAD_PALETTE);
+		info.changed[0] = true;
+	}
+	if (!info.changed[1] && display.head !== session.head) {
+		add(STYLE.HEAD_STYLE);
+		info.changed[1] = true;
+	}
+	if (!info.changed[2] && display.bodyStyle !== session.bodyPalette) {
+		add(STYLE.BODY_PALETTE);
+		info.changed[2] = true;
+	}
+	let sequence = int(call("StylingShop_GetSeqnumber_by_goods", "TopAccessory", display.topAccessoryItemId)[0]);
+	if (!info.changed[3] && display.topAccessory !== session.top && display.topAccessory !== 0 && sequence !== 0) {
+		add(STYLE.TOP_ACCESSORY);
+		info.changed[3] = true;
+	}
+	sequence = int(call("StylingShop_GetSeqnumber_by_goods", "MidAccessory", display.middleAccessoryItemId)[0]);
+	if (!info.changed[4] && display.middleAccessory !== session.mid && display.middleAccessory !== 0 && sequence !== 0) {
+		add(STYLE.MID_ACCESSORY);
+		info.changed[4] = true;
+	}
+	sequence = int(call("StylingShop_GetSeqnumber_by_goods", "BottomAccessory", display.bottomAccessoryItemId)[0]);
+	if (!info.changed[5] && display.bottomAccessory !== session.bottom && display.bottomAccessory !== 0 && sequence !== 0) {
+		add(STYLE.BOTTOM_ACCESSORY);
+		info.changed[5] = true;
+	}
+	if (!info.costumeChanged && session.buysBodyStyle && display.job !== session.bodyCostume) {
+		add(STYLE.BODY_STYLE);
+		info.costumeChanged = true;
+	}
+}
+/**
+* The goods a row's cost is looked up by
+*/
+function paymentGoods(type, display) {
+	switch (type) {
+		case STYLE.HEAD_PALETTE: return display.headPalette;
+		case STYLE.HEAD_STYLE: return display.head;
+		case STYLE.BODY_PALETTE: return display.bodyStyle;
+		case STYLE.TOP_ACCESSORY: return display.topAccessoryItemId;
+		case STYLE.MID_ACCESSORY: return display.middleAccessoryItemId;
+		case STYLE.BOTTOM_ACCESSORY: return display.bottomAccessoryItemId;
+	}
+	return 0;
+}
+/**
+* UIShowInfoWnd::GetPayment: zeny, or the coupon, and the box the coupon comes in
+*/
+function getPayment(call, type, display, session) {
+	const result = type === STYLE.BODY_STYLE ? call("StylingShop_GetPaymentChangeCostume", session.job, display.job) : call("StylingShop_GetPayment_by_goods", styleTable(type, session.displayJob), paymentGoods(type, display));
+	return {
+		zeny: int(result[0]),
+		itemId: int(result[1]),
+		costumeItemId: int(result[2])
+	};
+}
+/**
+* The item a row pays for or with, for its icon (UIShowInfoWnd::DrawPaymentItem)
+*/
+function rowIconItem(type, display, itemId) {
+	switch (type) {
+		case STYLE.TOP_ACCESSORY: return display.topAccessoryItemId;
+		case STYLE.MID_ACCESSORY: return display.middleAccessoryItemId;
+		case STYLE.BOTTOM_ACCESSORY: return display.bottomAccessoryItemId;
+	}
+	return itemId;
+}
+/**
+* UIShowInfoWnd::DrawPayments, without the drawing: each row's cost and whether it is paid, and
+* whether the whole list can be bought
+*
+* @param {Function} call - lua
+* @param {object} info - the list (UIShowInfoWnd)
+* @param {object} display - its preview
+* @param {object} session - the character (zeny, bank, hasItem)
+* @returns {Array<object>} rows: {type, zeny, itemId, costumeItemId, payable, kind, iconItem, tooltip}
+*   kind 'zeny' (struck through when not payable), 'item' (a coupon, struck through when not payable),
+*   'item icon' (a missing coupon without a box: its icon only), 'coupon box' (the box is there),
+*   'reset' (dye removal), 'costume' (a free body) or 'free' (nothing drawn)
+*/
+function paymentRows(call, info, display, session) {
+	const rows = [];
+	info.buyable = true;
+	let totalZeny = 0;
+	info.list.forEach((type, row) => {
+		const { zeny, itemId, costumeItemId } = getPayment(call, type, display, session);
+		const entry = {
+			type,
+			zeny,
+			itemId,
+			costumeItemId,
+			payable: false,
+			kind: "free",
+			iconItem: 0,
+			tooltip: ""
+		};
+		if (zeny) {
+			const total = zeny + totalZeny;
+			if (session.zeny >= total) entry.payable = true;
+			else entry.tooltip = session.zeny + session.bank >= total ? MSI.SUGGEST_TO_GO_TO_BANK : MSI.BANK_0_MINI;
+		} else entry.payable = !itemId || session.hasItem(itemId);
+		if (entry.payable) {
+			totalZeny += zeny;
+			info.checks[row] = true;
+		} else {
+			info.buyable = false;
+			info.checks[row] = false;
+		}
+		if (zeny) {
+			entry.kind = "zeny";
+			entry.iconItem = rowIconItem(type, display, 0);
+		} else if (itemId) {
+			entry.kind = "item";
+			entry.iconItem = rowIconItem(type, display, itemId);
+			if (!entry.payable) {
+				entry.tooltip = MSI.NEED_COUPON;
+				if (!costumeItemId) entry.kind = "item icon";
+				else if (session.hasItem(costumeItemId)) {
+					entry.kind = "coupon box";
+					entry.tooltip = MSI.OPEN_COUPON;
+				}
+			}
+		} else if (type === STYLE.HEAD_PALETTE) entry.kind = "reset";
+		else if (type === STYLE.BODY_STYLE) entry.kind = "costume";
+		rows.push(entry);
+	});
+	for (let i = info.list.length; i < 8; ++i) info.checks[i] = false;
+	if (!info.list.length) info.buyable = false;
+	return rows;
+}
+/**
+* UIShowInfoWnd::SendStyleChange: what to buy, as the lua's sequence numbers (0 for none). The
+* 2026 client sends them as CZ_REQ_STYLE_CHANGE_V3 kind/value pairs; servers take them in
+* CZ_REQ_STYLE_CHANGE(2)'s fields.
+*
+* @returns {object|null} the fields, or null when nothing is checked
+*/
+function styleChange(call, info, display, session) {
+	const fields = {
+		HeadPalette: 0,
+		HeadStyle: 0,
+		BodyPalette: 0,
+		TopAccessory: 0,
+		MidAccessory: 0,
+		BottomAccessory: 0,
+		BodyStyle: 0
+	};
+	const seq = (type, goods) => int(call("StylingShop_GetSeqnumber_by_goods", styleTable(type, session.displayJob), goods)[0]);
+	let changed = false;
+	info.list.forEach((type, index) => {
+		if (!info.checks[index]) return;
+		changed = true;
+		switch (type) {
+			case STYLE.HEAD_PALETTE:
+				fields.HeadPalette = seq(type, display.headPalette);
+				break;
+			case STYLE.HEAD_STYLE:
+				fields.HeadStyle = seq(type, display.head);
+				break;
+			case STYLE.BODY_PALETTE:
+				fields.BodyPalette = seq(type, display.bodyStyle);
+				break;
+			case STYLE.TOP_ACCESSORY:
+				fields.TopAccessory = seq(type, display.topAccessoryItemId);
+				break;
+			case STYLE.MID_ACCESSORY:
+				fields.MidAccessory = seq(type, display.middleAccessoryItemId);
+				break;
+			case STYLE.BOTTOM_ACCESSORY:
+				fields.BottomAccessory = seq(type, display.bottomAccessoryItemId);
+				break;
+			case STYLE.BODY_STYLE: {
+				const entry = display.jobs.find((job) => job[0] === display.job);
+				fields.BodyStyle = entry ? entry[1] : 0;
+				break;
+			}
+		}
+	});
+	return changed ? fields : null;
+}
+/**
+* Whether a favourite holds this look (IsSavedStyle)
+*/
+function isSavedStyle(slots, display) {
+	return slots.some((saved) => saved && saved.head === display.head && saved.headPalette === display.headPalette && saved.bodyStyle === display.bodyStyle && saved.topAccessory === display.topAccessory && saved.middleAccessory === display.middleAccessory && saved.bottomAccessory === display.bottomAccessory && saved.job === display.job);
+}
+/**
+* The favourites as the client saves them (savedata\LikeListInfoFile.lua, UIMyStyleWnd::SaveLikeList),
+* the other characters' kept as they are
+*
+* @param {string} text - what was saved before
+* @param {string} name - this character
+* @param {Array<object|null>} slots - this character's two favourites
+*/
+function saveLikeList(text, name, slots) {
+	let out = "";
+	for (const style of parseLikeList(text)) if (style.characterName !== name && style.slotNum <= 2) out += formatLikeStyle(style.characterName, style);
+	slots.forEach((display) => {
+		if (display) out += formatLikeStyle(name, {
+			slotNum: display.slotNumber,
+			headPaletteNum: display.headPalette,
+			headStyle: display.head,
+			bodyStyle: display.job,
+			bodyPaletteNum: display.bodyStyle,
+			topAccNum: display.topAccessory,
+			midAccNum: display.middleAccessory,
+			bottomAccNum: display.bottomAccessory,
+			robe: display.robe
+		});
+	});
+	return out;
+}
+function formatLikeStyle(name, s) {
+	return `characterName:${name}\nslotNum:${s.slotNum}\nheadPaletteNum:${s.headPaletteNum}\nheadStyle:${s.headStyle}\nbodyStyle:${s.bodyStyle}\nbodyPaletteNum:${s.bodyPaletteNum}\ntopAccNum:${s.topAccNum}\nmidAccNum:${s.midAccNum}\nbottomAccNum:${s.bottomAccNum}\nRobe:${s.robe}\n*\n`;
+}
+/**
+* Read the saved favourites (UIMyStyleWnd::LoadLikeList): "key:value" lines, each style ended by "*"
+*
+* @returns {Array<object>} styles
+*/
+function parseLikeList(text) {
+	const styles = [];
+	let style = { slotNum: 0 };
+	let name = "";
+	for (const raw of String(text || "").split(/\r?\n|\r/)) {
+		const line = raw.trim();
+		if (line === "*") {
+			styles.push(Object.assign({ characterName: name }, style));
+			style = { slotNum: 3 };
+			continue;
+		}
+		const colon = line.indexOf(":");
+		if (colon < 0) continue;
+		const key = line.slice(0, colon);
+		const value = line.slice(colon + 1);
+		if (key === "characterName") name = value;
+		else style[key === "Robe" ? "robe" : key] = parseInt(value, 10) || 0;
+	}
+	return styles;
+}
+var STYLE, MSI, int, bool, THIRD_OR_HIGHER;
+var init_StylingShopLogic = __esmMin((() => {
+	init_JobClassification();
+	STYLE = Object.freeze({
+		HEAD_PALETTE: 1,
+		HEAD_STYLE: 2,
+		BODY_PALETTE: 3,
+		TOP_ACCESSORY: 4,
+		MID_ACCESSORY: 5,
+		BOTTOM_ACCESSORY: 6,
+		BODY_STYLE: 7
+	});
+	MSI = Object.freeze({
+		SKILL_FAIL: 1575,
+		BANK_3: 2773,
+		BANK_0_MINI: 2780,
+		STYLING_SHOP: 2813,
+		NEED_COUPON: 2814,
+		OPEN_COUPON: 2815,
+		DELETE_CHAR: 2816,
+		FAIL_TO_ADD_CHAR_TO_LIKE: 2817,
+		ADJUST_NEW_CHAR_STYLE: 2818,
+		REGISTER_BOOKMARK: 2819,
+		SUGGEST_TO_GO_TO_BANK: 2820,
+		ACCESSORYWND: 2831,
+		SECOND_COSTUMEWND: 2832,
+		LIKELISTWND: 2833,
+		IS_NOT_COLORING_HEAD: 2834,
+		OPENING_COMMENT: 2835,
+		SUCCESS: 2836,
+		BASICSTYLE: 2837,
+		COLOR_RESET: 3912
+	});
+	int = (value) => typeof value === "number" ? value | 0 : 0;
+	bool = (value) => value === true;
+	THIRD_OR_HIGHER = /* @__PURE__ */ new Set([
+		4190,
+		4191,
+		4192,
+		4193,
+		4211,
+		4212,
+		4213,
+		4214,
+		4223,
+		4224,
+		4215,
+		4216,
+		4229,
+		4237,
+		4218,
+		4219,
+		4220,
+		4221,
+		4239,
+		4240,
+		4241,
+		4242,
+		4243,
+		4244,
+		4245,
+		4246,
+		4247,
+		4248,
+		4353,
+		4354
+	]);
+}));
+// src/UI/Components/StylingShop/StylingShop.html?raw
+var StylingShop_default$2;
+var init_StylingShop$2 = __esmMin((() => {
+	StylingShop_default$2 = "<div id=\"StylingShop\">\r\n	<div class=\"bg bmp\" data-bmp=\"bg_styling.bmp\"></div>\r\n	<div class=\"titlebar\"></div>\r\n	<ui-button\r\n		class=\"close\"\r\n		bg=\"basic_interface/sys_close_off.bmp\"\r\n		hover=\"basic_interface/sys_close_on.bmp\"\r\n	></ui-button>\r\n\r\n	<div class=\"tabs\"></div>\r\n\r\n	<!-- UIBasicStylingWnd -->\r\n	<div class=\"tab base\">\r\n		<div class=\"bmp\" data-bmp=\"line_dotted_2px.bmp\" style=\"left: 249px; top: 5px\"></div>\r\n		<div class=\"bmp\" data-bmp=\"bg_styling_color.bmp\" style=\"left: 71px; top: 233px\"></div>\r\n		<div class=\"display\"></div>\r\n		<div class=\"palettes\"></div>\r\n		<div class=\"info wide\"></div>\r\n	</div>\r\n\r\n	<!-- UIAccessoryCusWnd -->\r\n	<div class=\"tab accessory\">\r\n		<div class=\"bmp\" data-bmp=\"line_dotted_2px.bmp\" style=\"left: 249px; top: 5px\"></div>\r\n		<div class=\"display\"></div>\r\n		<div class=\"info narrow\"></div>\r\n		<div class=\"showcase\"></div>\r\n	</div>\r\n\r\n	<!-- UICostumeChangeWnd -->\r\n	<div class=\"tab costume\">\r\n		<div class=\"bmp\" data-bmp=\"line_dotted_2px.bmp\" style=\"left: 249px; top: 0px\"></div>\r\n		<div class=\"display\"></div>\r\n		<div class=\"jobname\"></div>\r\n		<div class=\"btn job prev\" style=\"left: 19px; top: 248px\"></div>\r\n		<div class=\"btn job next\" style=\"left: 220px; top: 248px\"></div>\r\n		<div class=\"info wide\"></div>\r\n	</div>\r\n\r\n	<!-- UIMyStyleWnd -->\r\n	<div class=\"tab favorite\">\r\n		<div class=\"bmp\" data-bmp=\"line_dotted_2px.bmp\" style=\"left: 218px; top: 0px\"></div>\r\n		<div class=\"slots\"></div>\r\n		<div class=\"select\"></div>\r\n		<div class=\"btn delete\" data-slot=\"0\" style=\"left: 7px; top: 4px\"></div>\r\n		<div class=\"btn delete\" data-slot=\"1\" style=\"left: 227px; top: 4px\"></div>\r\n		<div class=\"btn rotate left\" data-slot=\"0\" style=\"left: 89px; top: 213px\"></div>\r\n		<div class=\"btn rotate right\" data-slot=\"0\" style=\"left: 110px; top: 213px\"></div>\r\n		<div class=\"btn rotate left\" data-slot=\"1\" style=\"left: 309px; top: 213px\"></div>\r\n		<div class=\"btn rotate right\" data-slot=\"1\" style=\"left: 330px; top: 213px\"></div>\r\n	</div>\r\n\r\n	<div class=\"btn buy\"></div>\r\n	<div class=\"onhand\"></div>\r\n	<div class=\"tooltip\"></div>\r\n</div>\r\n";
+}));
+// src/UI/Components/StylingShop/StylingShop.css?raw
+var StylingShop_default$1;
+var init_StylingShop$1 = __esmMin((() => {
+	StylingShop_default$1 = "/*\r\n * UIStylingShopWnd: 480x330, bg_styling over the whole window (its own title bar and tab\r\n * column), the tab pages at (48, 17), 440x283.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#StylingShop {\r\n	position: relative;\r\n	width: 480px;\r\n	height: 330px;\r\n	overflow: hidden;\r\n	background-color: white;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n/* the confirmation of a purchase is open: nothing in the window takes a click */\r\n#StylingShop.busy::after {\r\n	content: '';\r\n	position: absolute;\r\n	inset: 0;\r\n	z-index: 1000;\r\n}\r\n\r\n#StylingShop .bmp,\r\n#StylingShop .btn,\r\n#StylingShop .icon,\r\n#StylingShop .check,\r\n#StylingShop .text {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n}\r\n#StylingShop .bmp,\r\n#StylingShop .icon,\r\n#StylingShop .text {\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .bg {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 330px;\r\n}\r\n\r\n#StylingShop .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 17px;\r\n}\r\n\r\n/* AddCloseButton at (width - 14, 3) */\r\n#StylingShop .close {\r\n	position: absolute;\r\n	left: 466px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n#StylingShop .tab {\r\n	position: absolute;\r\n	left: 48px;\r\n	top: 17px;\r\n	width: 440px;\r\n	height: 283px;\r\n	overflow: hidden;\r\n	display: none;\r\n}\r\n#StylingShop .tab.visible {\r\n	display: block;\r\n}\r\n\r\n/* UIDisplayCharacter: 0.552 x 0.8 of the tab */\r\n#StylingShop .display {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 243px;\r\n	height: 226px;\r\n}\r\n#StylingShop .display canvas {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UIShowInfoWnd: right of the preview (hair, costume), under it (accessories) */\r\n#StylingShop .info {\r\n	position: absolute;\r\n}\r\n#StylingShop .info.wide {\r\n	left: 243px;\r\n	top: 13px;\r\n	width: 197px;\r\n	height: 283px;\r\n}\r\n#StylingShop .info.narrow {\r\n	left: 0;\r\n	top: 226px;\r\n	width: 243px;\r\n	height: 113px;\r\n}\r\n/* GDI draws text 1px lower than CSS line-height centring */\r\n#StylingShop .info .text {\r\n	margin-top: 1px;\r\n	white-space: nowrap;\r\n	line-height: 14px;\r\n	font-size: 12px;\r\n}\r\n#StylingShop .info.narrow .text,\r\n#StylingShop .slot .info .text {\r\n	font-size: 11px;\r\n}\r\n#StylingShop .info .strike {\r\n	position: absolute;\r\n	height: 1px;\r\n	background-color: #bfbfbf;\r\n}\r\n/*\r\n * The opening comment, a line every 35px (WrapPixelText): the client breaks it mid-word about\r\n * 160px in (\"...choose the st\" / \"yle you want.\"); here it breaks between words at that width\r\n */\r\n#StylingShop .info .comment {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 6px;\r\n	width: 162px;\r\n	font-size: 11px;\r\n	line-height: 35px;\r\n	margin-top: -10px;\r\n	white-space: normal;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .jobname {\r\n	position: absolute;\r\n	left: 43px;\r\n	top: 249px;\r\n	width: 161px;\r\n	text-align: center;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .showcase {\r\n	position: absolute;\r\n	left: 264px;\r\n	top: 13px;\r\n	width: 202px;\r\n	height: 283px;\r\n}\r\n\r\n#StylingShop .slot {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 220px;\r\n	height: 308px;\r\n}\r\n#StylingShop .slot .display {\r\n	width: 218px;\r\n	height: 225px;\r\n}\r\n#StylingShop .slot .info {\r\n	left: 0;\r\n	top: 236px;\r\n	width: 220px;\r\n	height: 111px;\r\n}\r\n#StylingShop .select {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 440px;\r\n	height: 283px;\r\n}\r\n\r\n#StylingShop .btn.hidden {\r\n	display: none;\r\n}\r\n\r\n#StylingShop .buy {\r\n	left: 396px;\r\n	top: 306px;\r\n	width: 80px;\r\n	height: 20px;\r\n}\r\n\r\n/* UIStaticText at (9, 310), 11px, rgb(132, 90, 90) */\r\n#StylingShop .onhand {\r\n	position: absolute;\r\n	left: 9px;\r\n	top: 311px;\r\n	width: 200px;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	color: rgb(132, 90, 90);\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .tooltip {\r\n	position: absolute;\r\n	display: none;\r\n	padding: 2px 4px;\r\n	border: 1px solid #b5b5b5;\r\n	border-radius: 3px;\r\n	background-color: white;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n	z-index: 10;\r\n}\r\n";
+}));
+// src/UI/Components/StylingShop/StylingShop.js
+/**
+* The client keeps one LikeListInfoFile per install, which is one server; the browser keeps one
+* per server, so that characters of the same name on two servers keep their own looks
+*/
+function likeListKey() {
+	return "StylingShop.LikeListInfoFile" + (SessionStorage_default.ServerName ? "." + SessionStorage_default.ServerName : "");
+}
+function loadBmp(path) {
+	if (!_bmpCache.has(path)) _bmpCache.set(path, new Promise((resolve) => {
+		Client.loadFile(DB.INTERFACE_PATH + path, (data) => resolve(typeof data === "string" ? data : null), () => resolve(null));
+	}));
+	return _bmpCache.get(path);
+}
+/**
+* A bitmap greyed as the client draws a disabled icon (CBitmapRes::CreateAuxiliary, grayscale):
+* each opaque pixel the mean of its channels, at least 120
+*/
+function loadGreyBmp(path) {
+	const key = "grey:" + path;
+	if (!_bmpCache.has(key)) _bmpCache.set(key, loadBmp(path).then((uri) => uri && new Promise((resolve) => {
+		const image = new Image();
+		image.onload = () => {
+			const canvas = document.createElement("canvas");
+			canvas.width = image.width;
+			canvas.height = image.height;
+			const ctx = canvas.getContext("2d");
+			ctx.drawImage(image, 0, 0);
+			const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			const px = data.data;
+			for (let i = 0; i < px.length; i += 4) {
+				const value = Math.max(120, Math.floor((px[i] + px[i + 1] + px[i + 2]) / 3));
+				px[i] = px[i + 1] = px[i + 2] = value;
+			}
+			ctx.putImageData(data, 0, 0);
+			resolve(canvas.toDataURL());
+		};
+		image.onerror = () => resolve(null);
+		image.src = uri;
+	})));
+	return _bmpCache.get(key);
+}
+/**
+* Draw a bitmap as an element's background, sized to it
+*/
+function setBmp(el, path, sized = true, grey = false) {
+	el.dataset.src = path;
+	(grey ? loadGreyBmp(path) : loadBmp(path)).then((uri) => {
+		if (!uri || el.dataset.src !== path) return;
+		el.style.backgroundImage = `url(${uri})`;
+		if (sized) {
+			const image = new Image();
+			image.onload = () => {
+				if (el.dataset.src === path) {
+					el.style.width = image.width + "px";
+					el.style.height = image.height + "px";
+				}
+			};
+			image.src = uri;
+		}
+	});
+}
+/**
+* A bitmap button (UIBitmapButton): out, over and pressed bitmaps; a sticky one keeps its
+* pressed bitmap after a click, until set back
+*/
+function skinButton(el, bitmaps) {
+	el._bitmaps = bitmaps.map((name) => name.includes("/") ? name : "styleshop/" + name + ".bmp");
+	if (!el._bound) {
+		el._bound = true;
+		el._hover = false;
+		el._down = false;
+		el.addEventListener("mouseenter", () => {
+			el._hover = true;
+			paintButton(el);
+		});
+		el.addEventListener("mouseleave", () => {
+			el._hover = false;
+			el._down = false;
+			paintButton(el);
+		});
+		el.addEventListener("mousedown", (event) => {
+			if (event.button === 0) {
+				el._down = true;
+				paintButton(el);
+			}
+		});
+		el.addEventListener("mouseup", () => {
+			el._down = false;
+			paintButton(el);
+		});
+	}
+	paintButton(el);
+}
+function paintButton(el) {
+	const [out, over, down] = el._bitmaps;
+	setBmp(el, el._pressed || el._down ? down || out : el._hover ? over || out : out);
+}
+function setPressed(el, pressed) {
+	el._pressed = pressed;
+	paintButton(el);
+}
+/**
+* The character's look, as CSession keeps it
+*/
+function sessionLook() {
+	const entity = SessionStorage_default.Entity;
+	const job = entity._job;
+	let bodyCostume = job;
+	if (PacketVerManager_default.value <= 20231220) {
+		if (entity.body > 0 && entity._bodyStyleJob) bodyCostume = entity._bodyStyleJob;
+	} else if (entity.body > 1) bodyCostume = entity.body;
+	return {
+		name: entity.display.name,
+		job,
+		displayJob: entity.job,
+		sex: entity.sex,
+		head: entity.head,
+		headPalette: entity.headpalette,
+		bodyPalette: entity.bodypalette,
+		bodyCostume,
+		top: entity.accessory2,
+		mid: entity.accessory3,
+		bottom: entity.accessory,
+		robe: entity.robe,
+		buysBodyStyle: PacketVerManager_default.value >= 20180516,
+		get zeny() {
+			return SessionStorage_default.zeny;
+		},
+		get bank() {
+			return SessionStorage_default.bankMoney || 0;
+		},
+		hasItem: (id) => !!(InventoryController.getItemById && InventoryController.getItemById(id))
+	};
+}
+function setBusy(busy) {
+	const root = StylingShop.__active ? StylingShop.getRoot() : null;
+	const ui = root && root.querySelector("#StylingShop");
+	if (ui) ui.classList.toggle("busy", busy);
+}
+/**
+* The tab buttons (UIStylingShopWnd::AddTab) and their pages
+*/
+function createTabs(root) {
+	const column = root.querySelector(".tabs");
+	column.innerHTML = "";
+	const costume = hasCostumeTab(_session.displayJob);
+	TABS.forEach((tab, index) => {
+		const button = document.createElement("div");
+		button.className = "btn tabbtn " + tab.id;
+		button.style.left = "3px";
+		button.style.top = 21 + index * 40 + "px";
+		button.dataset.tip = DB.getMessage(tab.tip);
+		skinButton(button, tab.id === TAB.COSTUME && !costume ? [
+			tab.bmp[0],
+			tab.bmp[0],
+			tab.bmp[0]
+		] : tab.bmp);
+		button.addEventListener("click", () => showTab(tab.id));
+		column.appendChild(button);
+		_tabs[tab.id] = {
+			el: root.querySelector(".tab." + tab.id),
+			button
+		};
+	});
+}
+/**
+* UIStylingShopWnd::SendMsg ID_BASE..: the look carries over to the tab opened
+*/
+function showTab(id) {
+	if (id === TAB.COSTUME && !hasCostumeTab(_session.displayJob)) return;
+	if (_visible !== TAB.FAVORITE && _tabs[_visible].display && _tabs[_visible].el.classList.contains("visible")) copyStyle(_preview, _tabs[_visible].display);
+	for (const tab of TABS) {
+		const page = _tabs[tab.id];
+		if (tab.id === id) {
+			if (id !== TAB.FAVORITE) copyStyle(page.display, _preview);
+			page.el.classList.add("visible");
+			setPressed(page.button, true);
+		} else {
+			page.el.classList.remove("visible");
+			setPressed(page.button, false);
+		}
+	}
+	_visible = id;
+	refresh();
+}
+/**
+* A preview: its canvas, shadow and, outside the favourites, its buttons (UIDisplayCharacter::CreateButtons)
+*/
+function createDisplayElements(container, width, height, withButtons, display) {
+	container.innerHTML = "";
+	const shadow = document.createElement("div");
+	shadow.className = "bmp shadow";
+	shadow.style.left = Math.round(width * .55) - 40 + "px";
+	shadow.style.top = Math.round(height * .877) - 17 + "px";
+	setBmp(shadow, "styleshop/shadow_chr_off.bmp");
+	container.appendChild(shadow);
+	const canvas = document.createElement("canvas");
+	canvas.width = width;
+	canvas.height = height;
+	container.appendChild(canvas);
+	if (!withButtons) return {
+		canvas,
+		shadow
+	};
+	const button = (x, y, bitmaps, action, name) => {
+		const el = document.createElement("div");
+		el.className = "btn " + (name || "");
+		el.style.left = x + "px";
+		el.style.top = y + "px";
+		skinButton(el, bitmaps);
+		el.addEventListener("click", () => {
+			action();
+			refresh();
+		});
+		container.appendChild(el);
+		return el;
+	};
+	const tableOf = (type) => styleTable(type, _session.displayJob);
+	button(11, 90, ARROW, () => {
+		display.head = selectPreviousStyle(call, tableOf(STYLE.HEAD_STYLE), display.head, _session);
+	});
+	button(231, 90, ARROW_R, () => {
+		display.head = selectNextStyle(call, tableOf(STYLE.HEAD_STYLE), display.head, _session);
+	});
+	button(11, 117, ARROW, () => {
+		display.bodyStyle = selectPreviousStyle(call, tableOf(STYLE.BODY_PALETTE), display.bodyStyle, _session);
+	});
+	button(231, 117, ARROW_R, () => {
+		display.bodyStyle = selectNextStyle(call, tableOf(STYLE.BODY_PALETTE), display.bodyStyle, _session);
+	});
+	const favorite = button(7, 174, [
+		"btn_favorite_off",
+		"btn_favorite_off_over",
+		"btn_favorite_on"
+	], () => addFavorite(display, favorite), "favorite");
+	button(7, 193, [
+		"btn_refresh_out",
+		"btn_refresh_over",
+		"btn_refresh_press"
+	], () => {
+		Object.assign(display, sessionStyle(_session));
+	});
+	const half = Math.floor(width * .5);
+	button(half - 21, 212, [
+		"btn_rotatearrow_l_out",
+		"btn_rotatearrow_l_over",
+		"btn_rotatearrow_l_press"
+	], () => {
+		display.direction = display.direction >= 7 ? 0 : display.direction + 1;
+	});
+	button(half, 212, [
+		"btn_rotatearrow_r_out",
+		"btn_rotatearrow_r_over",
+		"btn_rotatearrow_r_press"
+	], () => {
+		display.direction = display.direction <= 0 ? 7 : display.direction - 1;
+	});
+	return {
+		canvas,
+		shadow,
+		favorite
+	};
+}
+function createDisplays(root) {
+	for (const id of [
+		TAB.BASE,
+		TAB.ACCESSORY,
+		TAB.COSTUME
+	]) {
+		const page = _tabs[id];
+		const display = createDisplay(_session);
+		loadCostumes(call, display, _session);
+		page.display = display;
+		page.info = createInfo();
+		page.view = createDisplayElements(page.el.querySelector(".display"), 243, 226, true, display);
+		page.infoEl = page.el.querySelector(".info");
+	}
+	const costume = _tabs[TAB.COSTUME];
+	const step = (forward) => () => {
+		stepCostume(costume.display, forward);
+		refresh();
+	};
+	const prev = costume.el.querySelector(".job.prev");
+	const next = costume.el.querySelector(".job.next");
+	skinButton(prev, ARROW);
+	skinButton(next, ARROW_R);
+	prev.onclick = step(false);
+	next.onclick = step(true);
+}
+/**
+* The hair colours (UIBasicStylingWnd::OnCreate): one button per HeadPalette goods, and the
+* default colour
+*/
+function createPalettes(root) {
+	const page = _tabs[TAB.BASE];
+	const container = page.el.querySelector(".palettes");
+	container.innerHTML = "";
+	const count = call("StylingShop_GetSizeInTable", styleTable(STYLE.HEAD_PALETTE, _session.displayJob))[0] | 0;
+	const buttons = [];
+	const choose = (index) => {
+		const display = page.display;
+		if (index >= 0) {
+			let coloring = true;
+			if (isDoram(_session.displayJob)) coloring = call("StylingShop_GetIsColoring_by_goods", display.head)[0] === true;
+			if (coloring) display.headPalette = index + 1;
+			else UIManager.showMessageBox(DB.getMessage(MSI.IS_NOT_COLORING_HEAD), "ok");
+		} else display.headPalette = 0;
+		buttons.forEach((button, i) => setPressed(button, i === index));
+		setPressed(defaultButton, index === -1);
+		refresh();
+	};
+	for (let i = 0; i < count; ++i) {
+		const button = document.createElement("div");
+		const name = "color" + String(i + 1).padStart(2, "0");
+		button.className = "btn palette";
+		button.style.left = 18 * (i % 4) + 108 + "px";
+		button.style.top = 18 * Math.floor(i / 4) + 237 + "px";
+		skinButton(button, [
+			name + "_off",
+			name + "_off_over",
+			name + "_on"
+		]);
+		button.addEventListener("click", () => choose(i));
+		container.appendChild(button);
+		buttons.push(button);
+	}
+	const defaultButton = document.createElement("div");
+	defaultButton.className = "btn palette default";
+	defaultButton.style.left = "77px";
+	defaultButton.style.top = "256px";
+	skinButton(defaultButton, [
+		"color00_off",
+		"color00_off",
+		"color00_on"
+	]);
+	defaultButton.addEventListener("click", () => choose(-1));
+	container.appendChild(defaultButton);
+}
+/**
+* The accessories on sale (UIAccessoryShowCase::LoadAccessories): five to a row, top, middle
+* then lower headgear
+*/
+function createShowcase(root) {
+	const page = _tabs[TAB.ACCESSORY];
+	const container = page.el.querySelector(".showcase");
+	container.innerHTML = "";
+	const frames = [];
+	let shown = 0;
+	[
+		["TopAccessory", "top"],
+		["MidAccessory", "middle"],
+		["BottomAccessory", "bottom"]
+	].forEach(([table, slot]) => {
+		const count = call("StylingShop_GetSizeInTable", table)[0] | 0;
+		for (let order = 1; order <= count; ++order) {
+			const itemId = call("StylingShop_GetGoods", table, order)[0] | 0;
+			if (isDoram(_session.displayJob) && call("StylingShop_GetIsDoram_by_goods", table, itemId)[0] !== true) continue;
+			const index = shown++;
+			const column = index % 5;
+			const row = Math.floor(index / 5);
+			const it = DB.getItemInfo(itemId);
+			const frame = document.createElement("div");
+			frame.className = "bmp";
+			frame.style.left = 31 * column + 6 + "px";
+			frame.style.top = 31 * row + 18 + "px";
+			setBmp(frame, "styleshop/shadow_item_off.bmp");
+			container.appendChild(frame);
+			frames.push(frame);
+			const button = document.createElement("div");
+			button.className = "btn accessory";
+			button.style.left = 31 * column + 8 + "px";
+			button.style.top = 31 * row + 8 + "px";
+			button.style.width = "24px";
+			button.style.height = "24px";
+			button.dataset.tip = it.identifiedDisplayName || "";
+			if (it.identifiedResourceName) setBmp(button, "item/" + it.identifiedResourceName + ".bmp");
+			button.addEventListener("click", () => {
+				frames.forEach((el, i) => setBmp(el, "styleshop/" + (i === index ? "shadow_item_on.bmp" : "shadow_item_off.bmp")));
+				toggleAccessory(page.display, itemId, slot);
+				refresh();
+			});
+			button.addEventListener("contextmenu", (event) => {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				ItemInfo_default.append();
+				ItemInfo_default.uid = itemId;
+				ItemInfo_default.setItem({
+					ITID: itemId,
+					IsIdentified: 1,
+					count: 1
+				});
+			});
+			container.appendChild(button);
+		}
+	});
+}
+/**
+* UIAccessoryShowCase::ToggleStylingAccessory: put it on, or off again
+*/
+function toggleAccessory(display, itemId, slot) {
+	const view = DB.getItemInfo(itemId).ClassNum | 0;
+	const keys = {
+		top: ["topAccessory", "topAccessoryItemId"],
+		middle: ["middleAccessory", "middleAccessoryItemId"],
+		bottom: ["bottomAccessory", "bottomAccessoryItemId"]
+	}[slot];
+	if (view !== display[keys[0]]) {
+		display[keys[1]] = itemId;
+		display[keys[0]] = view;
+	} else {
+		display[keys[1]] = 0;
+		display[keys[0]] = 0;
+	}
+}
+/**
+* The favourites (UIMyStyleWnd::OnCreate, LoadLikeList)
+*/
+function createFavorites(root) {
+	const page = _tabs[TAB.FAVORITE];
+	page.el.querySelector(".slots").innerHTML = "";
+	_slots = [null, null];
+	let saved = "";
+	try {
+		saved = localStorage.getItem(likeListKey()) || "";
+	} catch {
+		saved = "";
+	}
+	for (const style of parseLikeList(saved)) {
+		if (style.characterName !== _session.name || style.slotNum > 1) continue;
+		const display = createDisplay(_session);
+		Object.assign(display, {
+			slotNumber: style.slotNum,
+			robe: style.robe | 0,
+			head: style.headStyle | 0,
+			job: style.bodyStyle | 0,
+			headPalette: style.headPaletteNum | 0,
+			bodyStyle: style.bodyPaletteNum | 0,
+			topAccessory: style.topAccNum | 0,
+			middleAccessory: style.midAccNum | 0,
+			bottomAccessory: style.bottomAccNum | 0,
+			topAccessoryItemId: accessoryItemId("TopAccessory", style.topAccNum | 0),
+			middleAccessoryItemId: accessoryItemId("MidAccessory", style.midAccNum | 0),
+			bottomAccessoryItemId: accessoryItemId("BottomAccessory", style.bottomAccNum | 0)
+		});
+		addSlot(style.slotNum, display);
+	}
+	const select = page.el.querySelector(".select");
+	select.onmousedown = (event) => {
+		if (event.button !== 0) return;
+		_selectedSlot = event.offsetX < 220 ? 0 : 1;
+		_slots.forEach((slot, i) => {
+			if (slot) setBmp(slot.view.shadow, "styleshop/" + (i === _selectedSlot ? "shadow_chr_on.bmp" : "shadow_chr_off.bmp"));
+		});
+		refresh();
+	};
+	select.ondblclick = () => {
+		const slot = _slots[_selectedSlot];
+		if (slot) {
+			copyStyle(_preview, slot.display);
+			showTab(TAB.BASE);
+		}
+	};
+	page.el.querySelectorAll(".btn.delete").forEach((button) => {
+		skinButton(button, [
+			"btn_delete_out",
+			"btn_delete_over",
+			"btn_delete_press"
+		]);
+		button.onclick = () => {
+			const index = Number(button.dataset.slot);
+			UIManager.showPromptBox(DB.getMessage(MSI.DELETE_CHAR), "ok", "cancel", () => {
+				removeSlot(index);
+				refresh();
+			});
+		};
+	});
+	page.el.querySelectorAll(".btn.rotate").forEach((button) => {
+		const left = button.classList.contains("left");
+		skinButton(button, left ? [
+			"btn_rotatearrow_l_out",
+			"btn_rotatearrow_l_over",
+			"btn_rotatearrow_l_press"
+		] : [
+			"btn_rotatearrow_r_out",
+			"btn_rotatearrow_r_over",
+			"btn_rotatearrow_r_press"
+		]);
+		button.onclick = () => {
+			const slot = _slots[Number(button.dataset.slot)];
+			if (slot) {
+				const d = slot.display;
+				d.direction = left ? d.direction >= 7 ? 0 : d.direction + 1 : d.direction <= 0 ? 7 : d.direction - 1;
+			}
+		};
+	});
+	updateSlotButtons();
+}
+/**
+* The accessory a saved view id was bought as (LoadLikeList)
+*/
+function accessoryItemId(table, view) {
+	if (!view) return 0;
+	const count = call("StylingShop_GetSizeInTable", table)[0] | 0;
+	for (let index = 1; index <= count; ++index) {
+		const goods = call("StylingShop_GetGoods", table, index)[0] | 0;
+		if ((DB.getItemInfo(goods).ClassNum | 0) === view) return goods;
+	}
+	return 0;
+}
+/**
+* A favourite's page (UISlotOfMyStyleWnd): its preview, and its costs under it
+*/
+function addSlot(index, from) {
+	const page = _tabs[TAB.FAVORITE];
+	const el = document.createElement("div");
+	el.className = "slot";
+	el.style.left = 220 * index + "px";
+	el.innerHTML = "<div class=\"display\"></div><div class=\"info narrow\"></div>";
+	page.el.querySelector(".slots").appendChild(el);
+	const display = createDisplay(_session);
+	loadCostumes(call, display, _session);
+	copyStyle(display, from);
+	display.slotNumber = index;
+	_slots[index] = {
+		el,
+		display,
+		info: createInfo(),
+		infoEl: el.querySelector(".info"),
+		view: createDisplayElements(el.querySelector(".display"), 218, 225, false, display)
+	};
+}
+function removeSlot(index) {
+	const slot = _slots[index];
+	if (slot) {
+		slot.el.remove();
+		_slots[index] = null;
+	}
+	updateSlotButtons();
+	saveFavorites();
+}
+function updateSlotButtons() {
+	const page = _tabs[TAB.FAVORITE];
+	if (!page) return;
+	page.el.querySelectorAll(".btn[data-slot]").forEach((button) => {
+		button.classList.toggle("hidden", !_slots[Number(button.dataset.slot)]);
+	});
+}
+/**
+* ID_BOOKMARK (UIStylingShopWnd::AddToMyStyle): keep the look in the first free slot
+*/
+function addFavorite(display, button) {
+	if (button._favorite) return;
+	const index = _slots.findIndex((slot) => !slot);
+	if (index < 0) {
+		button.dataset.tip = DB.getMessage(MSI.FAIL_TO_ADD_CHAR_TO_LIKE);
+		return;
+	}
+	display.slotNumber = index;
+	addSlot(index, display);
+	updateSlotButtons();
+	saveFavorites();
+	UIManager.showMessageBox(DB.getMessage(MSI.REGISTER_BOOKMARK), "ok");
+}
+/**
+* UIMyStyleWnd::SaveLikeList, kept in the browser instead of savedata\LikeListInfoFile.lua
+*/
+function saveFavorites() {
+	if (!_session) return;
+	try {
+		const saved = localStorage.getItem(likeListKey()) || "";
+		localStorage.setItem(likeListKey(), saveLikeList(saved, _session.name, _slots.map((slot) => slot ? slot.display : null)));
+	} catch {}
+}
+/**
+* Bring every visible part up to date, as the client's Paint does each frame
+*/
+function refresh() {
+	const root = StylingShop.getRoot && StylingShop.__active ? StylingShop.getRoot() : null;
+	if (!root || !_tabs[TAB.BASE] || !_tabs[TAB.BASE].display) return;
+	refreshFavoriteButton();
+	if (_visible === TAB.FAVORITE) {
+		_slots.forEach((slot) => {
+			if (slot) drawInfo(slot.infoEl, slot.info, slot.display, "narrow", 13);
+		});
+		const slot = _slots[_selectedSlot];
+		setBuyEnabled(root, !!(slot && slot.info.buyable));
+	} else {
+		const page = _tabs[_visible];
+		const narrow = _visible === TAB.ACCESSORY;
+		drawInfo(page.infoEl, page.info, page.display, narrow ? "narrow" : "wide", narrow ? 14 : 35);
+		setBuyEnabled(root, page.info.buyable);
+	}
+	if (_visible === TAB.COSTUME) {
+		const job = _tabs[TAB.COSTUME].display.job;
+		_tabs[TAB.COSTUME].el.querySelector(".jobname").textContent = MonsterTable_default[job] || "";
+	}
+}
+/**
+* UIStylingShopWnd::RefreshFavoriteButton: the heart is full for a look already kept
+*/
+function refreshFavoriteButton() {
+	if (_visible === TAB.FAVORITE) return;
+	const page = _tabs[_visible];
+	const button = page.view.favorite;
+	const favorite = isSavedStyle(_slots.map((slot) => slot ? slot.display : null), page.display);
+	if (!_slots.every(Boolean)) button.dataset.tip = "";
+	button._favorite = favorite;
+	skinButton(button, favorite ? [
+		"btn_favorite_on",
+		"btn_favorite_on",
+		"btn_favorite_on"
+	] : [
+		"btn_favorite_off",
+		"btn_favorite_off",
+		"btn_favorite_off"
+	]);
+}
+function setBuyEnabled(root, enabled) {
+	enabled = enabled && !_purchase;
+	_buyEnabled = enabled;
+	skinButton(root.querySelector(".buy"), enabled ? [
+		"btn_buy_out",
+		"btn_buy_over",
+		"btn_buy_down"
+	] : [
+		"btn_buy_disable",
+		"btn_buy_disable",
+		"btn_buy_disable"
+	]);
+}
+/**
+* UIShowInfoWnd::Paint: the changed styles, their costs and the check boxes
+*
+* @param {HTMLElement} el
+* @param {object} info
+* @param {object} display
+* @param {string} layout - 'wide' (a row each, icons, dotted lines) or 'narrow' (two columns)
+* @param {number} rowHeight - the window's height / 8
+*/
+function drawInfo(el, info, display, layout, rowHeight) {
+	updateChangedStyles(call, info, display, _session);
+	const rows = paymentRows(call, info, display, _session);
+	const wide = layout === "wide";
+	let html = "";
+	const checkPos = (index) => wide ? [20, rowHeight * index + 6] : [index % 2 * 105 + 7, rowHeight * Math.floor(index / 2) + 1];
+	const textPos = (index) => wide ? [71, rowHeight * index + 6] : [index % 2 ? 125 : 20, rowHeight * Math.floor(index / 2)];
+	const bmp = (name) => `data-bmp="styleshop/${name}.bmp"`;
+	if (wide) for (let i = 0; i < 8; ++i) {
+		const [x, y] = checkPos(i);
+		html += `<div class="bmp" ${bmp("line_dotted_1px_light")} style="left:${x}px;top:${y + 17}px"></div>`;
+	}
+	rows.forEach((row, index) => {
+		const [cx, cy] = checkPos(index);
+		const [x, y] = textPos(index);
+		const tip = row.tooltip ? ` data-tip="${escapeAttr(DB.getMessage(row.tooltip))}"` : "";
+		html += `<div class="bmp" ${bmp(wide ? "checkbox_off" : "checkbox_mini_off")} style="left:${cx}px;top:${cy}px"></div>`;
+		if (info.checks[index]) html += `<div class="bmp" ${bmp(wide ? "check_able" : "checkbox_mini_on")} style="left:${cx}px;top:${cy}px"></div>`;
+		html += `<div class="check" style="left:${cx}px;top:${cy}px;width:17px;height:13px"${tip}></div>`;
+		const color = row.payable ? "#5a5a84" : "#bfbfbf";
+		const iconY = rowHeight * index - 2;
+		const icon = (path, enabled) => wide ? `<div class="icon" data-icon="${path}" ${enabled ? "" : " data-grey=\"1\""} style="left:41px;top:${iconY}px"></div>` : "";
+		const text = (value, strike, textColor) => `<div class="text" style="left:${x}px;top:${y}px;color:${textColor || color}"${strike ? " data-strike=\"1\"" : ""}>${escapeHtml(value)}</div>`;
+		switch (row.kind) {
+			case "zeny":
+				html += icon(row.iconItem ? itemIcon(row.iconItem) : "styleshop/icon_zeny.bmp", row.payable);
+				html += text(row.zeny + "Zeny", !row.payable);
+				break;
+			case "item":
+				html += icon(itemIcon(row.iconItem), row.payable);
+				html += text(itemName(row.itemId), !row.payable);
+				break;
+			case "item icon":
+				html += icon(itemIcon(row.iconItem), false);
+				break;
+			case "coupon box":
+				html += icon(itemIcon(row.iconItem), true);
+				html += text(itemName(row.costumeItemId), false);
+				break;
+			case "reset":
+				html += icon("styleshop/icon_color_off.bmp", true);
+				html += text(DB.getMessage(MSI.COLOR_RESET), false, "#5a5a84");
+				break;
+			case "costume":
+				html += icon("styleshop/icon_zeny.bmp", true);
+				html += text("0Zeny", false, "#5a5a84");
+		}
+	});
+	if (!rows.length && wide) html += `<div class="comment">${escapeHtml(DB.getMessage(MSI.OPENING_COMMENT))}</div>`;
+	el.innerHTML = html;
+	el.querySelectorAll("[data-bmp]").forEach((node) => setBmp(node, node.dataset.bmp));
+	el.querySelectorAll("[data-icon]").forEach((node) => setBmp(node, node.dataset.icon, true, !!node.dataset.grey));
+	el.querySelectorAll("[data-strike]").forEach((node) => {
+		const line = document.createElement("div");
+		line.className = "strike";
+		line.style.left = node.offsetLeft - 2 + "px";
+		line.style.top = node.offsetTop + 4 + "px";
+		line.style.width = node.offsetWidth + 2 + "px";
+		el.appendChild(line);
+	});
+}
+function itemIcon(itemId) {
+	return "item/" + (DB.getItemInfo(itemId).identifiedResourceName || "") + ".bmp";
+}
+function itemName(itemId) {
+	return DB.getItemInfo(itemId).identifiedDisplayName || "";
+}
+function escapeHtml(text) {
+	return String(text).replace(/[&<>"]/g, (c) => ({
+		"&": "&amp;",
+		"<": "&lt;",
+		">": "&gt;",
+		"\"": "&quot;"
+	})[c]);
+}
+function previewEntity(key, display) {
+	let entity = _entities.get(key);
+	if (!entity) {
+		entity = new Entity();
+		entity.set({
+			GID: "STYLINGSHOP_" + key,
+			objecttype: Entity.TYPE_PC,
+			job: _session.displayJob,
+			sex: _session.sex,
+			name: "",
+			hideShadow: true
+		});
+		entity._look = {};
+		_entities.set(key, entity);
+	}
+	const body = display.job === _session.job ? 0 : PacketVerManager_default.value > 20231220 ? display.job : display.job > 1 ? 1 : 0;
+	const look = {
+		head: display.head,
+		headpalette: display.headPalette,
+		body,
+		bodypalette: display.bodyStyle,
+		accessory: display.bottomAccessory,
+		accessory2: display.topAccessory,
+		accessory3: display.middleAccessory,
+		robe: display.robe
+	};
+	for (const field of Object.keys(look)) if (entity._look[field] !== look[field]) {
+		entity._look[field] = look[field];
+		entity[field] = look[field];
+	}
+	return entity;
+}
+function drawPreview(key, canvas, display) {
+	const ctx = canvas.getContext("2d");
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	const entity = previewEntity(key, display);
+	_savedColor.set(entity.effectColor);
+	entity.effectColor.set(_cleanColor);
+	Camera.direction = 0;
+	entity.direction = display.direction;
+	entity.headDir = 0;
+	entity.action = entity.ACTION.IDLE;
+	entity.animation = _animation;
+	SpriteRenderer.bind2DContext(ctx, Math.floor(canvas.width / 2), canvas.height - 33 + 18);
+	entity.renderEntity(ctx);
+	entity.effectColor.set(_savedColor);
+}
+function renderDisplays() {
+	if (!StylingShop.__active || !_session) return;
+	if (_visible === TAB.FAVORITE) _slots.forEach((slot, index) => {
+		if (slot) drawPreview("slot" + index, slot.view.canvas, slot.display);
+	});
+	else {
+		const page = _tabs[_visible];
+		drawPreview(_visible, page.view.canvas, page.display);
+	}
+}
+var StylingShop, TAB, TABS, ARROW, ARROW_R, _session, _tabs, _visible, _preview, _slots, _selectedSlot, _buyEnabled, _purchase, _prompt, _opening, _bmpCache, call, escapeAttr, _entities, _animation, _cleanColor, _savedColor, StylingShop_default;
+var init_StylingShop = __esmMin((() => {
+	init_DBManager();
+	init_Client();
+	init_NetworkManager();
+	init_PacketStructure();
+	init_PacketVerManager();
+	init_Renderer();
+	init_SpriteRenderer();
+	init_Camera();
+	init_Entity$1();
+	init_SessionStorage();
+	init_MonsterTable();
+	init_JobClassification();
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_Inventory();
+	init_ItemInfo();
+	init_StylingShopLua();
+	init_StylingShopLogic();
+	init_Elements();
+	init_StylingShop$2();
+	init_StylingShop$1();
+	StylingShop = new GUIComponent("StylingShop", StylingShop_default$1);
+	StylingShop.render = () => StylingShop_default$2;
+	StylingShop.captureKeyEvents = true;
+	TAB = Object.freeze({
+		BASE: "base",
+		ACCESSORY: "accessory",
+		COSTUME: "costume",
+		FAVORITE: "favorite"
+	});
+	TABS = [
+		{
+			id: TAB.BASE,
+			bmp: [
+				"tab_hair_off",
+				"tab_hair_off",
+				"tab_hair_on"
+			],
+			tip: MSI.BASICSTYLE
+		},
+		{
+			id: TAB.ACCESSORY,
+			bmp: [
+				"tab_accessories_off",
+				"tab_accessories_off_over",
+				"tab_accessories_on"
+			],
+			tip: MSI.ACCESSORYWND
+		},
+		{
+			id: TAB.COSTUME,
+			bmp: [
+				"tab_2ndcostume_off",
+				"tab_2ndcostume_on_over",
+				"tab_2ndcostume_on"
+			],
+			tip: MSI.SECOND_COSTUMEWND
+		},
+		{
+			id: TAB.FAVORITE,
+			bmp: [
+				"tab_favorite_off",
+				"tab_favorite_off_over",
+				"tab_favorite_on"
+			],
+			tip: MSI.LIKELISTWND
+		}
+	];
+	ARROW = [
+		"arrow_chr_l_upper_out",
+		"arrow_chr_l_upper_over",
+		"arrow_chr_l_upper_over"
+	];
+	ARROW_R = [
+		"arrow_chr_r_upper_out",
+		"arrow_chr_r_upper_over",
+		"arrow_chr_r_upper_over"
+	];
+	_session = null;
+	_tabs = {};
+	_visible = TAB.BASE;
+	_preview = null;
+	_slots = [null, null];
+	_selectedSlot = 0;
+	_buyEnabled = false;
+	_purchase = null;
+	_prompt = null;
+	_opening = false;
+	_bmpCache = /* @__PURE__ */ new Map();
+	call = (name, ...args) => StylingShopLua_default.call(name, ...args);
+	/**
+	* Open the window (ZC_UI_OPEN type 1): the lua first, the first time
+	*/
+	StylingShop.open = function open() {
+		if (this.__active || _opening) return;
+		_opening = true;
+		StylingShopLua_default.load().then(() => {
+			_opening = false;
+			if (!this.__active && SessionStorage_default.Entity) this.create();
+		}).catch((error) => {
+			_opening = false;
+			console.error("[StylingShop] ", error);
+		});
+	};
+	/**
+	* UIStylingShopWnd::OnCreate and its tabs'
+	*/
+	StylingShop.create = function create() {
+		_session = sessionLook();
+		_visible = TAB.BASE;
+		_selectedSlot = 0;
+		this.append();
+		this._host.style.left = Math.max(0, Math.floor((window.innerWidth - 480) / 2)) + "px";
+		this._host.style.top = Math.max(0, Math.floor((window.innerHeight - 330) / 2)) + "px";
+		const root = this.getRoot();
+		root.querySelectorAll(".bmp[data-bmp]").forEach((el) => setBmp(el, "styleshop/" + el.dataset.bmp));
+		createTabs(root);
+		createDisplays(root);
+		createPalettes(root);
+		createShowcase(root);
+		createFavorites(root);
+		const zeny = DB.getMessage(MSI.BANK_3) + " " + Number(_session.zeny).toLocaleString("en-US") + "z";
+		root.querySelector(".onhand").textContent = zeny;
+		_preview = createDisplay(_session);
+		showTab(TAB.BASE);
+		Renderer.render(renderDisplays);
+	};
+	StylingShop.init = function init() {
+		const root = this.getRoot();
+		this.draggable(root.querySelector(".titlebar"));
+		root.querySelector(".close").addEventListener("click", () => this.close());
+		root.querySelector(".buy").addEventListener("click", () => this.buy());
+		const base = root.querySelector("#StylingShop");
+		const tooltip = root.querySelector(".tooltip");
+		base.addEventListener("mousemove", (event) => {
+			const target = event.composedPath().find((el) => el.dataset && el.dataset.tip);
+			if (!target) {
+				tooltip.style.display = "none";
+				return;
+			}
+			const rect = base.getBoundingClientRect();
+			tooltip.textContent = target.dataset.tip;
+			tooltip.style.display = "block";
+			tooltip.style.left = Math.min(event.clientX - rect.left + 12, 480 - tooltip.offsetWidth) + "px";
+			tooltip.style.top = event.clientY - rect.top + 16 + "px";
+		});
+		base.addEventListener("mouseleave", () => {
+			tooltip.style.display = "none";
+		});
+	};
+	/**
+	* ID_CLOSE. The 2026 client sends CZ_REQ_STYLE_CLOSE only after a purchase, but the server keeps
+	* the character busy (no NPC, skill or item) until it gets it, as Ragexe is left after closing
+	* without buying: it is sent whenever the window closes
+	*/
+	StylingShop.close = function close() {
+		if (this.__active) {
+			Network.sendPacket(new PACKET.CZ.REQ_STYLE_CLOSE());
+			this.remove();
+		}
+	};
+	StylingShop.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE && this.__active) {
+			this.close();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/**
+	* ZC_STYLE_CHANGE_RES (CGameMode::ReceiveCharacterRenameResult)
+	*/
+	StylingShop.onResult = function onResult(flag) {
+		if (flag === 0) {
+			const bought = _purchase && _purchase.slot ? _slots.indexOf(_purchase.slot) : -1;
+			_purchase = null;
+			if (bought >= 0) removeSlot(bought);
+			UIManager.showMessageBox(DB.getMessage(MSI.SUCCESS).replace(/\\n/g, "\n"), "ok");
+			this.close();
+		} else if (flag === 1 || flag === 2) {
+			_purchase = null;
+			refresh();
+			UIManager.showMessageBox(DB.getMessage(MSI.SKILL_FAIL), "ok");
+		}
+	};
+	/**
+	* ID_BUY: ask, then buy what the visible tab lists
+	*/
+	StylingShop.buy = function buy() {
+		if (!_buyEnabled || _purchase) return;
+		const slot = _visible === TAB.FAVORITE ? _slots[_selectedSlot] : null;
+		const source = _visible === TAB.FAVORITE ? slot : _tabs[_visible];
+		const fields = source && styleChange(call, source.info, source.display, _session);
+		if (!fields) return;
+		const purchase = { slot };
+		_purchase = purchase;
+		setBusy(true);
+		_prompt = UIManager.showPromptBox(DB.getMessage(MSI.ADJUST_NEW_CHAR_STYLE), "ok", "cancel", () => {
+			if (!this.__active || _purchase !== purchase) return;
+			_prompt = null;
+			setBusy(false);
+			const pkt = new PACKET.CZ.REQ_STYLE_CHANGE();
+			Object.assign(pkt, fields);
+			Network.sendPacket(pkt);
+			refresh();
+		}, () => {
+			if (_purchase === purchase) {
+				_prompt = null;
+				_purchase = null;
+				setBusy(false);
+				refresh();
+			}
+		});
+	};
+	escapeAttr = escapeHtml;
+	_entities = /* @__PURE__ */ new Map();
+	_animation = {
+		tick: 0,
+		frame: 0,
+		repeat: true,
+		play: true,
+		next: false,
+		delay: 0,
+		save: false
+	};
+	_cleanColor = new Float32Array([
+		1,
+		1,
+		1,
+		1
+	]);
+	_savedColor = /* @__PURE__ */ new Float32Array(4);
+	StylingShop.onRemove = function onRemove() {
+		saveFavorites();
+		Renderer.stop(renderDisplays);
+		_entities.clear();
+		_tabs = {};
+		_slots = [null, null];
+		if (_prompt) {
+			_prompt.remove();
+			_prompt = null;
+		}
+		const ui = this.getRoot() && this.getRoot().querySelector("#StylingShop");
+		if (ui) ui.classList.remove("busy");
+		_purchase = null;
+		_session = null;
+	};
+	StylingShop_default = UIManager.addComponent(StylingShop);
+}));
 // src/Engine/MapEngine/UIOpen.js
 /**
 * Received data and request to open a specific UI
@@ -461763,6 +468142,15 @@ var init_Trade = __esmMin((() => {
 */
 function onUIOpen(pkt) {
 	switch (pkt.ui_type) {
+		case 1:
+			if (PacketVerManager_default.value >= 20151104) {
+				if (NpcBox_default.__active) {
+					NpcBox_default.remove();
+					NpcMenu_default.remove();
+				}
+				StylingShop_default.open();
+			}
+			break;
 		case 7:
 			if (Configs.get("enableCheckAttendance") && PacketVerManager_default.value >= 20180307) {
 				CheckAttendance_default.prepare();
@@ -461789,11 +468177,20 @@ function onUIOpen(pkt) {
 	}
 }
 /**
+* The stylist's answer to a purchase
+*
+* @param {object} pkt - PACKET.ZC.STYLE_CHANGE_RES
+*/
+function onStyleChangeResult(pkt) {
+	StylingShop_default.onResult(pkt.flag);
+}
+/**
 * Initialize
 */
 function MainEngine$7() {
 	Network.hookPacket(PACKET.ZC.UI_OPEN, onUIOpen);
 	Network.hookPacket(PACKET.ZC.UI_OPEN_V3, onUIOpen);
+	Network.hookPacket(PACKET.ZC.STYLE_CHANGE_RES, onStyleChangeResult);
 }
 var init_UIOpen = __esmMin((() => {
 	init_Configs();
@@ -461803,6 +468200,9 @@ var init_UIOpen = __esmMin((() => {
 	init_CheckAttendance();
 	init_EnchantGrade();
 	init_Enchant();
+	init_NpcBox();
+	init_NpcMenu();
+	init_StylingShop();
 }));
 // src/Engine/MapEngine/Quest.js
 /**
@@ -463018,6 +469418,7 @@ function onOpenBank(pkt) {
 	Network.sendPacket(send_pkt);
 }
 function onBankInfo(pkt) {
+	SessionStorage_default.bankMoney = pkt.money;
 	if (!Bank_default.__active) {
 		Bank_default.append();
 		Bank_default.updateBankDisplay(pkt.money, SessionStorage_default.zeny);
@@ -463031,6 +469432,7 @@ function onBankDepoUpdate(pkt) {
 	if (!pkt) return;
 	switch (pkt.reason) {
 		case 0:
+			SessionStorage_default.bankMoney = pkt.money;
 			Bank_default.updateBankDisplay(pkt.money, SessionStorage_default.zeny);
 			Bank_default.clearError();
 			break;
@@ -463049,6 +469451,7 @@ function onBankWithdrawUpdate(pkt) {
 	if (!pkt) return;
 	switch (pkt.reason) {
 		case 0:
+			SessionStorage_default.bankMoney = pkt.money;
 			Bank_default.updateBankDisplay(pkt.money, SessionStorage_default.zeny);
 			Bank_default.clearError();
 			Bank_default.clearInput();
@@ -463309,6 +469712,7 @@ function onConnectionRefused$2(pkt) {
 * @param {object} pkt - PACKET.ZC.NPCACK_MAPMOVE
 */
 function onMapChange(pkt) {
+	SearchStore_default.close();
 	SessionStorage_default.mapState.partyRestricted = false;
 	MapRenderer.onLoad = () => {
 		SessionStorage_default.Entity.set({
@@ -463468,6 +469872,7 @@ function clearNavigationForMapExit() {
 }
 function cleanGameUI() {
 	clearNavigationForMapExit();
+	SearchStore_default.close();
 	WhisperBox.clearAll();
 	const tasks = [
 		[BasicInfoController, "remove"],
@@ -463912,6 +470317,7 @@ var init_MapEngine = __esmMin((() => {
 	init_Mercenary();
 	init_Elemental();
 	init_Store();
+	init_SearchStore();
 	init_Trade();
 	init_Friends();
 	init_UIOpen();
@@ -464050,6 +470456,7 @@ var init_MapEngine = __esmMin((() => {
 				MercenaryEngine();
 				ElementalEngine();
 				MainEngine$9();
+				SearchStore_default.init();
 				MainEngine$8();
 				FriendEngine.init();
 				MainEngine$7();
@@ -464951,7 +471358,7 @@ function createCharSelect(config) {
 			_slots[character.CharNum] = character;
 			_entitySlots[character.CharNum] = new Entity();
 			_entitySlots[character.CharNum].set(character);
-			_entitySlots[character.CharNum].effectState = _entitySlots[character.CharNum]._effectState & ~StatusState_default.EffectState.INVISIBLE;
+			_entitySlots[character.CharNum].effectState = 0;
 			_entitySlots[character.CharNum].hideShadow = true;
 			Component.updateCharSlot(character.CharNum);
 			return;
@@ -467674,7 +474081,7 @@ var init_spark_md5_min = __esmMin((() => {
 			for (; i < x.length; i += 1) x[i] = rhex(x[i]);
 			return x.join("");
 		}
-		if (hex(md51("hello")) !== "5d41402abc4b2a76b9719d911017c592");
+		hex(md51("hello"));
 		if (typeof ArrayBuffer !== "undefined" && !ArrayBuffer.prototype.slice) (function() {
 			function clamp(val, length) {
 				val = val | 0 || 0;
@@ -475161,7 +481568,9 @@ function savingFiles(files) {
 			files: list,
 			grfList: Configs.get("grfList") || "DATA.INI",
 			save: !!Configs.get("saveFiles"),
-			quota
+			quota,
+			cacheVersion: Configs.get("cacheVersion") ?? "",
+			enableResourceCache: Configs.get("resourceCache", true)
 		}, (...args) => Client.onFilesLoaded(...args));
 	});
 }
@@ -475413,6 +481822,32 @@ var init_Client = __esmMin((() => {
 		*/
 		static search(regex, callback) {
 			Thread.send("SEARCH_FILE", regex, callback);
+		}
+		/**
+		* Update the persistent resource cache version scope.
+		*
+		* @param {string|number} version
+		*/
+		static setCacheVersion(version) {
+			Thread.send("SET_CACHE_VERSION", version ?? "");
+		}
+		/**
+		* Clear persistent cached remote resources.
+		*
+		* @param {boolean} [currentNamespaceOnly=false]
+		* @param {function} [callback]
+		*/
+		static clearResourceCache(currentNamespaceOnly = false, callback) {
+			Thread.send("CLEAR_RESOURCE_CACHE", { currentNamespaceOnly: !!currentNamespaceOnly }, callback);
+		}
+		/**
+		* Retrieve persistent resource cache statistics.
+		*
+		* @param {boolean} [currentNamespaceOnly=false]
+		* @param {function} [callback]
+		*/
+		static getResourceCacheStats(currentNamespaceOnly = false, callback) {
+			Thread.send("GET_RESOURCE_CACHE_STATS", { currentNamespaceOnly: !!currentNamespaceOnly }, callback);
 		}
 		static onFilesLoaded = () => {};
 	};
