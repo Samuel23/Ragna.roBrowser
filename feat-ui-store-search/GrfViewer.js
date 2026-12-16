@@ -461030,7 +461030,7 @@ function parsePrices(minText, maxText) {
 	const minPrice = atoi(minText);
 	const maxPrice = atoi(maxText);
 	return {
-		valid: !(maxText.length && minPrice > maxPrice || minText.length && String(minPrice) !== minText || maxText.length && String(maxPrice) !== maxText),
+		valid: !(minPrice < 0 || maxPrice < 0 || maxText.length && minPrice > maxPrice || minText.length && String(minPrice) !== minText || maxText.length && String(maxPrice) !== maxText),
 		minPrice,
 		maxPrice
 	};
@@ -461258,6 +461258,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 	MAX_IDS = 20;
 	SearchStoreInfo = new GUIComponent("SearchStoreInfo", SearchStoreInfo_default$1);
 	SearchStoreInfo.render = () => SearchStoreInfo_default$2;
+	SearchStoreInfo.captureKeyEvents = true;
 	/**
 	* The search, as CSession keeps it
 	*/
@@ -461370,8 +461371,10 @@ var init_SearchStoreInfo = __esmMin((() => {
 		_matchOption = true;
 		_statusText = "";
 		this.append();
-		this._host.style.left = "300px";
-		this._host.style.top = "100px";
+		const width = this._host.offsetWidth;
+		const height = this._host.offsetHeight;
+		this._host.style.left = Math.max(0, Math.min(300, window.innerWidth - width)) + "px";
+		this._host.style.top = Math.max(0, Math.min(100, window.innerHeight - height)) + "px";
 		const root = this.getRoot();
 		root.querySelectorAll("input").forEach((input) => input.value = "");
 		root.querySelector(".check ui-image").setAttribute("src", "checkbox_1.bmp");
