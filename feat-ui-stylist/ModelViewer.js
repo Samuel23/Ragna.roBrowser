@@ -107151,7 +107151,7 @@ var init_Ground$1 = __esmMin((() => {
 * Pack every frame of a sprite file, tallest first, and upload it.
 */
 function pack(spr) {
-	spr._atlasGeneration = _generation$3;
+	spr._atlasGeneration = _generation$4;
 	const placed = [];
 	const owned = [];
 	for (const atlas of [_index$1, _rgba]) {
@@ -107192,16 +107192,16 @@ function pack(spr) {
 		});
 		placed.push(...spots);
 	}
-	const generation = _generation$3;
+	const generation = _generation$4;
 	spr._atlasRelease = () => {
 		spr._atlasRelease = null;
 		spr._atlasGeneration = 0;
-		if (generation !== _generation$3) return;
+		if (generation !== _generation$4) return;
 		for (const { atlas, layers } of owned) atlas.release(layers);
 		for (const spot of placed) spot.frame._atlas = null;
 	};
 }
-var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$7, _generation$3, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
+var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, ArrayAtlas, _gl$7, _generation$4, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
 var init_SpriteAtlas = __esmMin((() => {
 	init_Graphics();
 	PALETTE_ROWS = 1024;
@@ -107396,7 +107396,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		}
 	};
 	_gl$7 = null;
-	_generation$3 = 0;
+	_generation$4 = 0;
 	_index$1 = null;
 	_rgba = null;
 	_palettes = null;
@@ -107426,7 +107426,7 @@ var init_SpriteAtlas = __esmMin((() => {
 			}
 			if (_palettes) _gl$7.deleteTexture(_palettes);
 			_gl$7 = gl;
-			_generation$3++;
+			_generation$4++;
 			_index$1 = new ArrayAtlas(gl, false, 2048, 8, 32);
 			_rgba = new ArrayAtlas(gl, true, 1024, 4, 32);
 			_palettes = gl.createTexture();
@@ -107472,7 +107472,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		* @returns {object|null} { rgba, layer, u0, v0, u1, v1 }, or null if it has no room
 		*/
 		static frame(spr, frame) {
-			if (spr._atlasGeneration !== _generation$3) pack(spr);
+			if (spr._atlasGeneration !== _generation$4) pack(spr);
 			return frame._atlas || null;
 		}
 		/**
@@ -261240,11 +261240,11 @@ function loadTexture$7(name, onSize) {
 		return name;
 	}
 	const gl = _gl$1;
-	const generation = _generation$2;
+	const generation = _generation$3;
 	_textures$7.set(name, null);
 	Client.loadFile("data/texture/" + name.replace(/\\/g, "/"), (buffer) => {
 		WebGL_default.paddedTexture(gl, buffer, (texture, width, height) => {
-			if (generation !== _generation$2 || !_textures$7.has(name)) {
+			if (generation !== _generation$3 || !_textures$7.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -261660,7 +261660,7 @@ function drawQueue(gl, queue, mode) {
 	if (mode.wrap && gl.bindSampler) gl.bindSampler(0, null);
 	if (!mode.keep) queue.clear();
 }
-var VERTEX_SHADER, FRAGMENT_SHADER, Queue$1, LIGHTMAP_STRIDE, _auxiliary, _queues, WHITE_TEXTURE, _textures$7, _sizes, _sizeWaiters, _gl$1, _generation$2, _deferred, _images, _program$29, _buffer$17, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
+var VERTEX_SHADER, FRAGMENT_SHADER, Queue$1, LIGHTMAP_STRIDE, _auxiliary, _queues, WHITE_TEXTURE, _textures$7, _sizes, _sizeWaiters, _gl$1, _generation$3, _deferred, _images, _program$29, _buffer$17, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
 var init_PrimRenderQueue = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -261803,7 +261803,7 @@ void main(void) {
 	_sizes = /* @__PURE__ */ new Map();
 	_sizeWaiters = /* @__PURE__ */ new Map();
 	_gl$1 = null;
-	_generation$2 = 0;
+	_generation$3 = 0;
 	_deferred = /* @__PURE__ */ new Set();
 	_images = /* @__PURE__ */ new Map([[WHITE_TEXTURE, {
 		width: 1,
@@ -369144,10 +369144,10 @@ var init_BoltRainSim = __esmMin((() => {
 function loadTexture$2(gl, name) {
 	if (_textures$1.has(name)) return;
 	_textures$1.set(name, null);
-	const generation = _generation$1;
+	const generation = _generation$2;
 	Client.loadFile(`data/texture/effect/${name}`, (buffer) => {
 		WebGL_default.texture(gl, buffer, (texture) => {
-			if (generation !== _generation$1 || !_textures$1.has(name)) {
+			if (generation !== _generation$2 || !_textures$1.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -369155,7 +369155,7 @@ function loadTexture$2(gl, name) {
 		});
 	});
 }
-var _program$4, _textures$1, _generation$1, RING_VERTICES, BoltRain;
+var _program$4, _textures$1, _generation$2, RING_VERTICES, BoltRain;
 var init_BoltRain = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -369166,7 +369166,7 @@ var init_BoltRain = __esmMin((() => {
 	init_EffectPrim$1();
 	_program$4 = null;
 	_textures$1 = /* @__PURE__ */ new Map();
-	_generation$1 = 0;
+	_generation$2 = 0;
 	RING_VERTICES = primVertexCount(BOLT_RING);
 	BoltRain = class {
 		/**
@@ -369259,7 +369259,7 @@ var init_BoltRain = __esmMin((() => {
 			this.renderBeforeEntities = false;
 		}
 		static free(gl) {
-			_generation$1++;
+			_generation$2++;
 			if (_program$4) {
 				gl.deleteProgram(_program$4);
 				_program$4 = null;
@@ -369471,7 +369471,7 @@ var init_IceSpikesSim = __esmMin((() => {
 	];
 }));
 // src/Renderer/Effects/IceSpikes.js
-var TEXTURE$1, _program$3, _texture$2, _loading$1, _generation, IceSpikes;
+var TEXTURE$1, _program$3, _texture$2, _loading$1, _generation$1, IceSpikes;
 var init_IceSpikes = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -369483,7 +369483,7 @@ var init_IceSpikes = __esmMin((() => {
 	_program$3 = null;
 	_texture$2 = null;
 	_loading$1 = false;
-	_generation = 0;
+	_generation$1 = 0;
 	IceSpikes = class {
 		/**
 		* @param {vec3} position effect position (kept by reference: a spike follows it)
@@ -369508,10 +369508,10 @@ var init_IceSpikes = __esmMin((() => {
 			this.buffer = gl.createBuffer();
 			if (!_texture$2 && !_loading$1) {
 				_loading$1 = true;
-				const generation = _generation;
+				const generation = _generation$1;
 				Client.loadFile(`data/texture/effect/${TEXTURE$1}`, (buffer) => {
 					WebGL_default.texture(gl, buffer, (texture) => {
-						if (generation !== _generation) {
+						if (generation !== _generation$1) {
 							gl.deleteTexture(texture);
 							return;
 						}
@@ -369569,7 +369569,7 @@ var init_IceSpikes = __esmMin((() => {
 				_texture$2 = null;
 			}
 			_loading$1 = false;
-			_generation++;
+			_generation$1++;
 			this.ready = false;
 		}
 		static beforeRender(gl, modelView, projection, fog) {
@@ -424932,7 +424932,13 @@ var init_DBManager = __esmMin((() => {
 		static isLoaded = false;
 		static count = 0;
 		static index = 0;
+		/**
+		* @type {number} how many times the client's data was (re)loaded: after a server switch it
+		* may come from another archive, so what was built from the previous one is stale
+		*/
+		static generation = 0;
 		static async lazyInit() {
+			DB.generation++;
 			return await bootstrap.lazyInit(...arguments);
 		}
 		static getAllTitles() {
@@ -461151,12 +461157,19 @@ async function createVm() {
 	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
 }
 /**
-* Load the lua once
+* Load the lua once for the client's data, again after a server switch reloads it
 *
 * @returns {Promise<boolean>} whether the functions are there
 */
 function load$1() {
-	if (!_loading) _loading = (async () => {
+	if (_loading && _generation === DB.generation) return _loading;
+	if (_vm) {
+		_vm.global.close();
+		_vm = null;
+	}
+	const generation = DB.generation;
+	_generation = generation;
+	_loading = (async () => {
 		const vm = await createVm();
 		for (const file of FILES) {
 			const path = DB.LUA_PATH + file;
@@ -461173,6 +461186,10 @@ function load$1() {
 			} finally {
 				vm.unmountFile(path);
 			}
+		}
+		if (generation !== _generation) {
+			vm.global.close();
+			return false;
 		}
 		_vm = vm;
 		return typeof vm.global.get("StylingShop_GetSizeInTable") === "function";
@@ -461208,7 +461225,7 @@ function call$1(name, ...args) {
 		return [];
 	}
 }
-var FILES, _vm, _loading, StylingShopLua_default;
+var FILES, _vm, _loading, _generation, StylingShopLua_default;
 var init_StylingShopLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -461216,6 +461233,7 @@ var init_StylingShopLua = __esmMin((() => {
 	FILES = ["stylingshop/stylingshopinfo_f.lub", "stylingshop/stylingshopinfo.lub"];
 	_vm = null;
 	_loading = null;
+	_generation = -1;
 	StylingShopLua_default = {
 		load: load$1,
 		call: call$1
@@ -461467,7 +461485,7 @@ function updateChangedStyles(call, info, display, session) {
 		add(STYLE.BOTTOM_ACCESSORY);
 		info.changed[5] = true;
 	}
-	if (!info.costumeChanged && display.job !== session.bodyCostume) {
+	if (!info.costumeChanged && session.buysBodyStyle && display.job !== session.bodyCostume) {
 		add(STYLE.BODY_STYLE);
 		info.costumeChanged = true;
 	}
@@ -461543,7 +461561,7 @@ function paymentRows(call, info, display, session) {
 			else entry.tooltip = session.zeny + session.bank >= total ? MSI.SUGGEST_TO_GO_TO_BANK : MSI.BANK_0_MINI;
 		} else entry.payable = !itemId || session.hasItem(itemId);
 		if (entry.payable) {
-			if (info.checks[row]) totalZeny += zeny;
+			totalZeny += zeny;
 			info.checks[row] = true;
 		} else {
 			info.buyable = false;
@@ -461760,6 +461778,13 @@ var init_StylingShop$1 = __esmMin((() => {
 	StylingShop_default$1 = "/*\r\n * UIStylingShopWnd: 480x330, bg_styling over the whole window (its own title bar and tab\r\n * column), the tab pages at (48, 17), 440x283.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#StylingShop {\r\n	position: relative;\r\n	width: 480px;\r\n	height: 330px;\r\n	overflow: hidden;\r\n	background-color: white;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#StylingShop .bmp,\r\n#StylingShop .btn,\r\n#StylingShop .icon,\r\n#StylingShop .check,\r\n#StylingShop .text {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n}\r\n#StylingShop .bmp,\r\n#StylingShop .icon,\r\n#StylingShop .text {\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .bg {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 330px;\r\n}\r\n\r\n#StylingShop .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 17px;\r\n}\r\n\r\n/* AddCloseButton at (width - 14, 3) */\r\n#StylingShop .close {\r\n	position: absolute;\r\n	left: 466px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n#StylingShop .tab {\r\n	position: absolute;\r\n	left: 48px;\r\n	top: 17px;\r\n	width: 440px;\r\n	height: 283px;\r\n	overflow: hidden;\r\n	display: none;\r\n}\r\n#StylingShop .tab.visible {\r\n	display: block;\r\n}\r\n\r\n/* UIDisplayCharacter: 0.552 x 0.8 of the tab */\r\n#StylingShop .display {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 243px;\r\n	height: 226px;\r\n}\r\n#StylingShop .display canvas {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UIShowInfoWnd: right of the preview (hair, costume), under it (accessories) */\r\n#StylingShop .info {\r\n	position: absolute;\r\n}\r\n#StylingShop .info.wide {\r\n	left: 243px;\r\n	top: 13px;\r\n	width: 197px;\r\n	height: 283px;\r\n}\r\n#StylingShop .info.narrow {\r\n	left: 0;\r\n	top: 226px;\r\n	width: 243px;\r\n	height: 113px;\r\n}\r\n/* GDI draws text 1px lower than CSS line-height centring */\r\n#StylingShop .info .text {\r\n	margin-top: 1px;\r\n	white-space: nowrap;\r\n	line-height: 14px;\r\n	font-size: 12px;\r\n}\r\n#StylingShop .info.narrow .text,\r\n#StylingShop .slot .info .text {\r\n	font-size: 11px;\r\n}\r\n#StylingShop .info .strike {\r\n	position: absolute;\r\n	height: 1px;\r\n	background-color: #bfbfbf;\r\n}\r\n/*\r\n * The opening comment, a line every 35px (WrapPixelText): the client breaks it mid-word about\r\n * 160px in (\"...choose the st\" / \"yle you want.\"); here it breaks between words at that width\r\n */\r\n#StylingShop .info .comment {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 6px;\r\n	width: 162px;\r\n	font-size: 11px;\r\n	line-height: 35px;\r\n	margin-top: -10px;\r\n	white-space: normal;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .jobname {\r\n	position: absolute;\r\n	left: 43px;\r\n	top: 249px;\r\n	width: 161px;\r\n	text-align: center;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .showcase {\r\n	position: absolute;\r\n	left: 264px;\r\n	top: 13px;\r\n	width: 202px;\r\n	height: 283px;\r\n}\r\n\r\n#StylingShop .slot {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 220px;\r\n	height: 308px;\r\n}\r\n#StylingShop .slot .display {\r\n	width: 218px;\r\n	height: 225px;\r\n}\r\n#StylingShop .slot .info {\r\n	left: 0;\r\n	top: 236px;\r\n	width: 220px;\r\n	height: 111px;\r\n}\r\n#StylingShop .select {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 440px;\r\n	height: 283px;\r\n}\r\n\r\n#StylingShop .btn.hidden {\r\n	display: none;\r\n}\r\n\r\n#StylingShop .buy {\r\n	left: 396px;\r\n	top: 306px;\r\n	width: 80px;\r\n	height: 20px;\r\n}\r\n\r\n/* UIStaticText at (9, 310), 11px, rgb(132, 90, 90) */\r\n#StylingShop .onhand {\r\n	position: absolute;\r\n	left: 9px;\r\n	top: 311px;\r\n	width: 200px;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	color: rgb(132, 90, 90);\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n#StylingShop .tooltip {\r\n	position: absolute;\r\n	display: none;\r\n	padding: 2px 4px;\r\n	border: 1px solid #b5b5b5;\r\n	border-radius: 3px;\r\n	background-color: white;\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n	z-index: 10;\r\n}\r\n";
 }));
 // src/UI/Components/StylingShop/StylingShop.js
+/**
+* The client keeps one LikeListInfoFile per install, which is one server; the browser keeps one
+* per server, so that characters of the same name on two servers keep their own looks
+*/
+function likeListKey() {
+	return "StylingShop.LikeListInfoFile" + (SessionStorage_default.ServerName ? "." + SessionStorage_default.ServerName : "");
+}
 function loadBmp(path) {
 	if (!_bmpCache.has(path)) _bmpCache.set(path, new Promise((resolve) => {
 		Client.loadFile(DB.INTERFACE_PATH + path, (data) => resolve(typeof data === "string" ? data : null), () => resolve(null));
@@ -461860,8 +461885,10 @@ function setPressed(el, pressed) {
 function sessionLook() {
 	const entity = SessionStorage_default.Entity;
 	const job = entity._job;
-	let bodyCostume = entity.body;
-	if (!(bodyCostume > 1)) bodyCostume = job;
+	let bodyCostume = job;
+	if (PacketVerManager_default.value <= 20231220) {
+		if (entity.body > 0 && entity._bodyStyleJob) bodyCostume = entity._bodyStyleJob;
+	} else if (entity.body > 1) bodyCostume = entity.body;
 	return {
 		name: entity.display.name,
 		job,
@@ -461875,6 +461902,7 @@ function sessionLook() {
 		mid: entity.accessory3,
 		bottom: entity.accessory,
 		robe: entity.robe,
+		buysBodyStyle: PacketVerManager_default.value >= 20180516,
 		get zeny() {
 			return SessionStorage_default.zeny;
 		},
@@ -461883,14 +461911,6 @@ function sessionLook() {
 		},
 		hasItem: (id) => !!(InventoryController.getItemById && InventoryController.getItemById(id))
 	};
-}
-function sendStyleChange(info, display) {
-	const fields = styleChange(call, info, display, _session);
-	if (!fields) return false;
-	const pkt = new PACKET.CZ.REQ_STYLE_CHANGE();
-	Object.assign(pkt, fields);
-	Network.sendPacket(pkt);
-	return true;
 }
 /**
 * The tab buttons (UIStylingShopWnd::AddTab) and their pages
@@ -462176,7 +462196,7 @@ function createFavorites(root) {
 	_slots = [null, null];
 	let saved = "";
 	try {
-		saved = localStorage.getItem(LIKE_LIST_KEY) || "";
+		saved = localStorage.getItem(likeListKey()) || "";
 	} catch {
 		saved = "";
 	}
@@ -462322,8 +462342,8 @@ function addFavorite(display, button) {
 function saveFavorites() {
 	if (!_session) return;
 	try {
-		const saved = localStorage.getItem(LIKE_LIST_KEY) || "";
-		localStorage.setItem(LIKE_LIST_KEY, saveLikeList(saved, _session.name, _slots.map((slot) => slot ? slot.display : null)));
+		const saved = localStorage.getItem(likeListKey()) || "";
+		localStorage.setItem(likeListKey(), saveLikeList(saved, _session.name, _slots.map((slot) => slot ? slot.display : null)));
 	} catch {}
 }
 /**
@@ -462523,7 +462543,7 @@ function renderDisplays() {
 		drawPreview(_visible, page.view.canvas, page.display);
 	}
 }
-var StylingShop, TAB, TABS, LIKE_LIST_KEY, ARROW, ARROW_R, _session, _tabs, _visible, _preview, _slots, _selectedSlot, _buyEnabled, _opening, _bmpCache, call, escapeAttr, _entities, _animation, _cleanColor, _savedColor, StylingShop_default;
+var StylingShop, TAB, TABS, ARROW, ARROW_R, _session, _tabs, _visible, _preview, _slots, _selectedSlot, _buyEnabled, _boughtSlot, _opening, _bmpCache, call, escapeAttr, _entities, _animation, _cleanColor, _savedColor, StylingShop_default;
 var init_StylingShop = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -462593,7 +462613,6 @@ var init_StylingShop = __esmMin((() => {
 			tip: MSI.LIKELISTWND
 		}
 	];
-	LIKE_LIST_KEY = "StylingShop.LikeListInfoFile";
 	ARROW = [
 		"arrow_chr_l_upper_out",
 		"arrow_chr_l_upper_over",
@@ -462611,6 +462630,7 @@ var init_StylingShop = __esmMin((() => {
 	_slots = [null, null];
 	_selectedSlot = 0;
 	_buyEnabled = false;
+	_boughtSlot = null;
 	_opening = false;
 	_bmpCache = /* @__PURE__ */ new Map();
 	call = (name, ...args) => StylingShopLua_default.call(name, ...args);
@@ -462694,24 +462714,31 @@ var init_StylingShop = __esmMin((() => {
 	StylingShop.onResult = function onResult(flag) {
 		if (flag === 0) {
 			Network.sendPacket(new PACKET.CZ.REQ_STYLE_CLOSE());
+			const bought = _slots.indexOf(_boughtSlot);
+			if (_boughtSlot && bought >= 0) removeSlot(bought);
+			_boughtSlot = null;
 			UIManager.showMessageBox(DB.getMessage(MSI.SUCCESS).replace(/\\n/g, "\n"), "ok");
 			this.close();
-		} else if (flag === 1 || flag === 2) UIManager.showMessageBox(DB.getMessage(MSI.SKILL_FAIL), "ok");
+		} else if (flag === 1 || flag === 2) {
+			_boughtSlot = null;
+			UIManager.showMessageBox(DB.getMessage(MSI.SKILL_FAIL), "ok");
+		}
 	};
 	/**
 	* ID_BUY: ask, then buy what the visible tab lists
 	*/
 	StylingShop.buy = function buy() {
 		if (!_buyEnabled) return;
+		const slot = _visible === TAB.FAVORITE ? _slots[_selectedSlot] : null;
+		const source = _visible === TAB.FAVORITE ? slot : _tabs[_visible];
+		const fields = source && styleChange(call, source.info, source.display, _session);
+		if (!fields) return;
 		UIManager.showPromptBox(DB.getMessage(MSI.ADJUST_NEW_CHAR_STYLE), "ok", "cancel", () => {
 			if (!this.__active) return;
-			if (_visible === TAB.FAVORITE) {
-				const slot = _slots[_selectedSlot];
-				if (slot && sendStyleChange(slot.info, slot.display)) removeSlot(_selectedSlot);
-			} else {
-				const tab = _tabs[_visible];
-				sendStyleChange(tab.info, tab.display);
-			}
+			const pkt = new PACKET.CZ.REQ_STYLE_CHANGE();
+			Object.assign(pkt, fields);
+			Network.sendPacket(pkt);
+			_boughtSlot = slot;
 			refresh();
 		});
 	};
@@ -462739,6 +462766,7 @@ var init_StylingShop = __esmMin((() => {
 		_entities.clear();
 		_tabs = {};
 		_slots = [null, null];
+		_boughtSlot = null;
 		_session = null;
 	};
 	StylingShop_default = UIManager.addComponent(StylingShop);
