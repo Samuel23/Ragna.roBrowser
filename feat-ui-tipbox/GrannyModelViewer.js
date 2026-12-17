@@ -247902,8 +247902,13 @@ var init_TipBox = __esmMin((() => {
 			} else if (event.key === "Escape") search.blur();
 		});
 		q(".find").addEventListener("click", () => this.find());
-		q(".arrow.prev").addEventListener("click", () => this.previousPage());
-		q(".arrow.next").addEventListener("click", () => this.nextPage());
+		for (const [selector, action] of [[".arrow.prev", () => this.previousPage()], [".arrow.next", () => this.nextPage()]]) {
+			const arrow = q(selector);
+			arrow.addEventListener("click", action);
+			arrow.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+			});
+		}
 		const tag = q(".tag");
 		tag.addEventListener("mouseenter", () => setTagState("mouseon"));
 		tag.addEventListener("mouseleave", () => setTagState("normal"));
