@@ -3333,7 +3333,8 @@ PACKET.CZ.BATTLEFIELD_CHAT = function PACKET_CZ_BATTLEFIELD_CHAT() {
 	this.msg = '';
 };
 PACKET.CZ.BATTLEFIELD_CHAT.prototype.build = function () {
-	const pkt_len = 2 + 2 + this.msg.length;
+	// with its terminating 0, as the client sends it (length + 5)
+	const pkt_len = 2 + 2 + this.msg.length + 1;
 	const pkt_buf = new BinaryWriter(pkt_len);
 
 	pkt_buf.writeShort(0x2db);
@@ -4359,41 +4360,35 @@ PACKET.CH.DELETE_CHAR3_CANCEL.prototype.build = function () {
 };
 
 // 0x835
-/// 0835 <packet len>.W <type>.B <max price>.L <min price>.L <name id count>.B <card count>.B { <name id>.W }* { <card>.W }*
+/// 0835 <packet len>.W <type>.B <max price>.L <min price>.L <name id count>.B <card count>.B { <name id>.W/L }* { <card>.W/L }*
+/// (item ids are 4 bytes from 2018-11-21)
 PACKET.CZ.SEARCH_STORE_INFO = function PACKET_CZ_SEARCH_STORE_INFO() {
 	this.StoreType = 0;
 	this.maxPrice = 0;
 	this.minPrice = 0;
-	this.ItemIDList = 0;
-	this.CardIDList = 0;
+	this.ItemIDList = [];
+	this.CardIDList = [];
 };
 PACKET.CZ.SEARCH_STORE_INFO.prototype.build = function () {
-	let i, count, offset;
 	const ver = this.getPacketVersion();
-	const pkt = new BinaryWriter(ver[2]);
+	const idSize = PACKETVER.value >= 20181121 ? 4 : 2;
+	const ids = this.ItemIDList.concat(this.CardIDList);
+	const pkt = new BinaryWriter(15 + ids.length * idSize);
 
 	pkt.writeShort(ver[1]);
-	pkt.view.setInt16(
-		ver[3],
-		2 + 2 + 1 + 4 + 4 + 1 + 1 + this.ItemIDList.length * 2 + this.CardIDList.length * 2,
-		true
-	);
-	pkt.view.setUint8(ver[4], this.StoreType, true);
-	pkt.view.setUint32(ver[5], this.maxPrice, true);
-	pkt.view.setUint32(ver[6], this.minPrice, true);
-	pkt.view.setUint8(ver[7], this.ItemIDList.length, true);
-	pkt.view.setUint8(ver[8], this.CardIDList.length, true);
+	pkt.writeShort(15 + ids.length * idSize);
+	pkt.writeUChar(this.StoreType);
+	pkt.writeULong(this.maxPrice);
+	pkt.writeULong(this.minPrice);
+	pkt.writeUChar(this.ItemIDList.length);
+	pkt.writeUChar(this.CardIDList.length);
 
-	offset = ver[9];
-
-	for (i = 0, count = this.ItemIDList.length; i < count; ++i) {
-		pkt.view.setUint16(offset, this.ItemIDList[i], true);
-		offset += 2;
-	}
-
-	for (i = 0, count = this.CardIDList.length; i < count; ++i) {
-		pkt.view.setUint16(offset, this.CardIDList[i], true);
-		offset += 2;
+	for (let i = 0; i < ids.length; ++i) {
+		if (idSize === 4) {
+			pkt.writeULong(ids[i]);
+		} else {
+			pkt.writeUShort(ids[i]);
+		}
 	}
 
 	return pkt;
@@ -4427,12 +4422,17 @@ PACKET.CZ.SSILIST_ITEM_CLICK = function PACKET_CZ_SSILIST_ITEM_CLICK() {
 };
 PACKET.CZ.SSILIST_ITEM_CLICK.prototype.build = function () {
 	const ver = this.getPacketVersion();
-	const pkt = new BinaryWriter(ver[2]);
+	const idSize = PACKETVER.value >= 20181121 ? 4 : 2;
+	const pkt = new BinaryWriter(10 + idSize);
 
 	pkt.writeShort(ver[1]);
-	pkt.view.setUint32(ver[3], this.AID, true);
-	pkt.view.setULong(ver[4], this.SSI_ID, true);
-	pkt.view.setUShort(ver[5], this.ITID, true);
+	pkt.writeULong(this.AID);
+	pkt.writeULong(this.SSI_ID);
+	if (idSize === 4) {
+		pkt.writeULong(this.ITID);
+	} else {
+		pkt.writeUShort(this.ITID);
+	}
 
 	return pkt;
 };
@@ -10126,33 +10126,82 @@ PACKET.HC.DELETE_CHAR3_CANCEL = function PACKET_HC_DELETE_CHAR3_CANCEL(fp, end) 
 };
 PACKET.HC.DELETE_CHAR3_CANCEL.size = 10;
 
+/**
+ * One store search result (PACKET_ZC_SEARCH_STORE_INFO_ACK_sub): item ids and
+ * cards are 4 bytes from 2018-11-21, the five random options follow from
+ * 2015-02-26; ZC_SEARCH_STORE_INFO_ACK2 moves the refine after the options
+ * and adds the grade.
+ *
+ * @param {BinaryReader} fp
+ * @param {boolean} second - ZC_SEARCH_STORE_INFO_ACK2's layout
+ * @return {object}
+ */
+function readSearchStoreItem(fp, second) {
+	const wide = PACKETVER.value >= 20181121;
+	const readId = () => (wide ? fp.readULong() : fp.readUShort());
+	const item = {};
+	item.SSI_ID = fp.readULong();
+	item.AID = fp.readULong();
+	item.StoreName = fp.readString(80);
+	item.ITID = readId();
+	item.ItemType = fp.readUChar();
+	item.price = fp.readULong();
+	item.count = fp.readUShort();
+	if (!second) {
+		item.RefiningLevel = fp.readUChar();
+	}
+	item.slot = { card1: readId(), card2: readId(), card3: readId(), card4: readId() };
+	if (second || PACKETVER.value >= 20150226) {
+		const option = new Struct('short index', 'short value', 'char param');
+		item.Options = [];
+		for (let i = 1; i <= 5; ++i) {
+			item.Options[i] = fp.readStruct(option);
+		}
+	}
+	if (second) {
+		item.RefiningLevel = fp.readUChar();
+		item.enchantgrade = fp.readUChar();
+	}
+	return item;
+}
+
+/**
+ * The size of one search result in bytes
+ *
+ * @param {boolean} second - ZC_SEARCH_STORE_INFO_ACK2's layout
+ * @return {number}
+ */
+function searchStoreItemSize(second) {
+	const idSize = PACKETVER.value >= 20181121 ? 4 : 2;
+	const options = second || PACKETVER.value >= 20150226 ? 25 : 0;
+	return 4 + 4 + 80 + idSize + 1 + 4 + 2 + 1 + idSize * 4 + options + (second ? 1 : 0);
+}
+
 // 0x836
 PACKET.ZC.SEARCH_STORE_INFO_ACK = function PACKET_ZC_SEARCH_STORE_INFO_ACK(fp, end) {
 	this.IsFirstPage = fp.readUChar();
 	this.IsNexPage = fp.readUChar();
 	this.RemainedSearchCnt = fp.readUChar();
-	this.SSI_List = (function () {
-		const count = ((end - fp.tell()) / 106) | 0;
-		const out = new Array(count);
-		for (let i = 0; i < count; ++i) {
-			out[i] = {};
-			out[i].SSI_ID = fp.readULong();
-			out[i].AID = fp.readULong();
-			out[i].StoreName = fp.readString(80);
-			out[i].ITID = fp.readUShort();
-			out[i].ItemType = fp.readUChar();
-			out[i].price = fp.readLong();
-			out[i].count = fp.readUShort();
-			out[i].RefiningLevel = fp.readUChar();
-			out[i].card1 = fp.readUShort();
-			out[i].card2 = fp.readUShort();
-			out[i].card3 = fp.readUShort();
-			out[i].card4 = fp.readUShort();
-		}
-		return out;
-	})();
+	const count = ((end - fp.tell()) / searchStoreItemSize(false)) | 0;
+	this.SSI_List = new Array(count);
+	for (let i = 0; i < count; ++i) {
+		this.SSI_List[i] = readSearchStoreItem(fp, false);
+	}
 };
 PACKET.ZC.SEARCH_STORE_INFO_ACK.size = -1;
+
+// 0xb64
+PACKET.ZC.SEARCH_STORE_INFO_ACK2 = function PACKET_ZC_SEARCH_STORE_INFO_ACK2(fp, end) {
+	this.IsFirstPage = fp.readUChar();
+	this.IsNexPage = fp.readUChar();
+	this.RemainedSearchCnt = fp.readUChar();
+	const count = ((end - fp.tell()) / searchStoreItemSize(true)) | 0;
+	this.SSI_List = new Array(count);
+	for (let i = 0; i < count; ++i) {
+		this.SSI_List[i] = readSearchStoreItem(fp, true);
+	}
+};
+PACKET.ZC.SEARCH_STORE_INFO_ACK2.size = -1;
 
 // 0x837
 PACKET.ZC.SEARCH_STORE_INFO_FAILED = function PACKET_ZC_SEARCH_STORE_INFO_FAILED(fp, end) {
@@ -11221,6 +11270,55 @@ PACKET.ZC.NOTIFY_STANDENTRY9 = function PACKET_ZC_NOTIFY_STANDENTRY9(fp, end) {
 };
 PACKET.ZC.NOTIFY_STANDENTRY9.size = -1;
 
+// 0x96d
+PACKET.ZC.MERGE_ITEM_OPEN = function PACKET_ZC_MERGE_ITEM_OPEN(fp, end) {
+	this.indexes = [];
+	while (fp.tell() < end) {
+		this.indexes.push(fp.readUShort());
+	}
+};
+PACKET.ZC.MERGE_ITEM_OPEN.size = -1;
+
+// 0x96e
+PACKET.CZ.REQ_MERGE_ITEM = function PACKET_CZ_REQ_MERGE_ITEM() {
+	this.indexes = [];
+};
+PACKET.CZ.REQ_MERGE_ITEM.prototype.build = function () {
+	const size = 4 + this.indexes.length * 2;
+	const pkt_buf = new BinaryWriter(size);
+
+	pkt_buf.writeShort(0x96e);
+	pkt_buf.writeShort(size);
+	for (let i = 0; i < this.indexes.length; ++i) {
+		pkt_buf.writeUShort(this.indexes[i]);
+	}
+	return pkt_buf;
+};
+
+// 0x96f
+PACKET.ZC.ACK_MERGE_ITEM = function PACKET_ZC_ACK_MERGE_ITEM(fp, end) {
+	// 3 bytes, the result alone, in the clients of 2012-02-14 to 02-20
+	if (end - fp.tell() < 5) {
+		this.index = 0;
+		this.count = 0;
+		this.result = fp.readUChar();
+		return;
+	}
+	this.index = fp.readUShort();
+	this.count = fp.readUShort();
+	this.result = fp.readUChar();
+};
+PACKET.ZC.ACK_MERGE_ITEM.size = 7;
+
+// 0x974
+PACKET.CZ.CANCEL_MERGE_ITEM = function PACKET_CZ_CANCEL_MERGE_ITEM() {};
+PACKET.CZ.CANCEL_MERGE_ITEM.prototype.build = function () {
+	const pkt_buf = new BinaryWriter(2);
+
+	pkt_buf.writeShort(0x974);
+	return pkt_buf;
+};
+
 // 0x977
 PACKET.ZC.NOTIFY_MONSTER_HP = function PACKET_ZC_NOTIFY_MONSTER_HP(fp, end) {
 	this.AID = fp.readULong();
@@ -11790,6 +11888,40 @@ PACKET.ZC.USE_SKILL2 = function PACKET_ZC_USE_SKILL2(fp, end) {
 	this.result = fp.readUChar();
 };
 PACKET.ZC.USE_SKILL2.size = 17;
+
+// 0x9da
+PACKET.ZC.ACK_GUILDSTORAGE_LOG = function PACKET_ZC_ACK_GUILDSTORAGE_LOG(fp, end) {
+	const ids4 = PACKETVER.value >= 20181121; // item and card ids: uint32 or uint16
+	const size = ids4 ? 93 : 83; // one entry
+	this.logs = [];
+	// The 2013-09-11 to 10-01 clients had a 2- and a 10-byte packet here
+	if (end - fp.tell() < 4) {
+		this.result = -1;
+		return;
+	}
+	this.result = fp.readUShort();
+	const count = fp.readUShort();
+	for (let i = 0; i < count && end - fp.tell() >= size; ++i) {
+		const log = {};
+		log.id = fp.readULong();
+		log.ITID = ids4 ? fp.readULong() : fp.readUShort();
+		log.count = fp.readLong();
+		log.action = fp.readUChar(); // 1: put in, 0: taken out
+		log.RefiningLevel = fp.readLong();
+		fp.seek(8, SEEK_CUR); // unique id
+		log.IsIdentified = fp.readUChar();
+		log.type = fp.readUShort();
+		log.slot = {};
+		for (let j = 1; j <= 4; ++j) {
+			log.slot['card' + j] = ids4 ? fp.readULong() : fp.readUShort();
+		}
+		log.name = fp.readString(24);
+		log.time = fp.readString(24);
+		log.attribute = fp.readUChar(); // broken
+		this.logs.push(log);
+	}
+};
+PACKET.ZC.ACK_GUILDSTORAGE_LOG.size = -1;
 
 // 0x9db
 PACKET.ZC.NOTIFY_MOVEENTRY10 = function PACKET_ZC_NOTIFY_MOVEENTRY10(fp, end) {
@@ -13152,6 +13284,14 @@ PACKET.ZC.CART_EQUIPMENT_ITEMLIST5 = function PACKET_ZC_CART_EQUIPMENT_ITEMLIST5
 };
 PACKET.ZC.CART_EQUIPMENT_ITEMLIST5.size = -1;
 
+// 0xa0e
+PACKET.ZC.BATTLEFIELD_NOTIFY_HP2 = function PACKET_ZC_BATTLEFIELD_NOTIFY_HP2(fp, end) {
+	this.accountID = fp.readULong();
+	this.hp = fp.readLong();
+	this.maxHp = fp.readLong();
+};
+PACKET.ZC.BATTLEFIELD_NOTIFY_HP2.size = 14;
+
 // 0xa10
 PACKET.ZC.STORE_EQUIPMENT_ITEMLIST5 = function PACKET_ZC_STORE_EQUIPMENT_ITEMLIST5(fp, end) {
 	const option = new Struct('short index', 'short value', 'char param');
@@ -13465,6 +13605,48 @@ PACKET.ZC.GROUP_LIST2 = function PACKET_ZC_GROUP_LIST2(fp, end) {
 	})();
 };
 PACKET.ZC.GROUP_LIST2.size = -1;
+
+// 0xa46 (0xafc from 2018-05-16, with the body style)
+PACKET.CZ.REQ_STYLE_CHANGE = function PACKET_CZ_REQ_STYLE_CHANGE() {
+	this.HeadPalette = 0;
+	this.HeadStyle = 0;
+	this.BodyPalette = 0;
+	this.TopAccessory = 0;
+	this.MidAccessory = 0;
+	this.BottomAccessory = 0;
+	this.BodyStyle = 0;
+};
+PACKET.CZ.REQ_STYLE_CHANGE.prototype.build = function () {
+	const withBody = PACKETVER.value >= 20180516;
+	const pkt_buf = new BinaryWriter(withBody ? 16 : 14);
+
+	pkt_buf.writeShort(withBody ? 0xafc : 0xa46);
+	pkt_buf.writeShort(this.HeadPalette);
+	pkt_buf.writeShort(this.HeadStyle);
+	pkt_buf.writeShort(this.BodyPalette);
+	pkt_buf.writeShort(this.TopAccessory);
+	pkt_buf.writeShort(this.MidAccessory);
+	pkt_buf.writeShort(this.BottomAccessory);
+	if (withBody) {
+		pkt_buf.writeShort(this.BodyStyle);
+	}
+	return pkt_buf;
+};
+
+// 0xa47
+PACKET.ZC.STYLE_CHANGE_RES = function PACKET_ZC_STYLE_CHANGE_RES(fp, end) {
+	this.flag = fp.readUChar();
+};
+PACKET.ZC.STYLE_CHANGE_RES.size = 3;
+
+// 0xa48
+PACKET.CZ.REQ_STYLE_CLOSE = function PACKET_CZ_REQ_STYLE_CLOSE() {};
+PACKET.CZ.REQ_STYLE_CLOSE.prototype.build = function () {
+	const pkt_buf = new BinaryWriter(2);
+
+	pkt_buf.writeShort(0xa48);
+	return pkt_buf;
+};
 
 // 0xa49
 PACKET.CZ.PRIVATE_AIRSHIP_REQUEST = function PACKET_CZ_PRIVATE_AIRSHIP_REQUEST() {
@@ -15551,6 +15733,24 @@ PACKET.ZC.HO_PAR_CHANGE2 = function PACKET_ZC_HO_PAR_CHANGE2(fp, end) {
 	this.value = fp.readUInt64();
 };
 PACKET.ZC.HO_PAR_CHANGE2.size = 10;
+
+// 0xbaf
+PACKET.CZ.USE_PACKAGEITEM = function PACKET_CZ_USE_PACKAGEITEM() {
+	this.index = 0;
+	this.AID = 0;
+	this.itemID = 0; // the box
+	this.BoxIndex = 0; // the tab chosen
+};
+PACKET.CZ.USE_PACKAGEITEM.prototype.build = function () {
+	const pkt_buf = new BinaryWriter(16);
+
+	pkt_buf.writeShort(0xbaf);
+	pkt_buf.writeUShort(this.index);
+	pkt_buf.writeULong(this.AID);
+	pkt_buf.writeULong(this.itemID);
+	pkt_buf.writeULong(this.BoxIndex);
+	return pkt_buf;
+};
 
 /**
  * GM COMMANDS

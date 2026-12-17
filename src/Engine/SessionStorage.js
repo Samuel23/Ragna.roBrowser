@@ -52,6 +52,9 @@ export default {
 		}
 	},
 
+	/** @type {number} The bank's balance, as ZC_BANKING_CHECK and the deposits/withdrawals last told it */
+	bankMoney: 0,
+
 	petId: 0,
 	pet: {},
 
@@ -314,6 +317,12 @@ export default {
 		showBFCounter: false,
 		isBattleField: false
 	},
+
+	/** CSession::playerTeam: our battleground team (ZC_BATTLEFIELD_NOTIFY_CAMPINFO) */
+	battleTeam: 0,
+
+	/** CSession::battleChat: /battlechat sends what is typed to the battleground team */
+	battleChat: false,
 
 	requestCashShop: true,
 

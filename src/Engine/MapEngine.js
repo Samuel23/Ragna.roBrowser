@@ -59,6 +59,7 @@ import Bank from 'UI/Components/Bank/Bank.js';
 import ItemReform from 'UI/Components/ItemReform/ItemReform.js';
 import LaphineSys from 'UI/Components/LaphineSys/LaphineSys.js';
 import LaphineUpg from 'UI/Components/LaphineUpg/LaphineUpg.js';
+import SelectPackageItemBox from 'UI/Components/SelectPackageItemBox/SelectPackageItemBox.js';
 import Rodex from 'UI/Components/Rodex/Rodex.js';
 import RodexIcon from 'UI/Components/Rodex/RodexIcon.js';
 import Roulette from 'UI/Components/Roulette/Roulette.js';
@@ -105,7 +106,10 @@ import PetEngine from './MapEngine/Pet.js';
 import HomunEngine from './MapEngine/Homun.js';
 import MercenaryEngine from './MapEngine/Mercenary.js';
 import ElementalEngine from './MapEngine/Elemental.js';
+import MemorialDungeonEngine from './MapEngine/MemorialDungeon.js';
+import MemorialDungeon from 'UI/Components/MemorialDungeon/MemorialDungeon.js';
 import StoreEngine from './MapEngine/Store.js';
+import SearchStoreEngine from './MapEngine/SearchStore.js';
 import TradeEngine from './MapEngine/Trade.js';
 import FriendsEngine from './MapEngine/Friends.js';
 import UIOpenEngine from './MapEngine/UIOpen.js';
@@ -114,6 +118,7 @@ import RodexEngine from './MapEngine/Rodex.js';
 import RouletteEngine from './MapEngine/Roulette.js';
 import PCGoldTimerEngine from './MapEngine/PCGoldTimer.js';
 import CaptchaEngine from './MapEngine/Captcha.js';
+import BattlegroundEngine from './MapEngine/Battleground.js';
 import ClanEngine from './MapEngine/Clan.js';
 import CashShopEngine from './MapEngine/CashShop.js';
 import BankEngine from './MapEngine/Bank.js';
@@ -160,7 +165,7 @@ class MapEngine {
 		_exiting = false;
 		_exitTimer = null;
 
-		// Connect to char server
+		// Connect to map server
 		const forceAddress = Configs.get('forceUseAddress');
 		const server_info = Configs.getServer();
 		const current_ip = forceAddress
@@ -182,6 +187,10 @@ class MapEngine {
 				}
 
 				// Success, try to login.
+				if (Configs.get('sendInitialPing')) {
+					Network.sendPacket(new PACKET.CZ.PING_LIVE());
+				}
+
 				let pkt;
 				if (PACKETVER.value >= 20180307) {
 					pkt = new PACKET.CZ.ENTER2();
@@ -192,6 +201,10 @@ class MapEngine {
 				pkt.GID = Session.GID;
 				pkt.AuthCode = Session.AuthCode;
 				pkt.clientTime = Date.now();
+				if (Configs.get('sendInitialPing')) {
+					pkt.unknown = 0xef140019;
+					pkt.unknownFirst = true;
+				}
 				pkt.Sex = Session.Sex;
 				Network.sendPacket(pkt);
 
@@ -291,6 +304,7 @@ class MapEngine {
 			Network.hookPacket(PACKET.ZC.CONFIG_NOTIFY3, onConfigNotify);
 			Network.hookPacket(PACKET.ZC.CONFIG_NOTIFY4, onConfigNotify);
 			Network.hookPacket(PACKET.ZC.CONFIG, onConfig);
+			Network.hookPacket(PACKET.ZC.CONFIG_INFO_ALL, onConfigInfoAll);
 			Network.hookPacket(PACKET.ZC.REFUSE_ENTER, onConnectionRefused);
 
 			// hook reassembly packets and map the responses
@@ -321,7 +335,9 @@ class MapEngine {
 			HomunEngine();
 			MercenaryEngine();
 			ElementalEngine();
+			MemorialDungeonEngine();
 			StoreEngine();
+			SearchStoreEngine.init();
 			TradeEngine();
 			FriendsEngine.init();
 			UIOpenEngine();
@@ -330,6 +346,7 @@ class MapEngine {
 			RouletteEngine();
 			PCGoldTimerEngine();
 			CaptchaEngine();
+			BattlegroundEngine.init();
 			ClanEngine();
 			if (Configs.get('enableCashShop')) {
 				CashShopEngine();
@@ -508,6 +525,29 @@ function onPingLive(pkt) {
 }
 
 /**
+ * Player settings received on map enter (0x0BC9)
+ *
+ * @param {object} pkt - PACKET_ZC_CONFIG_INFO_ALL
+ */
+function onConfigInfoAll(pkt) {
+	if (Equipment && typeof Equipment.setEquipConfig === 'function') {
+		Equipment.setEquipConfig(pkt.open_equip);
+	}
+	if (Session.Entity) {
+		Session.Entity.call_flag = pkt.call_deny;
+	}
+	if (PetInformations && typeof PetInformations.setFeedConfig === 'function') {
+		PetInformations.setFeedConfig(pkt.pet_autofeed);
+	}
+	if (HomunInformations && typeof HomunInformations.setFeedConfig === 'function') {
+		HomunInformations.setFeedConfig(pkt.homun_autofeed);
+	}
+	if (Equipment && typeof Equipment.setCostumeConfig === 'function') {
+		Equipment.setCostumeConfig(pkt.costume);
+	}
+}
+
+/**
  * Receive user config from server
  *
  * @param {object} pkt - PACKET_ZC_CONFIG
@@ -661,6 +701,10 @@ function onConnectionRefused(pkt) {
  * @param {object} pkt - PACKET.ZC.NPCACK_MAPMOVE
  */
 function onMapChange(pkt) {
+	// the vendor search window closes with the map
+	SearchStoreEngine.close();
+	// a new world has no score until the server sends one
+	BattlegroundEngine.onMapChange();
 	// a new world: not party-restricted until ZC_NOTIFY_MAPPROPERTY2 says so (CWorld's constructor)
 	Session.mapState.partyRestricted = false;
 	MapRenderer.onLoad = () => {
@@ -794,6 +838,9 @@ function onMapChange(pkt) {
 
 		Quest.append();
 
+		// CGameMode::OnInit: the memorial dungeon window comes back if it was open
+		MemorialDungeon.onMapLoaded();
+
 		if (Configs.get('enableCashShop')) {
 			CashShopIcon.append();
 		}
@@ -876,7 +923,11 @@ function clearNavigationForMapExit() {
 
 function cleanGameUI() {
 	clearNavigationForMapExit();
+	SearchStoreEngine.close();
 	WhisperBox.clearAll();
+	// The dungeon belongs to this character's session (CLoginMode clears
+	// memorialWindowOpen when it connects to a zone server)
+	MemorialDungeon.close();
 
 	const tasks = [
 		[BasicInfo, 'remove'],
@@ -894,6 +945,9 @@ function cleanGameUI() {
 			target[method]();
 		}
 	}
+
+	// score, team and /battlechat (an engine, so not in the __loaded task list above)
+	BattlegroundEngine.clean();
 }
 
 /**
@@ -1052,6 +1106,13 @@ function onRequestTalk(user, text, target) {
 		Network.sendPacket(pkt);
 		ChatBox.PrivateMessageStorage.nick = user;
 		ChatBox.PrivateMessageStorage.msg = text;
+		return;
+	}
+
+	// /battlechat: everything typed goes to the battleground team, except in a chat room
+	// (CGameMode TT_NORMAL: MM_CHAT_BATTLEFIELD before any other target; ChatRoom calls without a target)
+	if (Session.battleChat && target !== undefined) {
+		BattlegroundEngine.sendChat(text);
 		return;
 	}
 
@@ -1272,6 +1333,11 @@ function onUseItem(index) {
 		return false;
 	}
 
+	// A selectable package box opens its chooser instead (CSelectPackageItemMgr::OpenItem)
+	if (SelectPackageItemBox.openItem(Inventory.getItemByIndex(index))) {
+		return false;
+	}
+
 	let pkt;
 	if (PACKETVER.value >= 20180307) {
 		// not sure - this date is when the shuffle packets stoped
@@ -1371,4 +1437,5 @@ function onReassemblyAuth(pkt) {
 /**
  * Export
  */
+export { onConfigInfoAll };
 export default MapEngine;

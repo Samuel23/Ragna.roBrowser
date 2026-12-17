@@ -892,94 +892,98 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 			filename,
 			async function (file) {
 				try {
-					console.log('Loading file "' + filename + '"...');
+					await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+						let mounted = false;
+						try {
+							console.log('Loading file "' + filename + '"...');
 
-					// check if file is ArrayBuffer and convert to Uint8Array if necessary
-					const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+							// check if file is ArrayBuffer and convert to Uint8Array if necessary
+							const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
 
-					// get context, a proxy. It will be used to interact with lua conveniently
-					const ctx = lua.ctx;
+							// get context, a proxy. It will be used to interact with lua conveniently
+							const ctx = lua.ctx;
 
-					// create required functions in context
-					ctx.AddReformInfo = (
-						key,
-						BaseItem,
-						ResultItem,
-						NeedRefineMin,
-						NeedRefineMax,
-						NeedOptionNumMin,
-						IsEmptySocket,
-						ChangeRefineValue,
-						RandomOptionCode,
-						PreserveSocketItem,
-						PreserveGrade
-					) => {
-						const decoded_BaseItem =
-							BaseItem && BaseItem.length > 1 ? userStringDecoder.decode(BaseItem) : null;
-						const decoded_ResultItem =
-							ResultItem && ResultItem.length > 1 ? userStringDecoder.decode(ResultItem) : null;
-						const decoded_RandomOptionCode =
-							RandomOptionCode && RandomOptionCode.length > 1
-								? userStringDecoder.decode(RandomOptionCode)
-								: null;
+							// create required functions in context
+							ctx.AddReformInfo = (
+								key,
+								BaseItem,
+								ResultItem,
+								NeedRefineMin,
+								NeedRefineMax,
+								NeedOptionNumMin,
+								IsEmptySocket,
+								ChangeRefineValue,
+								RandomOptionCode,
+								PreserveSocketItem,
+								PreserveGrade
+							) => {
+								const decoded_BaseItem =
+									BaseItem && BaseItem.length > 1 ? userStringDecoder.decode(BaseItem) : null;
+								const decoded_ResultItem =
+									ResultItem && ResultItem.length > 1 ? userStringDecoder.decode(ResultItem) : null;
+								const decoded_RandomOptionCode =
+									RandomOptionCode && RandomOptionCode.length > 1
+										? userStringDecoder.decode(RandomOptionCode)
+										: null;
 
-						ItemReformTable.ReformInfo[key] = {
-							BaseItem: decoded_BaseItem,
-							BaseItemId: DB.getItemIdfromBase(decoded_BaseItem),
-							ResultItem: decoded_ResultItem,
-							ResultItemId: DB.getItemIdfromBase(decoded_ResultItem),
-							NeedRefineMin: NeedRefineMin,
-							NeedRefineMax: NeedRefineMax,
-							NeedOptionNumMin: NeedOptionNumMin,
-							IsEmptySocket: IsEmptySocket,
-							ChangeRefineValue: ChangeRefineValue,
-							RandomOptionCode: decoded_RandomOptionCode,
-							PreserveSocketItem: PreserveSocketItem,
-							PreserveGrade: PreserveGrade,
-							Materials: [],
-							InformationString: []
-						};
-						return 1;
-					};
+								ItemReformTable.ReformInfo[key] = {
+									BaseItem: decoded_BaseItem,
+									BaseItemId: DB.getItemIdfromBase(decoded_BaseItem),
+									ResultItem: decoded_ResultItem,
+									ResultItemId: DB.getItemIdfromBase(decoded_ResultItem),
+									NeedRefineMin: NeedRefineMin,
+									NeedRefineMax: NeedRefineMax,
+									NeedOptionNumMin: NeedOptionNumMin,
+									IsEmptySocket: IsEmptySocket,
+									ChangeRefineValue: ChangeRefineValue,
+									RandomOptionCode: decoded_RandomOptionCode,
+									PreserveSocketItem: PreserveSocketItem,
+									PreserveGrade: PreserveGrade,
+									Materials: [],
+									InformationString: []
+								};
+								return 1;
+							};
 
-					ctx.ReformInfoAddInformationString = (key, string) => {
-						const decoded_string =
-							string && string.length > 1
-								? userStringDecoder.decode(string, resolveUserCharpage())
-								: null;
-						ItemReformTable.ReformInfo[key].InformationString.push(decoded_string);
-						return 1;
-					};
+							ctx.ReformInfoAddInformationString = (key, string) => {
+								const decoded_string =
+									string && string.length > 1
+										? userStringDecoder.decode(string, resolveUserCharpage())
+										: null;
+								ItemReformTable.ReformInfo[key].InformationString.push(decoded_string);
+								return 1;
+							};
 
-					ctx.ReformInfoAddMaterial = (key, Material, Amount) => {
-						const decoded_Material =
-							Material && Material.length > 1 ? userStringDecoder.decode(Material) : null;
-						ItemReformTable.ReformInfo[key].Materials.push({
-							Material: decoded_Material,
-							Amount: Amount,
-							MaterialItemID: DB.getItemIdfromBase(decoded_Material)
-						});
-						return 1;
-					};
+							ctx.ReformInfoAddMaterial = (key, Material, Amount) => {
+								const decoded_Material =
+									Material && Material.length > 1 ? userStringDecoder.decode(Material) : null;
+								ItemReformTable.ReformInfo[key].Materials.push({
+									Material: decoded_Material,
+									Amount: Amount,
+									MaterialItemID: DB.getItemIdfromBase(decoded_Material)
+								});
+								return 1;
+							};
 
-					ctx.AddReformItem = (baseItem, itemID) => {
-						const decoded_baseItem =
-							baseItem && baseItem.length > 1 ? userStringDecoder.decode(baseItem) : null;
-						if (!ItemReformTable.ReformItemList[decoded_baseItem]) {
-							ItemReformTable.ReformItemList[decoded_baseItem] = [];
-						}
-						ItemReformTable.ReformItemList[decoded_baseItem].push(itemID);
-						return 1;
-					};
+							ctx.AddReformItem = (baseItem, itemID) => {
+								const decoded_baseItem =
+									baseItem && baseItem.length > 1 ? userStringDecoder.decode(baseItem) : null;
+								if (!ItemReformTable.ReformItemList[decoded_baseItem]) {
+									ItemReformTable.ReformItemList[decoded_baseItem] = [];
+								}
+								ItemReformTable.ReformItemList[decoded_baseItem].push(itemID);
+								return 1;
+							};
 
-					// mount file
-					lua.mountFile('ItemReformSystem.lub', buffer);
+							// mount file
+							lua.mountFile('ItemReformSystem.lub', buffer);
+							mounted = true;
 
-					// execute file
-					await lua.doFile('ItemReformSystem.lub');
+							// execute file
+							await lua.doFile('ItemReformSystem.lub');
 
-					// create and execute our own main function
-					lua.doStringSync(`
+							// create and execute our own main function
+							lua.doStringSync(`
 						function main_itemReform()
 							for key, value in pairs(ReformInfo) do
 								result, msg = AddReformInfo(key, value.BaseItem, value.ResultItem, value.NeedRefineMin, value.NeedRefineMax, value.NeedOptionNumMin, value.IsEmptySocket, value.ChangeRefineValue, value.RandomOptionCode, value.PreserveSocketItem, value.PreserveGrade)
@@ -1014,11 +1018,20 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 						end
                         main_itemReform()
 					`);
+						} finally {
+							// release file from memmory
+							if (mounted) {
+								try {
+									lua.unmountFile('ItemReformSystem.lub');
+								} catch (_err) {
+									// Ignore cleanup errors so original Lua error is never masked
+								}
+							}
+						}
+					});
 				} catch (error) {
 					console.error('[loadItemReformFile] Error: ', error);
 				} finally {
-					// release file from memmory
-					lua.unmountFile('ItemReformSystem.lub');
 					// call onEnd
 					onEnd();
 				}
@@ -1034,234 +1047,253 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 
 		Client.loadFile(
 			defFile,
-			async function (file) {
-				try {
-					console.log('Loading file "' + defFile + '"...');
+			function (file) {
+				Client.loadFile(
+					listFile,
+					async function (fileList) {
+						try {
+							await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+								let defMounted = false;
+								let listMounted = false;
+								try {
+									console.log('Loading file "' + defFile + '"...');
 
-					const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-					const ctx = lua.ctx;
+									const buffer = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+									const ctx = lua.ctx;
 
-					clearTable(EnchantListTable);
+									clearTable(EnchantListTable);
 
-					const decodeLuaString = value => {
-						if (value == null) {
-							return null;
-						}
-						if (typeof value === 'string') {
-							return value;
-						}
-						if (value instanceof Uint8Array) {
-							return userStringDecoder.decode(value);
-						}
-						if (value instanceof ArrayBuffer) {
-							return userStringDecoder.decode(new Uint8Array(value));
-						}
-						return String(value);
-					};
+									const decodeLuaString = value => {
+										if (value == null) {
+											return null;
+										}
+										if (typeof value === 'string') {
+											return value;
+										}
+										if (value instanceof Uint8Array) {
+											return userStringDecoder.decode(value);
+										}
+										if (value instanceof ArrayBuffer) {
+											return userStringDecoder.decode(new Uint8Array(value));
+										}
+										return String(value);
+									};
 
-					const resolveItem = baseName => ({
-						base: baseName,
-						id: DB.getItemIdfromBase(baseName) || 0
-					});
+									const resolveItem = baseName => ({
+										base: baseName,
+										id: DB.getItemIdfromBase(baseName) || 0
+									});
 
-					const ensureGroup = id => {
-						const key = Number(id);
-						if (!EnchantListTable[key]) {
-							EnchantListTable[key] = {
-								id: key,
-								slotOrder: [],
-								targetItems: [],
-								condition: { minRefine: 0, minGrade: 0 },
-								allowRandomOption: true,
-								reset: { enabled: false, rate: 0, zeny: 0, materials: [] },
-								caution: '',
-								slots: {}
-							};
-						}
-						return EnchantListTable[key];
-					};
+									const ensureGroup = id => {
+										const key = Number(id);
+										if (!EnchantListTable[key]) {
+											EnchantListTable[key] = {
+												id: key,
+												slotOrder: [],
+												targetItems: [],
+												condition: { minRefine: 0, minGrade: 0 },
+												allowRandomOption: true,
+												reset: { enabled: false, rate: 0, zeny: 0, materials: [] },
+												caution: '',
+												slots: {}
+											};
+										}
+										return EnchantListTable[key];
+									};
 
-					const ensureSlot = (group, slotNum) => {
-						const key = Number(slotNum);
-						if (!group.slots[key]) {
-							group.slots[key] = {
-								slot: key,
-								require: { zeny: 0, materials: [] },
-								successRate: 0,
-								gradeBonus: {},
-								random: {},
-								perfect: {},
-								upgrade: {}
-							};
-						}
-						return group.slots[key];
-					};
+									const ensureSlot = (group, slotNum) => {
+										const key = Number(slotNum);
+										if (!group.slots[key]) {
+											group.slots[key] = {
+												slot: key,
+												require: { zeny: 0, materials: [] },
+												successRate: 0,
+												gradeBonus: {},
+												random: {},
+												perfect: {},
+												upgrade: {}
+											};
+										}
+										return group.slots[key];
+									};
 
-					ctx.MessageBox = message => {
-						console.error('[loadEnchantListFile] ' + decodeLuaString(message));
-						return 1;
-					};
+									ctx.MessageBox = message => {
+										console.error('[loadEnchantListFile] ' + decodeLuaString(message));
+										return 1;
+									};
 
-					ctx.C_GetSlotCount = itemDb => {
-						const baseName = decodeLuaString(itemDb);
-						const itemId = DB.getItemIdfromBase(baseName);
-						const item = itemId ? ItemTable[itemId] : null;
-						return item && item.slotCount ? Number(item.slotCount) : 0;
-					};
+									ctx.C_GetSlotCount = itemDb => {
+										const baseName = decodeLuaString(itemDb);
+										const itemId = DB.getItemIdfromBase(baseName);
+										const item = itemId ? ItemTable[itemId] : null;
+										return item && item.slotCount ? Number(item.slotCount) : 0;
+									};
 
-					ctx.MAX_SLOT_NUM = 4;
-					ctx.MAX_MATERIAL_NUM = 10;
-					ctx.MAX_REFINE_LEVEL = 20;
-					ctx.MAX_GRADE_LEVEL = 4;
-					ctx.IS_CLIENT = true;
+									ctx.MAX_SLOT_NUM = 4;
+									ctx.MAX_MATERIAL_NUM = 10;
+									ctx.MAX_REFINE_LEVEL = 20;
+									ctx.MAX_GRADE_LEVEL = 4;
+									ctx.IS_CLIENT = true;
 
-					ctx.AddEnchantGroup = enchantId => {
-						ensureGroup(enchantId);
-						return 1;
-					};
-					ctx.AddEnchantSlotOrder = (enchantId, slotNum) => {
-						const group = ensureGroup(enchantId);
-						group.slotOrder.push(Number(slotNum));
-						return 1;
-					};
-					ctx.AddEnchantTargetItem = (enchantId, itemDb) => {
-						const group = ensureGroup(enchantId);
-						const baseName = decodeLuaString(itemDb);
-						group.targetItems.push(resolveItem(baseName));
-						return 1;
-					};
-					ctx.SetEnchantCondition = (enchantId, minRefine, minGrade) => {
-						const group = ensureGroup(enchantId);
-						group.condition = { minRefine: minRefine, minGrade: minGrade };
-						return 1;
-					};
-					ctx.SetEnchantRandomOption = (enchantId, allow) => {
-						const group = ensureGroup(enchantId);
-						group.allowRandomOption = !!allow;
-						return 1;
-					};
-					ctx.SetEnchantReset = (enchantId, enabled, rate, zeny) => {
-						const group = ensureGroup(enchantId);
-						group.reset = { enabled: !!enabled, rate: rate, zeny: zeny, materials: [] };
-						return 1;
-					};
-					ctx.SetEnchantCaution = (enchantId, message) => {
-						const group = ensureGroup(enchantId);
-						group.caution = userStringDecoder.decode(message, resolveUserCharpage());
-						return 1;
-					};
-					ctx.AddEnchantResetMaterial = (enchantId, itemDb, count) => {
-						const group = ensureGroup(enchantId);
-						const baseName = decodeLuaString(itemDb);
-						if (!group.reset) {
-							group.reset = { enabled: false, rate: 0, zeny: 0, materials: [] };
-						}
-						group.reset.materials.push({ ...resolveItem(baseName), count: count });
-						return 1;
-					};
-					ctx.AddEnchantSlot = (enchantId, slotNum) => {
-						const group = ensureGroup(enchantId);
-						ensureSlot(group, slotNum);
-						return 1;
-					};
-					ctx.SetEnchantRequire = (enchantId, slotNum, zeny) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						slot.require = { zeny: zeny, materials: [] };
-						return 1;
-					};
-					ctx.AddEnchantRequireMaterial = (enchantId, slotNum, itemDb, count) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						slot.require.materials.push({ ...resolveItem(baseName), count: count });
-						return 1;
-					};
-					ctx.SetEnchantSuccessRate = (enchantId, slotNum, rate) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						slot.successRate = rate;
-						return 1;
-					};
-					ctx.AddEnchantGradeBonus = (enchantId, slotNum, grade, bonus) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						slot.gradeBonus[grade] = bonus;
-						return 1;
-					};
-					ctx.AddEnchantRate = (enchantId, slotNum, grade, itemDb, rate) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						if (!slot.random[grade]) {
-							slot.random[grade] = [];
-						}
-						slot.random[grade].push({ ...resolveItem(baseName), rate: rate });
-						return 1;
-					};
-					ctx.AddPerfectEnchant = (enchantId, slotNum, itemDb, zeny) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						slot.perfect[baseName] = { ...resolveItem(baseName), zeny: zeny, materials: [] };
-						return 1;
-					};
-					ctx.AddPerfectEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						const matName = decodeLuaString(matDb);
-						if (!slot.perfect[baseName]) {
-							slot.perfect[baseName] = { ...resolveItem(baseName), zeny: 0, materials: [] };
-						}
-						slot.perfect[baseName].materials.push({ ...resolveItem(matName), count: count });
-						return 1;
-					};
-					ctx.AddUpgradeEnchant = (enchantId, slotNum, itemDb, resultDb, zeny) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						const resultName = decodeLuaString(resultDb);
-						slot.upgrade[baseName] = {
-							...resolveItem(baseName),
-							result: resolveItem(resultName),
-							zeny: zeny,
-							materials: []
-						};
-						return 1;
-					};
-					ctx.AddUpgradeEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
-						const group = ensureGroup(enchantId);
-						const slot = ensureSlot(group, slotNum);
-						const baseName = decodeLuaString(itemDb);
-						const matName = decodeLuaString(matDb);
-						if (!slot.upgrade[baseName]) {
-							slot.upgrade[baseName] = {
-								...resolveItem(baseName),
-								result: resolveItem(baseName),
-								zeny: 0,
-								materials: []
-							};
-						}
-						slot.upgrade[baseName].materials.push({ ...resolveItem(matName), count: count });
-						return 1;
-					};
+									ctx.AddEnchantGroup = enchantId => {
+										ensureGroup(enchantId);
+										return 1;
+									};
+									ctx.AddEnchantSlotOrder = (enchantId, slotNum) => {
+										const group = ensureGroup(enchantId);
+										group.slotOrder.push(Number(slotNum));
+										return 1;
+									};
+									ctx.AddEnchantTargetItem = (enchantId, itemDb) => {
+										const group = ensureGroup(enchantId);
+										const baseName = decodeLuaString(itemDb);
+										group.targetItems.push(resolveItem(baseName));
+										return 1;
+									};
+									ctx.SetEnchantCondition = (enchantId, minRefine, minGrade) => {
+										const group = ensureGroup(enchantId);
+										group.condition = { minRefine: minRefine, minGrade: minGrade };
+										return 1;
+									};
+									ctx.SetEnchantRandomOption = (enchantId, allow) => {
+										const group = ensureGroup(enchantId);
+										group.allowRandomOption = !!allow;
+										return 1;
+									};
+									ctx.SetEnchantReset = (enchantId, enabled, rate, zeny) => {
+										const group = ensureGroup(enchantId);
+										group.reset = { enabled: !!enabled, rate: rate, zeny: zeny, materials: [] };
+										return 1;
+									};
+									ctx.SetEnchantCaution = (enchantId, message) => {
+										const group = ensureGroup(enchantId);
+										group.caution = userStringDecoder.decode(message, resolveUserCharpage());
+										return 1;
+									};
+									ctx.AddEnchantResetMaterial = (enchantId, itemDb, count) => {
+										const group = ensureGroup(enchantId);
+										const baseName = decodeLuaString(itemDb);
+										if (!group.reset) {
+											group.reset = { enabled: false, rate: 0, zeny: 0, materials: [] };
+										}
+										group.reset.materials.push({ ...resolveItem(baseName), count: count });
+										return 1;
+									};
+									ctx.AddEnchantSlot = (enchantId, slotNum) => {
+										const group = ensureGroup(enchantId);
+										ensureSlot(group, slotNum);
+										return 1;
+									};
+									ctx.SetEnchantRequire = (enchantId, slotNum, zeny) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										slot.require = { zeny: zeny, materials: [] };
+										return 1;
+									};
+									ctx.AddEnchantRequireMaterial = (enchantId, slotNum, itemDb, count) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										slot.require.materials.push({ ...resolveItem(baseName), count: count });
+										return 1;
+									};
+									ctx.SetEnchantSuccessRate = (enchantId, slotNum, rate) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										slot.successRate = rate;
+										return 1;
+									};
+									ctx.AddEnchantGradeBonus = (enchantId, slotNum, grade, bonus) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										slot.gradeBonus[grade] = bonus;
+										return 1;
+									};
+									ctx.AddEnchantRate = (enchantId, slotNum, grade, itemDb, rate) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										if (!slot.random[grade]) {
+											slot.random[grade] = [];
+										}
+										slot.random[grade].push({ ...resolveItem(baseName), rate: rate });
+										return 1;
+									};
+									ctx.AddPerfectEnchant = (enchantId, slotNum, itemDb, zeny) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										slot.perfect[baseName] = {
+											...resolveItem(baseName),
+											zeny: zeny,
+											materials: []
+										};
+										return 1;
+									};
+									ctx.AddPerfectEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										const matName = decodeLuaString(matDb);
+										if (!slot.perfect[baseName]) {
+											slot.perfect[baseName] = {
+												...resolveItem(baseName),
+												zeny: 0,
+												materials: []
+											};
+										}
+										slot.perfect[baseName].materials.push({
+											...resolveItem(matName),
+											count: count
+										});
+										return 1;
+									};
+									ctx.AddUpgradeEnchant = (enchantId, slotNum, itemDb, resultDb, zeny) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										const resultName = decodeLuaString(resultDb);
+										slot.upgrade[baseName] = {
+											...resolveItem(baseName),
+											result: resolveItem(resultName),
+											zeny: zeny,
+											materials: []
+										};
+										return 1;
+									};
+									ctx.AddUpgradeEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
+										const group = ensureGroup(enchantId);
+										const slot = ensureSlot(group, slotNum);
+										const baseName = decodeLuaString(itemDb);
+										const matName = decodeLuaString(matDb);
+										if (!slot.upgrade[baseName]) {
+											slot.upgrade[baseName] = {
+												...resolveItem(baseName),
+												result: resolveItem(baseName),
+												zeny: 0,
+												materials: []
+											};
+										}
+										slot.upgrade[baseName].materials.push({
+											...resolveItem(matName),
+											count: count
+										});
+										return 1;
+									};
 
-					lua.mountFile('EnchantList_f.lub', buffer);
-					await lua.doFile('EnchantList_f.lub');
+									lua.mountFile('EnchantList_f.lub', buffer);
+									defMounted = true;
+									await lua.doFile('EnchantList_f.lub');
 
-					Client.loadFile(
-						listFile,
-						async function (fileList) {
-							try {
-								console.log('Loading file "' + listFile + '"...');
+									console.log('Loading file "' + listFile + '"...');
 
-								const listBuffer =
-									fileList instanceof ArrayBuffer ? new Uint8Array(fileList) : fileList;
-								lua.mountFile('EnchantList.lub', listBuffer);
-								await lua.doFile('EnchantList.lub');
+									const listBuffer =
+										fileList instanceof ArrayBuffer ? new Uint8Array(fileList) : fileList;
+									lua.mountFile('EnchantList.lub', listBuffer);
+									listMounted = true;
+									await lua.doFile('EnchantList.lub');
 
-								lua.doStringSync(`
+									lua.doStringSync(`
 									function main_enchantlist()
 										for enchantNum, info in pairs(Table) do
 											AddEnchantGroup(enchantNum)
@@ -1344,25 +1376,34 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									end
 									main_enchantlist()
 								`);
-							} catch (error) {
-								console.error('[loadEnchantListFile] Error: ', error);
-							} finally {
-								lua.unmountFile('EnchantList.lub');
-								lua.unmountFile('EnchantList_f.lub');
-								onEnd();
-							}
-						},
-						function () {
-							console.error('[loadEnchantListFile] Missing file: ' + listFile);
-							lua.unmountFile('EnchantList_f.lub');
+								} finally {
+									if (listMounted) {
+										try {
+											lua.unmountFile('EnchantList.lub');
+										} catch (_err) {
+											// Ignore cleanup errors so original Lua error is never masked
+										}
+									}
+									if (defMounted) {
+										try {
+											lua.unmountFile('EnchantList_f.lub');
+										} catch (_err) {
+											// Ignore cleanup errors so original Lua error is never masked
+										}
+									}
+								}
+							});
+						} catch (error) {
+							console.error('[loadEnchantListFile] Error: ', error);
+						} finally {
 							onEnd();
 						}
-					);
-				} catch (error) {
-					console.error('[loadEnchantListFile] Error: ', error);
-					lua.unmountFile('EnchantList_f.lub');
-					onEnd();
-				}
+					},
+					function () {
+						console.error('[loadEnchantListFile] Missing file: ' + listFile);
+						onEnd();
+					}
+				);
 			},
 			function () {
 				console.error('[loadEnchantListFile] Missing file: ' + defFile);
