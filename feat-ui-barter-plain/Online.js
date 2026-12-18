@@ -483466,15 +483466,24 @@ function printMessage$1(message) {
 function rowCount$1(side) {
 	return Math.floor((_size$1[side].height - 46) / ROW_HEIGHT$2);
 }
+function place$1(win, x, y) {
+	win.style.left = `${x}px`;
+	win.style.top = `${y}px`;
+}
 /**
-* The client's places, (200, 200) and (586, 200), pulled back inside a screen
-* too small to hold them (the client's never is)
+* The client's places, (200, 200) and (586, 200), kept inside a screen too small
+* to hold them (the client's never is): the cart goes under the list when it
+* does not fit beside it, then both are pulled back on screen
 */
-function place$1(win, x, y, width, height) {
-	const left = Math.max(0, Math.min(x, Renderer.width - width));
-	const top = Math.max(0, Math.min(y, Renderer.height - height));
-	win.style.left = `${left}px`;
-	win.style.top = `${top}px`;
+function placeWindows(root) {
+	const onScreen = (x, y, size) => ({
+		x: Math.max(0, Math.min(x, Renderer.width - size.width)),
+		y: Math.max(0, Math.min(y, Renderer.height - size.height))
+	});
+	const list = onScreen(200, 200, _size$1.list);
+	const cart = 586 + _size$1.cart.width <= Renderer.width ? onScreen(586, 200, _size$1.cart) : onScreen(list.x, list.y + _size$1.list.height, _size$1.cart);
+	place$1(root.querySelector(".win.list"), list.x, list.y);
+	place$1(root.querySelector(".win.cart"), cart.x, cart.y);
 }
 function applySize$1(side) {
 	const win = ExpandedBarter.getRoot().querySelector(`.win.${side}`);
@@ -483832,9 +483841,7 @@ var init_ExpandedBarter = __esmMin((() => {
 		_selected$2.list = 0;
 		_selected$2.cart = 0;
 		this.append();
-		const root = this.getRoot();
-		place$1(root.querySelector(".win.list"), 200, 200, _size$1.list.width, _size$1.list.height);
-		place$1(root.querySelector(".win.cart"), 586, 200, _size$1.cart.width, _size$1.cart.height);
+		placeWindows(this.getRoot());
 		["list", "cart"].forEach(applySize$1);
 		refresh$2();
 	};
@@ -484957,7 +484964,7 @@ function onBuyingStoreList(_pkt) {
 	NpcStore_default.ui.find(".seller").text(entity ? entity.display.name : "");
 	NpcStore_default.onSubmit = function(itemList) {
 		if (itemList.reduce((sum, item) => sum + item.price * item.count, 0) > _pkt.limitZeny) {
-			UIManager.showMessageBox(DB.getMessage(1740), "ok", void 0, true);
+			UIManager.showMessageBox(DB.getMessage(1740), "ok", void 0, true)._shadow?.querySelector("button")?.focus();
 			return false;
 		}
 		NpcStore_default.setClosePacketSent(true);
