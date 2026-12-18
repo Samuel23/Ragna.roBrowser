@@ -366,7 +366,7 @@ function makeOverlay() {
 * @returns {Array<{label: string, avgMs: number, maxMs: number}>}
 */
 function recentTopPhases(frameCount, limit) {
-	const n = Math.min(frameCount, Math.min(_total, DETAIL_RING));
+	const n = Math.min(frameCount, Math.min(_total$1, DETAIL_RING));
 	if (!n) return [];
 	const results = [];
 	for (let p = 0; p < PHASE_COUNT; ++p) {
@@ -374,7 +374,7 @@ function recentTopPhases(frameCount, limit) {
 		const ring = _phaseRing[p];
 		let sum = 0;
 		let max = 0;
-		for (let k = _total - 1; k >= _total - n; --k) {
+		for (let k = _total$1 - 1; k >= _total$1 - n; --k) {
 			const v = ring[k % DETAIL_RING];
 			sum += v;
 			if (v > max) max = v;
@@ -397,11 +397,11 @@ function recentTopPhases(frameCount, limit) {
 * @returns {number}
 */
 function recentCounterAvg(id, frameCount) {
-	const n = Math.min(frameCount, Math.min(_total, DETAIL_RING));
+	const n = Math.min(frameCount, Math.min(_total$1, DETAIL_RING));
 	if (!n) return 0;
 	const ring = _counterRing[id];
 	let sum = 0;
-	for (let k = _total - 1; k >= _total - n; --k) sum += ring[k % DETAIL_RING];
+	for (let k = _total$1 - 1; k >= _total$1 - n; --k) sum += ring[k % DETAIL_RING];
 	return sum / n;
 }
 /**
@@ -417,7 +417,7 @@ function updateOverlay() {
 	let worst = 0;
 	let draws = 0;
 	let elapsed = 0;
-	for (let k = _total - 1; k >= Math.max(0, _total - MAX_FRAMES) && elapsed < 1e3; --k) {
+	for (let k = _total$1 - 1; k >= Math.max(0, _total$1 - MAX_FRAMES) && elapsed < 1e3; --k) {
 		const i = k % MAX_FRAMES;
 		frames++;
 		elapsed += _interval[i];
@@ -457,7 +457,7 @@ function updateOverlay() {
 	if (now - _lastFrameStart > 1e3) text += "\n(no frames)";
 	_overlay$1.textContent = text;
 }
-var MAX_FRAMES, DETAIL_RING, HITCH_MS, SLOW_MS, MAX_SLOW, MAX_LOAF, DRAW_CALLS, TEX_UPLOAD_CALLS, BUFFER_UPLOAD_CALLS, GL_SYNC_CALLS, SHADER_COMPILE_CALLS, PHASE_DEFS, PHASE$1, PHASE_COUNT, PHASE_LABELS, PHASE_GROUPS, COUNTER_DEFS, COUNTER, COUNTER_COUNT, COUNTER_LABELS, _interval, _work, _outside, _rafDelay, _draws, _total, _pending$5, _pendingOutside, _pendingRafDelay, _windowStart, _frameStart, _lastFrameEnd, _frameTime$1, _lastFrameStart, _frameDraws, _frameVertices, _totalVertices, _framePhaseMs, _framePhaseCalls, _phaseTotalMs, _phaseTotalCalls, _phaseMaxMs, _phaseLastMs, _phaseRing, _frameCounter, _counterTotal, _counterMax, _counterLast, _counterRing, _effectStats, _packetStats, _callbackStats, _postProcessStats, _loafEntries, _loafTotal, _loafBlockingSum, _loafStyleLayoutSum, _loafObserver, _longTaskObserver, _gl$7, _overlay$1, _overlayTimer, _overlayMode, _liveTimer, _liveIntervalMs, _mapStart, _mapName$6, _mapReady, _slow, _slowTotal, _marks, PerfProbe;
+var MAX_FRAMES, DETAIL_RING, HITCH_MS, SLOW_MS, MAX_SLOW, MAX_LOAF, DRAW_CALLS, TEX_UPLOAD_CALLS, BUFFER_UPLOAD_CALLS, GL_SYNC_CALLS, SHADER_COMPILE_CALLS, PHASE_DEFS, PHASE$1, PHASE_COUNT, PHASE_LABELS, PHASE_GROUPS, COUNTER_DEFS, COUNTER, COUNTER_COUNT, COUNTER_LABELS, _interval, _work, _outside, _rafDelay, _draws, _total$1, _pending$6, _pendingOutside, _pendingRafDelay, _windowStart, _frameStart, _lastFrameEnd, _frameTime$1, _lastFrameStart, _frameDraws, _frameVertices, _totalVertices, _framePhaseMs, _framePhaseCalls, _phaseTotalMs, _phaseTotalCalls, _phaseMaxMs, _phaseLastMs, _phaseRing, _frameCounter, _counterTotal, _counterMax, _counterLast, _counterRing, _effectStats, _packetStats, _callbackStats, _postProcessStats, _loafEntries, _loafTotal, _loafBlockingSum, _loafStyleLayoutSum, _loafObserver, _longTaskObserver, _gl$7, _overlay$1, _overlayTimer, _overlayMode, _liveTimer, _liveIntervalMs, _mapStart, _mapName$6, _mapReady, _slow, _slowTotal, _marks, PerfProbe;
 var init_PerfProbe = __esmMin((() => {
 	init_Configs();
 	MAX_FRAMES = 36e3;
@@ -910,8 +910,8 @@ var init_PerfProbe = __esmMin((() => {
 	_outside = new Float32Array(MAX_FRAMES);
 	_rafDelay = new Float32Array(MAX_FRAMES);
 	_draws = new Uint32Array(MAX_FRAMES);
-	_total = 0;
-	_pending$5 = 0;
+	_total$1 = 0;
+	_pending$6 = 0;
 	_pendingOutside = 0;
 	_pendingRafDelay = 0;
 	_windowStart = 0;
@@ -1150,7 +1150,7 @@ var init_PerfProbe = __esmMin((() => {
 			const perfNow = performance.now();
 			_frameStart = perfNow;
 			_frameTime$1 = now;
-			_pending$5 = _lastFrameStart ? now - _lastFrameStart : 0;
+			_pending$6 = _lastFrameStart ? now - _lastFrameStart : 0;
 			_pendingOutside = _lastFrameEnd ? Math.max(0, perfNow - _lastFrameEnd) : 0;
 			_pendingRafDelay = now > 0 && Math.abs(perfNow - now) < 6e4 ? Math.max(0, perfNow - now) : 0;
 			_lastFrameStart = now;
@@ -1165,10 +1165,10 @@ var init_PerfProbe = __esmMin((() => {
 			const endNow = performance.now();
 			const workMs = endNow - _frameStart;
 			_lastFrameEnd = endNow;
-			if (_pending$5 > 0) {
-				const i = _total % MAX_FRAMES;
-				const d = _total % DETAIL_RING;
-				_interval[i] = _pending$5;
+			if (_pending$6 > 0) {
+				const i = _total$1 % MAX_FRAMES;
+				const d = _total$1 % DETAIL_RING;
+				_interval[i] = _pending$6;
 				_work[i] = workMs;
 				_outside[i] = _pendingOutside;
 				_rafDelay[i] = _pendingRafDelay;
@@ -1190,9 +1190,9 @@ var init_PerfProbe = __esmMin((() => {
 					if (v > _counterMax[c]) _counterMax[c] = v;
 					_counterLast[c] = v;
 				}
-				if (_pending$5 > SLOW_MS) logSlow(_pending$5, workMs, _pendingOutside, _pendingRafDelay, _frameDraws);
-				_total++;
-				_pending$5 = 0;
+				if (_pending$6 > SLOW_MS) logSlow(_pending$6, workMs, _pendingOutside, _pendingRafDelay, _frameDraws);
+				_total$1++;
+				_pending$6 = 0;
 			}
 			_framePhaseMs.fill(0);
 			_framePhaseCalls.fill(0);
@@ -1221,7 +1221,7 @@ var init_PerfProbe = __esmMin((() => {
 		static stop() {
 			_lastFrameStart = 0;
 			_lastFrameEnd = 0;
-			_pending$5 = 0;
+			_pending$6 = 0;
 			_pendingOutside = 0;
 		}
 		/**
@@ -1248,8 +1248,8 @@ var init_PerfProbe = __esmMin((() => {
 		* happens once.
 		*/
 		static reset() {
-			_total = 0;
-			_pending$5 = 0;
+			_total$1 = 0;
+			_pending$6 = 0;
 			_pendingOutside = 0;
 			_pendingRafDelay = 0;
 			_lastFrameStart = 0;
@@ -1291,7 +1291,7 @@ var init_PerfProbe = __esmMin((() => {
 		* @return {Array<object>}
 		*/
 		static breakdown(includeZero = false) {
-			const frames = _total;
+			const frames = _total$1;
 			const kept = Math.min(frames, DETAIL_RING);
 			let totalWork = 0;
 			const workKept = Math.min(frames, MAX_FRAMES);
@@ -1325,7 +1325,7 @@ var init_PerfProbe = __esmMin((() => {
 		* @return {Array<object>}
 		*/
 		static counters(includeZero = false) {
-			const frames = _total;
+			const frames = _total$1;
 			const kept = Math.min(frames, DETAIL_RING);
 			const rows = [];
 			for (let c = 0; c < COUNTER_COUNT; ++c) {
@@ -1348,7 +1348,7 @@ var init_PerfProbe = __esmMin((() => {
 		* @return {Array<object>}
 		*/
 		static effects() {
-			const frames = Math.max(1, _total);
+			const frames = Math.max(1, _total$1);
 			const rows = [];
 			for (const e of _effectStats.values()) rows.push({
 				effect: e.name,
@@ -1387,7 +1387,7 @@ var init_PerfProbe = __esmMin((() => {
 		* @return {Array<object>}
 		*/
 		static callbacks() {
-			const frames = Math.max(1, _total);
+			const frames = Math.max(1, _total$1);
 			const rows = [];
 			for (const c of _callbackStats.values()) rows.push({
 				callback: c.name,
@@ -1405,7 +1405,7 @@ var init_PerfProbe = __esmMin((() => {
 		* @return {Array<object>}
 		*/
 		static postProcess() {
-			const frames = Math.max(1, _total);
+			const frames = Math.max(1, _total$1);
 			const rows = [];
 			for (const p of _postProcessStats.values()) rows.push({
 				pass: p.name,
@@ -1437,7 +1437,7 @@ var init_PerfProbe = __esmMin((() => {
 		*/
 		static stats() {
 			const seconds = (performance.now() - _windowStart) / 1e3;
-			const kept = Math.min(_total, MAX_FRAMES);
+			const kept = Math.min(_total$1, MAX_FRAMES);
 			const draws = summarize(_draws, kept);
 			let hitches = 0;
 			let drawing = 0;
@@ -1448,7 +1448,7 @@ var init_PerfProbe = __esmMin((() => {
 			const memory = performance.memory;
 			const topPhases = PerfProbe.breakdown(false).filter((p) => p.phase !== "loop.mapRender" && p.phase !== "map.entities" && p.phase !== "ent.gui").slice(0, 10);
 			return {
-				frames: _total,
+				frames: _total$1,
 				kept,
 				seconds: round1(seconds),
 				drawingSeconds: round1(drawing / 1e3),
@@ -1458,7 +1458,7 @@ var init_PerfProbe = __esmMin((() => {
 				outsideMs: summarize(_outside, kept),
 				rafDelayMs: summarize(_rafDelay, kept),
 				drawCalls: draws,
-				verticesPerFrame: _total ? Math.round(_totalVertices / _total) : 0,
+				verticesPerFrame: _total$1 ? Math.round(_totalVertices / _total$1) : 0,
 				hitches,
 				slowFrames: _slowTotal,
 				heapMB: memory ? Math.round(memory.usedJSHeapSize / 1048576) : null,
@@ -1667,7 +1667,7 @@ var init_PerfProbe = __esmMin((() => {
 			if (!intervalMs || intervalMs <= 0) return false;
 			_liveIntervalMs = Math.max(500, intervalMs | 0);
 			_liveTimer = setInterval(() => {
-				if (!PerfProbe.enabled || _total === 0) return;
+				if (!PerfProbe.enabled || _total$1 === 0) return;
 				const s = PerfProbe.stats();
 				const top = s.topPhases.slice(0, 6).map((p) => `${p.phase}=${p.avgMs}ms(max ${p.maxMs})`).join(" | ");
 				console.log(`[PerfProbe Live] ${s.fps}fps frame=${s.frameMs.avg}ms(p99:${s.frameMs.p99}) work=${s.workMs.avg}ms outside=${s.outsideMs.avg}ms raf+${s.rafDelayMs.avg}ms draws=${s.drawCalls.avg} | ${top}`);
@@ -81515,8 +81515,8 @@ function UIClamp(el, WIDTH, HEIGHT, magnet) {
 function onIntersect(entries) {
 	for (const entry of entries) {
 		if (!entry.isIntersecting) continue;
-		const callbacks = _pending$4.get(entry.target);
-		_pending$4.delete(entry.target);
+		const callbacks = _pending$5.get(entry.target);
+		_pending$5.delete(entry.target);
 		_observer.unobserve(entry.target);
 		for (const callback of callbacks || []) try {
 			callback();
@@ -81535,7 +81535,7 @@ function onIntersect(entries) {
 function pendingWithin(host) {
 	const elements = [host, ...host.querySelectorAll("*")];
 	if (host.shadowRoot) elements.push(...host.shadowRoot.querySelectorAll("*"));
-	return elements.filter((element) => _pending$4.has(element));
+	return elements.filter((element) => _pending$5.has(element));
 }
 /**
 * @param {Element} element
@@ -81546,18 +81546,18 @@ function whenDrawn(element, callback) {
 		callback();
 		return;
 	}
-	const callbacks = _pending$4.get(element);
+	const callbacks = _pending$5.get(element);
 	if (callbacks) {
 		callbacks.push(callback);
 		return;
 	}
-	_pending$4.set(element, [callback]);
+	_pending$5.set(element, [callback]);
 	_observer ??= new IntersectionObserver(onIntersect);
 	_observer.observe(element);
 }
-var _pending$4, _observer;
+var _pending$5, _observer;
 var init_WhenDrawn = __esmMin((() => {
-	_pending$4 = /* @__PURE__ */ new WeakMap();
+	_pending$5 = /* @__PURE__ */ new WeakMap();
 	_observer = null;
 	/**
 	* Stop watching what waits under a window taken off the page, so the
@@ -107778,7 +107778,7 @@ function fetchFile$7(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$9() {
+async function createVm$11() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -107825,7 +107825,7 @@ async function load$9(luaPath, vm) {
 	const path = luaPath + "mapskydata/mapskydata.lub";
 	const data = await fetchFile$7(path);
 	if (!data) return false;
-	vm = vm || await createVm$9();
+	vm = vm || await createVm$11();
 	vm.mountFile(path, data);
 	try {
 		await vm.doFile(path);
@@ -107956,14 +107956,14 @@ function bind$2(vm, useNew) {
 	const isTop = getFunction(vm, "IsTopLayer");
 	const priority = vm.global.get("TB_Layer_Priority");
 	const isHelm = priority && typeof priority.IsHelmRobe === "function" ? priority.IsHelmRobe : null;
-	state$1.drawOnTop = onTop;
-	state$1.isTopLayer = isTop;
-	state$1.isHelmRobe = isHelm;
-	state$1.onTopCache.clear();
-	state$1.topCache.clear();
-	state$1.helmCache.clear();
+	state$2.drawOnTop = onTop;
+	state$2.isTopLayer = isTop;
+	state$2.isHelmRobe = isHelm;
+	state$2.onTopCache.clear();
+	state$2.topCache.clear();
+	state$2.helmCache.clear();
 }
-async function createVm$8() {
+async function createVm$10() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -107977,13 +107977,13 @@ async function createVm$8() {
 * Forget the last server's lua: no placement (the caller's own guess) and no robe alpha
 */
 function reset$4() {
-	state$1.robeAlpha.clear();
-	state$1.drawOnTop = null;
-	state$1.isTopLayer = null;
-	state$1.isHelmRobe = null;
-	state$1.onTopCache.clear();
-	state$1.topCache.clear();
-	state$1.helmCache.clear();
+	state$2.robeAlpha.clear();
+	state$2.drawOnTop = null;
+	state$2.isTopLayer = null;
+	state$2.isHelmRobe = null;
+	state$2.onTopCache.clear();
+	state$2.topCache.clear();
+	state$2.helmCache.clear();
 }
 /**
 * Load the robe layer lua, in the client's order
@@ -107993,14 +107993,14 @@ function reset$4() {
 */
 async function load$8(luaPath, vm) {
 	reset$4();
-	vm = vm || await createVm$8();
+	vm = vm || await createVm$10();
 	for (const file of DATA_FILES) await runFile$1(vm, luaPath + file);
 	const useNew = await runFile$1(vm, luaPath + "spreditinfo/_new_2dlayerdir_f.lub");
 	if (useNew) for (const file of NEW_FILES) await runFile$1(vm, luaPath + file);
 	bind$2(vm, useNew);
 	for (const file of ALPHA_FILES) await runFile$1(vm, luaPath + file);
 	await loadRobeAlpha(vm);
-	return !!state$1.drawOnTop;
+	return !!state$2.drawOnTop;
 }
 /**
 * CSession::LoadRobeAlpha: indexes 1 to 999 until one gives robe 0. Lua gives the four values at once (a JS call
@@ -108009,7 +108009,7 @@ async function load$8(luaPath, vm) {
 * @param {object} vm
 */
 async function loadRobeAlpha(vm) {
-	state$1.robeAlpha.clear();
+	state$2.robeAlpha.clear();
 	if (!getFunction(vm, "querytransparentiteminfo")) return;
 	try {
 		await vm.doString("local t = {} for i = 1, 999 do local r, a, b, p = querytransparentiteminfo(i) if not r or r == 0 then break end t[#t + 1] = r .. ',' .. a .. ',' .. b .. ',' .. p end __ROBE_ALPHA = table.concat(t, ' ')");
@@ -108025,10 +108025,10 @@ async function loadRobeAlpha(vm) {
 * @param {string} list "robe,from,to,period" records separated by spaces
 */
 function setRobeAlpha(list) {
-	state$1.robeAlpha.clear();
+	state$2.robeAlpha.clear();
 	for (const record of list.split(" ")) {
 		const [robe, from, to, period] = record.split(",").map(Number);
-		if (robe) state$1.robeAlpha.set(robe, {
+		if (robe) state$2.robeAlpha.set(robe, {
 			from: from | 0,
 			to: to | 0,
 			period: period | 0
@@ -108043,7 +108043,7 @@ function setRobeAlpha(list) {
 * @returns {number|null} 0-255, null for a robe the lua does not list
 */
 function robeAlpha(robe, now) {
-	const alpha = state$1.robeAlpha.get(robe);
+	const alpha = state$2.robeAlpha.get(robe);
 	if (!alpha) return null;
 	const f = Math.fround;
 	const range = Math.abs(alpha.to - alpha.from);
@@ -108073,9 +108073,9 @@ function call$2(fn, cache, key, args, fallback) {
 * @returns {boolean|null} whether the robe is drawn after the body (null: no lua)
 */
 function drawOnTop(robe, sex, job, action, frame) {
-	if (!state$1.drawOnTop) return null;
+	if (!state$2.drawOnTop) return null;
 	const key = `${robe}:${sex}:${job}:${action}:${frame}`;
-	return call$2(state$1.drawOnTop, state$1.onTopCache, key, [
+	return call$2(state$2.drawOnTop, state$2.onTopCache, key, [
 		robe,
 		sex,
 		job,
@@ -108087,15 +108087,15 @@ function drawOnTop(robe, sex, job, action, frame) {
 * @returns {boolean} a robe drawn on top goes after every layer
 */
 function isTopLayer(robe) {
-	if (!state$1.isTopLayer) return false;
-	return call$2(state$1.isTopLayer, state$1.topCache, robe, [robe], false);
+	if (!state$2.isTopLayer) return false;
+	return call$2(state$2.isTopLayer, state$2.topCache, robe, [robe], false);
 }
 /**
 * @returns {boolean} the robe is drawn as a headgear
 */
 function isHelmRobe(robe) {
-	if (!state$1.isHelmRobe) return false;
-	return call$2(state$1.isHelmRobe, state$1.helmCache, robe, [robe], false);
+	if (!state$2.isHelmRobe) return false;
+	return call$2(state$2.isHelmRobe, state$2.helmCache, robe, [robe], false);
 }
 /**
 * Where the robe goes this frame, as the client's SpriteLayerRenderer puts it
@@ -108104,12 +108104,12 @@ function isHelmRobe(robe) {
 */
 function placement(robe, sex, job, action, frame, dead) {
 	if (robe <= 0) return "none";
-	if (!state$1.drawOnTop) return null;
+	if (!state$2.drawOnTop) return null;
 	if (isHelmRobe(robe) || dead) return "none";
 	if (!drawOnTop(robe, sex, job, action, frame)) return "first";
 	return isTopLayer(robe) ? "last" : "afterBody";
 }
-var DATA_FILES, NEW_FILES, ALPHA_FILES, state$1, RobeLayer_default;
+var DATA_FILES, NEW_FILES, ALPHA_FILES, state$2, RobeLayer_default;
 var init_RobeLayer = __esmMin((() => {
 	init_Client();
 	init_preload_helper();
@@ -108133,7 +108133,7 @@ var init_RobeLayer = __esmMin((() => {
 		"spreditinfo/_new_smalllayerdir_female.lub"
 	];
 	ALPHA_FILES = ["transparentitem/transparentitem.lub", "transparentitem/transparentitem_f.lub"];
-	state$1 = {
+	state$2 = {
 		/** @type {Map<number, {from: number, to: number, period: number}>} CSession::m_robeAlpha */
 		robeAlpha: /* @__PURE__ */ new Map(),
 		drawOnTop: null,
@@ -108162,7 +108162,7 @@ function fetchFile$5(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$7() {
+async function createVm$9() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -108197,7 +108197,7 @@ function setOffsets(list) {
 */
 async function load$7(luaPath, vm) {
 	reset$3();
-	vm = vm || await createVm$7();
+	vm = vm || await createVm$9();
 	for (const file of FILES$5) {
 		const data = await fetchFile$5(luaPath + file);
 		if (!data) return 0;
@@ -108611,7 +108611,7 @@ function fetchFile$4(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$6() {
+async function createVm$8() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -108671,7 +108671,7 @@ async function load$6(luaPath, vm) {
 	reset$2();
 	const files = await Promise.all(FILES$4.map((name) => fetchFile$4(luaPath + name)));
 	if (!files[4] || !files[5]) return false;
-	vm = vm || await createVm$6();
+	vm = vm || await createVm$8();
 	const mounted = [];
 	try {
 		for (let i = 0; i < FILES$4.length; i++) {
@@ -108856,7 +108856,7 @@ function fetchFile$3(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$5() {
+async function createVm$7() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -108913,7 +108913,7 @@ async function load$5(vm, files = FILES$3) {
 		}
 	}
 	if (!file) return false;
-	vm = vm || await createVm$5();
+	vm = vm || await createVm$7();
 	vm.global.set("AddItem", (job, size) => {
 		if (typeof job !== "number" || typeof size !== "number") return [false, "argument is must number"];
 		addItem$2(job | 0, size);
@@ -146529,7 +146529,7 @@ var init_HtmlHelper = __esmMin((() => {
 * Render background (or a black background if no image is loaded yet)
 */
 function render$16() {
-	_ctx$5.clearRect(0, 0, _canvas$1.width, _canvas$1.height);
+	_ctx$7.clearRect(0, 0, _canvas$2.width, _canvas$2.height);
 	if (Background._progress > -1) Background.setPercent(Background._progress);
 }
 /**
@@ -146556,7 +146556,7 @@ function transition(callback) {
 	});
 	Background._overlayAnim = anim;
 }
-var _overlay, _container, _canvas$1, _ctx$5, Background;
+var _overlay, _container, _canvas$2, _ctx$7, Background;
 var init_Background = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -146582,14 +146582,14 @@ var init_Background = __esmMin((() => {
 		height: "100%",
 		backgroundColor: "black"
 	});
-	_canvas$1 = document.createElement("canvas");
-	Object.assign(_canvas$1.style, {
+	_canvas$2 = document.createElement("canvas");
+	Object.assign(_canvas$2.style, {
 		position: "absolute",
 		top: "0",
 		left: "0",
 		zIndex: "2"
 	});
-	_ctx$5 = _canvas$1.getContext("2d");
+	_ctx$7 = _canvas$2.getContext("2d");
 	Background = class Background {
 		/**
 		* Background loading progress
@@ -146616,7 +146616,7 @@ var init_Background = __esmMin((() => {
 		static init(loading) {
 			let i;
 			Background._progress = 0;
-			_canvas$1.style.zIndex = "1";
+			_canvas$2.style.zIndex = "1";
 			render$16();
 			if (loading) {
 				Background._loading = loading;
@@ -146629,8 +146629,8 @@ var init_Background = __esmMin((() => {
 		* Resize the background
 		*/
 		static resize(width, height) {
-			_canvas$1.width = width;
-			_canvas$1.height = height;
+			_canvas$2.width = width;
+			_canvas$2.height = height;
 			Object.assign(_overlay.style, {
 				width: width + "px",
 				height: height + "px"
@@ -146639,7 +146639,7 @@ var init_Background = __esmMin((() => {
 				width: width + "px",
 				height: height + "px"
 			});
-			_ctx$5.clearRect(0, 0, width, height);
+			_ctx$7.clearRect(0, 0, width, height);
 			render$16();
 		}
 		/**
@@ -146699,7 +146699,7 @@ var init_Background = __esmMin((() => {
 			}
 			if (!exist) transition(() => {
 				document.body.appendChild(_container);
-				document.body.appendChild(_canvas$1);
+				document.body.appendChild(_canvas$2);
 				if (callback) callback();
 			});
 		}
@@ -146740,7 +146740,7 @@ var init_Background = __esmMin((() => {
 		static setLoading(callback) {
 			const index = Math.floor(Math.random() * Background._loading.length);
 			Background.setImage(Background._loading[index] || "loading01.jpg", () => {
-				_canvas$1.style.zIndex = "999";
+				_canvas$2.style.zIndex = "999";
 				Background.setPercent(0);
 				if (callback) callback();
 			});
@@ -146751,18 +146751,18 @@ var init_Background = __esmMin((() => {
 		* @param {function} callback once the overlay hide the window (optional)
 		*/
 		static remove(callback) {
-			const removal = { zIndex: [_container.style.zIndex, _canvas$1.style.zIndex] };
+			const removal = { zIndex: [_container.style.zIndex, _canvas$2.style.zIndex] };
 			Background._removal = removal;
 			_container.style.zIndex = "1008";
-			_canvas$1.style.zIndex = "1009";
+			_canvas$2.style.zIndex = "1009";
 			transition(() => {
-				if (Background._removal !== removal) [_container.style.zIndex, _canvas$1.style.zIndex] = removal.zIndex;
+				if (Background._removal !== removal) [_container.style.zIndex, _canvas$2.style.zIndex] = removal.zIndex;
 				else {
 					Background._removal = null;
 					_container.style.zIndex = "0";
-					_canvas$1.style.zIndex = "0";
+					_canvas$2.style.zIndex = "0";
 					if (_container.parentNode) _container.parentNode.removeChild(_container);
-					if (_canvas$1.parentNode) _canvas$1.parentNode.removeChild(_canvas$1);
+					if (_canvas$2.parentNode) _canvas$2.parentNode.removeChild(_canvas$2);
 					_container.innerHTML = "";
 					_container.style.backgroundImage = "none";
 				}
@@ -146778,16 +146778,16 @@ var init_Background = __esmMin((() => {
 			Background._progress = Math.min(Math.floor(percent), 100);
 			const width = 240;
 			const height = 15;
-			const x = Math.floor((_canvas$1.width - width) * .5);
-			const y = Math.floor(_canvas$1.height * .75);
-			_ctx$5.fillStyle = "rgb(0,255,255)";
-			_ctx$5.fillRect(x, y, width, height);
-			_ctx$5.fillStyle = "rgb(140,140,140)";
-			_ctx$5.fillRect(x + 1, y + 1, 238, 13);
-			_ctx$5.fillStyle = "rgb(66,99,165)";
-			_ctx$5.fillRect(x + 2, y + 2, Math.floor(percent * 236 * .01), 11);
-			_ctx$5.fillStyle = "rgb(255,255,0)";
-			_ctx$5.fillText(percent + "%", Math.floor((_canvas$1.width - _ctx$5.measureText(percent + "%").width) * .5), y + 11);
+			const x = Math.floor((_canvas$2.width - width) * .5);
+			const y = Math.floor(_canvas$2.height * .75);
+			_ctx$7.fillStyle = "rgb(0,255,255)";
+			_ctx$7.fillRect(x, y, width, height);
+			_ctx$7.fillStyle = "rgb(140,140,140)";
+			_ctx$7.fillRect(x + 1, y + 1, 238, 13);
+			_ctx$7.fillStyle = "rgb(66,99,165)";
+			_ctx$7.fillRect(x + 2, y + 2, Math.floor(percent * 236 * .01), 11);
+			_ctx$7.fillStyle = "rgb(255,255,0)";
+			_ctx$7.fillText(percent + "%", Math.floor((_canvas$2.width - _ctx$7.measureText(percent + "%").width) * .5), y + 11);
 		}
 	};
 }));
@@ -147633,7 +147633,7 @@ var init_Ground = __esmMin((() => {
 * animation frames when an idle merchant only renders a handful of frames).
 */
 function packFrame(spr, frame) {
-	const generation = _generation$6;
+	const generation = _generation$7;
 	if (!frame || !frame.data || frame.width <= 0 || frame.height <= 0) {
 		if (frame) {
 			frame._atlas = null;
@@ -147655,7 +147655,7 @@ function packFrame(spr, frame) {
 			spr._atlasRelease = null;
 			spr._atlasState = null;
 			spr._atlasGeneration = 0;
-			if (generation !== _generation$6) return;
+			if (generation !== _generation$7) return;
 			if (state.indexLayers.size && _index$1) _index$1.release(state.indexLayers);
 			if (state.rgbaLayers.size && _rgba) _rgba.release(state.rgbaLayers);
 			for (let i = 0; i < state.frames.length; ++i) {
@@ -147687,7 +147687,7 @@ function packFrame(spr, frame) {
 	state.frames.push(frame);
 	return rect;
 }
-var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, SHELF_BUCKETS, _uploadIndexBuf, _uploadRgbaBuf, ArrayAtlas, _gl$6, _generation$6, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
+var PALETTE_ROWS, UNIT_INDEX, UNIT_RGBA, UNIT_PALETTES, SHELF_BUCKETS, _uploadIndexBuf, _uploadRgbaBuf, ArrayAtlas, _gl$6, _generation$7, _index$1, _rgba, _palettes, _paletteRows, _paletteNext, SpriteAtlas;
 var init_SpriteAtlas = __esmMin((() => {
 	init_Graphics();
 	init_PerfProbe();
@@ -147926,7 +147926,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		}
 	};
 	_gl$6 = null;
-	_generation$6 = 0;
+	_generation$7 = 0;
 	_index$1 = null;
 	_rgba = null;
 	_palettes = null;
@@ -147956,7 +147956,7 @@ var init_SpriteAtlas = __esmMin((() => {
 			}
 			if (_palettes) _gl$6.deleteTexture(_palettes);
 			_gl$6 = gl;
-			_generation$6++;
+			_generation$7++;
 			_index$1 = new ArrayAtlas(gl, false, 2048, 8, 32);
 			_rgba = new ArrayAtlas(gl, true, 2048, 4, 32);
 			_palettes = gl.createTexture();
@@ -148002,7 +148002,7 @@ var init_SpriteAtlas = __esmMin((() => {
 		* @returns {object|null} { rgba, layer, u0, v0, u1, v1 }, or null if it has no room
 		*/
 		static frame(spr, frame) {
-			if (frame._atlasGen === _generation$6) return frame._atlas;
+			if (frame._atlasGen === _generation$7) return frame._atlas;
 			const packT0 = PerfProbe.enabled ? performance.now() : 0;
 			const rect = packFrame(spr, frame);
 			if (PerfProbe.enabled) {
@@ -148778,7 +148778,7 @@ function syncAfterBatch() {
 	_texture$6 = null;
 	_groupId++;
 }
-var mat4$25, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$40, _buffer$22, _ctx$4, _gl$4, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$6, _usepal, _pos$9, _matrix$7, _size$10, _offset, SpriteRenderer;
+var mat4$25, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$40, _buffer$22, _ctx$6, _gl$4, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$6, _usepal, _pos$9, _matrix$7, _size$10, _offset, SpriteRenderer;
 var init_SpriteRenderer = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -148812,17 +148812,17 @@ var init_SpriteRenderer = __esmMin((() => {
 				_size$10[1] *= -1;
 			}
 			const canvas = getFrameCanvas(_cache, frame, pal, this.color);
-			_ctx$4.save();
-			_ctx$4.translate(_x | 0, _y | 0);
-			_ctx$4.rotate(this.angle / 180 * Math.PI);
-			_ctx$4.scale(scale_x, scale_y);
-			_ctx$4.drawImage(canvas, 0, 0, width, height, -_size$10[0] >> 1, -_size$10[1] >> 1, _size$10[0] | 0, _size$10[1] | 0);
-			_ctx$4.restore();
+			_ctx$6.save();
+			_ctx$6.translate(_x | 0, _y | 0);
+			_ctx$6.rotate(this.angle / 180 * Math.PI);
+			_ctx$6.scale(scale_x, scale_y);
+			_ctx$6.drawImage(canvas, 0, 0, width, height, -_size$10[0] >> 1, -_size$10[1] >> 1, _size$10[0] | 0, _size$10[1] | 0);
+			_ctx$6.restore();
 		};
 	})();
 	_program$40 = null;
 	_buffer$22 = null;
-	_ctx$4 = null;
+	_ctx$6 = null;
 	_gl$4 = null;
 	_groupId = 0;
 	_lastGroupId = 0;
@@ -148854,12 +148854,12 @@ var init_SpriteRenderer = __esmMin((() => {
 		}
 		static renderCanvas(canvas) {
 			if (this.render !== RenderCanvas2D) return false;
-			_ctx$4.save();
-			_ctx$4.translate(_pos$9[0] + this.offset[0], _pos$9[1] + this.offset[1] - 17.5);
-			_ctx$4.rotate(this.angle / 180 * Math.PI);
-			_ctx$4.scale(Math.sign(this.size[0]) || 1, Math.sign(this.size[1]) || 1);
-			_ctx$4.drawImage(canvas, -Math.abs(this.size[0]) / 2, -Math.abs(this.size[1]) / 2, Math.abs(this.size[0]), Math.abs(this.size[1]));
-			_ctx$4.restore();
+			_ctx$6.save();
+			_ctx$6.translate(_pos$9[0] + this.offset[0], _pos$9[1] + this.offset[1] - 17.5);
+			_ctx$6.rotate(this.angle / 180 * Math.PI);
+			_ctx$6.scale(Math.sign(this.size[0]) || 1, Math.sign(this.size[1]) || 1);
+			_ctx$6.drawImage(canvas, -Math.abs(this.size[0]) / 2, -Math.abs(this.size[1]) / 2, Math.abs(this.size[0]), Math.abs(this.size[1]));
+			_ctx$6.restore();
 			return true;
 		}
 		/**
@@ -149050,7 +149050,7 @@ var init_SpriteRenderer = __esmMin((() => {
 		* @param {number} y position
 		*/
 		static bind2DContext(ctx, x, y) {
-			_ctx$4 = ctx;
+			_ctx$6 = ctx;
 			_pos$9[0] = x;
 			_pos$9[1] = y;
 			this.render = RenderCanvas2D;
@@ -162910,6 +162910,75 @@ function searchStoreItemSize(second) {
 	const options = second || PacketVerManager_default.value >= 20150226 ? 25 : 0;
 	return 88 + idSize + 1 + 4 + 2 + 1 + idSize * 4 + options + (second ? 1 : 0);
 }
+/**
+* The tag and rune of 0x0bce, 0x0bd0, 0x0bd2 and 0x0bd6 (RuneItemPacket, RuneSetEquipPacket)
+*
+* @param {number} id - packet id
+* @param {string} name
+* @return {function}
+*/
+function runeRequest(id, name) {
+	const Packet = function() {
+		this.tagId = 0;
+		this.runeId = 0;
+	};
+	Object.defineProperty(Packet, "name", { value: name });
+	Packet.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(8);
+		pkt_buf.writeShort(id);
+		pkt_buf.writeUShort(this.tagId);
+		pkt_buf.writeULong(this.runeId);
+		return pkt_buf;
+	};
+	return Packet;
+}
+/**
+* The list header the client reads (RuneListPacket): a byte, the tag, the
+* count; the count is taken from the length when the two disagree
+*
+* @param {object} fp
+* @param {number} end
+* @param {number} entrySize
+* @param {function} readEntry
+* @return {{tagId: number, list: Array}}
+*/
+function readRuneList(fp, end, entrySize, readEntry) {
+	fp.readUChar();
+	const tagId = fp.readUShort();
+	let count = fp.readUShort();
+	const room = Math.max(0, Math.floor((end - fp.tell()) / entrySize));
+	if (count * entrySize !== end - fp.tell()) count = room;
+	count = Math.min(count, room);
+	const list = [];
+	for (let i = 0; i < count; i++) list.push(readEntry());
+	return {
+		tagId,
+		list
+	};
+}
+/**
+* PACKET_ZC_RUNE_RESULT: result, tag, rune and, 13 bytes long, two more
+* values (a set's grade and grade level, or the equipped set's grade and
+* active rune count)
+*
+* @param {number} size
+* @param {string} name
+* @return {function}
+*/
+function runeResult(size, name) {
+	const Packet = function(fp) {
+		this.result = fp.readUChar();
+		this.tagId = fp.readUShort();
+		this.runeId = fp.readULong();
+		if (size === 13) {
+			this.grade = fp.readUShort();
+			this.gradeLevel = fp.readUShort();
+		}
+	};
+	Packet.size = size;
+	Object.defineProperty(Packet, "name", { value: name });
+	return Packet;
+}
 var NAME_LENGTH, MAP_NAME_LENGTH_EXT, PACKET, RENEWAL, CLASSIC, UNUSED_PACKET;
 var init_PacketStructure = __esmMin((() => {
 	init_BinaryWriter();
@@ -163251,6 +163320,30 @@ var init_PacketStructure = __esmMin((() => {
 		else pkt_buf.writeShort(187);
 		pkt_buf.writeUShort(this.statusID);
 		pkt_buf.writeUChar(this.changeAmount);
+		return pkt_buf;
+	};
+	PACKET.CZ.REQ_EMOTION_EXPANSION = function PACKET_CZ_REQ_EMOTION_EXPANSION() {
+		this.packId = 0;
+		this.emotionId = 0;
+	};
+	PACKET.CZ.REQ_EMOTION_EXPANSION.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(6);
+		pkt_buf.writeShort(3049);
+		pkt_buf.writeUShort(this.packId);
+		pkt_buf.writeUShort(this.emotionId);
+		return pkt_buf;
+	};
+	PACKET.CZ.REQ_BUY_EMOTION_EXPANSION = function PACKET_CZ_REQ_BUY_EMOTION_EXPANSION() {
+		this.packId = 0;
+		this.itemId = 0;
+		this.price = 0;
+	};
+	PACKET.CZ.REQ_BUY_EMOTION_EXPANSION.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(7);
+		pkt_buf.writeShort(3052);
+		pkt_buf.writeUShort(this.packId);
+		pkt_buf.writeUShort(this.itemId);
+		pkt_buf.writeUChar(this.price);
 		return pkt_buf;
 	};
 	PACKET.CZ.REQ_EMOTION = function PACKET_CZ_REQ_EMOTION() {
@@ -165863,7 +165956,8 @@ var init_PacketStructure = __esmMin((() => {
 	};
 	PACKET.CZ.REQ_TRADE_BUYING_STORE.prototype.build = function() {
 		const ver = this.getPacketVersion();
-		const len = 12 + this.itemList.length * 6;
+		const wideId = PacketVerManager_default.value >= 20181121;
+		const len = 12 + this.itemList.length * (wideId ? 8 : 6);
 		const pkt = new BinaryWriter(len);
 		let i, count;
 		pkt.writeShort(ver[1]);
@@ -165872,7 +165966,8 @@ var init_PacketStructure = __esmMin((() => {
 		pkt.writeULong(this.UniqueID);
 		for (i = 0, count = this.itemList.length; i < count; ++i) {
 			pkt.writeUShort(this.itemList[i].index);
-			pkt.writeUShort(this.itemList[i].ITID);
+			if (wideId) pkt.writeULong(this.itemList[i].ITID);
+			else pkt.writeUShort(this.itemList[i].ITID);
 			pkt.writeShort(this.itemList[i].count);
 		}
 		return pkt;
@@ -166812,11 +166907,37 @@ var init_PacketStructure = __esmMin((() => {
 	};
 	PACKET.ZC.EMOTION_SUCCESS.size = 10;
 	PACKET.ZC.EMOTION_FAIL = function PACKET_ZC_EMOTION_FAIL(fp, end) {
-		this.GID = fp.readULong();
 		this.packID = fp.readUShort();
 		this.emoteID = fp.readUShort();
+		this.result = fp.readUChar();
 	};
-	PACKET.ZC.EMOTION_FAIL.size = 10;
+	PACKET.ZC.EMOTION_FAIL.size = 7;
+	PACKET.ZC.EMOTION_ACQUIRE = function PACKET_ZC_EMOTION_ACQUIRE(fp, end) {
+		this.packID = fp.readUShort();
+		this.hasExpireTime = fp.readUChar();
+		this.expireTime = fp.readULong();
+	};
+	PACKET.ZC.EMOTION_ACQUIRE.size = 9;
+	PACKET.ZC.EMOTION_PURCHASE_RESULT = function PACKET_ZC_EMOTION_PURCHASE_RESULT(fp, end) {
+		this.packID = fp.readUShort();
+		this.result = fp.readUChar();
+	};
+	PACKET.ZC.EMOTION_PURCHASE_RESULT.size = 5;
+	PACKET.ZC.EMOTION_LIST = function PACKET_ZC_EMOTION_LIST(fp, end) {
+		this.serverTime = fp.readLong();
+		this.timeZone = fp.readShort();
+		this.packList = (function() {
+			const count = (end - fp.tell()) / 7 | 0;
+			const out = new Array(count);
+			for (let i = 0; i < count; ++i) out[i] = {
+				packID: fp.readUShort(),
+				hasExpireTime: fp.readUChar(),
+				expireTime: fp.readULong()
+			};
+			return out;
+		})();
+	};
+	PACKET.ZC.EMOTION_LIST.size = -1;
 	PACKET.ZC.USER_COUNT = function PACKET_ZC_USER_COUNT(fp, end) {
 		this.count = fp.readLong();
 	};
@@ -170650,9 +170771,9 @@ var init_PacketStructure = __esmMin((() => {
 	PACKET.AC.OTP_AUTH_ACK.size = 6;
 	PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER = function PACKET_ZC_FAILED_TRADE_BUYING_STORE_TO_SELLER(fp, end) {
 		this.Result = fp.readShort();
-		this.ITID = fp.readUShort();
+		this.ITID = PacketVerManager_default.value >= 20181121 ? fp.readULong() : fp.readUShort();
 	};
-	PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER.size = 6;
+	PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER.size = PacketVerManager_default.value >= 20181121 ? 8 : 6;
 	PACKET.AC.SSO_LOGIN_ACK = function PACKET_AC_SSO_LOGIN_ACK(fp, end) {
 		this.Result = fp.readUShort();
 	};
@@ -175784,6 +175905,108 @@ var init_PacketStructure = __esmMin((() => {
 		this.latitude = fp.readFloat();
 	};
 	PACKET.ZC.VIEW_CAMERAINFO.size = 15;
+	PACKET.CZ.RUNE_REQ_TAG_INFO = function PACKET_CZ_RUNE_REQ_TAG_INFO() {
+		this.tagId = 0;
+	};
+	PACKET.CZ.RUNE_REQ_TAG_INFO.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(4);
+		pkt_buf.writeShort(3019);
+		pkt_buf.writeUShort(this.tagId);
+		return pkt_buf;
+	};
+	PACKET.CZ.RUNE_REQ_ACTIVATE = runeRequest(3022, "PACKET_CZ_RUNE_REQ_ACTIVATE");
+	PACKET.CZ.RUNESET_REQ_ACTIVATE = runeRequest(3024, "PACKET_CZ_RUNESET_REQ_ACTIVATE");
+	PACKET.CZ.RUNESET_REQ_UPGRADE = runeRequest(3026, "PACKET_CZ_RUNESET_REQ_UPGRADE");
+	PACKET.CZ.RUNESET_REQ_EQUIP = runeRequest(3030, "PACKET_CZ_RUNESET_REQ_EQUIP");
+	PACKET.CZ.RUNE_REQ_DECOMPOSE = function PACKET_CZ_RUNE_REQ_DECOMPOSE() {
+		this.itemId = 0;
+		this.index = 0;
+		this.type = 0;
+	};
+	PACKET.CZ.RUNE_REQ_DECOMPOSE.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(14);
+		pkt_buf.writeShort(3032);
+		pkt_buf.writeULong(this.itemId);
+		pkt_buf.writeULong(this.index);
+		pkt_buf.writeULong(this.type);
+		return pkt_buf;
+	};
+	PACKET.CZ.RUNE_UI_OPEN = function PACKET_CZ_RUNE_UI_OPEN() {
+		this.open = 0;
+	};
+	PACKET.CZ.RUNE_UI_OPEN.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(3);
+		pkt_buf.writeShort(3040);
+		pkt_buf.writeUChar(this.open);
+		return pkt_buf;
+	};
+	PACKET.CZ.RUNESET_REQ_REWARD = function PACKET_CZ_RUNESET_REQ_REWARD() {
+		this.tagId = 0;
+		this.runeId = 0;
+		this.step = 0;
+	};
+	PACKET.CZ.RUNESET_REQ_REWARD.prototype.build = function() {
+		const pkt_buf = new BinaryWriter(9);
+		pkt_buf.writeShort(3094);
+		pkt_buf.writeUShort(this.tagId);
+		pkt_buf.writeULong(this.runeId);
+		pkt_buf.writeUChar(this.step);
+		return pkt_buf;
+	};
+	PACKET.ZC.RUNE_ACTIVATION_LIST = function PACKET_ZC_RUNE_ACTIVATION_LIST(fp, end) {
+		const { tagId, list } = readRuneList(fp, end, 4, () => fp.readULong());
+		this.tagId = tagId;
+		this.ids = list;
+	};
+	PACKET.ZC.RUNE_ACTIVATION_LIST.size = -1;
+	PACKET.ZC.RUNESET_GRADE_LIST = function PACKET_ZC_RUNESET_GRADE_LIST(fp, end) {
+		const { tagId, list } = readRuneList(fp, end, 8, () => ({
+			id: fp.readULong(),
+			grade: fp.readUShort(),
+			gradeLevel: fp.readUShort()
+		}));
+		this.tagId = tagId;
+		this.sets = list;
+	};
+	PACKET.ZC.RUNESET_GRADE_LIST.size = -1;
+	PACKET.ZC.RUNESET_REWARD_STEPS = function PACKET_ZC_RUNESET_REWARD_STEPS(fp, end) {
+		const { tagId, list } = readRuneList(fp, end, 5, () => ({
+			id: fp.readULong(),
+			step: fp.readUChar()
+		}));
+		this.tagId = tagId;
+		this.steps = list;
+	};
+	PACKET.ZC.RUNESET_REWARD_STEPS.size = -1;
+	PACKET.ZC.RUNE_ACTIVATE_RESULT = runeResult(9, "PACKET_ZC_RUNE_ACTIVATE_RESULT");
+	PACKET.ZC.RUNESET_ACTIVATE_RESULT = runeResult(13, "PACKET_ZC_RUNESET_ACTIVATE_RESULT");
+	PACKET.ZC.RUNESET_UPGRADE_RESULT = runeResult(13, "PACKET_ZC_RUNESET_UPGRADE_RESULT");
+	PACKET.ZC.RUNESET_CURRENT = runeResult(9, "PACKET_ZC_RUNESET_CURRENT");
+	PACKET.ZC.RUNESET_EQUIP_RESULT = runeResult(9, "PACKET_ZC_RUNESET_EQUIP_RESULT");
+	PACKET.ZC.RUNESET_CURRENT_WITH_GRADE = runeResult(13, "PACKET_ZC_RUNESET_CURRENT_WITH_GRADE");
+	PACKET.ZC.RUNE_DECOMPOSE_RESULT = function PACKET_ZC_RUNE_DECOMPOSE_RESULT(fp) {
+		this.itemIds = [];
+		this.counts = [];
+		for (let i = 0; i < 8; i++) this.itemIds.push(fp.readULong());
+		for (let i = 0; i < 8; i++) this.counts.push(fp.readShort());
+		this.result = fp.readUChar();
+	};
+	PACKET.ZC.RUNE_DECOMPOSE_RESULT.size = 51;
+	PACKET.ZC.RUNE_UI_TOGGLE = function PACKET_ZC_RUNE_UI_TOGGLE(fp) {
+		this.open = fp.readUChar();
+	};
+	PACKET.ZC.RUNE_UI_TOGGLE.size = 3;
+	PACKET.ZC.RUNE_UI_OPEN_REQUEST = function PACKET_ZC_RUNE_UI_OPEN_REQUEST(fp) {
+		this.open = fp.readUChar();
+	};
+	PACKET.ZC.RUNE_UI_OPEN_REQUEST.size = 3;
+	PACKET.ZC.RUNESET_REWARD_RESULT = function PACKET_ZC_RUNESET_REWARD_RESULT(fp) {
+		this.result = fp.readUChar();
+		this.tagId = fp.readUShort();
+		this.runeId = fp.readULong();
+		this.step = fp.readUChar();
+	};
+	PACKET.ZC.RUNESET_REWARD_RESULT.size = 10;
 }));
 // src/Network/PacketVersions.js
 var PacketVersions_default;
@@ -209093,6 +209316,9 @@ var init_PacketRegister = __esmMin((() => {
 		192: PACKET.ZC.EMOTION,
 		3050: PACKET.ZC.EMOTION_SUCCESS,
 		3051: PACKET.ZC.EMOTION_FAIL,
+		3053: PACKET.ZC.EMOTION_ACQUIRE,
+		3054: PACKET.ZC.EMOTION_PURCHASE_RESULT,
+		3062: PACKET.ZC.EMOTION_LIST,
 		194: PACKET.ZC.USER_COUNT,
 		195: PACKET.ZC.SPRITE_CHANGE,
 		196: PACKET.ZC.SELECT_DEALTYPE,
@@ -210000,7 +210226,20 @@ var init_PacketRegister = __esmMin((() => {
 		3077: PACKET.HC.ACCEPT_ENTER_NEO_UNION_HEADER2,
 		3017: PACKET.ZC.CONFIG_INFO_ALL,
 		3059: PACKET.CZ.QUEST_STATUS_REQ,
-		3060: PACKET.ZC.QUEST_STATUS_LIST
+		3060: PACKET.ZC.QUEST_STATUS_LIST,
+		3020: PACKET.ZC.RUNE_ACTIVATION_LIST,
+		3021: PACKET.ZC.RUNESET_GRADE_LIST,
+		3023: PACKET.ZC.RUNE_ACTIVATE_RESULT,
+		3025: PACKET.ZC.RUNESET_ACTIVATE_RESULT,
+		3027: PACKET.ZC.RUNESET_UPGRADE_RESULT,
+		3029: PACKET.ZC.RUNESET_CURRENT,
+		3031: PACKET.ZC.RUNESET_EQUIP_RESULT,
+		3033: PACKET.ZC.RUNE_DECOMPOSE_RESULT,
+		3039: PACKET.ZC.RUNE_UI_TOGGLE,
+		3041: PACKET.ZC.RUNE_UI_OPEN_REQUEST,
+		3058: PACKET.ZC.RUNESET_CURRENT_WITH_GRADE,
+		3093: PACKET.ZC.RUNESET_REWARD_STEPS,
+		3095: PACKET.ZC.RUNESET_REWARD_RESULT
 	};
 }));
 // src/Network/PacketCrypt.js
@@ -213108,7 +213347,7 @@ function newEntry() {
 * @param {*} value
 * @param {?string} [charset] - null for the GRF's
 */
-function luaString$2(value, charset = null) {
+function luaString$4(value, charset = null) {
 	if (value === void 0 || value === null) return "";
 	return typeof value === "string" ? value : CodepageManager.decode(value, charset);
 }
@@ -213117,7 +213356,7 @@ function luaNumber$1(value) {
 	const number = Number(value);
 	return Number.isFinite(number) ? number : 0;
 }
-function loadFile$3(path) {
+function loadFile$5(path) {
 	return new Promise((resolve, reject) => Client.loadFile(path, resolve, reject));
 }
 /**
@@ -213130,7 +213369,7 @@ function trimTitle(title) {
 	const at = title.indexOf("#");
 	return at === -1 ? title : title.slice(0, at);
 }
-var IMAGE_AREA, TIP_IMAGE, INTERFACE_FOLDER, TIPBOX_FILES, TIPBOX_FUNCTIONS, textString, TipBoxManager, luaFunctions$1;
+var IMAGE_AREA, TIP_IMAGE, INTERFACE_FOLDER, TIPBOX_FILES, TIPBOX_FUNCTIONS, textString, TipBoxManager, luaFunctions$2;
 var init_TipBoxManager = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
@@ -213169,7 +213408,7 @@ var init_TipBoxManager = __esmMin((() => {
 		"AddPage",
 		"AddIsTag"
 	];
-	textString = (value) => luaString$2(value, TipBoxManager.textCharset);
+	textString = (value) => luaString$4(value, TipBoxManager.textCharset);
 	TipBoxManager = {
 		/** m_entries, by tip id (a std::map: walked in id order) */
 		entries: /* @__PURE__ */ new Map(),
@@ -213200,7 +213439,7 @@ var init_TipBoxManager = __esmMin((() => {
 		/** @type {Promise<boolean>|null} */
 		_loading: null
 	};
-	luaFunctions$1 = {
+	luaFunctions$2 = {
 		AddTip(...args) {
 			const [id, title, flag, bitmapName] = args.slice(-4);
 			if (luaNumber$1(id) === 0) return false;
@@ -213209,7 +213448,7 @@ var init_TipBoxManager = __esmMin((() => {
 			const entry = TipBoxManager.entry(tipId);
 			entry.title = textString(title);
 			entry.randomEligible = Math.trunc(luaNumber$1(flag)) === 1;
-			entry.bitmapName = luaString$2(bitmapName);
+			entry.bitmapName = luaString$4(bitmapName);
 			return true;
 		},
 		AddImgcoord(...args) {
@@ -213289,14 +213528,14 @@ var init_TipBoxManager = __esmMin((() => {
 		let name = null;
 		let buffer = null;
 		for (const path of TIPBOX_FILES) {
-			buffer = await loadFile$3(path).catch(() => null);
+			buffer = await loadFile$5(path).catch(() => null);
 			if (buffer) {
 				name = path.split("/").pop();
 				break;
 			}
 		}
 		if (!buffer) return false;
-		for (const fn of TIPBOX_FUNCTIONS) lua$1.ctx[fn] = luaFunctions$1[fn];
+		for (const fn of TIPBOX_FUNCTIONS) lua$1.ctx[fn] = luaFunctions$2[fn];
 		lua$1.mountFile(name, buffer instanceof ArrayBuffer ? new Uint8Array(buffer) : buffer);
 		try {
 			await lua$1.doFile(name);
@@ -213308,7 +213547,7 @@ var init_TipBoxManager = __esmMin((() => {
 			return nil
 		`);
 			if (message) {
-				console.error("[TipBox] error found :" + luaString$2(message));
+				console.error("[TipBox] error found :" + luaString$4(message));
 				return false;
 			}
 		} finally {
@@ -214454,7 +214693,7 @@ function eventsBooks$1() {
 		readCanvas.height = 15;
 		readCanvas.className = "book_read event_add_cursor";
 		event.appendChild(readCanvas);
-		_ctx$3 = readCanvas.getContext("2d");
+		_ctx$5 = readCanvas.getContext("2d");
 		const bookRead = root.querySelector(".book_read");
 		if (bookRead) {
 			bookRead.addEventListener("mouseover", (e) => {
@@ -214487,7 +214726,7 @@ function validateFieldsExist$1(event) {
 	if (!event.querySelector("button")) event.insertAdjacentHTML("beforeend", "<button class=\"view\" data-background=\"btn_view.bmp\" data-down=\"btn_view_a.bmp\" data-hover=\"btn_view_b.bmp\"></button>");
 	return true;
 }
-var _sprite$3, _action$3, _ctx$3, _type$6, _start$2, ItemCompare, rendering$3, ItemCompare_default;
+var _sprite$3, _action$3, _ctx$5, _type$6, _start$2, ItemCompare, rendering$3, ItemCompare_default;
 var init_ItemCompare = __esmMin((() => {
 	init_DBManager();
 	init_ItemType();
@@ -214631,8 +214870,8 @@ var init_ItemCompare = __esmMin((() => {
 			const animation = action.animations[anim % action.animations.length];
 			let i, count;
 			count = animation.layers.length;
-			SpriteRenderer.bind2DContext(_ctx$3, 10, 25);
-			_ctx$3.clearRect(0, 0, _ctx$3.canvas.width, _ctx$3.canvas.height);
+			SpriteRenderer.bind2DContext(_ctx$5, 10, 25);
+			_ctx$5.clearRect(0, 0, _ctx$5.canvas.width, _ctx$5.canvas.height);
 			for (i = 0, count = animation.layers.length; i < count; ++i) _entity.renderLayer(animation.layers[i], _sprite$3, _sprite$3, 1, position, false);
 		};
 	})();
@@ -214703,7 +214942,7 @@ function applyPreviewItem(entity) {
 	if (_previewLocation & EquipmentLocation_default.COSTUME_HEAD_TOP) entity.accessory2 = _previewSpriteId;
 	if (_previewLocation & EquipmentLocation_default.COSTUME_ROBE) entity.robe = _previewSpriteId;
 }
-var ItemPreview, _ctx$2, _direction$1, _previewLocation, _previewSpriteId, _rendering, _remove, renderPreview$1, ItemPreview_default;
+var ItemPreview, _ctx$4, _direction$1, _previewLocation, _previewSpriteId, _rendering, _remove, renderPreview$1, ItemPreview_default;
 var init_ItemPreview = __esmMin((() => {
 	init_DBManager();
 	init_EquipmentLocation();
@@ -214737,7 +214976,7 @@ var init_ItemPreview = __esmMin((() => {
 	*/
 	ItemPreview.init = function init() {
 		const root = this.getRoot();
-		_ctx$2 = root.querySelector("canvas").getContext("2d");
+		_ctx$4 = root.querySelector("canvas").getContext("2d");
 		root.querySelector(".close").addEventListener("click", () => {
 			ItemPreview.remove();
 		});
@@ -214821,8 +215060,8 @@ var init_ItemPreview = __esmMin((() => {
 			save: false
 		};
 		return function render() {
-			if (!_ctx$2) return;
-			_ctx$2.clearRect(0, 0, _ctx$2.canvas.width, _ctx$2.canvas.height);
+			if (!_ctx$4) return;
+			_ctx$4.clearRect(0, 0, _ctx$4.canvas.width, _ctx$4.canvas.height);
 			if (!_previewSpriteId || !_previewLocation || !SessionStorage_default.Entity) return;
 			const previewCharacter = new Entity();
 			previewCharacter.set({
@@ -214848,8 +215087,8 @@ var init_ItemPreview = __esmMin((() => {
 			previewCharacter.headDir = 0;
 			previewCharacter.action = previewCharacter.ACTION.IDLE;
 			previewCharacter.animation = _animation;
-			SpriteRenderer.bind2DContext(_ctx$2, Math.floor(_ctx$2.canvas.width / 2), _ctx$2.canvas.height);
-			previewCharacter.renderEntity(_ctx$2);
+			SpriteRenderer.bind2DContext(_ctx$4, Math.floor(_ctx$4.canvas.width / 2), _ctx$4.canvas.height);
+			previewCharacter.renderEntity(_ctx$4);
 			previewCharacter.effectColor.set(_savedColor);
 		};
 	})();
@@ -224581,14 +224820,14 @@ var init_NavigationFootstep = __esmMin((() => {
 }));
 // src/UI/Components/Navigation/NaviScrollBar.js
 function getImage$1(key) {
-	if (!_images$5[key]) {
+	if (!_images$6[key]) {
 		const image = new Image();
-		_images$5[key] = image;
+		_images$6[key] = image;
 		Client.loadFile(DB.INTERFACE_PATH + IMAGE_FILES$1[key], (uri) => {
 			if (typeof uri === "string") image.src = uri;
 		});
 	}
-	return _images$5[key];
+	return _images$6[key];
 }
 /**
 * UIListBox_NaviSearch::Refresh: the scroll range of a list
@@ -224629,12 +224868,12 @@ function naviThumbOffset(height, range, position) {
 */
 function naviScrollPart(height, range, position, y) {
 	if (!range.maximum || y < 0 || y >= height) return -1;
-	if (y < 7) return PART$1.UP;
+	if (y < 7) return PART$2.UP;
 	const offset = naviThumbOffset(height, range, position);
-	if (y < 7 + offset) return PART$1.UP_PAGE;
-	if (y < 7 + naviThumbLength(height, range) + offset) return PART$1.THUMB;
-	if (y < height - 7) return PART$1.DOWN_PAGE;
-	return PART$1.DOWN;
+	if (y < 7 + offset) return PART$2.UP_PAGE;
+	if (y < 7 + naviThumbLength(height, range) + offset) return PART$2.THUMB;
+	if (y < height - 7) return PART$2.DOWN_PAGE;
+	return PART$2.DOWN;
 }
 /**
 * UIListBox::SendMsg(UM_SCROLLVERT / PAGEUP / PAGEDOWN): the new top row
@@ -224765,13 +225004,13 @@ function attachNaviScrollBar(list, lineHeight = 16) {
 		event.stopPropagation();
 		const y = event.clientY - canvas.getBoundingClientRect().top;
 		switch (naviScrollPart(height(), range, top, y)) {
-			case PART$1.UP:
+			case PART$2.UP:
 				scroll("line", -1);
 				break;
-			case PART$1.UP_PAGE:
+			case PART$2.UP_PAGE:
 				scroll("pageUp", 0);
 				break;
-			case PART$1.THUMB:
+			case PART$2.THUMB:
 				drag = {
 					pressY: y,
 					amount: 0
@@ -224779,10 +225018,10 @@ function attachNaviScrollBar(list, lineHeight = 16) {
 				window.addEventListener("mousemove", onMove);
 				window.addEventListener("mouseup", onUp);
 				break;
-			case PART$1.DOWN_PAGE:
+			case PART$2.DOWN_PAGE:
 				scroll("pageDown", 0);
 				break;
-			case PART$1.DOWN: scroll("line", 1);
+			case PART$2.DOWN: scroll("line", 1);
 		}
 	});
 	return {
@@ -224794,11 +225033,11 @@ function attachNaviScrollBar(list, lineHeight = 16) {
 		top: () => top
 	};
 }
-var PART$1, IMAGE_FILES$1, _images$5;
+var PART$2, IMAGE_FILES$1, _images$6;
 var init_NaviScrollBar = __esmMin((() => {
 	init_Client();
 	init_DBManager();
-	PART$1 = {
+	PART$2 = {
 		UP: 0,
 		UP_PAGE: 1,
 		THUMB: 2,
@@ -224813,7 +225052,7 @@ var init_NaviScrollBar = __esmMin((() => {
 		thumbMiddle: "navigation_interface3/Navi_bar_mid.bmp",
 		thumbDown: "navigation_interface3/Navi_bar_down.bmp"
 	};
-	_images$5 = {};
+	_images$6 = {};
 }));
 // src/UI/Components/Navigation/Navigation.html?raw
 var Navigation_default$2;
@@ -225272,7 +225511,7 @@ function isPending() {
 * @param {number} id
 * @return {string}
 */
-function message$4(id) {
+function message$5(id) {
 	return stripColorCodes(DB.getMessage(id, FALLBACK[id] || ""));
 }
 /**
@@ -225281,7 +225520,7 @@ function message$4(id) {
 * @param {number} itemId
 * @return {string}
 */
-function itemName$3(itemId) {
+function itemName$4(itemId) {
 	const info = DB.getItemInfo(itemId);
 	if (!info || info === DB.getItemInfo(-1)) return "";
 	return info.identifiedDisplayName || "";
@@ -225294,7 +225533,7 @@ function itemName$3(itemId) {
 function currentMap() {
 	return PrivateAirship$1.normalize(MapRenderer.currentMap);
 }
-var MSG$1, FALLBACK, NYANGVINE_FRUIT, RESULT_MESSAGE, ITEM_ROW_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, BASE_ITEM_ROWS, PrivateAirship, _targetMap, _requests, PENDING_TIMEOUT, PrivateAirship_default;
+var MSG$1, FALLBACK, NYANGVINE_FRUIT$1, RESULT_MESSAGE, ITEM_ROW_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, BASE_ITEM_ROWS, PrivateAirship, _targetMap, _requests, PENDING_TIMEOUT, PrivateAirship_default;
 var init_PrivateAirship = __esmMin((() => {
 	init_DBManager();
 	init_PrivateAirship$3();
@@ -225336,7 +225575,7 @@ var init_PrivateAirship = __esmMin((() => {
 		[MSG$1.TRY_AGAIN]: "Please try again in a moment.",
 		[MSG$1.NYANGVINE_NO_REFUND]: "Used Nyangvine Fruits cannot be refunded."
 	};
-	NYANGVINE_FRUIT = 6909;
+	NYANGVINE_FRUIT$1 = 6909;
 	RESULT_MESSAGE = {
 		1: MSG$1.TRY_AGAIN,
 		2: MSG$1.NOT_ENOUGH_ITEM,
@@ -225413,8 +225652,8 @@ var init_PrivateAirship = __esmMin((() => {
 		this.append();
 		const failed = this.precheck(_targetMap);
 		this.buildItems(!failed);
-		if (failed) this.setNotice(message$4(failed));
-		else if (options && options.toNpc) this.setNotice(message$4(MSG$1.NPC_RANDOM_CELL));
+		if (failed) this.setNotice(message$5(failed));
+		else if (options && options.toNpc) this.setNotice(message$5(MSG$1.NPC_RANDOM_CELL));
 		else this.setNotice("");
 	};
 	/**
@@ -225429,13 +225668,13 @@ var init_PrivateAirship = __esmMin((() => {
 		let row = 0;
 		for (let i = 0; i < items.length; i++) {
 			const itemId = items[i];
-			const name = itemName$3(itemId);
+			const name = itemName$4(itemId);
 			if (!name) continue;
 			row++;
 			const button = document.createElement("div");
 			button.className = "item" + (enabled ? "" : " disabled");
 			button.style.top = `${row * ITEM_ROW_HEIGHT}px`;
-			button.textContent = message$4(MSG$1.USE_ITEM).replace("%s", name);
+			button.textContent = message$5(MSG$1.USE_ITEM).replace("%s", name);
 			button.dataset.itemId = String(itemId);
 			button.addEventListener("click", () => this.pay(itemId));
 			list.appendChild(button);
@@ -225462,8 +225701,8 @@ var init_PrivateAirship = __esmMin((() => {
 	*/
 	PrivateAirship.pay = function pay(itemId) {
 		if (isPending() || !_targetMap) return;
-		if (itemId === NYANGVINE_FRUIT) {
-			UIManager.showPromptBox(message$4(MSG$1.NYANGVINE_NO_REFUND), "ok", "cancel", () => PrivateAirship.sendRequest(itemId));
+		if (itemId === NYANGVINE_FRUIT$1) {
+			UIManager.showPromptBox(message$5(MSG$1.NYANGVINE_NO_REFUND), "ok", "cancel", () => PrivateAirship.sendRequest(itemId));
 			return;
 		}
 		this.sendRequest(itemId);
@@ -225496,7 +225735,7 @@ var init_PrivateAirship = __esmMin((() => {
 			PrivateAirship.remove();
 			return;
 		}
-		PrivateAirship.setNotice(message$4(RESULT_MESSAGE[pkt.result] || MSG$1.TRY_AGAIN));
+		PrivateAirship.setNotice(message$5(RESULT_MESSAGE[pkt.result] || MSG$1.TRY_AGAIN));
 	};
 	/**
 	* Packet Hooks to functions
@@ -226275,11 +226514,11 @@ function objectName(state) {
 function mobGrade(mob, getMessage) {
 	const count = mobCount(mob);
 	if (count <= 0) return "";
-	let message = MSI$22.NUM1 + 4;
-	if (count > 99) message = MSI$22.NUM1;
-	else if (count > 49) message = MSI$22.NUM1 + 1;
-	else if (count >= 20) message = MSI$22.NUM1 + 2;
-	else if (count >= 5) message = MSI$22.NUM1 + 3;
+	let message = MSI$23.NUM1 + 4;
+	if (count > 99) message = MSI$23.NUM1;
+	else if (count > 49) message = MSI$23.NUM1 + 1;
+	else if (count >= 20) message = MSI$23.NUM1 + 2;
+	else if (count >= 5) message = MSI$23.NUM1 + 3;
 	return " (" + getMessage(message) + ")";
 }
 /**
@@ -226343,11 +226582,11 @@ function mobAttributeLines(mob, getMessage) {
 	const attributes = mob.y;
 	const property = attributes >>> 16 & 255;
 	const element = property % 10;
-	const lines = [{ text: formatNumber$1(getMessage(ELEMENT_MESSAGE[element] || MSI$22.PROPERTY0), Math.floor(property / 20)) }, { text: getMessage(RACE_MESSAGE[attributes & 255] || MSI$22.RACE0) }];
+	const lines = [{ text: formatNumber$1(getMessage(ELEMENT_MESSAGE[element] || MSI$23.PROPERTY0), Math.floor(property / 20)) }, { text: getMessage(RACE_MESSAGE[attributes & 255] || MSI$23.RACE0) }];
 	const size = attributes & 65280;
-	lines.push({ text: getMessage(size === 256 ? MSI$22.SCALE1 : size === 512 ? MSI$22.SCALE1 + 1 : MSI$22.SCALE1 + 2) });
+	lines.push({ text: getMessage(size === 256 ? MSI$23.SCALE1 : size === 512 ? MSI$23.SCALE1 + 1 : MSI$23.SCALE1 + 2) });
 	if (mob.type === 301) lines.push({
-		text: getMessage(MSI$22.BOSS),
+		text: getMessage(MSI$23.BOSS),
 		boss: true
 	});
 	return lines;
@@ -226459,7 +226698,7 @@ function routeTexts(route) {
 	return {
 		destinationTitle: title(shown.map),
 		destinationText: cellText(shown, " "),
-		routeText: hasCell ? "[" + getMessage(MSI$22.DESTINATION) + "] -> " + cellText(target, " ") : "[" + getMessage(MSI$22.DESTINATION) + "] " + target.map,
+		routeText: hasCell ? "[" + getMessage(MSI$23.DESTINATION) + "] -> " + cellText(target, " ") : "[" + getMessage(MSI$23.DESTINATION) + "] " + target.map,
 		selectedNodeText: cellText(shown, " ") + "...",
 		subDestinationText: hasCell ? ">." + cellText(target, " ") : ">." + target.map
 	};
@@ -226576,7 +226815,7 @@ function arrivalCell(target) {
 function isAtCell(position, cell) {
 	return !!cell && Math.abs(position.x - cell.x) <= 1 && Math.abs(position.y - cell.y) <= 1;
 }
-var TARGET$3, SEARCH, MSI$22, ROUTE_RESULT, MAP_ONLY_CELL, ROUTE_SCALE, ELEMENT_MESSAGE, RACE_MESSAGE;
+var TARGET$3, SEARCH, MSI$23, ROUTE_RESULT, MAP_ONLY_CELL, ROUTE_SCALE, ELEMENT_MESSAGE, RACE_MESSAGE;
 var init_NavigationWindowModel = __esmMin((() => {
 	TARGET$3 = {
 		CELL: 0,
@@ -226590,7 +226829,7 @@ var init_NavigationWindowModel = __esmMin((() => {
 		NPC: 2,
 		MOB: 3
 	};
-	MSI$22 = {
+	MSI$23 = {
 		NAVI: 2221,
 		BOSS: 2230,
 		GOEXIT: 2239,
@@ -226621,26 +226860,26 @@ var init_NavigationWindowModel = __esmMin((() => {
 	MAP_ONLY_CELL = 1e3;
 	ROUTE_SCALE = 2.078125;
 	ELEMENT_MESSAGE = {
-		1: MSI$22.PROPERTY1,
-		2: MSI$22.PROPERTY1 + 1,
-		3: MSI$22.PROPERTY1 + 2,
-		4: MSI$22.PROPERTY1 + 3,
-		5: MSI$22.PROPERTY1 + 4,
-		6: MSI$22.PROPERTY1 + 5,
-		7: MSI$22.PROPERTY1 + 6,
-		8: MSI$22.PROPERTY1 + 7,
-		9: MSI$22.PROPERTY1 + 8
+		1: MSI$23.PROPERTY1,
+		2: MSI$23.PROPERTY1 + 1,
+		3: MSI$23.PROPERTY1 + 2,
+		4: MSI$23.PROPERTY1 + 3,
+		5: MSI$23.PROPERTY1 + 4,
+		6: MSI$23.PROPERTY1 + 5,
+		7: MSI$23.PROPERTY1 + 6,
+		8: MSI$23.PROPERTY1 + 7,
+		9: MSI$23.PROPERTY1 + 8
 	};
 	RACE_MESSAGE = {
-		1: MSI$22.RACE1,
-		2: MSI$22.RACE1 + 1,
-		3: MSI$22.RACE1 + 2,
-		4: MSI$22.RACE1 + 3,
-		5: MSI$22.RACE1 + 4,
-		6: MSI$22.RACE1 + 5,
-		7: MSI$22.RACE1 + 6,
-		8: MSI$22.RACE1 + 7,
-		9: MSI$22.RACE1 + 8
+		1: MSI$23.RACE1,
+		2: MSI$23.RACE1 + 1,
+		3: MSI$23.RACE1 + 2,
+		4: MSI$23.RACE1 + 3,
+		5: MSI$23.RACE1 + 4,
+		6: MSI$23.RACE1 + 5,
+		7: MSI$23.RACE1 + 6,
+		8: MSI$23.RACE1 + 7,
+		9: MSI$23.RACE1 + 8
 	};
 }));
 // src/UI/Components/Navigation/Navigation.js
@@ -227234,7 +227473,7 @@ function renderSearchView() {
 	const root = Navigation.getRoot && Navigation.getRoot();
 	if (!root) return;
 	const summary = root.querySelector(".summary");
-	summary.textContent = _searchText ? formatNumber$1(getWindowMessage(MSI$22.SEARCH_02, "Search result[%d]"), _paths.length) : getWindowMessage(MSI$22.SEARCH_01, "Search result");
+	summary.textContent = _searchText ? formatNumber$1(getWindowMessage(MSI$23.SEARCH_02, "Search result[%d]"), _paths.length) : getWindowMessage(MSI$23.SEARCH_01, "Search result");
 	fillNaviList(root.querySelector(".road-list"), routeGroupRows(_paths, _states), _selectedPath, (index) => {
 		selectRoute(index);
 	});
@@ -227420,10 +227659,10 @@ function initSearchType(root) {
 	const label = combo.querySelector(".combo-label");
 	const list = combo.querySelector(".combo-list");
 	const options = [
-		MSI$22.ALL,
-		MSI$22.MAP,
-		MSI$22.NPC,
-		MSI$22.MOB
+		MSI$23.ALL,
+		MSI$23.MAP,
+		MSI$23.NPC,
+		MSI$23.MOB
 	].map((id) => getWindowMessage(id));
 	list.textContent = "";
 	options.forEach((text, index) => {
@@ -227813,13 +228052,13 @@ function setSearchType(type) {
 	const root = Navigation.getRoot && Navigation.getRoot();
 	const label = root && root.querySelector(".search-type .combo-label");
 	if (label) label.textContent = getWindowMessage([
-		MSI$22.ALL,
-		MSI$22.MAP,
-		MSI$22.NPC,
-		MSI$22.MOB
+		MSI$23.ALL,
+		MSI$23.MAP,
+		MSI$23.NPC,
+		MSI$23.MOB
 	][type]) || "";
 }
-var PRIVATE_AIRSHIP_PACKETVER, Navigation, TRANSPARENT_PIXEL, NAV_WINDOW_WIDTH, NAV_WINDOW_HEIGHT, NAV_MINIMIZED_WIDTH, NAV_MINIMIZED_HEIGHT, NAV_CLAMP_MINIMIZED_WIDTH, DISPLAY, MSI_WINDOW, NAVI_ICON_FILES, _spritePreviewCache, SPRITE_BOX, SPRITE_INTERVAL, SPRITE_ORIGIN_X, SPRITE_ORIGIN_Y, SPRITE_2D_LIFT, _map, _ctx$1, _path, _pathUpdateLock, _pathFindingWorker, _mapData, _targetData, _finalTargetData, _pendingSameMapResult, _replayTarget, _selectedRoadIconIndex, _documentClickHandler, _isMinimized, _loadingMapName, _navigationFootstepOwnerAID, _navigationFootstepEffectID, _navigationFootstepKey, _navigationFootstepMap, _navigationFootstepMarkers, _lastPublishedNavigationRouteKey, _currentSegmentRequestKey, _pendingSegmentRequestKey, _navigationBacktrackRecalculateTick, _navigationBacktrackRecalculateThrottle, _displayMode, _searchType$1, _searchText, _naviInfos, _naviInfosKey, _states, _paths, _selectedPath, _selectedPathNode, _currentState, _routeCtx, _closePrompt, _allowServices, _interfaceImages, _previewMapImage, _previewMapName, WALK_NAV_LINK_TYPES, SERVICE_NAV_LINK_TYPES, Navigation_default;
+var PRIVATE_AIRSHIP_PACKETVER, Navigation, TRANSPARENT_PIXEL, NAV_WINDOW_WIDTH, NAV_WINDOW_HEIGHT, NAV_MINIMIZED_WIDTH, NAV_MINIMIZED_HEIGHT, NAV_CLAMP_MINIMIZED_WIDTH, DISPLAY, MSI_WINDOW, NAVI_ICON_FILES, _spritePreviewCache, SPRITE_BOX, SPRITE_INTERVAL, SPRITE_ORIGIN_X, SPRITE_ORIGIN_Y, SPRITE_2D_LIFT, _map, _ctx$3, _path, _pathUpdateLock, _pathFindingWorker, _mapData, _targetData, _finalTargetData, _pendingSameMapResult, _replayTarget, _selectedRoadIconIndex, _documentClickHandler, _isMinimized, _loadingMapName, _navigationFootstepOwnerAID, _navigationFootstepEffectID, _navigationFootstepKey, _navigationFootstepMap, _navigationFootstepMarkers, _lastPublishedNavigationRouteKey, _currentSegmentRequestKey, _pendingSegmentRequestKey, _navigationBacktrackRecalculateTick, _navigationBacktrackRecalculateThrottle, _displayMode, _searchType$1, _searchText, _naviInfos, _naviInfosKey, _states, _paths, _selectedPath, _selectedPathNode, _currentState, _routeCtx, _closePrompt, _allowServices, _interfaceImages, _previewMapImage, _previewMapName, WALK_NAV_LINK_TYPES, SERVICE_NAV_LINK_TYPES, Navigation_default;
 var init_Navigation = __esmMin((() => {
 	init_KeyEventHandler();
 	init_Renderer();
@@ -227886,7 +228125,7 @@ var init_Navigation = __esmMin((() => {
 	SPRITE_ORIGIN_Y = 260;
 	SPRITE_2D_LIFT = 17.5;
 	_map = createAsyncImage();
-	_ctx$1 = null;
+	_ctx$3 = null;
 	_path = [];
 	_pathUpdateLock = false;
 	_pathFindingWorker = null;
@@ -227947,7 +228186,7 @@ var init_Navigation = __esmMin((() => {
 		const mapCanvas = document.createElement("canvas");
 		mapCanvas.width = 266;
 		mapCanvas.height = 266;
-		_ctx$1 = mapCanvas.getContext("2d");
+		_ctx$3 = mapCanvas.getContext("2d");
 		root.querySelector(".map-display").appendChild(mapCanvas);
 		const routeCanvas = document.createElement("canvas");
 		routeCanvas.className = "route-overlay";
@@ -227955,7 +228194,7 @@ var init_Navigation = __esmMin((() => {
 		routeCanvas.height = NAV_WINDOW_HEIGHT;
 		_routeCtx = routeCanvas.getContext("2d");
 		root.querySelector(".route-view").appendChild(routeCanvas);
-		const title = getWindowMessage(MSI$22.NAVI, "Navigation");
+		const title = getWindowMessage(MSI$23.NAVI, "Navigation");
 		root.querySelector(".titlebar .title").textContent = title;
 		root.querySelector(".mini-title").textContent = title;
 		const bind = (selector, handler, tip) => {
@@ -228300,8 +228539,8 @@ var init_Navigation = __esmMin((() => {
 		if (_finalTargetData && !_finalTargetData.mapOnly && currentMap === _finalTargetData.map && isAtCell(currentPos, arrivalCell(_finalTargetData))) this.clear();
 		if (_path && _path.length > 1) updateWorldFootsteps();
 		if (_finalTargetData && !_pathUpdateLock) this.ensureNavigationSegment(currentMap, currentPos);
-		if (hostDisplay === "none" || _isMinimized || _displayMode !== DISPLAY.ROUTE || !_ctx$1) return;
-		drawMapTexture(_ctx$1, _map, 0, 0, 266);
+		if (hostDisplay === "none" || _isMinimized || _displayMode !== DISPLAY.ROUTE || !_ctx$3) return;
+		drawMapTexture(_ctx$3, _map, 0, 0, 266);
 		const ctx = _routeCtx;
 		ctx.clearRect(0, 0, NAV_WINDOW_WIDTH, NAV_WINDOW_HEIGHT);
 		const size = getNaviMapSize(currentMap);
@@ -228667,7 +228906,7 @@ var init_Navigation = __esmMin((() => {
 	Navigation.onClose = function onClose() {
 		if (_finalTargetData && _displayMode === DISPLAY.ROUTE) {
 			if (_closePrompt) return;
-			_closePrompt = UIManager.showPromptBox(getWindowMessage(MSI$22.GOEXIT, "Do you want to end navigation?"), "ok", "cancel", () => {
+			_closePrompt = UIManager.showPromptBox(getWindowMessage(MSI$23.GOEXIT, "Do you want to end navigation?"), "ok", "cancel", () => {
 				_closePrompt = null;
 				this.resetNavigationState({ keepSearch: true });
 				_displayMode = DISPLAY.SEARCH;
@@ -231881,12 +232120,25 @@ var init_Rodex$1 = __esmMin((() => {
 		if (this.__active && this._host.style.display !== "none") {
 			Rodex.closeRodexBox();
 			this._host.style.display = "none";
-		} else {
-			Rodex.openRodexBox();
-			Rodex.append();
-			this._host.style.display = "";
-			this.focus();
+		} else Rodex.open();
+	};
+	/**
+	* Open the mailbox (the toggle, the new-mail icon); already open, it asks again
+	*
+	* @return {boolean} whether it opened
+	*/
+	Rodex.open = function open() {
+		const isOpen = this.__active && this._host && this._host.style.display !== "none";
+		const RuneSystem = UIManager.components.RuneSystem;
+		if (!isOpen && RuneSystem && RuneSystem.__active) {
+			ChatBox_default.addText(DB.getClientMessage("MSI_RUNESYSTEM_DURING_CANNOT_OPEN_RODEX", 4054, ""), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+			return false;
 		}
+		Rodex.openRodexBox();
+		Rodex.append();
+		this._host.style.display = "";
+		this.focus();
+		return true;
 	};
 	Rodex.onKeyDown = function onKeyDown(event) {
 		if ((event.which === KEYS.ESCAPE || event.key === "Escape") && this._host && this._host.style.display !== "none") this.toggle();
@@ -233028,12 +233280,12 @@ var init_AgencyService = __esmMin((() => {
 * @param {function} callback
 */
 function loadImage$2(path, callback) {
-	if (_images$4[path]) {
-		callback(_images$4[path]);
+	if (_images$5[path]) {
+		callback(_images$5[path]);
 		return;
 	}
 	Client.loadFile(DB.INTERFACE_PATH + path, (url) => {
-		_images$4[path] = url;
+		_images$5[path] = url;
 		callback(url);
 	});
 }
@@ -233050,9 +233302,9 @@ function paintImage(element, path) {
 		if (element.dataset.image === path) element.style.backgroundImage = `url(${url})`;
 	});
 }
-function textWidth$1(text, size = 12) {
-	_canvas.font = `${size}px Arial`;
-	return Math.ceil(_canvas.measureText(text).width);
+function textWidth$2(text, size = 12) {
+	_canvas$1.font = `${size}px Arial`;
+	return Math.ceil(_canvas$1.measureText(text).width);
 }
 /**
 * The client's messages, unescaped as it draws them (\' in the table)
@@ -233061,7 +233313,7 @@ function textWidth$1(text, size = 12) {
 * @param {string} [fallback]
 * @return {string}
 */
-function message$3(id, fallback) {
+function message$4(id, fallback) {
 	return DB.getMessage(id, fallback).replace(/\\'/g, "'");
 }
 /**
@@ -233114,7 +233366,7 @@ function stateButton(element, paint, onClick) {
 * @param {function} onClick
 * @return {object} see stateButton, plus setImages(images)
 */
-function bitmapButton(element, images, onClick) {
+function bitmapButton$1(element, images, onClick) {
 	let current = images;
 	const button = stateButton(element, (state) => paintImage(element, current[state] || current.normal), onClick);
 	button.setImages = (next) => {
@@ -233150,7 +233402,7 @@ function agencyImages(name, normal = name) {
 */
 function basicButton(element, label, width, onClick) {
 	element.querySelector(".label").textContent = label;
-	element.style.width = `${width || textWidth$1(label) + 10}px`;
+	element.style.width = `${width || textWidth$2(label) + 10}px`;
 	const face = element.querySelector(".face");
 	return stateButton(element, (state) => {
 		const parts = [
@@ -233193,12 +233445,12 @@ function jobSlot(element, role, selected) {
 		down: roleImage(role, !on),
 		disabled: roleImage(role, on)
 	});
-	const button = bitmapButton(element, images(), () => {
+	const button = bitmapButton$1(element, images(), () => {
 		on = !on;
 		button.setImages(images());
 	});
 	element.title = "";
-	element.dataset.tooltip = message$3(role.msg);
+	element.dataset.tooltip = message$4(role.msg);
 	return {
 		selected: () => on,
 		setSelected(value) {
@@ -233214,7 +233466,7 @@ function jobSlot(element, role, selected) {
 * @return {string}
 */
 function purposeName(type) {
-	return PURPOSES[type] ? message$3(PURPOSES[type]) : "";
+	return PURPOSES[type] ? message$4(PURPOSES[type]) : "";
 }
 /**
 * UIComboBoxDef2Wnd: the chosen purpose, btn_dropdown at its right, and the
@@ -233233,7 +233485,7 @@ function comboBox(element, onSelect) {
 	PURPOSES.forEach((msg, index) => {
 		const option = document.createElement("div");
 		option.className = "option";
-		option.textContent = message$3(msg);
+		option.textContent = message$4(msg);
 		option.addEventListener("mousedown", (event) => event.stopPropagation());
 		option.addEventListener("mouseup", (event) => {
 			if (event.button === 0) {
@@ -233243,7 +233495,7 @@ function comboBox(element, onSelect) {
 		});
 		options.appendChild(option);
 	});
-	bitmapButton(arrow, {
+	bitmapButton$1(arrow, {
 		normal: `${AGENCY_PATH}btn_dropdown_out.bmp`,
 		hover: `${AGENCY_PATH}btn_dropdown_over.bmp`,
 		down: `${AGENCY_PATH}btn_dropdown_press.bmp`
@@ -233251,7 +233503,7 @@ function comboBox(element, onSelect) {
 	const combo = {
 		select(index) {
 			selected = index;
-			label.textContent = message$3(PURPOSES[index]);
+			label.textContent = message$4(PURPOSES[index]);
 			element.classList.remove("open");
 			options.querySelectorAll(".option").forEach((option, i) => option.classList.toggle("selected", i === index));
 		},
@@ -233337,19 +233589,19 @@ function wrapText(text, width) {
 */
 function fillWarning(element) {
 	element.textContent = "";
-	wrapText(message$3(3370), 40).forEach((line) => {
+	wrapText(message$4(3370), 40).forEach((line) => {
 		const div = document.createElement("div");
 		div.textContent = line;
 		element.appendChild(div);
 	});
 }
-var AGENCY_PATH, _images$4, _canvas, BASIC_FACES, ROLES, PURPOSES;
+var AGENCY_PATH, _images$5, _canvas$1, BASIC_FACES, ROLES, PURPOSES;
 var init_AgencyWidgets = __esmMin((() => {
 	init_DBManager();
 	init_Client();
 	AGENCY_PATH = "uiadventureragency/";
-	_images$4 = {};
-	_canvas = document.createElement("canvas").getContext("2d");
+	_images$5 = {};
+	_canvas$1 = document.createElement("canvas").getContext("2d");
 	BASIC_FACES = {
 		normal: "out",
 		hover: "over",
@@ -233415,7 +233667,7 @@ function resetButton(element) {
 	element.replaceWith(copy);
 	return copy;
 }
-var MSI$21, AgencyRegister, _controls$1, _position$5, AgencyRegister_default;
+var MSI$22, AgencyRegister, _controls$1, _position$6, AgencyRegister_default;
 var init_AgencyRegister = __esmMin((() => {
 	init_SessionStorage();
 	init_UIManager();
@@ -233428,7 +233680,7 @@ var init_AgencyRegister = __esmMin((() => {
 	init_AgencyRegister$2();
 	init_AgencyCommon();
 	init_AgencyRegister$1();
-	MSI$21 = {
+	MSI$22 = {
 		LEVEL: 408,
 		JOB: 504,
 		REGISTER_ADVENTURER_AGENCY: 3356,
@@ -233445,19 +233697,19 @@ var init_AgencyRegister = __esmMin((() => {
 	AgencyRegister = new GUIComponent("AgencyRegister", AgencyCommon_default + AgencyRegister_default$1);
 	AgencyRegister.render = () => AgencyRegister_default$2;
 	_controls$1 = null;
-	_position$5 = null;
+	_position$6 = null;
 	AgencyRegister.init = function init() {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyRegister");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_register.bmp`);
-		root.querySelector(".title").textContent = message$3(MSI$21.REGISTER_ADVENTURER_AGENCY);
+		root.querySelector(".title").textContent = message$4(MSI$22.REGISTER_ADVENTURER_AGENCY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		root.querySelector(".leaderLabel").textContent = message$3(MSI$21.PARTY_MASTER);
-		root.querySelector(".levelLabel").textContent = message$3(MSI$21.LEVEL);
-		root.querySelector(".purposeLabel").textContent = message$3(MSI$21.ADVEN_PURPOSE);
-		root.querySelector(".jobLabel").textContent = message$3(MSI$21.JOB);
-		root.querySelector(".memoLabel").textContent = message$3(MSI$21.ADVEN_MEMO);
+		root.querySelector(".leaderLabel").textContent = message$4(MSI$22.PARTY_MASTER);
+		root.querySelector(".levelLabel").textContent = message$4(MSI$22.LEVEL);
+		root.querySelector(".purposeLabel").textContent = message$4(MSI$22.ADVEN_PURPOSE);
+		root.querySelector(".jobLabel").textContent = message$4(MSI$22.JOB);
+		root.querySelector(".memoLabel").textContent = message$4(MSI$22.ADVEN_MEMO);
 		fillWarning(root.querySelector(".warning"));
 		root.querySelectorAll("input").forEach((input) => {
 			input.addEventListener("mousedown", (event) => event.stopPropagation());
@@ -233470,7 +233722,7 @@ var init_AgencyRegister = __esmMin((() => {
 		});
 		const roles = ROLES.map((role, index) => jobSlot(root.querySelector(`.role[data-role="${index}"]`), role, true));
 		const types = comboBox(root.querySelector(".types"), () => {});
-		bitmapButton(root.querySelector(".closebutton"), {
+		bitmapButton$1(root.querySelector(".closebutton"), {
 			normal: "basic_interface/btn_close.bmp",
 			hover: "basic_interface/btn_close_a.bmp",
 			down: "basic_interface/btn_close_b.bmp"
@@ -233489,7 +233741,7 @@ var init_AgencyRegister = __esmMin((() => {
 	AgencyRegister.open = function open(info) {
 		if (this.__active) this.remove();
 		this.append();
-		this.ui.css(_position$5 || {
+		this.ui.css(_position$6 || {
 			left: 200,
 			top: 200
 		});
@@ -233503,7 +233755,7 @@ var init_AgencyRegister = __esmMin((() => {
 		_controls$1.types.select(0);
 		_controls$1.roles.forEach((role) => role.setSelected(true));
 		const registered = AgencyService.registered;
-		this.button = basicButton(resetButton(root.querySelector(".register")), message$3(registered ? MSI$21.ADVEN_REWRITE : MSI$21.ADVEN_REGISTER), null, () => this.submit());
+		this.button = basicButton(resetButton(root.querySelector(".register")), message$4(registered ? MSI$22.ADVEN_REWRITE : MSI$22.ADVEN_REGISTER), null, () => this.submit());
 		if (info) {
 			_controls$1.roles.forEach((role, index) => role.setSelected(info[ROLES[index].key]));
 			root.querySelector(".minimum").value = String(info.minimumLevel);
@@ -233520,7 +233772,7 @@ var init_AgencyRegister = __esmMin((() => {
 	AgencyRegister.submit = function submit() {
 		const root = this.getRoot();
 		if (!(SessionStorage_default.hasParty && SessionStorage_default.isPartyLeader)) {
-			ChatBox_default.addText(message$3(MSI$21.NOT_PARTYMASTER_CANNOT_REGISTER_ADVENTURER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+			ChatBox_default.addText(message$4(MSI$22.NOT_PARTYMASTER_CANNOT_REGISTER_ADVENTURER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			this.remove();
 			return;
 		}
@@ -233530,7 +233782,7 @@ var init_AgencyRegister = __esmMin((() => {
 		if (!isDigits(minimum.value)) minimum.value = low;
 		if (!isDigits(maximum.value)) maximum.value = high;
 		if (Number(minimum.value) > Number(maximum.value)) {
-			ChatBox_default.addText(message$3(MSI$21.CHECK_LEVEL_BEFORE_REGISTER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+			ChatBox_default.addText(message$4(MSI$22.CHECK_LEVEL_BEFORE_REGISTER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			return;
 		}
 		const info = {
@@ -233546,10 +233798,10 @@ var init_AgencyRegister = __esmMin((() => {
 		};
 		AgencyService.requestRegistration(info).then((done) => {
 			if (!done) {
-				ChatBox_default.addText(message$3(MSI$21.ADVENTURER_AGENCY_REGIST_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(message$4(MSI$22.ADVENTURER_AGENCY_REGIST_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			}
-			ChatBox_default.addText(message$3(MSI$21.ADVENTURER_AGENCY_REGIST_SUCCESSED), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
+			ChatBox_default.addText(message$4(MSI$22.ADVENTURER_AGENCY_REGIST_SUCCESSED), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
 			const board = UIManager.getComponent("AdventurerAgency");
 			if (board.__active) board.refresh();
 			else board.open();
@@ -233571,7 +233823,7 @@ var init_AgencyRegister = __esmMin((() => {
 		return true;
 	};
 	AgencyRegister.onRemove = function onRemove() {
-		if (this.ui) _position$5 = {
+		if (this.ui) _position$6 = {
 			left: parseInt(this.ui.css("left"), 10),
 			top: parseInt(this.ui.css("top"), 10)
 		};
@@ -233590,7 +233842,7 @@ var init_AgencyApply$1 = __esmMin((() => {
 	AgencyApply_default$1 = "/*\r\n * UIApplyForPartyWnd: 220x190 on bg_agency_register, drawn by Paint.\r\n */\r\n#AgencyApply {\r\n	width: 220px;\r\n	height: 190px;\r\n}\r\n\r\n#AgencyApply .leaderLabel,\r\n#AgencyApply .leader {\r\n	top: 25px;\r\n}\r\n#AgencyApply .levelLabel,\r\n#AgencyApply .levels {\r\n	top: 49px;\r\n}\r\n#AgencyApply .purposeLabel,\r\n#AgencyApply .purpose {\r\n	top: 73px;\r\n}\r\n#AgencyApply .jobLabel {\r\n	top: 97px;\r\n}\r\n#AgencyApply .memoLabel,\r\n#AgencyApply .memo {\r\n	top: 121px;\r\n}\r\n#AgencyApply .leaderLabel,\r\n#AgencyApply .levelLabel,\r\n#AgencyApply .purposeLabel,\r\n#AgencyApply .jobLabel,\r\n#AgencyApply .memoLabel {\r\n	left: 10px;\r\n	width: 48px;\r\n}\r\n#AgencyApply .leader {\r\n	left: 60px;\r\n	width: 119px;\r\n}\r\n#AgencyApply .levels,\r\n#AgencyApply .purpose,\r\n#AgencyApply .memo {\r\n	left: 60px;\r\n	width: 156px;\r\n}\r\n#AgencyApply .role {\r\n	top: 95px;\r\n}\r\n#AgencyApply .role[data-role='0'] {\r\n	left: 60px;\r\n}\r\n#AgencyApply .role[data-role='1'] {\r\n	left: 78px;\r\n}\r\n#AgencyApply .role[data-role='2'] {\r\n	left: 96px;\r\n}\r\n#AgencyApply .role[data-role='3'] {\r\n	left: 114px;\r\n}\r\n\r\n#AgencyApply .basic {\r\n	top: 165px;\r\n}\r\n#AgencyApply .whisper {\r\n	left: 51px;\r\n}\r\n#AgencyApply .join {\r\n	left: 108px;\r\n}\r\n#AgencyApply .closebutton {\r\n	left: 173px;\r\n}\r\n";
 }));
 // src/UI/Components/AdventurerAgency/AgencyApply.js
-var MSI$20, AgencyApply, _info, _position$4, AgencyApply_default;
+var MSI$21, AgencyApply, _info, _position$5, AgencyApply_default;
 var init_AgencyApply = __esmMin((() => {
 	init_SessionStorage();
 	init_UIManager();
@@ -233606,7 +233858,7 @@ var init_AgencyApply = __esmMin((() => {
 	init_AgencyApply$2();
 	init_AgencyCommon();
 	init_AgencyApply$1();
-	MSI$20 = {
+	MSI$21 = {
 		YOU_ARE_ALREADY_IN_PARTY: 79,
 		LEVEL: 408,
 		JOB: 504,
@@ -233623,28 +233875,28 @@ var init_AgencyApply = __esmMin((() => {
 	AgencyApply = new GUIComponent("AgencyApply", AgencyCommon_default + AgencyApply_default$1);
 	AgencyApply.render = () => AgencyApply_default$2;
 	_info = null;
-	_position$4 = null;
+	_position$5 = null;
 	AgencyApply.init = function init() {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyApply");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_register.bmp`);
-		root.querySelector(".title").textContent = message$3(MSI$20.ADVEN_JOIN_PARTY);
+		root.querySelector(".title").textContent = message$4(MSI$21.ADVEN_JOIN_PARTY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		root.querySelector(".leaderLabel").textContent = message$3(MSI$20.PARTY_MASTER);
-		root.querySelector(".levelLabel").textContent = message$3(MSI$20.LEVEL);
-		root.querySelector(".purposeLabel").textContent = message$3(MSI$20.ADVEN_PURPOSE);
-		root.querySelector(".jobLabel").textContent = message$3(MSI$20.JOB);
-		root.querySelector(".memoLabel").textContent = message$3(MSI$20.ADVEN_MEMO);
+		root.querySelector(".leaderLabel").textContent = message$4(MSI$21.PARTY_MASTER);
+		root.querySelector(".levelLabel").textContent = message$4(MSI$21.LEVEL);
+		root.querySelector(".purposeLabel").textContent = message$4(MSI$21.ADVEN_PURPOSE);
+		root.querySelector(".jobLabel").textContent = message$4(MSI$21.JOB);
+		root.querySelector(".memoLabel").textContent = message$4(MSI$21.ADVEN_MEMO);
 		fillWarning(root.querySelector(".warning"));
 		root.querySelectorAll(".role").forEach((element, index) => {
-			element.dataset.tooltip = message$3(ROLES[index].msg);
+			element.dataset.tooltip = message$4(ROLES[index].msg);
 		});
-		basicButton(root.querySelector(".whisper"), message$3(MSI$20.CHAT_WITH_PARTYMASTER), null, () => {
+		basicButton(root.querySelector(".whisper"), message$4(MSI$21.CHAT_WITH_PARTYMASTER), null, () => {
 			if (_info) WhisperBox.show(_info.characterName);
 		});
-		basicButton(root.querySelector(".join"), message$3(MSI$20.ASK_JOIN), null, () => this.join());
-		basicButton(root.querySelector(".closebutton"), message$3(MSI$20.CLOSE), null, () => this.remove());
+		basicButton(root.querySelector(".join"), message$4(MSI$21.ASK_JOIN), null, () => this.join());
+		basicButton(root.querySelector(".closebutton"), message$4(MSI$21.CLOSE), null, () => this.remove());
 		tooltips(frame, root.querySelector(".overlay"));
 	};
 	/**
@@ -233655,7 +233907,7 @@ var init_AgencyApply = __esmMin((() => {
 	AgencyApply.open = function open(info) {
 		if (!this.__active) {
 			this.append();
-			this.ui.css(_position$4 || {
+			this.ui.css(_position$5 || {
 				left: 200,
 				top: 200
 			});
@@ -233687,19 +233939,19 @@ var init_AgencyApply = __esmMin((() => {
 	*/
 	AgencyApply.join = function join() {
 		if (!_info) return;
-		const error = (id) => ChatBox_default.addText(message$3(id), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+		const error = (id) => ChatBox_default.addText(message$4(id), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 		AgencyService.requestInfo(_info.accountId).then((info) => {
 			if (info === void 0) return;
 			if (info === null) {
-				error(MSI$20.NO_PARTY_FOUND);
+				error(MSI$21.NO_PARTY_FOUND);
 				this.remove();
 				return;
 			}
 			UIManager.getComponent("AdventurerAgency").updateListing(info);
 			if (this.__active) this.setInfo(info);
 			const level = SessionStorage_default.Entity && SessionStorage_default.Entity.clevel || 1;
-			if (info.minimumLevel > level || info.maximumLevel < level) error(MSI$20.CANNOT_APPLY_LEVEL);
-			else if (SessionStorage_default.hasParty) error(MSI$20.YOU_ARE_ALREADY_IN_PARTY);
+			if (info.minimumLevel > level || info.maximumLevel < level) error(MSI$21.CANNOT_APPLY_LEVEL);
+			else if (SessionStorage_default.hasParty) error(MSI$21.YOU_ARE_ALREADY_IN_PARTY);
 			else {
 				const pkt = new PACKET.CZ.PARTY_REQ_MASTER_TO_JOIN();
 				pkt.CID = info.characterId;
@@ -233724,7 +233976,7 @@ var init_AgencyApply = __esmMin((() => {
 		return true;
 	};
 	AgencyApply.onRemove = function onRemove() {
-		if (this.ui) _position$4 = {
+		if (this.ui) _position$5 = {
 			left: parseInt(this.ui.css("left"), 10),
 			top: parseInt(this.ui.css("top"), 10)
 		};
@@ -233835,7 +234087,7 @@ function fillRow(row, info) {
 	text("note", info.memo);
 	row.repaint();
 }
-var MSI$19, WIDTH$12, HEIGHT$19, ROWS$3, AdventurerAgency, _page$3, _totalPages, _searching$1, _filter, _rows$2, _own, _controls, _position$3, AdventurerAgency_default;
+var MSI$20, WIDTH$15, HEIGHT$22, ROWS$3, AdventurerAgency, _page$3, _totalPages, _searching$1, _filter, _rows$2, _own, _controls, _position$4, AdventurerAgency_default;
 var init_AdventurerAgency = __esmMin((() => {
 	init_SessionStorage();
 	init_Renderer();
@@ -233852,7 +234104,7 @@ var init_AdventurerAgency = __esmMin((() => {
 	init_AdventurerAgency$2();
 	init_AgencyCommon();
 	init_AdventurerAgency$1();
-	MSI$19 = {
+	MSI$20 = {
 		PARTY_RECRUIT_ERROR: 2047,
 		CLOSE: 3045,
 		ADVEN_SEARCH: 3366,
@@ -233863,8 +234115,8 @@ var init_AdventurerAgency = __esmMin((() => {
 		ADVENTURER_AGENCY_LIST: 3504,
 		ADVENTURER_AGENCY_RECRUIT_STOP_FAILED: 3507
 	};
-	WIDTH$12 = 480;
-	HEIGHT$19 = 340;
+	WIDTH$15 = 480;
+	HEIGHT$22 = 340;
 	ROWS$3 = 10;
 	AdventurerAgency = new GUIComponent("AdventurerAgency", AgencyCommon_default + AdventurerAgency_default$1);
 	AdventurerAgency.render = () => AdventurerAgency_default$2;
@@ -233875,12 +234127,12 @@ var init_AdventurerAgency = __esmMin((() => {
 	_rows$2 = [];
 	_own = null;
 	_controls = null;
-	_position$3 = null;
+	_position$4 = null;
 	AdventurerAgency.init = function init() {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AdventurerAgency");
 		paintImage(frame, `${AGENCY_PATH}bg_agencylist.bmp`);
-		root.querySelector(".title").textContent = message$3(MSI$19.ADVENTURER_AGENCY_LIST);
+		root.querySelector(".title").textContent = message$4(MSI$20.ADVENTURER_AGENCY_LIST);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
 		root.querySelectorAll("input").forEach((input) => {
@@ -233891,16 +234143,16 @@ var init_AdventurerAgency = __esmMin((() => {
 				if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) this.search(false);
 			});
 		});
-		root.querySelector(".memo").placeholder = message$3(MSI$19.INPUT_SEARCH_TEXT);
+		root.querySelector(".memo").placeholder = message$4(MSI$20.INPUT_SEARCH_TEXT);
 		const roles = ROLES.map((role, index) => jobSlot(root.querySelector(`.role[data-role="${index}"]`), role, false));
 		const types = comboBox(root.querySelector(".types"), () => {});
 		const search = root.querySelector(".search");
-		search.querySelector(".label").textContent = message$3(MSI$19.ADVEN_SEARCH);
-		bitmapButton(search, agencyImages("btn_search"), () => this.search(false));
+		search.querySelector(".label").textContent = message$4(MSI$20.ADVEN_SEARCH);
+		bitmapButton$1(search, agencyImages("btn_search"), () => this.search(false));
 		const reset = root.querySelector(".reset");
-		reset.querySelector(".label").textContent = message$3(MSI$19.ADVEN_RESET);
-		bitmapButton(reset, agencyImages("btn_initialize", "btn_initialize"), () => this.resetSearch());
-		const refresh = bitmapButton(root.querySelector(".refresh"), agencyImages("btn_refresh"), () => {
+		reset.querySelector(".label").textContent = message$4(MSI$20.ADVEN_RESET);
+		bitmapButton$1(reset, agencyImages("btn_initialize", "btn_initialize"), () => this.resetSearch());
+		const refresh = bitmapButton$1(root.querySelector(".refresh"), agencyImages("btn_refresh"), () => {
 			_page$3 = 1;
 			_searching$1 = false;
 			_filter = null;
@@ -233910,12 +234162,12 @@ var init_AdventurerAgency = __esmMin((() => {
 			normal: `${AGENCY_PATH}btn_list_${name}.bmp`,
 			disabled: `${AGENCY_PATH}btn_list_${name}_disable.bmp`
 		});
-		const previous = bitmapButton(root.querySelector(".previous"), arrow("left"), () => {
+		const previous = bitmapButton$1(root.querySelector(".previous"), arrow("left"), () => {
 			_page$3 -= 1;
 			if (_searching$1) this.search(true);
 			else this.loadPage(_page$3);
 		});
-		const next = bitmapButton(root.querySelector(".next"), arrow("right"), () => {
+		const next = bitmapButton$1(root.querySelector(".next"), arrow("right"), () => {
 			_page$3 += 1;
 			previous.setDisabled(true);
 			next.setDisabled(true);
@@ -233923,7 +234175,7 @@ var init_AdventurerAgency = __esmMin((() => {
 			else this.loadPage(_page$3);
 		});
 		const recruitElement = root.querySelector(".recruit");
-		const recruit = bitmapButton(recruitElement, agencyImages("btn_recruit", "btn_recruit_normal"), () => this.openRegister(null));
+		const recruit = bitmapButton$1(recruitElement, agencyImages("btn_recruit", "btn_recruit_normal"), () => this.openRegister(null));
 		const rowsElement = root.querySelector(".rows");
 		rowsElement.textContent = "";
 		for (let i = 0; i < ROWS$3; i++) {
@@ -233939,9 +234191,9 @@ var init_AdventurerAgency = __esmMin((() => {
 			down: `${AGENCY_PATH}btn_recruiting_press.bmp`,
 			disabled: `${AGENCY_PATH}btn_recruiting_disable.bmp`
 		}, () => _own, (info) => this.openRegister(info));
-		basicButton(root.querySelector(".closebutton"), message$3(MSI$19.CLOSE), 42, () => this.remove());
+		basicButton(root.querySelector(".closebutton"), message$4(MSI$20.CLOSE), 42, () => this.remove());
 		const stopElement = root.querySelector(".stop");
-		const stop = basicButton(stopElement, message$3(MSI$19.STOP_RECRUITING_PARTY), null, () => this.stopRecruiting());
+		const stop = basicButton(stopElement, message$4(MSI$20.STOP_RECRUITING_PARTY), null, () => this.stopRecruiting());
 		stopElement.style.right = `57px`;
 		tooltips(frame, root.querySelector(".overlay"));
 		_controls = {
@@ -233971,9 +234223,9 @@ var init_AdventurerAgency = __esmMin((() => {
 	AdventurerAgency.open = function open() {
 		if (this.__active) return;
 		this.append();
-		const position = _position$3 || {
-			left: Math.floor((Renderer.width - WIDTH$12) / 2),
-			top: Math.floor((Renderer.height - HEIGHT$19) / 2)
+		const position = _position$4 || {
+			left: Math.floor((Renderer.width - WIDTH$15) / 2),
+			top: Math.floor((Renderer.height - HEIGHT$22) / 2)
 		};
 		this.ui.css(position);
 		this._fixPositionOverflow();
@@ -234091,14 +234343,14 @@ var init_AdventurerAgency = __esmMin((() => {
 	AdventurerAgency.updatePageText = function updatePageText() {
 		const root = this.getRoot();
 		const text = `${_page$3} / ${_totalPages}`;
-		const width = textWidth$1(text);
+		const width = textWidth$2(text);
 		const half = Math.floor(width / 2);
 		const page = root.querySelector(".page");
 		page.textContent = text;
-		page.style.left = `${WIDTH$12 / 2 - half}px`;
+		page.style.left = `${WIDTH$15 / 2 - half}px`;
 		page.style.width = `${width + 1}px`;
-		root.querySelector(".previous").style.left = `${WIDTH$12 / 2 - 16 - half - 3}px`;
-		root.querySelector(".next").style.left = `${WIDTH$12 / 2 + half + 3}px`;
+		root.querySelector(".previous").style.left = `${WIDTH$15 / 2 - 16 - half - 3}px`;
+		root.querySelector(".next").style.left = `${WIDTH$15 / 2 + half + 3}px`;
 	};
 	/**
 	* Registration: a leader sees the party's listing and Cancel Recruitment
@@ -234125,7 +234377,7 @@ var init_AdventurerAgency = __esmMin((() => {
 			show(stopElement, registered);
 			stop.setDisabled(!registered);
 		} else {
-			recruitElement.dataset.tooltip = message$3(MSI$19.PARTY_RECRUIT_ERROR);
+			recruitElement.dataset.tooltip = message$4(MSI$20.PARTY_RECRUIT_ERROR);
 			show(ownElement, false);
 			show(recruitElement, true);
 			recruit.setDisabled(true);
@@ -234174,10 +234426,10 @@ var init_AdventurerAgency = __esmMin((() => {
 		if (!AgencyService.registered) return;
 		AgencyService.requestStop(SessionStorage_default.AID).then((done) => {
 			if (!done) {
-				ChatBox_default.addText(message$3(MSI$19.ADVENTURER_AGENCY_RECRUIT_STOP_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(message$4(MSI$20.ADVENTURER_AGENCY_RECRUIT_STOP_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			}
-			ChatBox_default.addText(message$3(MSI$19.ADVENTURER_AGENCY_RECRUIT_STOP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
+			ChatBox_default.addText(message$4(MSI$20.ADVENTURER_AGENCY_RECRUIT_STOP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
 			if (this.__active) {
 				_controls.stop.setDisabled(true);
 				this.refresh();
@@ -234225,7 +234477,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		return true;
 	};
 	AdventurerAgency.onRemove = function onRemove() {
-		if (this.ui) _position$3 = {
+		if (this.ui) _position$4 = {
 			left: parseInt(this.ui.css("left"), 10),
 			top: parseInt(this.ui.css("top"), 10)
 		};
@@ -236026,7 +236278,7 @@ function msg$5([name, id], defaultText) {
 * @return {string}
 */
 function formatDelay(ms) {
-	return formatDecimal(ms / 1e3, 3, true) + msg$5(MSI$18.SECOND, " sec");
+	return formatDecimal(ms / 1e3, 3, true) + msg$5(MSI$19.SECOND, " sec");
 }
 /**
 * The skill's name: the first line of its description, as the client takes it
@@ -236038,7 +236290,7 @@ function formatDelay(ms) {
 function skillTitle(skillId) {
 	return (String(DB.getSkillDescription(skillId) || "").split(/\r?\n/)[0] || "").replace(/\^[0-9a-fA-F]{6}/g, "").trim() || DB.getSkillName(skillId) || "";
 }
-var MSI$18, LIST_TOP, ROW_HEIGHT$4, SkillDelayInfo, SkillDelayInfo_default;
+var MSI$19, LIST_TOP, ROW_HEIGHT$4, SkillDelayInfo, SkillDelayInfo_default;
 var init_SkillDelayInfo = __esmMin((() => {
 	init_DBManager();
 	init_SkillConst();
@@ -236052,7 +236304,7 @@ var init_SkillDelayInfo = __esmMin((() => {
 	init_Elements();
 	init_SkillDelayInfo$2();
 	init_SkillDelayInfo$1();
-	MSI$18 = {
+	MSI$19 = {
 		SECOND: ["MSI_SECOND", 1808],
 		DISABLE_FIXEDCASTING_REDUCTION: ["MSI_SKILL_DELAY_FLAG_DISABLE_FIXEDCASTING_REDUCTION", 4329],
 		NOREDUCT: ["MSI_SKILL_DELAY_FLAG_NOREDUCT", 4330],
@@ -236111,13 +236363,13 @@ var init_SkillDelayInfo = __esmMin((() => {
 			list.appendChild(el);
 		});
 		const lines = [];
-		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$5(MSI$18.DISABLE_FIXEDCASTING_REDUCTION, ""));
+		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$5(MSI$19.DISABLE_FIXEDCASTING_REDUCTION, ""));
 		if (flag & SKILL_DELAY_FLAG.NOREDUCT) {
 			if (lines.length) lines.push("");
-			lines.push(msg$5(MSI$18.NOREDUCT, ""));
+			lines.push(msg$5(MSI$19.NOREDUCT, ""));
 		}
 		if (skillId === SkillConst_default.SO_EL_ACTION) {
-			const text = msg$5(MSI$18.SO_EL_ACTION, "");
+			const text = msg$5(MSI$19.SO_EL_ACTION, "");
 			if (text) lines.push(text);
 		}
 		const listBottom = LIST_TOP + rows.length * ROW_HEIGHT$4;
@@ -238744,8 +238996,14 @@ var init_Bank$1 = __esmMin((() => {
 	* Request to toggle open/close bank
 	*/
 	Bank.toggle = function toggle() {
-		if (!Bank.__active) reqOpenBank();
-		else reqCloseBank();
+		if (!Bank.__active) {
+			const RuneSystem = UIManager.components.RuneSystem;
+			if (RuneSystem && RuneSystem.__active) {
+				ChatBox_default.addText(DB.getClientMessage("MSI_RUNESYSTEM_DURING_CANNOT_OPEN_BANKING", 4055, ""), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				return;
+			}
+			reqOpenBank();
+		} else reqCloseBank();
 	};
 	/**
 	* Remove Bank from window
@@ -239945,15 +240203,47 @@ function onToggleGraphicUI() {
 	else GraphicsOption_default.remove();
 }
 /**
+* Return to last save point: UIEscOptionWnd asks first (MSI_MOVETO_SAVEPOINT, Yes/No) and
+* closes the menu only on yes
+*/
+function onSavePoint() {
+	if (_savePointPrompt) return;
+	_savePointPrompt = UIManager.showPromptBox(DB.getClientMessage("MSI_MOVETO_SAVEPOINT", 1548, "Do you want to return to your save point?"), "ok", "cancel", function() {
+		_savePointPrompt = null;
+		Escape._host.style.display = "none";
+		Escape.onReturnSavePointRequest();
+	}, function() {
+		_savePointPrompt = null;
+	});
+}
+/**
+* The question goes with the death menu (revived meanwhile, or the menu removed)
+*/
+function closeSavePointPrompt() {
+	if (_savePointPrompt) {
+		_savePointPrompt.remove();
+		_savePointPrompt = null;
+	}
+}
+/**
+* Hide the menu (Return to game, Escape), and the save point question with it: the client's is modal, so
+* it never outlives the menu
+*/
+function hideMenu() {
+	closeSavePointPrompt();
+	Escape._host.style.display = "none";
+}
+/**
 * Click on Shortcut button, toggle the UI
 */
 function onToggleShortcutUI() {
 	if (!ShortCutOption_default._host || !ShortCutOption_default._host.parentNode) ShortCutOption_default.append();
 	else ShortCutOption_default.remove();
 }
-var Escape, Escape_default;
+var Escape, _savePointPrompt, Escape_default;
 var init_Escape = __esmMin((() => {
 	init_KeyEventHandler();
+	init_DBManager();
 	init_Renderer();
 	init_UIManager();
 	init_GUIComponent();
@@ -239992,9 +240282,7 @@ var init_Escape = __esmMin((() => {
 		root.querySelector(".resurection").addEventListener("click", function() {
 			Escape.onResurectionRequest();
 		});
-		root.querySelector(".savepoint").addEventListener("click", function() {
-			Escape.onReturnSavePointRequest();
-		});
+		root.querySelector(".savepoint").addEventListener("click", onSavePoint);
 		root.querySelector(".charselect").addEventListener("click", function() {
 			Escape.onCharSelectionRequest();
 		});
@@ -240002,9 +240290,7 @@ var init_Escape = __esmMin((() => {
 		root.querySelector(".exit").addEventListener("click", function() {
 			Escape.onExitRequest();
 		});
-		root.querySelector(".cancel").addEventListener("click", function() {
-			Escape._host.style.display = "none";
-		});
+		root.querySelector(".cancel").addEventListener("click", hideMenu);
 		this._host.style.display = "none";
 	};
 	/**
@@ -240018,12 +240304,13 @@ var init_Escape = __esmMin((() => {
 	* Reset buttons once UI is removed
 	*/
 	Escape.onRemove = function onRemove() {
+		closeSavePointPrompt();
 		this._host.style.display = "none";
 		const root = this.getRoot();
 		root.querySelectorAll(".resurection, .savepoint").forEach(function(el) {
 			el.style.display = "none";
 		});
-		root.querySelectorAll(".graphics, .sound, .hotkey").forEach(function(el) {
+		root.querySelectorAll(".graphics, .sound, .hotkey, .charselect, .exit").forEach(function(el) {
 			el.style.display = "";
 		});
 	};
@@ -240035,21 +240322,24 @@ var init_Escape = __esmMin((() => {
 	*/
 	Escape.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
-			if (this._host.style.display === "none") {
+			if (_savePointPrompt) closeSavePointPrompt();
+			else if (this._host.style.display === "none") {
 				this._host.style.display = "";
 				this.focus();
-			} else this._host.style.display = "none";
+			} else hideMenu();
 		}
 	};
+	_savePointPrompt = null;
 	/**
 	* Show death menu (called when player dies)
+	* UIEscOptionWnd's dead layouts: [Resurrection], Return to last save point, Return to game
 	*/
 	Escape.showDeathMenu = function showDeathMenu(hasSiegfried) {
 		const root = this.getRoot();
 		this._host.style.display = "";
 		root.querySelector(".savepoint").style.display = "";
 		if (hasSiegfried) root.querySelector(".resurection").style.display = "";
-		root.querySelectorAll(".graphics, .sound, .hotkey").forEach(function(el) {
+		root.querySelectorAll(".graphics, .sound, .hotkey, .charselect, .exit").forEach(function(el) {
 			el.style.display = "none";
 		});
 	};
@@ -240057,12 +240347,13 @@ var init_Escape = __esmMin((() => {
 	* Reset to normal menu (called when player resurrects)
 	*/
 	Escape.resetMenu = function resetMenu() {
+		closeSavePointPrompt();
 		this._host.style.display = "none";
 		const root = this.getRoot();
 		root.querySelectorAll(".resurection, .savepoint").forEach(function(el) {
 			el.style.display = "none";
 		});
-		root.querySelectorAll(".graphics, .sound, .hotkey").forEach(function(el) {
+		root.querySelectorAll(".graphics, .sound, .hotkey, .charselect, .exit").forEach(function(el) {
 			el.style.display = "";
 		});
 	};
@@ -241119,13 +241410,13 @@ var init_HotkeyGuide$1 = __esmMin((() => {
 * @param {string} path - interface-relative
 * @param {function(string)} callback
 */
-function loadBitmap$4(path, callback) {
-	if (_bitmaps$4.has(path)) {
-		callback(_bitmaps$4.get(path));
+function loadBitmap$5(path, callback) {
+	if (_bitmaps$5.has(path)) {
+		callback(_bitmaps$5.get(path));
 		return;
 	}
 	Client.loadFile(DB.INTERFACE_PATH + path, (uri) => {
-		_bitmaps$4.set(path, uri);
+		_bitmaps$5.set(path, uri);
 		callback(uri);
 	});
 }
@@ -241153,7 +241444,7 @@ function keyLabel(text, place) {
 	}
 	return label;
 }
-var MSI$17, WIDTH$11, HEIGHT$18, SKINS, KEY_BITMAPS, message$2, HotkeyGuide, _entries$2, _bitmaps$4, HotkeyGuide_default;
+var MSI$18, WIDTH$14, HEIGHT$21, SKINS, KEY_BITMAPS, message$3, HotkeyGuide, _entries$2, _bitmaps$5, HotkeyGuide_default;
 var init_HotkeyGuide = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -241167,14 +241458,14 @@ var init_HotkeyGuide = __esmMin((() => {
 	init_Elements();
 	init_HotkeyGuide$2();
 	init_HotkeyGuide$1();
-	MSI$17 = {
+	MSI$18 = {
 		OPTION: 3129,
 		CLOSE: 3045,
 		ZOOM_IN: 3132,
 		ZOOM_OUT: 3133
 	};
-	WIDTH$11 = 934;
-	HEIGHT$18 = 498;
+	WIDTH$14 = 934;
+	HEIGHT$21 = 498;
 	SKINS = {
 		out: [
 			"btn_out_left",
@@ -241199,12 +241490,12 @@ var init_HotkeyGuide = __esmMin((() => {
 		"hotkey_guide/bt_mid.bmp",
 		"hotkey_guide/bt_right.bmp"
 	];
-	message$2 = (id) => MSI_NAMES[id] ? DB.getClientMessage(MSI_NAMES[id], id, "") : DB.getMessage(id, "");
+	message$3 = (id) => MSI_NAMES[id] ? DB.getClientMessage(MSI_NAMES[id], id, "") : DB.getMessage(id, "");
 	HotkeyGuide = new GUIComponent("HotkeyGuide", HotkeyGuide_default$1);
 	HotkeyGuide.render = () => HotkeyGuide_default$2;
 	HotkeyGuide.captureKeyEvents = true;
 	_entries$2 = [];
-	_bitmaps$4 = /* @__PURE__ */ new Map();
+	_bitmaps$5 = /* @__PURE__ */ new Map();
 	HotkeyGuide.init = function init() {
 		const root = this.getRoot();
 		const host = root.querySelector("#HotkeyGuide");
@@ -241215,27 +241506,27 @@ var init_HotkeyGuide = __esmMin((() => {
 				"mid",
 				"right"
 			].forEach((piece, index) => {
-				loadBitmap$4(`basic_interface/${names[index]}.bmp`, (uri) => {
+				loadBitmap$5(`basic_interface/${names[index]}.bmp`, (uri) => {
 					host.style.setProperty(`--${state}-${piece}`, `url(${uri})`);
 				});
 			});
 		});
-		KEY_BITMAPS.forEach((path) => loadBitmap$4(path, () => {}));
+		KEY_BITMAPS.forEach((path) => loadBitmap$5(path, () => {}));
 		const labels = root.querySelector(".labels");
 		Object.keys(LABELS$1).forEach((code) => {
 			const [, key, altKey] = LABELS$1[code];
-			const text = labelText(Number(code), message$2);
+			const text = labelText(Number(code), message$3);
 			[key, altKey].forEach((place) => {
 				if (!place) return;
 				labels.appendChild(keyLabel(text, place));
 			});
 		});
 		root.querySelectorAll("[data-msg]").forEach((element) => {
-			const text = message$2(Number(element.dataset.msg));
+			const text = message$3(Number(element.dataset.msg));
 			if (text) element.textContent = text;
 		});
-		root.querySelector(".caption.option").textContent = `${message$2(MSI$17.OPTION)} / ${message$2(MSI$17.CLOSE)}`;
-		root.querySelector(".caption.zoom").textContent = `${message$2(MSI$17.ZOOM_IN)} / ${message$2(MSI$17.ZOOM_OUT)}`;
+		root.querySelector(".caption.option").textContent = `${message$3(MSI$18.OPTION)} / ${message$3(MSI$18.CLOSE)}`;
+		root.querySelector(".caption.zoom").textContent = `${message$3(MSI$18.ZOOM_IN)} / ${message$3(MSI$18.ZOOM_OUT)}`;
 		const entries = root.querySelector(".entries");
 		ENTRIES.forEach(([id], index) => {
 			const left = Math.floor(index / 6) * 246;
@@ -241244,7 +241535,7 @@ var init_HotkeyGuide = __esmMin((() => {
 			button.className = "tab";
 			button.style.left = `${left + 26}px`;
 			button.style.top = `${top + 310}px`;
-			button.textContent = message$2(id);
+			button.textContent = message$3(id);
 			button.dataset.index = String(index);
 			entries.appendChild(button);
 			const key = document.createElement("div");
@@ -241284,8 +241575,8 @@ var init_HotkeyGuide = __esmMin((() => {
 			this.append();
 			this.fit();
 			const { width, height } = this._host.getBoundingClientRect();
-			this._host.style.left = Math.floor((Renderer.width - (width || WIDTH$11)) / 2) + "px";
-			this._host.style.top = Math.floor((Renderer.height - (height || HEIGHT$18)) / 2) + "px";
+			this._host.style.left = Math.floor((Renderer.width - (width || WIDTH$14)) / 2) + "px";
+			this._host.style.top = Math.floor((Renderer.height - (height || HEIGHT$21)) / 2) + "px";
 			this._fixPositionOverflow();
 		}
 		this.update();
@@ -241295,7 +241586,7 @@ var init_HotkeyGuide = __esmMin((() => {
 	* "Set shortcut" at the bottom stays in reach; full size otherwise
 	*/
 	HotkeyGuide.fit = function fit() {
-		const scale = Math.min(1, Renderer.width / WIDTH$11, Renderer.height / HEIGHT$18);
+		const scale = Math.min(1, Renderer.width / WIDTH$14, Renderer.height / HEIGHT$21);
 		this.getRoot().querySelector("#HotkeyGuide").style.zoom = scale < 1 ? String(scale) : "";
 	};
 	HotkeyGuide.onAppend = function onAppend() {
@@ -241320,7 +241611,7 @@ var init_HotkeyGuide = __esmMin((() => {
 		const root = this.getRoot();
 		const shortcuts = ShortCutPreferences.ShortCuts || {};
 		const keyName = (code) => KEYS.toReadableKey(code);
-		_entries$2 = ENTRIES.map(([, name]) => entryKeys(name, shortcuts, message$2, keyName));
+		_entries$2 = ENTRIES.map(([, name]) => entryKeys(name, shortcuts, message$3, keyName));
 		root.querySelectorAll(".entries .key").forEach((key, index) => {
 			key.textContent = _entries$2[index].text;
 		});
@@ -241350,7 +241641,7 @@ var init_HotkeyGuide = __esmMin((() => {
 					div.style.top = `${piece.y}px`;
 					div.style.width = `${piece.width}px`;
 					div.style.height = `${place[5]}px`;
-					loadBitmap$4(piece.src, (uri) => {
+					loadBitmap$5(piece.src, (uri) => {
 						div.style.backgroundImage = `url(${uri})`;
 					});
 					lit.appendChild(div);
@@ -247129,7 +247420,7 @@ function charWidth(char, size = 12) {
 * @param {number} [size] font height, 12 by default
 * @return {number}
 */
-function textWidth(text, size = 12) {
+function textWidth$1(text, size = 12) {
 	let width = 0;
 	for (const char of String(text)) width += charWidth(char, size);
 	return width;
@@ -247141,7 +247432,7 @@ function textWidth(text, size = 12) {
 * @return {number}
 */
 function coloredTextWidth(text) {
-	return textWidth(String(text).replace(COLOR_CODES, ""));
+	return textWidth$1(String(text).replace(COLOR_CODES, ""));
 }
 /**
 * UIWindow::WrapPixelText: break text into lines no wider than `width`,
@@ -247156,7 +247447,7 @@ function coloredTextWidth(text) {
 * @param {function(string): number} [options.measure] - width of a run of text
 * @return {string[]}
 */
-function wrapPixelText(text, width, { measure = textWidth } = {}) {
+function wrapPixelText(text, width, { measure = textWidth$1 } = {}) {
 	const lines = [];
 	text = String(text ?? "");
 	if (!text || measure(text) <= 0) return lines;
@@ -247266,23 +247557,36 @@ var init_TextWrap = __esmMin((() => {
 * @return {object}
 */
 function achievementInfo(id, row) {
-	const content = row && row.content || {};
-	const reward = row && row.reward || {};
-	const resources = Object.keys(row && row.resource || {}).map(Number).sort((a, b) => a - b).map((key) => row.resource[key]);
+	const data = row && typeof row === "object" ? row : {};
+	const content = data.content && typeof data.content === "object" && data.content || {};
+	const reward = data.reward && typeof data.reward === "object" && data.reward || {};
+	const rawResource = data.resource;
+	let resources = [];
+	if (rawResource && typeof rawResource === "object") {
+		resources = Object.keys(rawResource).filter((key) => key.trim() !== "" && Number.isFinite(Number(key))).sort((a, b) => Number(a) - Number(b)).map((key, progressIndex) => ({
+			entry: rawResource[key],
+			progressIndex
+		})).filter(({ entry }) => entry && typeof entry === "object");
+		if (resources.length === 0 && typeof rawResource.text === "string") resources = [{
+			entry: rawResource,
+			progressIndex: 0
+		}];
+	}
 	return {
 		id: Number(id),
-		title: String(row.title || ""),
+		title: String(data.title || ""),
 		summaryText: String(content.summary || ""),
 		description: String(content.details || ""),
-		points: Number(row.score) || 0,
-		progressMode: Number(row.UI_Type) || 0,
-		iconName: String(row.group || ""),
-		group: Number(row.major) || 0,
-		sub: Number(row.minor) || 0,
-		rewards: resources.map((resource) => ({
+		points: Number(data.score) || 0,
+		progressMode: Number(data.UI_Type) || 0,
+		iconName: String(data.group || ""),
+		group: Number(data.major) || 0,
+		sub: Number(data.minor) || 0,
+		rewards: resources.map(({ entry: resource, progressIndex }) => ({
 			text: String(resource.text || ""),
 			targetCount: Number(resource.count) || 0,
-			conditionId: resource.shortcut !== void 0 ? Number(resource.shortcut) : -1
+			conditionId: resource.shortcut !== void 0 && resource.shortcut !== null ? Number(resource.shortcut) : -1,
+			progressIndex
 		})),
 		reward: {
 			itemId: Number(reward.item) || 0,
@@ -247375,7 +247679,8 @@ function completionDate(completedAt) {
 */
 function trackedObjectives(info, record) {
 	return info.rewards.map((reward, index) => {
-		const value = record.objectives[index];
+		const progressIndex = Number.isInteger(reward.progressIndex) ? reward.progressIndex : index;
+		const value = record.objectives[progressIndex] || 0;
 		if (info.progressMode === PROGRESS.COUNT) {
 			const count = `(${value}/${reward.targetCount})`;
 			return {
@@ -247400,22 +247705,22 @@ function trackedObjectives(info, record) {
 */
 function hitTestTab(y, selectedGroup, subCount, scrollPos) {
 	if (y < 0) return null;
-	const top = (selectedGroup + 1) * TAB$1.GROUP_HEIGHT;
-	const extent = Math.min(subCount, TAB$1.VISIBLE_SUBS) * TAB$1.SUB_HEIGHT;
+	const top = (selectedGroup + 1) * TAB$3.GROUP_HEIGHT;
+	const extent = Math.min(subCount, TAB$3.VISIBLE_SUBS) * TAB$3.SUB_HEIGHT;
 	if (y < top) return {
-		group: Math.trunc(y / TAB$1.GROUP_HEIGHT),
+		group: Math.trunc(y / TAB$3.GROUP_HEIGHT),
 		sub: -1
 	};
 	if (y > top && y < extent + top) return {
 		group: selectedGroup,
-		sub: Math.trunc((y - top) / TAB$1.SUB_HEIGHT) + scrollPos
+		sub: Math.trunc((y - top) / TAB$3.SUB_HEIGHT) + scrollPos
 	};
 	return {
-		group: Math.trunc((y - extent) / TAB$1.GROUP_HEIGHT),
+		group: Math.trunc((y - extent) / TAB$3.GROUP_HEIGHT),
 		sub: -1
 	};
 }
-var ACHIEVEMENT_TABS, TAB$1, LIST_MODE, PROGRESS, AchievementTable$1;
+var ACHIEVEMENT_TABS, TAB$3, LIST_MODE, PROGRESS, AchievementTable$1;
 var init_AchievementData = __esmMin((() => {
 	ACHIEVEMENT_TABS = [
 		{
@@ -247462,7 +247767,7 @@ var init_AchievementData = __esmMin((() => {
 			subs: []
 		}
 	];
-	TAB$1 = {
+	TAB$3 = {
 		WIDTH: 102,
 		GROUP_HEIGHT: 40,
 		SUB_HEIGHT: 26,
@@ -247604,14 +247909,14 @@ var init_AchievementTracking = __esmMin((() => {
 }));
 // src/UI/Components/Achievement/AchScrollBar.js
 function getImage(key) {
-	if (!_images$3[key]) {
+	if (!_images$4[key]) {
 		const image = new Image();
-		_images$3[key] = image;
+		_images$4[key] = image;
 		Client.loadFile(DB.INTERFACE_PATH + IMAGE_FILES[key], (uri) => {
 			if (typeof uri === "string") image.src = uri;
 		});
 	}
-	return _images$3[key];
+	return _images$4[key];
 }
 /** UIScrollBar::ThumbLength (the 8px minimum is off: minimumThumb is 0) */
 function achThumbLength(height, range) {
@@ -247628,12 +247933,12 @@ function achThumbOffset(height, range, position) {
 /** UIScrollBar::Part for a vertical bar */
 function achScrollPart(height, range, position, y) {
 	if (!range.maximum || y < 0 || y >= height) return -1;
-	if (y < 11) return PART.UP;
+	if (y < 11) return PART$1.UP;
 	const offset = achThumbOffset(height, range, position);
-	if (y < 11 + offset) return PART.UP_PAGE;
-	if (y < 11 + achThumbLength(height, range) + offset) return PART.THUMB;
-	if (y < height - 11) return PART.DOWN_PAGE;
-	return PART.DOWN;
+	if (y < 11 + offset) return PART$1.UP_PAGE;
+	if (y < 11 + achThumbLength(height, range) + offset) return PART$1.THUMB;
+	if (y < height - 11) return PART$1.DOWN_PAGE;
+	return PART$1.DOWN;
 }
 /** UIAchScrollBar::Paint */
 function paint$3(canvas, range, position) {
@@ -247710,13 +248015,13 @@ function createAchScrollBar(parent, onScroll) {
 		event.stopPropagation();
 		const y = event.clientY - canvas.getBoundingClientRect().top;
 		switch (achScrollPart(canvas.height, range, position, y)) {
-			case PART.UP:
+			case PART$1.UP:
 				onScroll("line", -1);
 				break;
-			case PART.UP_PAGE:
+			case PART$1.UP_PAGE:
 				onScroll("pageUp", 0);
 				break;
-			case PART.THUMB:
+			case PART$1.THUMB:
 				drag = {
 					pressY: y,
 					amount: 0
@@ -247728,10 +248033,10 @@ function createAchScrollBar(parent, onScroll) {
 				canvas.addEventListener("pointerup", onUp);
 				canvas.addEventListener("pointercancel", onUp);
 				break;
-			case PART.DOWN_PAGE:
+			case PART$1.DOWN_PAGE:
 				onScroll("pageDown", 0);
 				break;
-			case PART.DOWN: onScroll("line", 1);
+			case PART$1.DOWN: onScroll("line", 1);
 		}
 	});
 	return {
@@ -247802,7 +248107,7 @@ function attachSwipeScroll(element, rowHeight, onRows) {
 		target.addEventListener("touchcancel", onEnd);
 	}, { passive: true });
 }
-var ACH_SCROLL_PART, PART, IMAGE_FILES, _images$3;
+var ACH_SCROLL_PART, PART$1, IMAGE_FILES, _images$4;
 var init_AchScrollBar = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -247813,7 +248118,7 @@ var init_AchScrollBar = __esmMin((() => {
 		DOWN_PAGE: 3,
 		DOWN: 4
 	};
-	PART = ACH_SCROLL_PART;
+	PART$1 = ACH_SCROLL_PART;
 	IMAGE_FILES = {
 		middle: "achievement_re/scroll_v_bg_mid.bmp",
 		bottom: "achievement_re/scroll_v_bg_down.bmp",
@@ -247823,7 +248128,7 @@ var init_AchScrollBar = __esmMin((() => {
 		thumbMiddle: "achievement_re/scroll_v_thumb_mid.bmp",
 		thumbDown: "achievement_re/scroll_v_thumb_down.bmp"
 	};
-	_images$3 = {};
+	_images$4 = {};
 }));
 // src/UI/Components/Achievement/Achievement.html?raw
 var Achievement_default$2;
@@ -247839,13 +248144,13 @@ var init_Achievement$2 = __esmMin((() => {
 /**
 * A client bitmap as a data URI, from the interface folder (or a full path)
 */
-function loadBitmap$3(path, callback) {
-	if (_bitmaps$3[path] && _bitmaps$3[path].uri) {
-		callback(_bitmaps$3[path].uri, _bitmaps$3[path]);
+function loadBitmap$4(path, callback) {
+	if (_bitmaps$4[path] && _bitmaps$4[path].uri) {
+		callback(_bitmaps$4[path].uri, _bitmaps$4[path]);
 		return;
 	}
-	if (!_bitmaps$3[path]) {
-		_bitmaps$3[path] = {
+	if (!_bitmaps$4[path]) {
+		_bitmaps$4[path] = {
 			uri: null,
 			width: 0,
 			height: 0,
@@ -247853,7 +248158,7 @@ function loadBitmap$3(path, callback) {
 		};
 		const file = path.startsWith("data/") ? path : DB.INTERFACE_PATH + path;
 		Client.loadFile(file, (uri) => {
-			const entry = _bitmaps$3[path];
+			const entry = _bitmaps$4[path];
 			const image = new Image();
 			image.onload = () => {
 				entry.uri = uri;
@@ -247863,10 +248168,10 @@ function loadBitmap$3(path, callback) {
 			};
 			image.src = uri;
 		}, () => {
-			_bitmaps$3[path].waiting.length = 0;
+			_bitmaps$4[path].waiting.length = 0;
 		});
 	}
-	_bitmaps$3[path].waiting.push(callback);
+	_bitmaps$4[path].waiting.push(callback);
 }
 /** UIWindow::DrawBitmap */
 function bitmap(parent, path, x, y) {
@@ -247875,7 +248180,7 @@ function bitmap(parent, path, x, y) {
 	el.style.left = x + "px";
 	el.style.top = y + "px";
 	parent.appendChild(el);
-	loadBitmap$3(path, (uri, entry) => {
+	loadBitmap$4(path, (uri, entry) => {
 		el.style.backgroundImage = `url(${uri})`;
 		el.style.width = entry.width + "px";
 		el.style.height = entry.height + "px";
@@ -247954,7 +248259,7 @@ function gauge(parent, x, y, width, height, colors, value, maximum, label) {
 	el.addEventListener("mouseleave", hideButtonTooltip);
 	return el;
 }
-var MSI$16, COLOR$10, GAUGE_DEFAULT, GAUGE_BLUE, LIST, TV_LINE_HEIGHT, _bitmaps$3, AchievementComponent, Achievement, Achievement_default;
+var MSI$17, COLOR$10, GAUGE_DEFAULT, GAUGE_BLUE, LIST$1, TV_LINE_HEIGHT, _bitmaps$4, AchievementComponent, Achievement, Achievement_default;
 var init_Achievement$1 = __esmMin((() => {
 	init_GUIComponent();
 	init_UIManager();
@@ -247975,7 +248280,7 @@ var init_Achievement$1 = __esmMin((() => {
 	init_AchScrollBar();
 	init_Achievement$3();
 	init_Achievement$2();
-	MSI$16 = {
+	MSI$17 = {
 		RECENT_ACHIEVEMENT: 2651,
 		TAB_TOTAL: 2679,
 		FAIL_ADD_ACHIEVEMENT_TRACING: 2680,
@@ -248010,7 +248315,7 @@ var init_Achievement$1 = __esmMin((() => {
 		outer: "#FFFFFF",
 		inner: "#96A8DA"
 	};
-	LIST = {
+	LIST$1 = {
 		WIDTH: 320,
 		HEIGHT: 405,
 		ROWS: 5,
@@ -248018,7 +248323,7 @@ var init_Achievement$1 = __esmMin((() => {
 		SCROLL_WIDTH: 11
 	};
 	TV_LINE_HEIGHT = 18;
-	_bitmaps$3 = {};
+	_bitmaps$4 = {};
 	AchievementComponent = class extends GUIComponent {
 		constructor() {
 			super("Achievement", Achievement_default$1);
@@ -248056,14 +248361,14 @@ var init_Achievement$1 = __esmMin((() => {
 				event.preventDefault();
 				this.scrollTab("line", event.deltaY > 0 ? 1 : -1);
 			});
-			attachSwipeScroll(tab, TAB$1.SUB_HEIGHT, (rows) => this.scrollTab("line", rows));
+			attachSwipeScroll(tab, TAB$3.SUB_HEIGHT, (rows) => this.scrollTab("line", rows));
 			const list = root.querySelector(".list");
 			list.addEventListener("mousedown", (event) => this.onListDown(event));
 			list.addEventListener("wheel", (event) => {
 				event.preventDefault();
-				if (this.ids.length > LIST.ROWS) this.scrollList("line", event.deltaY > 0 ? 3 : -3);
+				if (this.ids.length > LIST$1.ROWS) this.scrollList("line", event.deltaY > 0 ? 3 : -3);
 			});
-			attachSwipeScroll(list, LIST.ROW_HEIGHT, (rows) => this.ids.length > LIST.ROWS ? this.scrollList("line", rows) : 0);
+			attachSwipeScroll(list, LIST$1.ROW_HEIGHT, (rows) => this.ids.length > LIST$1.ROWS ? this.scrollList("line", rows) : 0);
 		}
 		onAppend() {
 			this._host.style.left = Math.trunc((Renderer.width - 750) / 2) + "px";
@@ -248165,9 +248470,9 @@ var init_Achievement$1 = __esmMin((() => {
 			}
 			if (index === -1) index = this.ids.length;
 			this.selectedIndex = index;
-			if (index < LIST.ROWS) this.firstRow = 0;
+			if (index < LIST$1.ROWS) this.firstRow = 0;
 			else {
-				const limit = Math.max(0, this.ids.length - LIST.ROWS);
+				const limit = Math.max(0, this.ids.length - LIST$1.ROWS);
 				this.firstRow = Math.min(index, limit);
 			}
 			this.listScroll.setPosition(this.firstRow);
@@ -248185,8 +248490,8 @@ var init_Achievement$1 = __esmMin((() => {
 			bitmap(upper, "achievement_re/bg_upper.bmp", 0, 0);
 			if (!isTotal) {
 				bitmap(upper, "achievement_re/upper_trophy.bmp", 575, 3);
-				text$3(upper, 169, 11, DB.getMessage(MSI$16.THE_WHOLE));
-				text$3(upper, 169, 26, DB.getMessage(MSI$16.INCOMPLETE));
+				text$3(upper, 169, 11, DB.getMessage(MSI$17.THE_WHOLE));
+				text$3(upper, 169, 26, DB.getMessage(MSI$17.INCOMPLETE));
 				text$3(upper, 614, 15, this.tabLabel(this.group, this.sub), {
 					size: 11,
 					color: COLOR$10.UPPER
@@ -248204,7 +248509,7 @@ var init_Achievement$1 = __esmMin((() => {
 					radio.className = "radio";
 					radio.style.left = "150px";
 					radio.style.top = 10 + index * 15 + "px";
-					loadBitmap$3(index === this.mode ? "radiobtn_on.bmp" : "radiobtn_off.bmp", (uri) => {
+					loadBitmap$4(index === this.mode ? "radiobtn_on.bmp" : "radiobtn_off.bmp", (uri) => {
 						radio.style.backgroundImage = `url(${uri})`;
 					});
 					radio.addEventListener("mousedown", (event) => {
@@ -248233,7 +248538,7 @@ var init_Achievement$1 = __esmMin((() => {
 				align: "center",
 				width: 15
 			});
-			gauge(upper, 47, 24, 84, 10, GAUGE_DEFAULT, current, next, DB.getMessage(MSI$16.NEXT_GRADE));
+			gauge(upper, 47, 24, 84, 10, GAUGE_DEFAULT, current, next, DB.getMessage(MSI$17.NEXT_GRADE));
 		}
 		/** UIAchTab::Label; the upper bar shows the total's name on the summary */
 		tabLabel(group, sub) {
@@ -248246,18 +248551,18 @@ var init_Achievement$1 = __esmMin((() => {
 			const tab = this.getRoot().querySelector(".tab");
 			if (!this.tabScrollBar) this.tabScrollBar = createAchScrollBar(tab, (kind, value) => this.scrollTab(kind, value));
 			const count = ACHIEVEMENT_TABS[this.group].subs.length;
-			const overflow = Math.max(0, count - TAB$1.VISIBLE_SUBS);
+			const overflow = Math.max(0, count - TAB$3.VISIBLE_SUBS);
 			this.tabScroll = Math.min(Math.max(this.tabScroll, 0), overflow);
-			this.tabScrollBar.place(0, (this.group + 1) * TAB$1.GROUP_HEIGHT, TAB$1.VISIBLE_SUBS * TAB$1.SUB_HEIGHT);
-			this.tabScrollBar.setRange(overflow, TAB$1.VISIBLE_SUBS, count);
+			this.tabScrollBar.place(0, (this.group + 1) * TAB$3.GROUP_HEIGHT, TAB$3.VISIBLE_SUBS * TAB$3.SUB_HEIGHT);
+			this.tabScrollBar.setRange(overflow, TAB$3.VISIBLE_SUBS, count);
 			this.tabScrollBar.setPosition(overflow ? this.tabScroll : 0);
 		}
 		/** UIAchTab::SendMsg(UM_SCROLLVERT...) */
 		scrollTab(kind, value) {
-			if (ACHIEVEMENT_TABS[this.group].subs.length <= TAB$1.VISIBLE_SUBS) return 0;
+			if (ACHIEVEMENT_TABS[this.group].subs.length <= TAB$3.VISIBLE_SUBS) return 0;
 			const previous = this.tabScroll;
-			if (kind === "pageUp") this.tabScroll = previous - TAB$1.VISIBLE_SUBS + 1;
-			else this.tabScroll = previous + (kind === "pageDown" ? TAB$1.VISIBLE_SUBS - 1 : value);
+			if (kind === "pageUp") this.tabScroll = previous - TAB$3.VISIBLE_SUBS + 1;
+			else this.tabScroll = previous + (kind === "pageDown" ? TAB$3.VISIBLE_SUBS - 1 : value);
 			this.updateTabScroll();
 			if (previous !== this.tabScroll) this.paintTab();
 			return this.tabScroll - previous;
@@ -248269,12 +248574,12 @@ var init_Achievement$1 = __esmMin((() => {
 			const layer = document.createElement("div");
 			tab.insertBefore(layer, tab.firstChild);
 			bitmap(layer, "achievement_re/bg_tab.bmp", 0, 0);
-			const subsShown = Math.min(ACHIEVEMENT_TABS[this.group].subs.length, TAB$1.VISIBLE_SUBS) * TAB$1.SUB_HEIGHT;
+			const subsShown = Math.min(ACHIEVEMENT_TABS[this.group].subs.length, TAB$3.VISIBLE_SUBS) * TAB$3.SUB_HEIGHT;
 			ACHIEVEMENT_TABS.forEach((entry, group) => {
-				let y = TAB$1.GROUP_HEIGHT * group;
+				let y = TAB$3.GROUP_HEIGHT * group;
 				if (group > this.group) y += subsShown;
 				const name = DB.getMessage(entry.msg);
-				const textY = y + Math.trunc((TAB$1.GROUP_HEIGHT - 14) / 2);
+				const textY = y + Math.trunc((TAB$3.GROUP_HEIGHT - 14) / 2);
 				if (group === this.group) {
 					bitmap(layer, "achievement_re/tab_press.bmp", 0, y);
 					text$3(layer, 11, textY, name, {
@@ -248283,9 +248588,9 @@ var init_Achievement$1 = __esmMin((() => {
 					});
 					entry.subs.forEach((msg, index) => {
 						const row = index - this.tabScroll;
-						if (row < 0 || row >= TAB$1.VISIBLE_SUBS) return;
-						const subY = (group + 1) * TAB$1.GROUP_HEIGHT + TAB$1.SUB_HEIGHT * row;
-						const subTextY = subY + Math.trunc((TAB$1.SUB_HEIGHT - 14) / 2);
+						if (row < 0 || row >= TAB$3.VISIBLE_SUBS) return;
+						const subY = (group + 1) * TAB$3.GROUP_HEIGHT + TAB$3.SUB_HEIGHT * row;
+						const subTextY = subY + Math.trunc((TAB$3.SUB_HEIGHT - 14) / 2);
 						if (index === this.sub) {
 							bitmap(layer, "achievement_re/tab_sub_press.bmp", 0, subY);
 							bitmap(layer, "achievement_re/tab_subarrow.bmp", 12, subY + 7);
@@ -248314,7 +248619,7 @@ var init_Achievement$1 = __esmMin((() => {
 		}
 		tabHit(event) {
 			const { x, y } = this.tabPoint(event);
-			if (x < 0 || x > TAB$1.WIDTH) return null;
+			if (x < 0 || x > TAB$3.WIDTH) return null;
 			const hit = hitTestTab(y, this.group, ACHIEVEMENT_TABS[this.group].subs.length, this.tabScroll);
 			if (!hit || hit.group >= ACHIEVEMENT_TABS.length) return null;
 			return hit;
@@ -248345,18 +248650,18 @@ var init_Achievement$1 = __esmMin((() => {
 			const list = this.getRoot().querySelector(".list");
 			if (!this.listScroll) {
 				this.listScroll = createAchScrollBar(list, (kind, value) => this.scrollList(kind, value));
-				this.listScroll.place(LIST.WIDTH - LIST.SCROLL_WIDTH, 0, LIST.HEIGHT);
+				this.listScroll.place(LIST$1.WIDTH - LIST$1.SCROLL_WIDTH, 0, LIST$1.HEIGHT);
 			}
-			const overflow = Math.max(0, this.ids.length - LIST.ROWS);
+			const overflow = Math.max(0, this.ids.length - LIST$1.ROWS);
 			this.firstRow = Math.min(Math.max(this.firstRow, 0), overflow);
-			this.listScroll.setRange(overflow, LIST.ROWS, this.ids.length);
+			this.listScroll.setRange(overflow, LIST$1.ROWS, this.ids.length);
 			this.listScroll.setPosition(this.firstRow);
 		}
 		/** UIAchListWnd::SendMsg(UM_SCROLLVERT...) */
 		scrollList(kind, value) {
 			const previous = this.firstRow;
-			if (kind === "pageUp") this.firstRow = previous - LIST.ROWS + 1;
-			else this.firstRow = previous + (kind === "pageDown" ? LIST.ROWS - 1 : value);
+			if (kind === "pageUp") this.firstRow = previous - LIST$1.ROWS + 1;
+			else this.firstRow = previous + (kind === "pageDown" ? LIST$1.ROWS - 1 : value);
 			this.updateListScroll();
 			if (previous !== this.firstRow) this.paintList();
 			return this.firstRow - previous;
@@ -248370,14 +248675,14 @@ var init_Achievement$1 = __esmMin((() => {
 			bitmap(layer, "achievement_re/bg_list.bmp", 0, 0);
 			const table = this.getTable();
 			const records = this.records();
-			for (let row = 0; row < LIST.ROWS; row++) {
+			for (let row = 0; row < LIST$1.ROWS; row++) {
 				const index = this.firstRow + row;
 				if (index >= this.ids.length) continue;
 				const id = this.ids[index];
 				const info = table.get(id);
 				if (!info) continue;
 				const record = findRecord(records, id);
-				const y = LIST.ROW_HEIGHT * row;
+				const y = LIST$1.ROW_HEIGHT * row;
 				const completed = record.completed === 1;
 				const pressed = this.selectedIndex === index;
 				bitmap(layer, `achievement_re/list_${completed ? "complete_" : ""}${pressed ? "press" : "out"}.bmp`, 0, y);
@@ -248398,20 +248703,20 @@ var init_Achievement$1 = __esmMin((() => {
 				if (hasReward(info) && record.rewarded === 0) bitmap(layer, `achievement_re/list_rewardbox_${completed ? "not_receive" : "default"}.bmp`, 263, y + 49);
 				if (completed) {
 					const date = completionDate(record.completedAt);
-					text$3(layer, Math.trunc(276 - textWidth(date, 10) * .5), y + 55, date, {
+					text$3(layer, Math.trunc(276 - textWidth$1(date, 10) * .5), y + 55, date, {
 						size: 10,
 						color: COLOR$10.DATE,
 						outlined: true
 					});
 				}
 			}
-			for (let row = 0; row < LIST.ROWS; row++) {
+			for (let row = 0; row < LIST$1.ROWS; row++) {
 				const index = this.firstRow + row;
 				if (index >= this.ids.length) continue;
 				const button = document.createElement("div");
 				button.className = "pin-button";
 				button.style.left = "5px";
-				button.style.top = LIST.ROW_HEIGHT * row + 5 + "px";
+				button.style.top = LIST$1.ROW_HEIGHT * row + 5 + "px";
 				button.addEventListener("mousedown", (event) => event.stopPropagation());
 				button.addEventListener("click", () => this.toggleTracking(this.ids[index]));
 				layer.appendChild(button);
@@ -248423,7 +248728,7 @@ var init_Achievement$1 = __esmMin((() => {
 		toggleTracking(id) {
 			const result = toggleTracked(id, this.getTable(), this.records());
 			const Tracing = UIManager.components.AchievementTracing;
-			if (result === "full") ChatBox_default.addText(DB.getMessage(MSI$16.FAIL_ADD_ACHIEVEMENT_TRACING), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, COLOR$10.TRACING_FULL);
+			if (result === "full") ChatBox_default.addText(DB.getMessage(MSI$17.FAIL_ADD_ACHIEVEMENT_TRACING), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, COLOR$10.TRACING_FULL);
 			else if (Tracing) {
 				if (hasTracked()) Tracing.open();
 				else Tracing.remove();
@@ -248437,8 +248742,8 @@ var init_Achievement$1 = __esmMin((() => {
 			const rect = this.getRoot().querySelector(".list").getBoundingClientRect();
 			const x = event.clientX - rect.left;
 			const y = event.clientY - rect.top;
-			if (x < 0 || x > LIST.WIDTH - LIST.SCROLL_WIDTH) return;
-			const index = this.firstRow + Math.trunc(y / LIST.ROW_HEIGHT);
+			if (x < 0 || x > LIST$1.WIDTH - LIST$1.SCROLL_WIDTH) return;
+			const index = this.firstRow + Math.trunc(y / LIST$1.ROW_HEIGHT);
 			if (index >= this.ids.length) return;
 			this.selectedIndex = index;
 			this.viewId = this.ids[index];
@@ -248463,7 +248768,8 @@ var init_Achievement$1 = __esmMin((() => {
 				outlined: true
 			});
 			info.rewards.forEach((reward, index) => {
-				const value = record.objectives[index];
+				const progressIndex = Number.isInteger(reward.progressIndex) ? reward.progressIndex : index;
+				const value = record.objectives[progressIndex] || 0;
 				let color;
 				let done;
 				let line = reward.text;
@@ -248544,7 +248850,7 @@ var init_Achievement$1 = __esmMin((() => {
 						position: "absolute",
 						left: "2px",
 						top: TV_LINE_HEIGHT * row + 10 + "px",
-						width: textWidth(line) + 1 + "px",
+						width: textWidth$1(line) + 1 + "px",
 						height: "1px",
 						background: style.color
 					});
@@ -248631,7 +248937,7 @@ var init_Achievement$1 = __esmMin((() => {
 				total: table.achievementCount(index, -1)
 			});
 			const all = counts(0);
-			text$3(summary, 82, 27, DB.getMessage(MSI$16.TAB_TOTAL), {
+			text$3(summary, 82, 27, DB.getMessage(MSI$17.TAB_TOTAL), {
 				bold: true,
 				color: COLOR$10.TEXT
 			});
@@ -248656,7 +248962,7 @@ var init_Achievement$1 = __esmMin((() => {
 				});
 				gauge(summary, column * 304 + 43, row + 123, 254, 10, GAUGE_BLUE, count.completed, count.total);
 			}
-			text$3(summary, 9, 292, DB.getMessage(MSI$16.RECENT_ACHIEVEMENT), {
+			text$3(summary, 9, 292, DB.getMessage(MSI$17.RECENT_ACHIEVEMENT), {
 				bold: true,
 				color: COLOR$10.RECENT
 			});
@@ -252356,26 +252662,26 @@ function detailRows(queue) {
 	let level;
 	switch (queue.limitType) {
 		case LEVEL_LIMIT.MAX:
-			level = format$1(MSI$15.LEVELDOWN_D, queue.limitValue);
+			level = format$1(MSI$16.LEVELDOWN_D, queue.limitValue);
 			break;
 		case LEVEL_LIMIT.MIN:
-			level = format$1(MSI$15.LEVELUP_D, queue.limitValue);
+			level = format$1(MSI$16.LEVELUP_D, queue.limitValue);
 			break;
 		case LEVEL_LIMIT.RANGE:
-			level = format$1(MSI$15.LEVEL_D_D, queue.limitValue, queue.limitValueEnd);
+			level = format$1(MSI$16.LEVEL_D_D, queue.limitValue, queue.limitValueEnd);
 			break;
-		default: level = DB.getMessage(MSI$15.LIMITLESS);
+		default: level = DB.getMessage(MSI$16.LIMITLESS);
 	}
 	return [
 		queue.displayName,
 		queue.victory,
-		format$1(MSI$15.D_VS_D, queue.alliance, queue.enemy),
+		format$1(MSI$16.D_VS_D, queue.alliance, queue.enemy),
 		level,
 		queue.rewardWin,
 		queue.rewardDraw,
 		queue.rewardLose
 	].map((value, index) => ({
-		label: DB.getMessage(MSI$15.DP_TITLE + index),
+		label: DB.getMessage(MSI$16.DP_TITLE + index),
 		value
 	}));
 }
@@ -252389,18 +252695,18 @@ function detailRows(queue) {
 * @return {number} a message id, or 0 to ask whether to apply
 */
 function applyError(type, queue, state) {
-	if (state.battlefieldMap) return MSI$15.MSG_NOT_JOINMAP;
-	if (state.applyDelay) return MSI$15.MSG_WAIT_1MM;
+	if (state.battlefieldMap) return MSI$16.MSG_NOT_JOINMAP;
+	if (state.applyDelay) return MSI$16.MSG_WAIT_1MM;
 	switch (type) {
 		case APPLY_TYPE.PARTY:
-			if (!state.party.count) return MSI$15.MSG_PLZ_PALTYJOIN;
-			if (!state.party.leader) return MSI$15.MSG_NOT_PALTYBOSS;
-			if (queue.alliance < state.party.online) return MSI$15.MSG_OVER_PARTYMEMBER;
+			if (!state.party.count) return MSI$16.MSG_PLZ_PALTYJOIN;
+			if (!state.party.leader) return MSI$16.MSG_NOT_PALTYBOSS;
+			if (queue.alliance < state.party.online) return MSI$16.MSG_OVER_PARTYMEMBER;
 			return 0;
 		case APPLY_TYPE.GUILD:
-			if (state.guild.id < 1) return MSI$15.MSG_PLZ_GUILDJOIN;
-			if (!state.guild.master) return MSI$15.MSG_NOT_GUILDBOSS;
-			if (queue.alliance < state.guild.online) return MSI$15.MSG_OVER_GUILDMEMBER;
+			if (state.guild.id < 1) return MSI$16.MSG_PLZ_GUILDJOIN;
+			if (!state.guild.master) return MSI$16.MSG_NOT_GUILDBOSS;
+			if (queue.alliance < state.guild.online) return MSI$16.MSG_OVER_GUILDMEMBER;
 			return 0;
 		default: return 0;
 	}
@@ -252463,12 +252769,12 @@ async function readLuaList(filename) {
 	}
 	return table;
 }
-var MSI$15, APPLY_TYPE, LEVEL_LIMIT, queueState, _list$5;
+var MSI$16, APPLY_TYPE, LEVEL_LIMIT, queueState, _list$5;
 var init_EntryQueueData = __esmMin((() => {
 	init_DBManager();
 	init_TextWrap();
 	init_preload_helper();
-	MSI$15 = Object.freeze({
+	MSI$16 = Object.freeze({
 		MSG_REQUEST_JOINWAIT: 2099,
 		MSG_FULL: 2100,
 		MSG_UNKNOWN_NAME: 2101,
@@ -252644,7 +252950,7 @@ var init_EntryQueueHelp = __esmMin((() => {
 	EntryQueueHelp.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$15.HELP10);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$16.HELP10);
 		root.querySelector(".close-button").addEventListener("click", () => this.remove());
 	};
 	EntryQueueHelp.toggle = function toggle() {
@@ -252655,7 +252961,7 @@ var init_EntryQueueHelp = __esmMin((() => {
 		this._host.style.left = "0px";
 		this._host.style.top = "0px";
 		const texts = [];
-		for (let i = 0; i < 9; ++i) texts.push(DB.getMessage(MSI$15.HELP1 + i));
+		for (let i = 0; i < 9; ++i) texts.push(DB.getMessage(MSI$16.HELP1 + i));
 		setViewerText(this.getRoot().querySelector(".viewer"), texts);
 	};
 	EntryQueueHelp.onKeyDown = function onKeyDown(event) {
@@ -252709,7 +253015,7 @@ var init_EntryQueueStandby = __esmMin((() => {
 	EntryQueueStandby.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$15.STATE_JOINWAIT);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$16.STATE_JOINWAIT);
 		root.querySelector(".cancel").addEventListener("click", () => this.onCancel());
 		root.querySelector(".close-button").addEventListener("click", () => this.remove());
 	};
@@ -252728,9 +253034,9 @@ var init_EntryQueueStandby = __esmMin((() => {
 	EntryQueueStandby.setInfo = function setInfo(name, waiting, ranking) {
 		if (!this.__active) return;
 		setViewerText(this.getRoot().querySelector(".viewer"), [
-			format$1(MSI$15.NAME_S, name),
-			format$1(MSI$15.MEMBER_D, waiting),
-			format$1(MSI$15.MYRANK_D, ranking)
+			format$1(MSI$16.NAME_S, name),
+			format$1(MSI$16.MEMBER_D, waiting),
+			format$1(MSI$16.MYRANK_D, ranking)
 		]);
 	};
 	/**
@@ -252769,7 +253075,7 @@ function sessionState() {
 		}
 	};
 }
-var SIZE$5, EntryQueue, _queues$1, _position$2, EntryQueue_default;
+var SIZE$5, EntryQueue, _queues$1, _position$3, EntryQueue_default;
 var init_EntryQueue$1 = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -252808,12 +253114,12 @@ var init_EntryQueue$1 = __esmMin((() => {
 	<ui-button class="apply" data-type="4" bg="battle_field/apply_guild.bmp" hover="battle_field/apply_guild_a.bmp" down="battle_field/apply_guild_b.bmp"></ui-button>
 	<ui-button class="help" bg="battle_field/btn_help.bmp" hover="battle_field/btn_help_a.bmp" down="battle_field/btn_help_b.bmp"></ui-button>`);
 	_queues$1 = [];
-	_position$2 = null;
+	_position$3 = null;
 	EntryQueue.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$15.LIST);
-		root.querySelector(".caption").textContent = DB.getMessage(MSI$15.LIST2);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$16.LIST);
+		root.querySelector(".caption").textContent = DB.getMessage(MSI$16.LIST2);
 		root.querySelector(".list").addEventListener("mousedown", (event) => {
 			const row = event.target.closest(".row");
 			if (row && event.button === 0) this.select(Number(row.dataset.index));
@@ -252841,7 +253147,7 @@ var init_EntryQueue$1 = __esmMin((() => {
 	EntryQueue.onAppend = function onAppend() {
 		const width = SIZE$5.width;
 		const height = SIZE$5.height;
-		const position = _position$2 && _position$2.left >= 0 && _position$2.top >= 0 && _position$2.left <= window.innerWidth - width && _position$2.top <= window.innerHeight - height ? _position$2 : {
+		const position = _position$3 && _position$3.left >= 0 && _position$3.top >= 0 && _position$3.left <= window.innerWidth - width && _position$3.top <= window.innerHeight - height ? _position$3 : {
 			left: 350,
 			top: 150
 		};
@@ -252900,9 +253206,9 @@ var init_EntryQueue$1 = __esmMin((() => {
 			return;
 		}
 		const question = {
-			[APPLY_TYPE.INDIVIDUAL]: MSI$15.DOYOU_SINGLE,
-			[APPLY_TYPE.PARTY]: MSI$15.DOYOU_PALTY,
-			[APPLY_TYPE.GUILD]: MSI$15.DOYOU_GUILD
+			[APPLY_TYPE.INDIVIDUAL]: MSI$16.DOYOU_SINGLE,
+			[APPLY_TYPE.PARTY]: MSI$16.DOYOU_PALTY,
+			[APPLY_TYPE.GUILD]: MSI$16.DOYOU_GUILD
 		}[type];
 		UIManager.showPromptBox(`${queue.displayName} ${DB.getMessage(question)}`, "ok", "cancel", () => this.onApply(type, queue.name), () => {});
 	};
@@ -252921,7 +253227,7 @@ var init_EntryQueue$1 = __esmMin((() => {
 		return true;
 	};
 	EntryQueue.onRemove = function onRemove() {
-		if (this._host) _position$2 = {
+		if (this._host) _position$3 = {
 			left: parseInt(this._host.style.left, 10),
 			top: parseInt(this._host.style.top, 10)
 		};
@@ -252959,15 +253265,15 @@ function msg$4([id, defaultText]) {
 * @param {string} path - under data/
 * @return {Promise<{uri: string, width: number, height: number}|null>}
 */
-function loadBitmap$2(path) {
+function loadBitmap$3(path) {
 	if (_bitmapsGeneration !== TipBoxManager.generation) {
-		_bitmaps$2.clear();
+		_bitmaps$3.clear();
 		_bitmapsGeneration = TipBoxManager.generation;
 	}
-	if (_bitmaps$2.has(path)) return Promise.resolve(_bitmaps$2.get(path));
+	if (_bitmaps$3.has(path)) return Promise.resolve(_bitmaps$3.get(path));
 	return new Promise((resolve) => {
 		const done = (value) => {
-			_bitmaps$2.set(path, value);
+			_bitmaps$3.set(path, value);
 			resolve(value);
 		};
 		Client.loadFile(path, (uri) => {
@@ -252988,7 +253294,7 @@ function loadBitmap$2(path) {
 }
 /** A bitmap under the interface folder */
 function loadInterface$1(path) {
-	return loadBitmap$2(DB.INTERFACE_PATH + path);
+	return loadBitmap$3(DB.INTERFACE_PATH + path);
 }
 /** A tip's bitmap: its name is under texture\, from 유저인터페이스\ on */
 function textureFile$1(name) {
@@ -253074,7 +253380,7 @@ function loadPicture() {
 		drawPicture();
 		return;
 	}
-	loadBitmap$2(textureFile$1(path)).then((bitmap) => {
+	loadBitmap$3(textureFile$1(path)).then((bitmap) => {
 		if (TipBoxManager.currentEntry.bitmapName !== name) return;
 		TipBoxManager.layoutImage(() => bitmap && {
 			width: bitmap.width,
@@ -253235,7 +253541,7 @@ function drawEffects() {
 		}
 		img.style.left = `${Math.trunc(x)}px`;
 		img.style.top = `${Math.trunc(y)}px`;
-		const bitmap = _bitmaps$2.get(DB.INTERFACE_PATH + path);
+		const bitmap = _bitmaps$3.get(DB.INTERFACE_PATH + path);
 		if (bitmap) {
 			if (img.dataset.path !== path) {
 				img.dataset.path = path;
@@ -253276,7 +253582,7 @@ function drawResultSelection() {
 		row.classList.toggle("selected", Number(row.dataset.index) === _selectedResult);
 	});
 }
-var MSI$14, WIDTH$10, HEIGHT$17, TITLE_WRAP, TipBox, _preferences$32, _startupChecked, _bitmaps$2, _bitmapsGeneration, _root$15, _searching, _previousEnabled, _nextEnabled, _tagEnabled, _tagState, _selectedResult, _frame$1, _animations$1, _dots, _buildTime, _frameTime, MAX_TAGS, TipBox_default;
+var MSI$15, WIDTH$13, HEIGHT$20, TITLE_WRAP, TipBox, _preferences$32, _startupChecked, _bitmaps$3, _bitmapsGeneration, _root$15, _searching, _previousEnabled, _nextEnabled, _tagEnabled, _tagState, _selectedResult, _frame$1, _animations$1, _dots, _buildTime, _frameTime, MAX_TAGS, TipBox_default;
 var init_TipBox = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -253291,21 +253597,21 @@ var init_TipBox = __esmMin((() => {
 	init_Elements();
 	init_TipBox$2();
 	init_TipBox$1();
-	MSI$14 = {
+	MSI$15 = {
 		TIPBOX: [3238, "Tip Box"],
 		ENTER_THE_SEARCH_WORD: [3253, "Please enter a search word."],
 		TIPBOX_START_OPEN: [3939, "Open the Tip Box at start-up"],
 		BOOK_CLOSE: [1299, "Close"],
 		TIPTAG_FOCUS_WARNING: [4194, "Please select a chat window to insert the tip tag."]
 	};
-	WIDTH$10 = 480;
-	HEIGHT$17 = 365;
+	WIDTH$13 = 480;
+	HEIGHT$20 = 365;
 	TITLE_WRAP = 30;
 	TipBox = new GUIComponent("TipBox", TipBox_default$1 + LINK_CSS);
 	TipBox.render = () => TipBox_default$2;
 	_preferences$32 = Preferences.get("TipBox", { showAtStartup: true }, 1);
 	_startupChecked = false;
-	_bitmaps$2 = /* @__PURE__ */ new Map();
+	_bitmaps$3 = /* @__PURE__ */ new Map();
 	_bitmapsGeneration = 0;
 	_root$15 = null;
 	_searching = false;
@@ -253323,12 +253629,12 @@ var init_TipBox = __esmMin((() => {
 		_root$15 = this.getRoot();
 		const q = (selector) => _root$15.querySelector(selector);
 		this.draggable(q(".titlebar"));
-		q(".titlebar .title").textContent = msg$4(MSI$14.TIPBOX);
+		q(".titlebar .title").textContent = msg$4(MSI$15.TIPBOX);
 		q(".titlebar .close").addEventListener("click", () => this.close());
-		q(".close-button span").textContent = msg$4(MSI$14.BOOK_CLOSE);
+		q(".close-button span").textContent = msg$4(MSI$15.BOOK_CLOSE);
 		q(".close-button").addEventListener("click", () => this.close());
 		const search = q(".search");
-		search.placeholder = msg$4(MSI$14.ENTER_THE_SEARCH_WORD);
+		search.placeholder = msg$4(MSI$15.ENTER_THE_SEARCH_WORD);
 		search.addEventListener("keydown", (event) => {
 			event.stopPropagation();
 			if (event.isComposing || event.keyCode === 229) return;
@@ -253356,7 +253662,7 @@ var init_TipBox = __esmMin((() => {
 		});
 		tag.addEventListener("mouseup", () => setTagState("mouseon"));
 		tag.addEventListener("click", () => this.catchTipTag());
-		q(".startup .label").textContent = msg$4(MSI$14.TIPBOX_START_OPEN);
+		q(".startup .label").textContent = msg$4(MSI$15.TIPBOX_START_OPEN);
 		q(".startup").addEventListener("click", () => {
 			_preferences$32.showAtStartup = !_preferences$32.showAtStartup;
 			_preferences$32.save();
@@ -253384,7 +253690,7 @@ var init_TipBox = __esmMin((() => {
 		const focused = focusedElement();
 		if (!(focused && (focused.isContentEditable || focused.tagName === "INPUT" || focused.tagName === "TEXTAREA"))) {
 			const ChatBox = UIManager.getComponent("ChatBox");
-			ChatBox.addText(msg$4(MSI$14.TIPTAG_FOCUS_WARNING), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+			ChatBox.addText(msg$4(MSI$15.TIPTAG_FOCUS_WARNING), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
 			return;
 		}
 		if (!focused.matches(".input-chatbox, .input-whisper")) return;
@@ -253588,8 +253894,8 @@ var init_TipBox = __esmMin((() => {
 		buildAnimations();
 		loadPicture();
 	};
-	TipBox.WIDTH = WIDTH$10;
-	TipBox.HEIGHT = HEIGHT$17;
+	TipBox.WIDTH = WIDTH$13;
+	TipBox.HEIGHT = HEIGHT$20;
 	TipBox_default = UIManager.addComponent(TipBox);
 }));
 // src/DB/AdventureGuide/JobCodeForItem.js
@@ -255567,18 +255873,18 @@ var init_JobCodeForItem = __esmMin((() => {
 * @param {?string} [charset] - null for the GRF's (file names)
 * @return {string}
 */
-function luaString$1(value, charset = null) {
+function luaString$3(value, charset = null) {
 	if (value === void 0 || value === null) return "";
 	return typeof value === "string" ? value : CodepageManager.decode(value, charset);
 }
 /** lua_tonumber, truncated as the client casts it */
-function luaInt(value) {
+function luaInt$2(value) {
 	const number = Number(value);
 	return Number.isFinite(number) ? Math.trunc(number) : 0;
 }
 /** lua_tonumber(...) != 0 */
 function luaFlag(value) {
-	return luaInt(value) !== 0;
+	return luaInt$2(value) !== 0;
 }
 /** std::map<int, T>::try_emplace on a JS Map: the first one stays */
 function tryEmplace(map, key, value) {
@@ -255602,7 +255908,7 @@ function findHolder(menus, id) {
 	for (const [, inner] of sortedEntries(menus)) if (inner.has(id)) return inner;
 	return null;
 }
-function newTables() {
+function newTables$1() {
 	return {
 		/** m_intros: the tabs, by type */
 		intros: /* @__PURE__ */ new Map(),
@@ -255671,10 +255977,10 @@ function entriesOf(type) {
 	const tables = AdventureGuideManager.tables;
 	return type === GUIDE.ITEM ? tables.itemEntries : type === GUIDE.EQUIPMENT ? tables.equipmentEntries : null;
 }
-function loadFile$2(path) {
+function loadFile$4(path) {
 	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
 }
-async function createVm$4() {
+async function createVm$6() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -255699,7 +256005,7 @@ async function readJobCodes(vm, files, tables) {
 	const ids = /* @__PURE__ */ new Set();
 	for (const menus of [tables.itemEntries, tables.equipmentEntries]) menus.forEach((rows) => rows.forEach((entry, id) => ids.add(id)));
 	const list = Array.from(ids);
-	const values = luaString$1(await vm.doString(`
+	const values = luaString$3(await vm.doString(`
 		local ids, out = { ${list.join(",")} }, {}
 		for i, id in ipairs(ids) do
 			out[i] = tonumber((GetEquipJob(id))) or 0
@@ -255720,7 +256026,7 @@ function contentsOf(tables, type) {
 	}
 	return null;
 }
-var GUIDE, GUIDE_FILES, GUIDE_FOLDER, JOB_LIST_FILES, AdventureGuideManager, text$2, GOOD, luaFunctions;
+var GUIDE, GUIDE_FILES, GUIDE_FOLDER, JOB_LIST_FILES, AdventureGuideManager, text$2, GOOD, luaFunctions$1;
 var init_AdventureGuideManager = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
@@ -255748,24 +256054,24 @@ var init_AdventureGuideManager = __esmMin((() => {
 	GUIDE_FOLDER = "data/luafiles514/lua files/AdventureGuide/";
 	JOB_LIST_FILES = ["AvailableJobList_F.lub", "AvailableJobList.lub"];
 	AdventureGuideManager = {
-		tables: newTables(),
+		tables: newTables$1(),
 		/** The text's codepage, while loading */
 		textCharset: null,
 		loaded: false,
 		/** @type {Promise<boolean>|null} */
 		_loading: null
 	};
-	text$2 = (value) => luaString$1(value, AdventureGuideManager.textCharset);
+	text$2 = (value) => luaString$3(value, AdventureGuideManager.textCharset);
 	GOOD = true;
-	luaFunctions = {
+	luaFunctions$1 = {
 		InsertIntro(...args) {
 			const [id, name, image, label] = args.slice(-4);
-			AdventureGuideManager.tables.introPage.title = luaString$1(image);
-			return insertGuideMenu(GUIDE.INTRO, luaInt(id), text$2(name), text$2(label));
+			AdventureGuideManager.tables.introPage.title = luaString$3(image);
+			return insertGuideMenu(GUIDE.INTRO, luaInt$2(id), text$2(name), text$2(label));
 		},
 		InsertIntroContents(...args) {
 			const [id, title, desc] = args.slice(-3);
-			tryEmplace(AdventureGuideManager.tables.introPage.texts, luaInt(id), {
+			tryEmplace(AdventureGuideManager.tables.introPage.texts, luaInt$2(id), {
 				first: text$2(title),
 				second: text$2(desc)
 			});
@@ -255773,31 +256079,31 @@ var init_AdventureGuideManager = __esmMin((() => {
 		},
 		InsertEpisode(...args) {
 			const [id, name, label] = args.slice(-3);
-			return insertGuideMenu(GUIDE.EPISODE, luaInt(id), text$2(name), text$2(label));
+			return insertGuideMenu(GUIDE.EPISODE, luaInt$2(id), text$2(name), text$2(label));
 		},
 		InsertEpisodeSubMenu(...args) {
 			const [id, minLevel, maxLevel, questId, label] = args.slice(-5);
-			return insertSubMenu(GUIDE.EPISODE, luaInt(id), luaInt(minLevel), luaInt(maxLevel), luaInt(questId), text$2(label));
+			return insertSubMenu(GUIDE.EPISODE, luaInt$2(id), luaInt$2(minLevel), luaInt$2(maxLevel), luaInt$2(questId), text$2(label));
 		},
 		InsertEpisodeContents(...args) {
 			const [id, menu, minLevel, maxLevel, questId, flag, first, second] = args.slice(-8);
-			tryEmplace(mapped(AdventureGuideManager.tables.episodeContents, luaInt(menu)), luaInt(id), newContents(luaInt(minLevel), luaInt(maxLevel), luaInt(questId), luaFlag(flag), text$2(first), text$2(second)));
+			tryEmplace(mapped(AdventureGuideManager.tables.episodeContents, luaInt$2(menu)), luaInt$2(id), newContents(luaInt$2(minLevel), luaInt$2(maxLevel), luaInt$2(questId), luaFlag(flag), text$2(first), text$2(second)));
 			return GOOD;
 		},
 		InsertEpisodeReward(...args) {
 			const [id, value] = args.slice(-2);
-			return insertReward(AdventureGuideManager.tables.episodeContents, luaInt(id), text$2(value));
+			return insertReward(AdventureGuideManager.tables.episodeContents, luaInt$2(id), text$2(value));
 		},
 		InsertMonster(...args) {
 			const [id, name, label] = args.slice(-3);
-			return insertGuideMenu(GUIDE.MONSTER, luaInt(id), text$2(name), text$2(label));
+			return insertGuideMenu(GUIDE.MONSTER, luaInt$2(id), text$2(name), text$2(label));
 		},
 		InsertMonsterContents(...args) {
 			const [name, minLevel, maxLevel] = args.slice(-3);
 			AdventureGuideManager.tables.episodes.push({
-				name: luaString$1(name),
-				minLevel: luaInt(minLevel),
-				maxLevel: luaInt(maxLevel),
+				name: luaString$3(name),
+				minLevel: luaInt$2(minLevel),
+				maxLevel: luaInt$2(maxLevel),
 				values: []
 			});
 			return GOOD;
@@ -255807,71 +256113,71 @@ var init_AdventureGuideManager = __esmMin((() => {
 			const episodes = AdventureGuideManager.tables.episodes;
 			if (!episodes.length) return failed("Contents Empty");
 			const last = episodes[episodes.length - 1];
-			if (luaString$1(name) !== last.name) return failed(`[${luaString$1(name)}] cannot be find`);
+			if (luaString$3(name) !== last.name) return failed(`[${luaString$3(name)}] cannot be find`);
 			last.values.push(text$2(value));
 			return GOOD;
 		},
 		InsertQuest(...args) {
 			const [id, name, label] = args.slice(-3);
-			return insertGuideMenu(GUIDE.QUEST, luaInt(id), text$2(name), text$2(label));
+			return insertGuideMenu(GUIDE.QUEST, luaInt$2(id), text$2(name), text$2(label));
 		},
 		InsertQuestSubMenu(...args) {
 			const [id, minLevel, maxLevel, label] = args.slice(-4);
-			return insertSubMenu(GUIDE.QUEST, luaInt(id), luaInt(minLevel), luaInt(maxLevel), 0, text$2(label));
+			return insertSubMenu(GUIDE.QUEST, luaInt$2(id), luaInt$2(minLevel), luaInt$2(maxLevel), 0, text$2(label));
 		},
 		InsertQuestContents(...args) {
 			const [id, menu, minLevel, maxLevel, flag, first, second] = args.slice(-7);
-			tryEmplace(mapped(AdventureGuideManager.tables.questContents, luaInt(menu)), luaInt(id), newContents(luaInt(minLevel), luaInt(maxLevel), 0, luaFlag(flag), text$2(first), text$2(second)));
+			tryEmplace(mapped(AdventureGuideManager.tables.questContents, luaInt$2(menu)), luaInt$2(id), newContents(luaInt$2(minLevel), luaInt$2(maxLevel), 0, luaFlag(flag), text$2(first), text$2(second)));
 			return GOOD;
 		},
 		InsertQuestReward(...args) {
 			const [id, value] = args.slice(-2);
-			return insertReward(AdventureGuideManager.tables.questContents, luaInt(id), text$2(value));
+			return insertReward(AdventureGuideManager.tables.questContents, luaInt$2(id), text$2(value));
 		},
 		InsertDungeon(...args) {
 			const [id, name, label] = args.slice(-3);
-			return insertGuideMenu(GUIDE.DUNGEON, luaInt(id), text$2(name), text$2(label));
+			return insertGuideMenu(GUIDE.DUNGEON, luaInt$2(id), text$2(name), text$2(label));
 		},
 		InsertDungeonSubMenu(...args) {
 			const [id, minLevel, maxLevel, label] = args.slice(-4);
-			return insertSubMenu(GUIDE.DUNGEON, luaInt(id), luaInt(minLevel), luaInt(maxLevel), 0, text$2(label));
+			return insertSubMenu(GUIDE.DUNGEON, luaInt$2(id), luaInt$2(minLevel), luaInt$2(maxLevel), 0, text$2(label));
 		},
 		InsertDungeonContents(...args) {
 			const [id, menu, minLevel, maxLevel, flag, first, second] = args.slice(-7);
-			tryEmplace(mapped(AdventureGuideManager.tables.dungeonContents, luaInt(menu)), luaInt(id), newContents(luaInt(minLevel), luaInt(maxLevel), 0, luaFlag(flag), text$2(first), text$2(second)));
+			tryEmplace(mapped(AdventureGuideManager.tables.dungeonContents, luaInt$2(menu)), luaInt$2(id), newContents(luaInt$2(minLevel), luaInt$2(maxLevel), 0, luaFlag(flag), text$2(first), text$2(second)));
 			return GOOD;
 		},
 		InsertDungeonReward(...args) {
 			const [id, value] = args.slice(-2);
-			return insertReward(AdventureGuideManager.tables.dungeonContents, luaInt(id), text$2(value));
+			return insertReward(AdventureGuideManager.tables.dungeonContents, luaInt$2(id), text$2(value));
 		}
 	};
 	/** InsertWeapon* and InsertArmor*: the same, for types 5 and 6 */
 	for (const [prefix, type] of [["Weapon", GUIDE.ITEM], ["Armor", GUIDE.EQUIPMENT]]) {
-		luaFunctions["Insert" + prefix] = (...args) => {
+		luaFunctions$1["Insert" + prefix] = (...args) => {
 			const [id, name, label] = args.slice(-3);
-			return insertGuideMenu(type, luaInt(id), text$2(name), text$2(label));
+			return insertGuideMenu(type, luaInt$2(id), text$2(name), text$2(label));
 		};
-		luaFunctions["Insert" + prefix + "SubMenu"] = (...args) => {
+		luaFunctions$1["Insert" + prefix + "SubMenu"] = (...args) => {
 			const [id, minLevel, maxLevel, label] = args.slice(-4);
-			return insertSubMenu(type, luaInt(id), luaInt(minLevel), luaInt(maxLevel), 0, text$2(label));
+			return insertSubMenu(type, luaInt$2(id), luaInt$2(minLevel), luaInt$2(maxLevel), 0, text$2(label));
 		};
-		luaFunctions["Insert" + prefix + "Contents"] = (...args) => {
+		luaFunctions$1["Insert" + prefix + "Contents"] = (...args) => {
 			const [id, menu, minLevel, maxLevel, refine, enchant, grade, mapInfo] = args.slice(-8);
-			tryEmplace(mapped(entriesOf(type), luaInt(menu)), luaInt(id), {
+			tryEmplace(mapped(entriesOf(type), luaInt$2(menu)), luaInt$2(id), {
 				firstFlag: luaFlag(refine),
 				secondFlag: luaFlag(enchant),
 				thirdFlag: luaFlag(grade),
-				minLevel: luaInt(minLevel),
-				maxLevel: luaInt(maxLevel),
+				minLevel: luaInt$2(minLevel),
+				maxLevel: luaInt$2(maxLevel),
 				text: text$2(mapInfo),
 				values: []
 			});
 			return GOOD;
 		};
-		luaFunctions["Insert" + prefix + "ObtainGuide"] = (...args) => {
+		luaFunctions$1["Insert" + prefix + "ObtainGuide"] = (...args) => {
 			const [id, value] = args.slice(-2);
-			return insertReward(entriesOf(type), luaInt(id), text$2(value));
+			return insertReward(entriesOf(type), luaInt$2(id), text$2(value));
 		};
 	}
 	/**
@@ -255893,13 +256199,13 @@ var init_AdventureGuideManager = __esmMin((() => {
 	};
 	AdventureGuideManager._run = async function run(vm, jobVm) {
 		const names = GUIDE_FILES.concat(JOB_LIST_FILES);
-		const loaded = await Promise.all(names.map((name) => loadFile$2(GUIDE_FOLDER + name)));
+		const loaded = await Promise.all(names.map((name) => loadFile$4(GUIDE_FOLDER + name)));
 		const files = loaded.slice(0, GUIDE_FILES.length);
 		const jobFiles = loaded.slice(GUIDE_FILES.length);
 		if (files.some((file) => !file)) return false;
-		vm = vm || await createVm$4();
-		this.tables = newTables();
-		for (const name in luaFunctions) vm.global.set(name, luaFunctions[name]);
+		vm = vm || await createVm$6();
+		this.tables = newTables$1();
+		for (const name in luaFunctions$1) vm.global.set(name, luaFunctions$1[name]);
 		const mounted = [];
 		try {
 			for (let i = 0; i < GUIDE_FILES.length; i++) {
@@ -255916,22 +256222,22 @@ var init_AdventureGuideManager = __esmMin((() => {
 			return nil
 		`);
 			if (message) {
-				console.error("[AdventureGuide] " + luaString$1(message));
-				this.tables = newTables();
+				console.error("[AdventureGuide] " + luaString$3(message));
+				this.tables = newTables$1();
 				return false;
 			}
 		} finally {
 			mounted.forEach((path) => vm.unmountFile(path));
 		}
 		this.tables.episodes.sort((a, b) => a.minLevel - b.minLevel);
-		if (jobFiles.every(Boolean)) this.tables.jobCodes = await readJobCodes(jobVm || await createVm$4(), jobFiles, this.tables);
+		if (jobFiles.every(Boolean)) this.tables.jobCodes = await readJobCodes(jobVm || await createVm$6(), jobFiles, this.tables);
 		return true;
 	};
 	/**
 	* Another server's client data
 	*/
 	AdventureGuideManager.reset = function reset() {
-		this.tables = newTables();
+		this.tables = newTables$1();
 		this.loaded = false;
 		this.textCharset = null;
 		this._loading = null;
@@ -256416,8 +256722,8 @@ function checkCharacter() {
 * @param {string} path - under data/
 * @return {Promise<?{uri: string, width: number, height: number}>}
 */
-function loadBitmap$1(path) {
-	if (!_bitmaps$1.has(path)) _bitmaps$1.set(path, new Promise((resolve) => {
+function loadBitmap$2(path) {
+	if (!_bitmaps$2.has(path)) _bitmaps$2.set(path, new Promise((resolve) => {
 		Client.loadFile(path, (uri) => {
 			if (typeof uri !== "string") {
 				resolve(null);
@@ -256433,11 +256739,11 @@ function loadBitmap$1(path) {
 			image.src = uri;
 		}, () => resolve(null));
 	}));
-	return _bitmaps$1.get(path);
+	return _bitmaps$2.get(path);
 }
 /** A bitmap under the interface folder */
 function loadInterface(path) {
-	return loadBitmap$1(DB.INTERFACE_PATH + path);
+	return loadBitmap$2(DB.INTERFACE_PATH + path);
 }
 /** An element's picture, from the interface folder */
 function paint$1(element, path) {
@@ -256504,7 +256810,7 @@ function viewerObserver() {
 * @param {object} options
 * @return {object}
 */
-function createList(list, { images, rowHeight, itemWidth, bar, bind, onSelect, onRightClick }) {
+function createList$1(list, { images, rowHeight, itemWidth, bar, bind, onSelect, onRightClick }) {
 	const rows = el(list, "rows");
 	const state = {
 		data: [],
@@ -256627,7 +256933,7 @@ function createPages() {
 		height,
 		step
 	});
-	_lists$2.intro = createList(q(".intro .list"), {
+	_lists$3.intro = createList$1(q(".intro .list"), {
 		images: [
 			"AdventureGuide/list_1.bmp",
 			"AdventureGuide/list_1.bmp",
@@ -256647,7 +256953,7 @@ function createPages() {
 		`AdventureGuide/list_${n}_press.bmp`,
 		`AdventureGuide/list_${n}_over.bmp`
 	];
-	_lists$2.quest = createList(q(".quest .list"), {
+	_lists$3.quest = createList$1(q(".quest .list"), {
 		images: listImages(2),
 		rowHeight: 97,
 		itemWidth: 603,
@@ -256655,7 +256961,7 @@ function createPages() {
 		bind: bindQuestRow,
 		onSelect: (row) => selectTarget("quest", row._target)
 	});
-	_lists$2.monster = createList(q(".monster .list"), {
+	_lists$3.monster = createList$1(q(".monster .list"), {
 		images: listImages(3),
 		rowHeight: 128,
 		itemWidth: 603,
@@ -256663,7 +256969,7 @@ function createPages() {
 		bind: bindMonsterRow,
 		onSelect: (row) => selectTarget("monster", row._target)
 	});
-	_lists$2.item = createList(q(".item .list"), {
+	_lists$3.item = createList$1(q(".item .list"), {
 		images: listImages(3),
 		rowHeight: 128,
 		itemWidth: 603,
@@ -256735,9 +257041,9 @@ function bindItemRow(row, data) {
 		color: flag ? COLOR$9.POSSIBLE : COLOR$9.IMPOSSIBLE
 	});
 	setViewerLines(options, [
-		status(data.entry.firstFlag, MSI$13.REFINING_POSSIBLE, MSI$13.REFINING_IMPOSSIBLE),
-		status(data.entry.secondFlag, MSI$13.ENCHANT_POSSIBLE, MSI$13.ENCHANT_IMPOSSIBLE),
-		status(data.entry.thirdFlag, MSI$13.GRADE_ENCHANT_POSSIBLE, MSI$13.GRADE_ENCHANT_IMPOSSIBLE)
+		status(data.entry.firstFlag, MSI$14.REFINING_POSSIBLE, MSI$14.REFINING_IMPOSSIBLE),
+		status(data.entry.secondFlag, MSI$14.ENCHANT_POSSIBLE, MSI$14.ENCHANT_IMPOSSIBLE),
+		status(data.entry.thirdFlag, MSI$14.GRADE_ENCHANT_POSSIBLE, MSI$14.GRADE_ENCHANT_IMPOSSIBLE)
 	]);
 	setViewerLines(description, itemDescriptionLines(it.identifiedDescriptionName).map((text) => ({ text })));
 	setViewerLines(sources, data.entry.values.map((text) => ({ text })));
@@ -256801,7 +257107,7 @@ function searchNavigation(target, quest) {
 	const found = Navigation_default.searchFor(text, SEARCH.ALL);
 	if (!found && quest) {
 		requestNavigation(target);
-		ChatBox_default.addText(msg$3(MSI$13.CANNOT_MOVE_INDOOR_MAP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG);
+		ChatBox_default.addText(msg$3(MSI$14.CANNOT_MOVE_INDOOR_MAP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG);
 		return;
 	}
 	if (!found) return;
@@ -256982,13 +257288,13 @@ function loadPage(tab, id) {
 			if (tab.type === GUIDE.EPISODE) rows.forEach((row) => {
 				if (!_completedQuests.has(row.contents.questId)) _statusRequests.add(row.contents.questId);
 			});
-			_lists$2.quest.setData(rows);
+			_lists$3.quest.setData(rows);
 			if (tab.type === GUIDE.EPISODE) sendQuestStatusRequest();
 			hideButtons("quest");
 			break;
 		}
 		case "item":
-			_lists$2.item.setData(AdventureGuideManager.getEntryList(tab.type, id).map((row) => ({
+			_lists$3.item.setData(AdventureGuideManager.getEntryList(tab.type, id).map((row) => ({
 				...row,
 				type: tab.type
 			})));
@@ -257017,10 +257323,10 @@ function markQuest(questId) {
 		const sub = tab.subTabs.find((other) => other.questId === questId);
 		if (sub) sub.stamp.classList.add("shown");
 	}
-	const row = _lists$2.quest.rows().find((other) => other._questId === questId);
+	const row = _lists$3.quest.rows().find((other) => other._questId === questId);
 	if (row) row.querySelector(".stamp").classList.add("shown");
 }
-var MSI$13, WIDTH$9, HEIGHT$16, QUEST_STATUS_PACKETVER, QUEST_STATE, PAGE_OF_TYPE, COLOR$9, AdventureGuide, _completedQuests, _statusRequests, _questsOf, _bitmaps$1, _viewerObserver, _root$14, _tabs$2, _selectedTab, _tabScroll, _lists$2, _targets, _tabImages, AdventureGuide_default;
+var MSI$14, WIDTH$12, HEIGHT$19, QUEST_STATUS_PACKETVER, QUEST_STATE, PAGE_OF_TYPE, COLOR$9, AdventureGuide, _completedQuests, _statusRequests, _questsOf, _bitmaps$2, _viewerObserver, _root$14, _tabs$2, _selectedTab, _tabScroll, _lists$3, _targets, _tabImages, AdventureGuide_default;
 var init_AdventureGuide = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -257045,7 +257351,7 @@ var init_AdventureGuide = __esmMin((() => {
 	init_Elements();
 	init_AdventureGuide$2();
 	init_AdventureGuide$1();
-	MSI$13 = {
+	MSI$14 = {
 		ADVENTURE_GUIDE: [4053, "Adventure Guide"],
 		REFINING_POSSIBLE: [4034, "Refineable"],
 		REFINING_IMPOSSIBLE: [4035, "Cannot be refined"],
@@ -257055,8 +257361,8 @@ var init_AdventureGuide = __esmMin((() => {
 		GRADE_ENCHANT_IMPOSSIBLE: [4039, "Cannot be graded"],
 		CANNOT_MOVE_INDOOR_MAP: [4241, "You cannot move to an indoor map."]
 	};
-	WIDTH$9 = 750;
-	HEIGHT$16 = 468;
+	WIDTH$12 = 750;
+	HEIGHT$19 = 468;
 	QUEST_STATUS_PACKETVER = 20230802;
 	QUEST_STATE = {
 		COMPLETED: 1,
@@ -257081,13 +257387,13 @@ var init_AdventureGuide = __esmMin((() => {
 	_completedQuests = /* @__PURE__ */ new Set();
 	_statusRequests = /* @__PURE__ */ new Set();
 	_questsOf = null;
-	_bitmaps$1 = /* @__PURE__ */ new Map();
+	_bitmaps$2 = /* @__PURE__ */ new Map();
 	_viewerObserver = null;
 	_root$14 = null;
 	_tabs$2 = [];
 	_selectedTab = null;
 	_tabScroll = null;
-	_lists$2 = {};
+	_lists$3 = {};
 	_targets = {};
 	AdventureGuide.init = function init() {
 		_root$14 = this.getRoot();
@@ -257131,12 +257437,12 @@ var init_AdventureGuide = __esmMin((() => {
 		this.append();
 		const width = Renderer.width || window.innerWidth;
 		const height = Renderer.height || window.innerHeight;
-		this._host.style.left = `${Math.trunc((width - WIDTH$9) / 2)}px`;
-		this._host.style.top = `${Math.trunc((height - HEIGHT$16) / 2)}px`;
-		q(".titlebar .title").textContent = msg$3(MSI$13.ADVENTURE_GUIDE);
+		this._host.style.left = `${Math.trunc((width - WIDTH$12) / 2)}px`;
+		this._host.style.top = `${Math.trunc((height - HEIGHT$19) / 2)}px`;
+		q(".titlebar .title").textContent = msg$3(MSI$14.ADVENTURE_GUIDE);
 		_root$14.querySelectorAll(".page .list").forEach((list) => list.innerHTML = "");
 		_root$14.querySelectorAll(".guide-scroll").forEach((bar) => bar.remove());
-		_lists$2 = {};
+		_lists$3 = {};
 		_targets = {};
 		createPages();
 		_tabScroll = createScrollBar(q(".tabs"), {
@@ -257156,14 +257462,14 @@ var init_AdventureGuide = __esmMin((() => {
 		};
 		fillCharacter();
 		const texts = AdventureGuideManager.getIntroTexts();
-		_lists$2.intro.setData(texts);
+		_lists$3.intro.setData(texts);
 		const news = AdventureGuideManager.tables.introPage.title;
 		const newsElement = q(".intro .news");
 		newsElement.style.backgroundImage = "";
-		if (news) loadBitmap$1(textureFile(news)).then((bitmap) => {
+		if (news) loadBitmap$2(textureFile(news)).then((bitmap) => {
 			newsElement.style.backgroundImage = bitmap ? `url(${bitmap.uri})` : "";
 		});
-		_lists$2.monster.setData(AdventureGuideManager.getEpisodeList(characterLevel()));
+		_lists$3.monster.setData(AdventureGuideManager.getEpisodeList(characterLevel()));
 		createTabs$1();
 	};
 	/**
@@ -257173,7 +257479,7 @@ var init_AdventureGuide = __esmMin((() => {
 		this.remove();
 	};
 	AdventureGuide.onRemove = function onRemove() {
-		Object.values(_lists$2).forEach((list) => list.clear());
+		Object.values(_lists$3).forEach((list) => list.clear());
 		_tabs$2 = [];
 		_selectedTab = null;
 	};
@@ -257193,8 +257499,8 @@ var init_AdventureGuide = __esmMin((() => {
 	AdventureGuide.hasGuide = function hasGuide() {
 		return AdventureGuideManager.load({ charset: DB.userCharpage || null });
 	};
-	AdventureGuide.WIDTH = WIDTH$9;
-	AdventureGuide.HEIGHT = HEIGHT$16;
+	AdventureGuide.WIDTH = WIDTH$12;
+	AdventureGuide.HEIGHT = HEIGHT$19;
 	AdventureGuide_default = UIManager.addComponent(AdventureGuide);
 }));
 // src/UI/Components/BasicInfo/BasicInfoCommon.js
@@ -257885,7 +258191,7 @@ function onRefineClose() {
 */
 function controlPhase$1(phase, shouldLoop, interval, callback) {
 	let currentImageIndex = 0;
-	const imageArray = images$1[phase];
+	const imageArray = images$2[phase];
 	if (!imageArray) {
 		console.error("Invalid phase:", phase);
 		return;
@@ -258577,7 +258883,7 @@ function onBroadcastRefineResult(pkt) {
 		Announce_default.set(message, "#FFB563");
 	}
 }
-var Refine, BSB_ITID, refiningMaterials, blacksmithBlessing, refine_item_index, refine_item_mat, refine_fee, refine_bsb, refine_result, refine_result_div, refine_can_cont, refine_no_mats, refine_no_zeny, refine_no_bsb, refine_item_broken, refine_new_mats, refine_ongoing, refine_current_chance, refine_current_zeny, initialsuccess, currentLoopHandle, itemMessageMapping, images$1, Refine_default;
+var Refine, BSB_ITID, refiningMaterials, blacksmithBlessing, refine_item_index, refine_item_mat, refine_fee, refine_bsb, refine_result, refine_result_div, refine_can_cont, refine_no_mats, refine_no_zeny, refine_no_bsb, refine_item_broken, refine_new_mats, refine_ongoing, refine_current_chance, refine_current_zeny, initialsuccess, currentLoopHandle, itemMessageMapping, images$2, Refine_default;
 var init_Refine = __esmMin((() => {
 	init_DBManager();
 	init_Configs();
@@ -258636,7 +258942,7 @@ var init_Refine = __esmMin((() => {
 		],
 		2990: [6223, 6624]
 	};
-	images$1 = {
+	images$2 = {
 		waiting: [
 			"bg_refining_wait_00.bmp",
 			"bg_refining_wait_01.bmp",
@@ -258948,7 +259254,7 @@ function controlPhase(phase, shouldLoop, interval, targetdiv, callback) {
 		EnchantGrade.imageLoopTimeout[phase] = null;
 	}
 	let currentImageIndex = 0;
-	const imageArray = images[phase];
+	const imageArray = images$1[phase];
 	if (!imageArray) {
 		console.error("Invalid phase:", phase);
 		return;
@@ -259424,7 +259730,7 @@ function playEffect$1(effectId, duration, onEnd) {
 	EffectManager.spam(EF_Init_Par);
 	if (onEnd) setTimeout(onEnd, duration);
 }
-var EnchantGrade, gradingMaterials, EnchantGrade_item_index, EnchantGrade_item_mat, EnchantGrade_result, EnchantGrade_can_cont, EnchantGrade_blessing_used, EnchantGrade_currentBlessing, EnchantGrade_current_success, materialNormal, materialOver, materialPick, startNormal, startDisable, _materialSlotAbort, GradeMapping, scenarioMsgMapping, images, EnchantGrade_default;
+var EnchantGrade, gradingMaterials, EnchantGrade_item_index, EnchantGrade_item_mat, EnchantGrade_result, EnchantGrade_can_cont, EnchantGrade_blessing_used, EnchantGrade_currentBlessing, EnchantGrade_current_success, materialNormal, materialOver, materialPick, startNormal, startDisable, _materialSlotAbort, GradeMapping, scenarioMsgMapping, images$1, EnchantGrade_default;
 var init_EnchantGrade = __esmMin((() => {
 	init_DBManager();
 	init_EffectConst();
@@ -259501,7 +259807,7 @@ var init_EnchantGrade = __esmMin((() => {
 			color: "#00ef5a"
 		}]
 	};
-	images = {
+	images$1 = {
 		idle: [
 			"bg_gradeitem1.bmp",
 			"bg_gradeitem2.bmp",
@@ -263164,7 +263470,7 @@ function isPetEgg(itemId) {
 * JSON is plain ASCII and is read without it (a UTF-16 codepage would turn
 * its punctuation into other characters); parseLua decodes its strings.
 */
-function luaText(value, charpage) {
+function luaText$1(value, charpage) {
 	if (value === void 0 || value === null) return "";
 	return typeof value === "string" ? value : CodepageManager.decode(value, charpage || "utf-8");
 }
@@ -263173,7 +263479,7 @@ function luaText(value, charpage) {
 * so its strings are decoded with the client's codepage, as AddStatusDesc does
 */
 function parseLua(value, charpage) {
-	return JSON.parse(luaText(value), (_key, text) => {
+	return JSON.parse(luaText$1(value), (_key, text) => {
 		if (typeof text !== "string" || !/[\u0080-\u00ff]/.test(text)) return text;
 		const bytes = Uint8Array.from(text, (c) => c.charCodeAt(0));
 		return CodepageManager.decode(bytes, charpage || "utf-8");
@@ -263183,13 +263489,13 @@ function parseLua(value, charpage) {
 function luaNumber(value) {
 	if (typeof value === "number") return value;
 	if (typeof value === "boolean" || value === void 0 || value === null) return NaN;
-	const text = luaText(value).trim();
+	const text = luaText$1(value).trim();
 	return text === "" ? NaN : Number(text);
 }
-function loadFile$1(path) {
+function loadFile$3(path) {
 	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
 }
-async function createVm$3() {
+async function createVm$5() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -263258,7 +263564,7 @@ function wearableOf(item, mask) {
 		options
 	};
 }
-var LUA_FOLDER, LUA_FILES, PROPERTY_FUNCTIONS, STAT_VARIABLES, STAT_LAYOUT, KIND$1, VAR, GRADES, COSTUME_OR_SHADOW, LOCATION_INDEX, LOCATION_MASK, LUA_HELPERS, EquipmentPropertiesManager, SPECIAL_SLOT_MARKS;
+var LUA_FOLDER$1, LUA_FILES, PROPERTY_FUNCTIONS, STAT_VARIABLES, STAT_LAYOUT, KIND$1, VAR, GRADES, RUNE_EXPANSION, COSTUME_OR_SHADOW, LOCATION_INDEX, LOCATION_MASK, LUA_HELPERS, EquipmentPropertiesManager, SPECIAL_SLOT_MARKS;
 var init_EquipmentPropertiesManager = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -263267,7 +263573,7 @@ var init_EquipmentPropertiesManager = __esmMin((() => {
 	init_PropertyModel();
 	init_JobTables();
 	init_preload_helper();
-	LUA_FOLDER = "data/luafiles514/lua files/";
+	LUA_FOLDER$1 = "data/luafiles514/lua files/";
 	LUA_FILES = [
 		"EquipmentProperties/EquipmentProperties.lub",
 		"DataInfo/EnumVar.lub",
@@ -264130,6 +264436,7 @@ var init_EquipmentPropertiesManager = __esmMin((() => {
 		"GRADE_ANCIENT",
 		"GRADE_AWAKEN"
 	];
+	RUNE_EXPANSION = "rune";
 	COSTUME_OR_SHADOW = 4144128;
 	LOCATION_INDEX = /* @__PURE__ */ new Map([
 		[1, 1],
@@ -264279,6 +264586,10 @@ end
 		_equipped: /* @__PURE__ */ new Map(),
 		_petEgg: 0,
 		_petRelationship: -1,
+		/** the equipped rune set (CRuneSystemMgr::m_curRuneSet), its active slots and grade (get(263), get(264)) */
+		_runeSet: 0,
+		_runeSlotCount: 0,
+		_runeGrade: 0,
 		/** What the Lua gives, once loaded */
 		_definitions: null,
 		_randomOptions: null,
@@ -264368,11 +264679,11 @@ end
 	EquipmentPropertiesManager._load = async function _load(vm, generation) {
 		const files = [];
 		for (const path of LUA_FILES) {
-			const data = await loadFile$1(LUA_FOLDER + path);
+			const data = await loadFile$3(LUA_FOLDER$1 + path);
 			if (!data) return false;
 			files.push(data);
 		}
-		const lua = vm || await createVm$3();
+		const lua = vm || await createVm$5();
 		this._registerFunctions(lua);
 		for (let i = 0; i < files.length; ++i) {
 			const name = `equipmentproperties_${i}.lub`;
@@ -264507,6 +264818,8 @@ end
 			case 19: return this._job();
 			case 7: return entity && entity.life ? Math.max(0, entity.life.sp | 0) : 0;
 			case 8: return entity && entity.life ? Math.max(0, entity.life.sp_max | 0) : 0;
+			case 263: return this._runeSlotCount;
+			case 264: return this._runeGrade;
 			default:
 				if (id >= 32 && id <= 37) return this.stats[id - 32] | 0;
 				if (id >= 255 && id <= 260) return this.traits[id - 255] | 0;
@@ -264582,7 +264895,7 @@ end
 		this._tempValues.clear();
 		try {
 			const error = this._lua.doStringSync(`return __eqp_run(${kind}, ${id})`);
-			if (error) console.warn("[EquipmentProperties]", luaText(error, this.lookups.charpage()));
+			if (error) console.warn("[EquipmentProperties]", luaText$1(error, this.lookups.charpage()));
 		} finally {
 			this._current = null;
 		}
@@ -264743,6 +265056,24 @@ end
 		}
 		this._dirty = true;
 	};
+	/** Add/RemoveExpansion(EQUIP_EXPANSION_RUNE): the equipped rune set's Item script, under its own key */
+	EquipmentPropertiesManager._setRuneExpansion = function _setRuneExpansion(setId) {
+		const old = this._expansions.get(RUNE_EXPANSION);
+		if (old) {
+			this._unequipItem(old.id);
+			this._expansions.delete(RUNE_EXPANSION);
+		}
+		if (setId) {
+			const expansion = {
+				id: setId,
+				pretend: true
+			};
+			this._loadScripted(expansion, 1);
+			this._expansions.set(RUNE_EXPANSION, expansion);
+			this._equipItem(setId);
+		}
+		this._dirty = true;
+	};
 	/** Every equipped item again, once the Lua is in */
 	EquipmentPropertiesManager._replay = function _replay() {
 		this._wearables.clear();
@@ -264751,6 +265082,7 @@ end
 		this._activeItems.clear();
 		for (const { item, mask } of this._equipped.values()) this._equipWearable(item, mask);
 		if (this._petEgg) this._setPetExpansion(this._petEgg);
+		if (this._runeSet) this._setRuneExpansion(this._runeSet);
 		this._reloadPretend();
 		this._dirty = true;
 		this._notify();
@@ -264806,6 +265138,34 @@ end
 			this._notify();
 		}
 	};
+	/**
+	* The equipped rune set (CRuneSystemMgr::SetCurRuneSet: RemoveExpansion and AddExpansion when the set changes),
+	* or its active slots changing (ReceiveRuneGradeResult: RefreshExpansion, which runs its script again)
+	*
+	* @param {number} setId - 0: none
+	* @param {number} slotCount - active slots
+	* @param {number} grade - the set's grade
+	* @param {boolean} [refresh] - the slots changed: run its script again
+	*/
+	EquipmentPropertiesManager.setRuneSet = function setRuneSet(setId, slotCount, grade, refresh = false) {
+		const id = setId | 0;
+		this._runeSlotCount = slotCount | 0;
+		this._runeGrade = grade | 0;
+		if (id !== this._runeSet) {
+			this._runeSet = id;
+			if (this._isLoaded()) {
+				this._setRuneExpansion(id);
+				this._notify();
+			}
+			return;
+		}
+		const expansion = this._expansions.get(RUNE_EXPANSION);
+		if (refresh && expansion && this._isLoaded()) {
+			this._loadScripted(expansion, 1);
+			this._dirty = true;
+			this._notify();
+		}
+	};
 	/** RefreshPretend (CM:4191-4205): scripts that read the player run again */
 	EquipmentPropertiesManager.refreshPretend = function refreshPretend() {
 		if (!this._isLoaded()) return;
@@ -264854,6 +265214,9 @@ end
 	EquipmentPropertiesManager.clear = function clear() {
 		this._equipped.clear();
 		this._petEgg = 0;
+		this._runeSet = 0;
+		this._runeSlotCount = 0;
+		this._runeGrade = 0;
 		this._wearables.clear();
 		this._expansions.clear();
 		this._combos.clear();
@@ -267609,7 +267972,7 @@ function drawTabFace(canvas, selected) {
 	ctx.fillRect(left, 2, 1, height - 4);
 	if (!selected) ctx.fillRect(right, 0, 1, height);
 }
-var MSI_EQUIPMENT_PROPERTIES_TAB0, TAB_LABELS, LIST_MARGIN, TAB_BORDER, TAB_SELECTED, TAB_NORMAL, EquipmentProperties, _tab$1, _height, _placed$1, EquipmentProperties_default;
+var MSI_EQUIPMENT_PROPERTIES_TAB0, TAB_LABELS, LIST_MARGIN, TAB_BORDER, TAB_SELECTED, TAB_NORMAL, EquipmentProperties, _tab$2, _height, _placed$1, EquipmentProperties_default;
 var init_EquipmentProperties = __esmMin((() => {
 	init_DBManager();
 	init_PacketVerManager();
@@ -267647,7 +268010,7 @@ var init_EquipmentProperties = __esmMin((() => {
 		charpage: () => DB.userCharpage
 	};
 	EquipmentProperties.render = () => EquipmentProperties_default$2;
-	_tab$1 = 0;
+	_tab$2 = 0;
 	_height = 308;
 	_placed$1 = false;
 	EquipmentProperties.init = function init() {
@@ -267681,7 +268044,7 @@ var init_EquipmentProperties = __esmMin((() => {
 		}
 		EquipmentPropertiesManager.setWindow(this);
 		this.resize(_height);
-		this.setTab(_tab$1, true);
+		this.setTab(_tab$2, true);
 	};
 	EquipmentProperties.onRemove = function onRemove() {
 		EquipmentPropertiesManager.setWindow(null);
@@ -267710,8 +268073,8 @@ var init_EquipmentProperties = __esmMin((() => {
 	* @param {boolean} [force] - redraw although the tab is the same
 	*/
 	EquipmentProperties.setTab = function setTab(tab, force) {
-		if (tab === _tab$1 && !force) return;
-		_tab$1 = tab;
+		if (tab === _tab$2 && !force) return;
+		_tab$2 = tab;
 		this.getRoot().querySelectorAll(".tab").forEach((button, id) => {
 			button.classList.toggle("selected", id === tab);
 			drawTabFace(button.querySelector(".face"), id === tab);
@@ -267727,7 +268090,7 @@ var init_EquipmentProperties = __esmMin((() => {
 			this.remove();
 			return;
 		}
-		const lines = EquipmentPropertiesManager.getDescriptions(_tab$1);
+		const lines = EquipmentPropertiesManager.getDescriptions(_tab$2);
 		const rows = this.getRoot().querySelector(".rows");
 		rows.textContent = "";
 		lines.forEach((text, index) => {
@@ -268933,7 +269296,7 @@ function fetchFile$2(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$2() {
+async function createVm$4() {
 	const wasmUrl = (await __vitePreload(async () => {
 		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
 		return { default: __vite_default__ };
@@ -269005,7 +269368,7 @@ function isPaidItem(itemId) {
 * @return {boolean}
 */
 function isLoaded() {
-	return !!_loading$4 && _generation$5 === DB.generation && _loading$4.done === true;
+	return !!_loading$4 && _generation$6 === DB.generation && _loading$4.done === true;
 }
 /**
 * Read both files once per client data
@@ -269013,18 +269376,18 @@ function isLoaded() {
 * @return {Promise<boolean>}
 */
 function load$3() {
-	if (_loading$4 && _generation$5 === DB.generation) return _loading$4;
+	if (_loading$4 && _generation$6 === DB.generation) return _loading$4;
 	const generation = DB.generation;
-	_generation$5 = generation;
+	_generation$6 = generation;
 	const loading = (async () => {
-		const vm = await createVm$2();
+		const vm = await createVm$4();
 		try {
 			vm.doStringSync(COLLECT);
 			await runFile(vm, PACKAGE_FILE, "main");
 			await runFile(vm, SOLD_FILE, "LoadItemSoldTbl");
 			const calls = text$1(vm.doStringSync("return table.concat(__calls, \"\\1\")"));
 			const sold = text$1(vm.doStringSync("return table.concat(__sold, \",\")"));
-			if (generation !== _generation$5) return false;
+			if (generation !== _generation$6) return false;
 			_packages = buildPackages(calls.split("").filter(Boolean).map((call) => {
 				const [packageId, group, itemId, probability, ...name] = call.split("");
 				return {
@@ -269047,7 +269410,7 @@ function load$3() {
 	_loading$4 = loading;
 	return loading;
 }
-var PACKAGE_FILE, SOLD_FILE, COLLECT, _packages, _paid, _loading$4, _generation$5, _dataGeneration, ProbabilityTableLua_default;
+var PACKAGE_FILE, SOLD_FILE, COLLECT, _packages, _paid, _loading$4, _generation$6, _dataGeneration, ProbabilityTableLua_default;
 var init_ProbabilityTableLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -269072,7 +269435,7 @@ end
 	_packages = /* @__PURE__ */ new Map();
 	_paid = /* @__PURE__ */ new Set();
 	_loading$4 = null;
-	_generation$5 = -1;
+	_generation$6 = -1;
 	_dataGeneration = -1;
 	ProbabilityTableLua_default = {
 		load: load$3,
@@ -269113,7 +269476,7 @@ function drawFrame(canvas) {
 		ctx.fillStyle = color;
 		ctx.fillRect(x, y, w, h);
 	};
-	ctx.clearRect(0, 0, WIDTH$8, HEIGHT$15);
+	ctx.clearRect(0, 0, WIDTH$11, HEIGHT$18);
 	const GREY = "#848484";
 	fill(1, 0, 343, 452, "white");
 	fill(2, 452, 341, 1, "white");
@@ -269133,7 +269496,7 @@ function drawFrame(canvas) {
 	fill(242, 60, 1, 385, LINE);
 	fill(321, 60, 1, 385, LINE);
 }
-var MSI$12, WIDTH$8, HEIGHT$15, ROW_HEIGHT$3, ProbabilityTable, _rows$1, _selected$4, _found, _lastSearch, ProbabilityTable_default;
+var MSI$13, WIDTH$11, HEIGHT$18, ROW_HEIGHT$3, ProbabilityTable, _rows$1, _selected$4, _found, _lastSearch, ProbabilityTable_default;
 var init_ProbabilityTable = __esmMin((() => {
 	init_DBManager();
 	init_Renderer();
@@ -269145,9 +269508,9 @@ var init_ProbabilityTable = __esmMin((() => {
 	init_ProbabilityTableData();
 	init_ProbabilityTable$2();
 	init_ProbabilityTable$1();
-	MSI$12 = { NO_SEARCH_RESULTS: 4114 };
-	WIDTH$8 = 345;
-	HEIGHT$15 = 455;
+	MSI$13 = { NO_SEARCH_RESULTS: 4114 };
+	WIDTH$11 = 345;
+	HEIGHT$18 = 455;
 	ROW_HEIGHT$3 = 30;
 	ProbabilityTable = new GUIComponent("ProbabilityTable", ProbabilityTable_default$1);
 	ProbabilityTable.render = () => ProbabilityTable_default$2;
@@ -269192,7 +269555,7 @@ var init_ProbabilityTable = __esmMin((() => {
 	*/
 	ProbabilityTable.onAppend = function onAppend() {
 		const left = Math.round(Renderer.width / 2);
-		const top = Math.round((Renderer.height - HEIGHT$15) / 2);
+		const top = Math.round((Renderer.height - HEIGHT$18) / 2);
 		this._host.style.left = `${Math.max(0, left)}px`;
 		this._host.style.top = `${Math.max(0, top)}px`;
 	};
@@ -269278,7 +269641,7 @@ var init_ProbabilityTable = __esmMin((() => {
 			bindName(index);
 			root.querySelector(".list").scrollTop = index * ROW_HEIGHT$3;
 			_selected$4 = index;
-		} else UIManager.showMessageBox(DB.getMessage(MSI$12.NO_SEARCH_RESULTS), "ok");
+		} else UIManager.showMessageBox(DB.getMessage(MSI$13.NO_SEARCH_RESULTS), "ok");
 		_lastSearch = keyword;
 	};
 	ProbabilityTable_default = UIManager.addComponent(ProbabilityTable);
@@ -269496,7 +269859,7 @@ function eventsBooks() {
 		readCanvas.height = 15;
 		readCanvas.className = "book_read event_add_cursor";
 		event.appendChild(readCanvas);
-		_ctx = readCanvas.getContext("2d");
+		_ctx$2 = readCanvas.getContext("2d");
 		const bookRead = root.querySelector(".book_read");
 		if (bookRead) {
 			bookRead.addEventListener("mouseover", (e) => {
@@ -269567,7 +269930,7 @@ function buildMoveInfoTooltip(moveInfo) {
 	for (const entry of MOVE_INFO_MESSAGES) if (moveInfo[entry.key] === true) lines.push(DB.getMessage(entry.msgId));
 	return lines.map((l) => `<div>${l}</div>`).join("");
 }
-var ItemInfo, _sprite$2, _action$2, _ctx, _type$4, _start$1, _itemId$1, MOVE_INFO_MESSAGES, rendering$1, ItemInfo_default;
+var ItemInfo, _sprite$2, _action$2, _ctx$2, _type$4, _start$1, _itemId$1, MOVE_INFO_MESSAGES, rendering$1, ItemInfo_default;
 var init_ItemInfo = __esmMin((() => {
 	init_DBManager();
 	init_ItemType();
@@ -269827,8 +270190,8 @@ var init_ItemInfo = __esmMin((() => {
 			const animation = action.animations[anim % action.animations.length];
 			let i, count;
 			count = animation.layers.length;
-			SpriteRenderer.bind2DContext(_ctx, 10, 25);
-			_ctx.clearRect(0, 0, _ctx.canvas.width, _ctx.canvas.height);
+			SpriteRenderer.bind2DContext(_ctx$2, 10, 25);
+			_ctx$2.clearRect(0, 0, _ctx$2.canvas.width, _ctx$2.canvas.height);
 			for (i = 0, count = animation.layers.length; i < count; ++i) _entity.renderLayer(animation.layers[i], _sprite$2, _sprite$2, 1, position, false);
 		};
 	})();
@@ -271522,8 +271885,8 @@ function place$5() {
 	Object.assign(this._host.style, {
 		left: `${Renderer.width - 200}px`,
 		top: "200px",
-		width: `${WIDTH$7}px`,
-		height: `${HEIGHT$14}px`
+		width: `${WIDTH$10}px`,
+		height: `${HEIGHT$17}px`
 	});
 }
 function paint() {
@@ -271539,7 +271902,7 @@ function paint() {
 	});
 	_frame = requestAnimationFrame(paint);
 }
-var WIDTH$7, HEIGHT$14, ViewCameraInfo, _frame, ViewCameraInfo_default;
+var WIDTH$10, HEIGHT$17, ViewCameraInfo, _frame, ViewCameraInfo_default;
 var init_ViewCameraInfo = __esmMin((() => {
 	init_Renderer();
 	init_Camera();
@@ -271547,8 +271910,8 @@ var init_ViewCameraInfo = __esmMin((() => {
 	init_GUIComponent();
 	init_ViewCameraInfo$2();
 	init_ViewCameraInfo$1();
-	WIDTH$7 = 150;
-	HEIGHT$14 = 100;
+	WIDTH$10 = 150;
+	HEIGHT$17 = 100;
 	ViewCameraInfo = new GUIComponent("ViewCameraInfo", ViewCameraInfo_default$1);
 	ViewCameraInfo.render = () => ViewCameraInfo_default$2;
 	ViewCameraInfo.mouseMode = GUIComponent.MouseMode.CROSS;
@@ -272445,7 +272808,7 @@ var init_AgencyJoinRequest$1 = __esmMin((() => {
 	AgencyJoinRequest_default$1 = "/*\r\n * UIRequestJoinPartyWnd: 220x160 on bg_agency_admit, controls placed by\r\n * OnCreate.\r\n */\r\n#AgencyJoinRequest {\r\n	width: 220px;\r\n	height: 160px;\r\n}\r\n\r\n/* The job's icon, its name as tooltip, the level centred under it */\r\n#AgencyJoinRequest .job {\r\n	position: absolute;\r\n	left: 12px;\r\n	top: 29px;\r\n	width: 25px;\r\n	height: 25px;\r\n	background-repeat: no-repeat;\r\n}\r\n#AgencyJoinRequest .level {\r\n	top: 56px;\r\n	height: 14px;\r\n	line-height: 14px;\r\n}\r\n\r\n/* UITextViewer: lines 18px apart from (3, 4) */\r\n#AgencyJoinRequest .details,\r\n#AgencyJoinRequest .blockText {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	padding: 2px 3px 0;\r\n	overflow: hidden;\r\n	word-wrap: break-word;\r\n}\r\n#AgencyJoinRequest .details {\r\n	left: 43px;\r\n	top: 30px;\r\n	width: 167px;\r\n	height: 60px;\r\n	line-height: 18px;\r\n}\r\n#AgencyJoinRequest .details.wrapped {\r\n	top: 20px;\r\n}\r\n#AgencyJoinRequest .blockText {\r\n	left: 31px;\r\n	top: 81px;\r\n	width: 182px;\r\n	height: 47px;\r\n	line-height: 15px;\r\n	background: #bcc6d7;\r\n}\r\n\r\n/* UICheckBox: btn_block_on / _off */\r\n#AgencyJoinRequest .block {\r\n	position: absolute;\r\n	left: 7px;\r\n	top: 81px;\r\n	width: 24px;\r\n	height: 47px;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n\r\n#AgencyJoinRequest .basic {\r\n	top: 136px;\r\n}\r\n#AgencyJoinRequest .accept {\r\n	left: 122px;\r\n}\r\n#AgencyJoinRequest .refuse {\r\n	left: 169px;\r\n}\r\n";
 }));
 // src/UI/Components/AdventurerAgency/AgencyJoinRequest.js
-var MSI$11, WIDTH$6, HEIGHT$13, AgencyJoinRequest, _request, _pending$3, _blocked, _block, AgencyJoinRequest_default;
+var MSI$12, WIDTH$9, HEIGHT$16, AgencyJoinRequest, _request, _pending$4, _blocked, _block, AgencyJoinRequest_default;
 var init_AgencyJoinRequest = __esmMin((() => {
 	init_Renderer();
 	init_UIManager();
@@ -272459,31 +272822,31 @@ var init_AgencyJoinRequest = __esmMin((() => {
 	init_AgencyJoinRequest$2();
 	init_AgencyCommon();
 	init_AgencyJoinRequest$1();
-	MSI$11 = {
+	MSI$12 = {
 		REQUEST_PARTY: 3378,
 		ACCEPT: 3489,
 		REFUSE: 3490,
 		REQUEST_JOIN_PARTY: 3505,
 		D0_NOT_RECEIVE_THE_USER_REQUEST_TODAY: 3518
 	};
-	WIDTH$6 = 220;
-	HEIGHT$13 = 160;
+	WIDTH$9 = 220;
+	HEIGHT$16 = 160;
 	AgencyJoinRequest = new GUIComponent("AgencyJoinRequest", AgencyCommon_default + AgencyJoinRequest_default$1);
 	AgencyJoinRequest.render = () => AgencyJoinRequest_default$2;
 	_request = null;
-	_pending$3 = [];
+	_pending$4 = [];
 	_blocked = /* @__PURE__ */ new Set();
 	_block = false;
 	AgencyJoinRequest.init = function init() {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyJoinRequest");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_admit.bmp`);
-		root.querySelector(".title").textContent = message$3(MSI$11.REQUEST_JOIN_PARTY);
+		root.querySelector(".title").textContent = message$4(MSI$12.REQUEST_JOIN_PARTY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.answer(false));
 		const blockText = root.querySelector(".blockText");
 		blockText.textContent = "";
-		wrapText(message$3(MSI$11.D0_NOT_RECEIVE_THE_USER_REQUEST_TODAY), 30).forEach((line) => {
+		wrapText(message$4(MSI$12.D0_NOT_RECEIVE_THE_USER_REQUEST_TODAY), 30).forEach((line) => {
 			const div = document.createElement("div");
 			div.textContent = line;
 			blockText.appendChild(div);
@@ -272491,8 +272854,8 @@ var init_AgencyJoinRequest = __esmMin((() => {
 		const block = root.querySelector(".block");
 		block.addEventListener("mousedown", (event) => event.stopPropagation());
 		block.addEventListener("click", () => this.setBlock(!_block));
-		basicButton(root.querySelector(".accept"), message$3(MSI$11.ACCEPT), null, () => this.answer(true));
-		basicButton(root.querySelector(".refuse"), message$3(MSI$11.REFUSE), null, () => this.answer(false));
+		basicButton(root.querySelector(".accept"), message$4(MSI$12.ACCEPT), null, () => this.answer(true));
+		basicButton(root.querySelector(".refuse"), message$4(MSI$12.REFUSE), null, () => this.answer(false));
 		tooltips(frame, root.querySelector(".overlay"));
 	};
 	/**
@@ -272513,13 +272876,13 @@ var init_AgencyJoinRequest = __esmMin((() => {
 	AgencyJoinRequest.add = function add(request) {
 		if (_blocked.has(request.AID)) return;
 		if (this.__active) {
-			_pending$3.push(request);
+			_pending$4.push(request);
 			return;
 		}
 		this.append();
 		this.ui.css({
-			left: Math.floor((Renderer.width - WIDTH$6) / 2),
-			top: Math.floor((Renderer.height - HEIGHT$13) / 2)
+			left: Math.floor((Renderer.width - WIDTH$9) / 2),
+			top: Math.floor((Renderer.height - HEIGHT$16) / 2)
 		});
 		this.setBlock(false);
 		this.show(request);
@@ -272537,10 +272900,10 @@ var init_AgencyJoinRequest = __esmMin((() => {
 		job.dataset.tooltip = MonsterTable_default[request.job] || "";
 		const level = root.querySelector(".level");
 		level.textContent = String(request.level);
-		level.style.left = `${25 - Math.floor(textWidth$1(level.textContent) / 2)}px`;
+		level.style.left = `${25 - Math.floor(textWidth$2(level.textContent) / 2)}px`;
 		const details = root.querySelector(".details");
 		const text = document.createElement("span");
-		text.textContent = message$3(MSI$11.REQUEST_PARTY).replace("%s", request.name);
+		text.textContent = message$4(MSI$12.REQUEST_PARTY).replace("%s", request.name);
 		details.textContent = "";
 		details.appendChild(text);
 		details.classList.toggle("wrapped", text.getClientRects().length === 3);
@@ -272568,8 +272931,8 @@ var init_AgencyJoinRequest = __esmMin((() => {
 	* UIRequestJoinPartyMgr::Advance: the next request not blocked, or close
 	*/
 	AgencyJoinRequest.advance = function advance() {
-		while (_pending$3.length) {
-			const next = _pending$3.shift();
+		while (_pending$4.length) {
+			const next = _pending$4.shift();
 			if (!_blocked.has(next.AID)) {
 				this.show(next);
 				return;
@@ -272597,7 +272960,7 @@ var init_AgencyJoinRequest = __esmMin((() => {
 	* the accounts blocked this session
 	*/
 	AgencyJoinRequest.clean = function clean() {
-		_pending$3.length = 0;
+		_pending$4.length = 0;
 		_blocked.clear();
 		_request = null;
 		if (this.__active) this.remove();
@@ -274006,7 +274369,7 @@ function plainText$1(html) {
 	template.innerHTML = html;
 	return template.content.textContent;
 }
-var MSI$10, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists$1, _category, _page$2, GuildStorageLog_default;
+var MSI$11, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists$2, _category, _page$2, GuildStorageLog_default;
 var init_GuildStorageLog = __esmMin((() => {
 	init_DBManager();
 	init_Renderer();
@@ -274019,7 +274382,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	init_Elements();
 	init_GuildStorageLog$2();
 	init_GuildStorageLog$1();
-	MSI$10 = {
+	MSI$11 = {
 		ITEM_IN_OUT: 2542,
 		LOG_FINISH: 2543,
 		UNKNOWN_ERROR: 2571
@@ -274034,7 +274397,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	GuildStorageLog.render = () => GuildStorageLog_default$2;
 	GuildStorageLog.captureKeyEvents = true;
 	_received = [];
-	_lists$1 = [
+	_lists$2 = [
 		[],
 		[],
 		[]
@@ -274044,7 +274407,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	GuildStorageLog.init = function init() {
 		const root = this.getRoot();
 		this.draggable(root.querySelector(".titlebar"));
-		root.querySelector(".head.inout").textContent = DB.getMessage(MSI$10.ITEM_IN_OUT, "") || "In/Out";
+		root.querySelector(".head.inout").textContent = DB.getMessage(MSI$11.ITEM_IN_OUT, "") || "In/Out";
 		root.querySelectorAll(".tab").forEach((tab) => {
 			tab.addEventListener("mousedown", (event) => {
 				event.stopPropagation();
@@ -274074,11 +274437,11 @@ var init_GuildStorageLog = __esmMin((() => {
 				return;
 			case GUILDSTORAGE_LOG.EMPTY:
 				_received = [];
-				ChatBox_default.addText(DB.getMessage(MSI$10.LOG_FINISH), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(DB.getMessage(MSI$11.LOG_FINISH), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			default:
 				_received = [];
-				ChatBox_default.addText(DB.getMessage(MSI$10.UNKNOWN_ERROR), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(DB.getMessage(MSI$11.UNKNOWN_ERROR), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 		}
 	};
 	/**
@@ -274088,7 +274451,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	* @param {Array<object>} logs
 	*/
 	GuildStorageLog.open = function open(logs) {
-		_lists$1 = splitLogs(logs);
+		_lists$2 = splitLogs(logs);
 		_category = CATEGORY.ALL;
 		_page$2 = 1;
 		if (!this.__active) {
@@ -274116,7 +274479,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	*/
 	GuildStorageLog.turn = function turn(step) {
 		const page = _page$2 + step;
-		if (page < 1 || page > pageCount(_lists$1[_category].length)) return;
+		if (page < 1 || page > pageCount(_lists$2[_category].length)) return;
 		_page$2 = page;
 		this.update();
 	};
@@ -274133,7 +274496,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	*/
 	GuildStorageLog.update = function update() {
 		const root = this.getRoot();
-		const list = _lists$1[_category];
+		const list = _lists$2[_category];
 		root.querySelectorAll(".tab").forEach((tab) => {
 			tab.classList.toggle("on", Number(tab.dataset.category) === _category);
 		});
@@ -277676,9 +278039,13 @@ function requestWhisperSetting(name, type) {
 	ChatBox_default.PrivateMessageStorage.blockNicks.push(name);
 }
 /**
-* Process command
+* @param {?function(string): boolean} handler - gets the text with its slash, true when it played an emotion
 */
+function setEmotionShortcut(handler) {
+	_emotionShortcut = handler;
+}
 function processCommand(text) {
+	if (_emotionShortcut && _emotionShortcut("/" + text)) return;
 	const cmd = text.split(" ")[0];
 	let pkt, matches;
 	if (CommandStore[cmd]) CommandStore[cmd].callback.call(this, text);
@@ -277757,7 +278124,7 @@ function reloadAliases() {
 	aliases = {};
 	loadAliases();
 }
-var aliases, _savedAuraMode, CommandStore, ProcessCommand_default;
+var aliases, _savedAuraMode, CommandStore, _emotionShortcut, ProcessCommand_default;
 var init_ProcessCommand = __esmMin((() => {
 	init_DBManager();
 	init_Emotions();
@@ -278786,6 +279153,7 @@ var init_ProcessCommand = __esmMin((() => {
 		}
 	};
 	loadAliases();
+	_emotionShortcut = null;
 	ProcessCommand_default = {
 		processCommand,
 		add: addCommand,
@@ -282223,6 +282591,154 @@ var Ez2streffect;
 var init_Ez2EffectData = __esmMin((() => {
 	Ez2streffect = {};
 }));
+// src/Renderer/Effects/RagEffect/UiOverlay.js
+/**
+* The framebuffer, as large as the game's drawing buffer
+*
+* @param {WebGL2RenderingContext} gl the game's context
+* @return {object} { framebuffer, width, height }
+*/
+function overlayTarget(gl) {
+	const width = gl.drawingBufferWidth;
+	const height = gl.drawingBufferHeight;
+	if (_target$1 && _target$1.gl !== gl) _target$1 = null;
+	if (!_target$1) _target$1 = {
+		gl,
+		texture: gl.createTexture(),
+		framebuffer: gl.createFramebuffer(),
+		width: 0,
+		height: 0
+	};
+	if (_target$1.width !== width || _target$1.height !== height) {
+		gl.bindTexture(gl.TEXTURE_2D, _target$1.texture);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.bindFramebuffer(gl.FRAMEBUFFER, _target$1.framebuffer);
+		gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, _target$1.texture, 0);
+		gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+		_target$1.width = width;
+		_target$1.height = height;
+	}
+	return _target$1;
+}
+/** the canvas over the windows, made once */
+function overlayCanvas() {
+	if (_canvas) return _canvas;
+	_canvas = document.createElement("canvas");
+	_canvas.id = "effect-ui-overlay";
+	Object.assign(_canvas.style, {
+		position: "fixed",
+		pointerEvents: "none",
+		zIndex: "2147483000",
+		display: "none"
+	});
+	document.body.appendChild(_canvas);
+	const gl = _canvas.getContext("webgl", {
+		alpha: true,
+		premultipliedAlpha: true,
+		antialias: false
+	});
+	if (!gl) return _canvas;
+	const compile = (type, source) => {
+		const shader = gl.createShader(type);
+		gl.shaderSource(shader, source);
+		gl.compileShader(shader);
+		return shader;
+	};
+	const program = gl.createProgram();
+	gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SHADER$1));
+	gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER$1));
+	gl.linkProgram(program);
+	gl.useProgram(program);
+	const buffer = gl.createBuffer();
+	gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+		-1,
+		-1,
+		1,
+		-1,
+		-1,
+		1,
+		1,
+		1
+	]), gl.STATIC_DRAW);
+	const position = gl.getAttribLocation(program, "aPosition");
+	gl.enableVertexAttribArray(position);
+	gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+	_overlayTexture = gl.createTexture();
+	gl.bindTexture(gl.TEXTURE_2D, _overlayTexture);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+	gl.uniform1i(gl.getUniformLocation(program, "uImage"), 0);
+	_overlayGl = gl;
+	return _canvas;
+}
+/**
+* Show what was drawn into the framebuffer over the windows, placed over the game's canvas. readPixels
+* gives the rows bottom first, as the texture coordinates of the quad read them.
+*
+* @param {WebGL2RenderingContext} gl the game's context, with the framebuffer bound
+*/
+function presentOverlay(gl) {
+	const canvas = overlayCanvas();
+	if (!_overlayGl || !_target$1) return;
+	const { width, height } = _target$1;
+	if (_pixels.length !== width * height * 4) _pixels = new Uint8Array(width * height * 4);
+	gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, _pixels);
+	const rect = gl.canvas.getBoundingClientRect();
+	const style = canvas.style;
+	style.left = rect.left + "px";
+	style.top = rect.top + "px";
+	style.width = rect.width + "px";
+	style.height = rect.height + "px";
+	style.display = "block";
+	if (canvas.width !== width || canvas.height !== height) {
+		canvas.width = width;
+		canvas.height = height;
+	}
+	const overlay = _overlayGl;
+	overlay.viewport(0, 0, width, height);
+	overlay.bindTexture(overlay.TEXTURE_2D, _overlayTexture);
+	overlay.texImage2D(overlay.TEXTURE_2D, 0, overlay.RGBA, width, height, 0, overlay.RGBA, overlay.UNSIGNED_BYTE, _pixels);
+	overlay.drawArrays(overlay.TRIANGLE_STRIP, 0, 4);
+	_shown = true;
+}
+/** Nothing over the windows this frame */
+function hideOverlay$1() {
+	if (_shown && _canvas) {
+		_canvas.style.display = "none";
+		_shown = false;
+	}
+}
+var VERTEX_SHADER$1, FRAGMENT_SHADER$1, _target$1, _canvas, _overlayGl, _overlayTexture, _pixels, _shown;
+var init_UiOverlay = __esmMin((() => {
+	VERTEX_SHADER$1 = `
+attribute vec2 aPosition;
+varying vec2 vTextureCoord;
+void main(void) {
+	vTextureCoord = aPosition * 0.5 + 0.5;
+	gl_Position = vec4(aPosition, 0.0, 1.0);
+}`;
+	FRAGMENT_SHADER$1 = `
+precision mediump float;
+uniform sampler2D uImage;
+varying vec2 vTextureCoord;
+void main(void) {
+	gl_FragColor = texture2D(uImage, vTextureCoord);
+}`;
+	_target$1 = null;
+	_canvas = null;
+	_overlayGl = null;
+	_overlayTexture = null;
+	_pixels = /* @__PURE__ */ new Uint8Array(0);
+	_shown = false;
+}));
 // src/Renderer/Effects/RagEffect/PrimRenderQueue.js
 /**
 * CRenderer::SubmitAuxiliaryPrimitive: a LightmappedCommand (vertices with u, v and lightU, lightV),
@@ -282258,6 +282774,21 @@ function submitAuxiliaryPrimitive(command) {
 	});
 }
 /**
+* Submit what the callback submits over the windows: an effect a window carries and the dimming behind it,
+* which the client draws after (over) its windows (UiOverlay.js)
+*
+* @param {function} callback
+*/
+function submitOverUI(callback) {
+	const previous = _submitQueues;
+	_submitQueues = _overUIQueues;
+	try {
+		callback();
+	} finally {
+		_submitQueues = previous;
+	}
+}
+/**
 * The sort key CRenderer::Submit gives: the first vertex's rhw, or the mean of
 * the first two (DepthPrimitive; std::sort puts the smallest rhw, the
 * farthest, first)
@@ -282272,19 +282803,20 @@ function rhwKey(v, average) {
 * @return {Array} [Queue, average]
 */
 function pickQueue(flags, depthFlags = 1) {
+	const q = _submitQueues;
 	if (flags & 4) {
-		if (flags & 8) return [_queues.topmostCustom, false];
-		return flags & 512 ? [_queues.noDepthCustom, true] : [_queues.custom, false];
+		if (flags & 8) return [q.topmostCustom, false];
+		return flags & 512 ? [q.noDepthCustom, true] : [q.custom, false];
 	}
 	if (flags & 2) {
-		if (flags & 256) return [_queues.depthSortedAdditive, true];
-		return [flags & 512 ? _queues.noDepthAdditive : _queues.additive, true];
+		if (flags & 256) return [q.depthSortedAdditive, true];
+		return [flags & 512 ? q.noDepthAdditive : q.additive, true];
 	}
-	if (flags & 16) return [_queues.highAlphaRef, true];
-	if (flags & 256) return [_queues.depthSortedAlpha, true];
-	if (flags & 512) return [flags & 8 ? _queues.topmostAlpha : _queues.noDepthAlpha, true];
-	if (flags & 32) return [_queues.secondary, false];
-	return [(depthFlags & 255) === 1 ? _queues.alpha : _queues.alphaNoDepthTest, false];
+	if (flags & 16) return [q.highAlphaRef, true];
+	if (flags & 256) return [q.depthSortedAlpha, true];
+	if (flags & 512) return [flags & 8 ? q.topmostAlpha : q.noDepthAlpha, true];
+	if (flags & 32) return [q.secondary, false];
+	return [(depthFlags & 255) === 1 ? q.alpha : q.alphaNoDepthTest, false];
 }
 /**
 * CRenderer::SubmitTriangle
@@ -282362,17 +282894,17 @@ function loadTexture$7(name, onSize) {
 		if (size) onSize(size[0], size[1]);
 		else _sizeWaiters.set(name, [..._sizeWaiters.get(name) || [], onSize]);
 	}
-	if (!name || _textures$8.has(name) || _images$2.has(name)) return name;
+	if (!name || _textures$8.has(name) || _images$3.has(name)) return name;
 	if (!_gl$1) {
 		_deferred$1.add(name);
 		return name;
 	}
 	const gl = _gl$1;
-	const generation = _generation$4;
+	const generation = _generation$5;
 	_textures$8.set(name, null);
 	Client.loadFile("data/texture/" + name.replace(/\\/g, "/"), (buffer) => {
 		WebGL_default.paddedTexture(gl, buffer, (texture, width, height) => {
-			if (generation !== _generation$4 || !_textures$8.has(name)) {
+			if (generation !== _generation$5 || !_textures$8.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -282395,7 +282927,7 @@ function loadTexture$7(name, onSize) {
 * @param {HTMLCanvasElement|ImageData} image
 */
 function registerTexture(name, image) {
-	_images$2.set(name, image);
+	_images$3.set(name, image);
 	_sizes.set(name, [image.width, image.height]);
 	if (_gl$1) uploadImage(name);
 }
@@ -282410,7 +282942,7 @@ function uploadImage(name) {
 	const texture = gl.createTexture();
 	gl.bindTexture(gl.TEXTURE_2D, texture);
 	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-	const image = _images$2.get(name);
+	const image = _images$3.get(name);
 	const width = powerOfTwo$1(image.width);
 	const height = powerOfTwo$1(image.height);
 	if (image.pixels) {
@@ -282443,14 +282975,16 @@ function initQueue(gl) {
 	const deferred = [..._deferred$1];
 	_deferred$1.clear();
 	deferred.forEach((name) => loadTexture$7(name));
-	for (const name of _images$2.keys()) if (!_textures$8.get(name)) uploadImage(name);
+	for (const name of _images$3.keys()) if (!_textures$8.get(name)) uploadImage(name);
 }
 /**
 * Drop every queued triangle without drawing it
 */
 function clearQueues() {
 	Object.values(_queues).forEach((queue) => queue.clear());
+	Object.values(_overUIQueues).forEach((queue) => queue.clear());
 	_auxiliary.length = 0;
+	hideOverlay$1();
 }
 /**
 * Draw every queued triangle in CRendererDX9::DrawQueues order, then empty the queues
@@ -282616,6 +283150,137 @@ function flush(gl, screen, fog, twoPass = false, part = "all") {
 		});
 		if (outline) drawOutline(gl, outline);
 	}
+	gl.enable(gl.DEPTH_TEST);
+	gl.depthMask(true);
+	gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+	gl.disableVertexAttribArray(attribute.aPosition);
+	gl.disableVertexAttribArray(attribute.aTextureCoord);
+	gl.disableVertexAttribArray(attribute.aColor);
+}
+/**
+* What lies over roBrowser's windows (submitOverUI): drawn in DrawQueues order into a framebuffer of its
+* own, with no depth test (the client draws these last, on top), then shown over the windows by
+* UiOverlay. Nothing there: the overlay is hidden.
+*
+* @param {object} gl context
+* @param {object} screen the viewport the vertices were projected to (CppRuntime viewport)
+*/
+function flushOverUI(gl, screen) {
+	const q = _overUIQueues;
+	if (!_program$29 || !Object.values(q).some((queue) => queue.entries.length)) {
+		hideOverlay$1();
+		return;
+	}
+	const previousFramebuffer = gl.getParameter(gl.FRAMEBUFFER_BINDING);
+	const previousViewport = gl.getParameter(gl.VIEWPORT);
+	const target = overlayTarget(gl);
+	gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+	gl.viewport(0, 0, target.width, target.height);
+	gl.clearColor(0, 0, 0, 0);
+	gl.clear(gl.COLOR_BUFFER_BIT);
+	const uniform = _program$29.uniform;
+	const attribute = _program$29.attribute;
+	gl.useProgram(_program$29);
+	gl.uniform2f(uniform.uViewport, screen.width, screen.height);
+	gl.uniform1f(uniform.uDepthScale, screen.depthScale);
+	gl.uniform1f(uniform.uDepthOffset, screen.depthOffset);
+	gl.activeTexture(gl.TEXTURE0);
+	gl.uniform1i(uniform.uDiffuse, 0);
+	gl.bindBuffer(gl.ARRAY_BUFFER, _buffer$16);
+	gl.enableVertexAttribArray(attribute.aPosition);
+	gl.enableVertexAttribArray(attribute.aTextureCoord);
+	gl.enableVertexAttribArray(attribute.aColor);
+	gl.vertexAttribPointer(attribute.aPosition, 4, gl.FLOAT, false, 40, 0);
+	gl.vertexAttribPointer(attribute.aTextureCoord, 2, gl.FLOAT, false, 40, 16);
+	gl.vertexAttribPointer(attribute.aColor, 4, gl.FLOAT, false, 40, 24);
+	gl.enable(gl.BLEND);
+	gl.disable(gl.DEPTH_TEST);
+	const alphaBlend = {
+		src: gl.SRC_ALPHA,
+		dst: gl.ONE_MINUS_SRC_ALPHA,
+		overUI: true,
+		fog: false
+	};
+	const addBlend = {
+		src: gl.ONE,
+		dst: gl.ONE,
+		overUI: true,
+		fog: false
+	};
+	drawQueue(gl, q.topmostCustom, {
+		custom: true,
+		write: false,
+		overUI: true,
+		fog: false
+	});
+	drawQueue(gl, q.topmostAlpha, {
+		sorted: true,
+		...alphaBlend,
+		write: false
+	});
+	sortQueue(q.depthSortedAlpha);
+	drawQueue(gl, q.depthSortedAlpha, {
+		...alphaBlend,
+		write: false
+	});
+	drawQueue(gl, q.depthSortedAdditive, {
+		sorted: true,
+		...addBlend,
+		write: false
+	});
+	sortQueue(q.alpha);
+	sortQueue(q.secondary);
+	drawQueue(gl, q.alpha, {
+		...alphaBlend,
+		write: false
+	});
+	drawQueue(gl, q.secondary, {
+		...alphaBlend,
+		write: false,
+		wrap: true
+	});
+	drawQueue(gl, q.alphaNoDepthTest, {
+		sorted: true,
+		...alphaBlend,
+		write: false
+	});
+	drawQueue(gl, q.highAlphaRef, {
+		sorted: true,
+		...alphaBlend,
+		write: false,
+		ref: 207
+	});
+	drawQueue(gl, q.additive, {
+		sorted: true,
+		...addBlend,
+		write: false
+	});
+	drawQueue(gl, q.custom, {
+		custom: true,
+		write: false,
+		wrap: true,
+		overUI: true,
+		fog: false
+	});
+	drawQueue(gl, q.noDepthAdditive, {
+		sorted: true,
+		...addBlend,
+		write: false
+	});
+	drawQueue(gl, q.noDepthAlpha, {
+		...alphaBlend,
+		write: false
+	});
+	drawQueue(gl, q.noDepthCustom, {
+		custom: true,
+		write: false,
+		nearAlpha: true,
+		overUI: true,
+		fog: false
+	});
+	presentOverlay(gl);
+	gl.bindFramebuffer(gl.FRAMEBUFFER, previousFramebuffer);
+	gl.viewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthMask(true);
 	gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -282820,7 +283485,14 @@ function drawQueue(gl, queue, mode) {
 		for (let r = 0; r < runCount; ++r) {
 			const run = _drawRuns[r];
 			if (run.texture !== lastTex) gl.bindTexture(gl.TEXTURE_2D, lastTex = run.texture);
-			if (run.src !== lastSrc || run.dst !== lastDst) gl.blendFunc(lastSrc = run.src, lastDst = run.dst);
+			if (run.src !== lastSrc || run.dst !== lastDst) {
+				lastSrc = run.src;
+				lastDst = run.dst;
+				if (mode.overUI) {
+					const additive = run.dst === gl.ONE;
+					gl.blendFuncSeparate(run.src, run.dst, additive ? gl.ZERO : gl.ONE, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+				} else gl.blendFunc(run.src, run.dst);
+			}
 			if (run.write !== lastWrite) gl.depthMask(lastWrite = run.write);
 			if (run.ref !== lastRef) gl.uniform1f(uniform.uAlphaRef, lastRef = run.ref);
 			gl.drawArrays(gl.TRIANGLES, run.first, run.count);
@@ -282830,11 +283502,12 @@ function drawQueue(gl, queue, mode) {
 	if (mode.wrap && gl.bindSampler) gl.bindSampler(0, null);
 	if (!mode.keep) queue.clear();
 }
-var VERTEX_SHADER, FRAGMENT_SHADER, MAX_ENTRY_POOL, _entryPool, _drawBuf, _drawRuns, Queue$1, LIGHTMAP_STRIDE, _auxiliary, _queues, WHITE_TEXTURE, _textures$8, _sizes, _sizeWaiters, _gl$1, _generation$4, _deferred$1, _images$2, _program$29, _buffer$16, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
+var VERTEX_SHADER, FRAGMENT_SHADER, MAX_ENTRY_POOL, _entryPool, _drawBuf, _drawRuns, Queue$1, LIGHTMAP_STRIDE, _auxiliary, newQueues, _queues, _overUIQueues, _submitQueues, WHITE_TEXTURE, _textures$8, _sizes, _sizeWaiters, _gl$1, _generation$5, _deferred$1, _images$3, _program$29, _buffer$16, _wrapSampler, _clampSampler, GL_BLEND, _blend, OUTLINE_COLOR;
 var init_PrimRenderQueue = __esmMin((() => {
 	init_WebGL();
 	init_Client();
 	init_Configs();
+	init_UiOverlay();
 	Object.freeze({
 		ZERO: 1,
 		ONE: 2,
@@ -282968,7 +283641,7 @@ void main(void) {
 	};
 	LIGHTMAP_STRIDE = 12;
 	_auxiliary = [];
-	_queues = {
+	newQueues = () => ({
 		topmostCustom: new Queue$1(),
 		topmostAlpha: new Queue$1(),
 		depthSortedAlpha: new Queue$1(),
@@ -282982,15 +283655,18 @@ void main(void) {
 		noDepthAdditive: new Queue$1(),
 		noDepthAlpha: new Queue$1(),
 		noDepthCustom: new Queue$1()
-	};
+	});
+	_queues = newQueues();
+	_overUIQueues = newQueues();
+	_submitQueues = _queues;
 	WHITE_TEXTURE = "#white";
 	_textures$8 = /* @__PURE__ */ new Map();
 	_sizes = /* @__PURE__ */ new Map();
 	_sizeWaiters = /* @__PURE__ */ new Map();
 	_gl$1 = null;
-	_generation$4 = 0;
+	_generation$5 = 0;
 	_deferred$1 = /* @__PURE__ */ new Set();
-	_images$2 = /* @__PURE__ */ new Map([[WHITE_TEXTURE, {
+	_images$3 = /* @__PURE__ */ new Map([[WHITE_TEXTURE, {
 		width: 1,
 		height: 1,
 		pixels: new Uint8Array([
@@ -283190,7 +283866,7 @@ function request(map, name) {
 	if (map.has(name) || !_load) return map.get(name) || null;
 	map.set(name, null);
 	_loading$3.add(name);
-	_pending$2.push(new Promise((resolve) => {
+	_pending$3.push(new Promise((resolve) => {
 		const done = (data) => {
 			map.set(name, data || null);
 			_loading$3.delete(name);
@@ -283204,8 +283880,8 @@ function request(map, name) {
 * @return {Array<Promise>} sprite and action loads asked for since the last call (and clears the list)
 */
 function pendingSprites() {
-	const pending = _pending$2;
-	_pending$2 = [];
+	const pending = _pending$3;
+	_pending$3 = [];
 	return pending;
 }
 /**
@@ -283223,11 +283899,11 @@ function spriteLoading(actionName, spriteName) {
 function getSprite(name) {
 	if (!name) return null;
 	const key = "spr:" + name;
-	if (_sprites.has(key)) return _sprites.get(key);
-	const spr = request(_sprites, name);
+	if (_sprites$1.has(key)) return _sprites$1.get(key);
+	const spr = request(_sprites$1, name);
 	if (spr && spr.frames) {
 		const sprite = makeSprite(name, spr);
-		_sprites.set(key, sprite);
+		_sprites$1.set(key, sprite);
 		return sprite;
 	}
 	return null;
@@ -283252,10 +283928,10 @@ function getAction(actionName, spriteName) {
 	}
 	return null;
 }
-var PALETTE, _sprites, _actions, _load, _texture$5, _frameImage, TYPE_PAL, EMPTY_FRAME$1, _loading$3, _pending$2, LOADING_ACTION;
+var PALETTE, _sprites$1, _actions, _load, _texture$5, _frameImage, TYPE_PAL, EMPTY_FRAME$1, _loading$3, _pending$3, LOADING_ACTION;
 var init_SpriteResource = __esmMin((() => {
 	PALETTE = /* @__PURE__ */ new Uint32Array(256);
-	_sprites = /* @__PURE__ */ new Map();
+	_sprites$1 = /* @__PURE__ */ new Map();
 	_actions = /* @__PURE__ */ new Map();
 	_load = null;
 	_texture$5 = null;
@@ -283268,7 +283944,7 @@ var init_SpriteResource = __esmMin((() => {
 		}
 	};
 	_loading$3 = /* @__PURE__ */ new Set();
-	_pending$2 = [];
+	_pending$3 = [];
 	LOADING_ACTION = {
 		animations: [],
 		FrameCount() {
@@ -284594,8 +285270,9 @@ var CppRuntime_exports = /* @__PURE__ */ __exportAll({
 	registerFunctor: () => registerFunctor,
 	renderTwoPass: () => renderTwoPass,
 	setActiveSkillEffects: () => setActiveSkillEffects,
+	setEffectWindow: () => setEffectWindow,
 	setHotkeyScript: () => setHotkeyScript,
-	setView: () => setView,
+	setView: () => setView$1,
 	syncStatuses: () => syncStatuses,
 	timeGetTime: () => timeGetTime,
 	toInt: () => toInt,
@@ -285089,8 +285766,8 @@ function PreloadResource(name) {
 * are waiting for (and clears the list)
 */
 function pendingResources() {
-	const pending = _pending$1;
-	_pending$1 = [];
+	const pending = _pending$2;
+	_pending$2 = [];
 	return pending;
 }
 function ResourceMgrInstance() {
@@ -285109,7 +285786,7 @@ function ResourceMgrInstance() {
 * @param {number} width screen width (pixels)
 * @param {number} height
 */
-function setView(modelView, projection, width, height) {
+function setView$1(modelView, projection, width, height) {
 	const m = modelView;
 	_view$1.values.set([
 		m[0],
@@ -285352,6 +286029,17 @@ function DrawBlendedRectangle(x, y, width, height, color) {
 	primitive.destinationBlend = 6;
 	g_renderer.Submit(primitive, 517);
 }
+/**
+* A window effects can be placed on (CEZ2STRScreenEffect::SetWindowOffset): its id, and what gives its
+* top left on the game's canvas while it is open (null when closed); no lookup takes it away
+*
+* @param {number} windowId - the client's WID_*
+* @param {?function(): ?object} lookup
+*/
+function setEffectWindow(windowId, lookup) {
+	if (lookup) _effectWindows.set(windowId, lookup);
+	else _effectWindows.delete(windowId);
+}
 /** ActorStateFlags.cpp: the bits of an actor's state flags (roBrowser's effectState) */
 function IsHiding(flags) {
 	return flags >>> 1 & 1;
@@ -285569,7 +286257,7 @@ function CellCenterX(column) {
 function CellCenterZ(row) {
 	return Math.fround((row + .5) * 5);
 }
-var g_angleTables, g_sinTable, g_cosTable, g_identityMatrix, GetRadian, ClientSine, ClientCosine, f32$29, STRUCT_METHODS, STRUCT_INIT, SHARED_FIELDS, BYTE_SIZES, _prototypes, _constructors, _seed, _randSource, EMPTY_FRAME, EMPTY_ACTION, RenderObjectDefaults, g_updateTick, TT_EFFECT_ON_OFF, _engine, _particlePools, _classes, _functions, _standInPrototype, _resources, _pending$1, _missing, _resourceMgr, _viewport, _view$1, _cameraAngles, PROJECTION_SCALE, g_renderer, TextureHandle, _textureHandles, g_texMgr, MM_QUAKE$4, g_soundMgr, g_activeSkillEffects, _hotkeyScript, _hatEffectKey, g_cooldownOwner, _statusKeys, g_session, g_serviceOptions, g_windowMgr, g_state, g_skillActionMgr, g_miniMapEffectMarkers, g_weatherEffect, g_effectMgr, _nobody, _cellRectangle, _scene, _inverseView, _camera, _gameMode, g_modeMgr, _planeCorners, _ez2strSource, _ez2strCount, _ez2strByName, _ez2strById, g_ez2strEffectMgr, g_cashEmotionMgr;
+var g_angleTables, g_sinTable, g_cosTable, g_identityMatrix, GetRadian, ClientSine, ClientCosine, f32$29, STRUCT_METHODS, STRUCT_INIT, SHARED_FIELDS, BYTE_SIZES, _prototypes, _constructors, _seed, _randSource, EMPTY_FRAME, EMPTY_ACTION, RenderObjectDefaults, g_updateTick, TT_EFFECT_ON_OFF, _engine, _particlePools, _classes, _functions, _standInPrototype, _resources, _pending$2, _missing, _resourceMgr, _viewport, _view$1, _cameraAngles, PROJECTION_SCALE, g_renderer, TextureHandle, _textureHandles, g_texMgr, MM_QUAKE$4, g_soundMgr, g_activeSkillEffects, _hotkeyScript, _hatEffectKey, g_cooldownOwner, _statusKeys, g_session, g_serviceOptions, _effectWindows, g_windowMgr, g_state, g_skillActionMgr, g_miniMapEffectMarkers, g_weatherEffect, g_effectMgr, _nobody, _cellRectangle, _scene, _inverseView, _camera, _gameMode, g_modeMgr, _planeCorners, _ez2strSource, _ez2strCount, _ez2strByName, _ez2strById, g_ez2strEffectMgr, g_cashEmotionMgr;
 var init_CppRuntime = __esmMin((() => {
 	init_ClientMath();
 	init_Structs_gen();
@@ -285966,13 +286654,13 @@ Visible() {
 	_functions = /* @__PURE__ */ new Map();
 	_standInPrototype = null;
 	_resources = /* @__PURE__ */ new Map();
-	_pending$1 = [];
+	_pending$2 = [];
 	_missing = /* @__PURE__ */ new Set();
 	_resourceMgr = {
 		Load(name) {
 			const entry = _resources.get(name);
 			if (entry && !(entry instanceof Promise)) return entry.data ? entry : null;
-			_pending$1.push(entry || fetchResource(name));
+			_pending$2.push(entry || fetchResource(name));
 			return null;
 		},
 		/**
@@ -286334,9 +287022,11 @@ AcquireLocal() {
 	g_serviceOptions = { Get(option) {
 		return _engine.option(option);
 	} };
+	_effectWindows = /* @__PURE__ */ new Map();
 	g_windowMgr = {
-		LookupWindow() {
-			return null;
+		LookupWindow(windowId) {
+			const lookup = _effectWindows.get(windowId);
+			return lookup ? lookup() : null;
 		},
 		/** the debuff-removal window (WID_DEBUFFREMOVEWND) StatusChange opens: not roBrowser's */
 		EnsureWindow() {
@@ -293905,7 +294595,7 @@ function towardScreen(point, yaw, pitch) {
 	point.x = f$155(f$155(x * cosine$95(yaw)) - f$155(turned * sine$90(yaw)));
 	point.z = f$155(f$155(turned * cosine$95(yaw)) + f$155(x * sine$90(yaw)));
 }
-var f$155, LAYERS$5, SOURCE_BLEND$39, ADDED$30, ROLLING, SECRA, RED$5, RisingFans, rolling, RISING_FANS, RisingFanEffect;
+var f$155, LAYERS$5, SOURCE_BLEND$39, ADDED$30, ROLLING, SECRA, RED$6, RisingFans, rolling, RISING_FANS, RisingFanEffect;
 var init_RisingFan = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -293949,7 +294639,7 @@ var init_RisingFan = __esmMin((() => {
 			255
 		]
 	};
-	RED$5 = {
+	RED$6 = {
 		...SECRA,
 		outer: [
 			255,
@@ -294075,7 +294765,7 @@ var init_RisingFan = __esmMin((() => {
 	};
 	rolling = (n) => [`effect\\\xc8\xb8\xc0\xfc\xc4\xab\xbf\xee\xc5\xcd${n}.tga`, ROLLING];
 	RISING_FANS = /* @__PURE__ */ new Map([
-		[EF.EF_HEARTASURA, ["effect\\kiss2.bmp", RED$5]],
+		[EF.EF_HEARTASURA, ["effect\\kiss2.bmp", RED$6]],
 		[EF.EF_ROLLING1, rolling(1)],
 		[EF.EF_ROLLING2, rolling(2)],
 		[EF.EF_ROLLING3, rolling(3)],
@@ -294087,7 +294777,7 @@ var init_RisingFan = __esmMin((() => {
 		[EF.EF_ROLLING9, rolling(9)],
 		[EF.EF_ROLLING10, rolling(10)],
 		[EF.EF_SECRA, ["effect\\priest_spell.bmp", SECRA]],
-		[EF.EF_SECRA2, ["effect\\priest_spell.bmp", RED$5]]
+		[EF.EF_SECRA2, ["effect\\priest_spell.bmp", RED$6]]
 	]);
 	RisingFanEffect = class extends Effect {
 		OnProcess() {
@@ -306775,7 +307465,7 @@ function overheadLift(actor) {
 	const lift = cell ? f$125(cell.y * f$125(.29)) : 0;
 	return lift === 0 ? -30 : f$125(lift - 4);
 }
-var f$125, SOURCE_BLEND$30, ADDED$23, BLENDED$11, SQUARE, KITE, DART, FALL_THROUGH, LIT, MARK$1, PASSES, RED$4, OVERHEAD, FADES, SWELLS, BRIGHTENS, RISES, KINDS$12, Glow$1, SPHERE$1, STATUS, TAROT, GLOW_AURAS, GlowAuraEffect;
+var f$125, SOURCE_BLEND$30, ADDED$23, BLENDED$11, SQUARE, KITE, DART, FALL_THROUGH, LIT, MARK$1, PASSES, RED$5, OVERHEAD, FADES, SWELLS, BRIGHTENS, RISES, KINDS$12, Glow$1, SPHERE$1, STATUS, TAROT, GLOW_AURAS, GlowAuraEffect;
 var init_GlowAura = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -306852,7 +307542,7 @@ var init_GlowAura = __esmMin((() => {
 		nudge: true
 	};
 	PASSES = (from) => ({ colors: FALL_THROUGH.slice(from) });
-	RED$4 = { colors: [[
+	RED$5 = { colors: [[
 		255,
 		5,
 		5
@@ -306991,7 +307681,7 @@ var init_GlowAura = __esmMin((() => {
 			size: 8,
 			below: 30,
 			corners: SQUARE,
-			look: RED$4,
+			look: RED$5,
 			alpha: 250,
 			still: true
 		}]
@@ -307901,7 +308591,7 @@ function sheetsOf(id) {
 	if (!halo.looks) return halo.sheets;
 	return (g_serviceOptions.Get(229) ? halo.mine : halo.sheets).map((texture, index) => [texture, halo.looks[index]]);
 }
-var f$122, SOURCE_BLEND$27, ADDED$22, HEIGHT$12, WHITE$9, LOOKS$5, HaloSheet, MAELSTROM, MAELSTROM_MINE, GROUND_HALOS, GroundHaloEffect;
+var f$122, SOURCE_BLEND$27, ADDED$22, HEIGHT$15, WHITE$9, LOOKS$5, HaloSheet, MAELSTROM, MAELSTROM_MINE, GROUND_HALOS, GroundHaloEffect;
 var init_GroundHalo = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -307912,7 +308602,7 @@ var init_GroundHalo = __esmMin((() => {
 	f$122 = Math.fround;
 	SOURCE_BLEND$27 = 5;
 	ADDED$22 = 2;
-	HEIGHT$12 = -2;
+	HEIGHT$15 = -2;
 	WHITE$9 = [
 		255,
 		255,
@@ -308029,7 +308719,7 @@ var init_GroundHalo = __esmMin((() => {
 				270
 			].map((quarter) => {
 				const angle = (turn + quarter) % 360;
-				return vec3$3(f$122(f$122(g_angleTables[1508 + angle] * radius) + at.x), f$122(HEIGHT$12 + at.y), f$122(f$122(g_angleTables[786 + angle] * radius) + at.z));
+				return vec3$3(f$122(f$122(g_angleTables[1508 + angle] * radius) + at.x), f$122(HEIGHT$15 + at.y), f$122(f$122(g_angleTables[786 + angle] * radius) + at.z));
 			});
 			const channels = this.state.master.state.colorChannels;
 			const [red, green, blue] = color.map((value, channel) => channels[channel] !== -1 ? toUint8(channels[channel]) : value);
@@ -310174,7 +310864,7 @@ function swirls(folder, mine, plain, colored) {
 function crossImpact(kind) {
 	return ["line_pitch.tga", "line_red.tga"].flatMap((name) => [[kind, [CROSS_IMPACT_MINE + name, CROSS_IMPACT + name]], [kind + 1, [CROSS_IMPACT_MINE + name, CROSS_IMPACT + name]]]);
 }
-var f$116, SOURCE_BLEND$22, ADDED$16, BLENDED$7, HEIGHT$11, HALF$1, COLORS$3, Streaks$1, LINE, LINE_YELLOW, LAYERS$3, CROSS_IMPACT, CROSS_IMPACT_MINE, CHASING, CRUEL_BITE, QUILL_SPEAR, LINE_STREAKS, LineStreakEffect;
+var f$116, SOURCE_BLEND$22, ADDED$16, BLENDED$7, HEIGHT$14, HALF$1, COLORS$3, Streaks$1, LINE, LINE_YELLOW, LAYERS$3, CROSS_IMPACT, CROSS_IMPACT_MINE, CHASING, CRUEL_BITE, QUILL_SPEAR, LINE_STREAKS, LineStreakEffect;
 var init_LineStreak = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -310184,7 +310874,7 @@ var init_LineStreak = __esmMin((() => {
 	SOURCE_BLEND$22 = 5;
 	ADDED$16 = 2;
 	BLENDED$7 = 6;
-	HEIGHT$11 = -6;
+	HEIGHT$14 = -6;
 	HALF$1 = 100;
 	COLORS$3 = {
 		0: [
@@ -310417,7 +311107,7 @@ var init_LineStreak = __esmMin((() => {
 			const [startX, startZ] = along$2(angle, streak.position);
 			const [endX, endZ] = along$2(angle, f$116(streak.position + streak.length));
 			const at = this.render.position;
-			const point = (x, z) => vec3$3(f$116(x + at.x), f$116(HEIGHT$11 + at.y), f$116(z + at.z));
+			const point = (x, z) => vec3$3(f$116(x + at.x), f$116(HEIGHT$14 + at.y), f$116(z + at.z));
 			const corners = [
 				point(f$116(nearX + endX), f$116(nearZ + endZ)),
 				point(f$116(nearX + startX), f$116(nearZ + startZ)),
@@ -316738,7 +317428,7 @@ var init_Fireworks = __esmMin((() => {
 	registerRagEffect(EF.EF_POKJUK_SOUND, FireworksEffect);
 }));
 // src/Renderer/Effects/Rag/BodyTint.js
-var f$88, OUTLINED$1, EXPLODING, BLUE$2, JUMPING, RED$3, UNDEAD, MANHOLE, TINT, OUTLINE, PHASE, BODY_TINTS, BodyTintEffect;
+var f$88, OUTLINED$1, EXPLODING, BLUE$2, JUMPING, RED$4, UNDEAD, MANHOLE, TINT, OUTLINE, PHASE, BODY_TINTS, BodyTintEffect;
 var init_BodyTint = __esmMin((() => {
 	init_Effect();
 	init_RagEffectData();
@@ -316748,7 +317438,7 @@ var init_BodyTint = __esmMin((() => {
 	EXPLODING = 64;
 	BLUE$2 = 16384;
 	JUMPING = 65536;
-	RED$3 = 262144;
+	RED$4 = 262144;
 	UNDEAD = 524288;
 	MANHOLE = 1048576;
 	TINT = "tintPhase";
@@ -316790,13 +317480,13 @@ var init_BodyTint = __esmMin((() => {
 			to: () => 20
 		}],
 		[EF.EF_MADNESS_RED, {
-			mark: RED$3,
+			mark: RED$4,
 			on: (tick) => tick % 4 === 0,
 			sets: TINT,
 			to: () => 20
 		}],
 		[EF.EF_RED_HIT, {
-			mark: RED$3,
+			mark: RED$4,
 			on: (tick) => tick <= 16,
 			sets: TINT,
 			to: (tick) => toUint8(tick * 3),
@@ -316810,12 +317500,12 @@ var init_BodyTint = __esmMin((() => {
 			always: true
 		}],
 		[EF.EF_REDLIGHTBODY, {
-			mark: RED$3,
+			mark: RED$4,
 			sets: TINT,
 			to: (tick) => tick <= 200 ? toUint8(f$88(tick * .125)) : 25
 		}],
 		[EF.EF_EARTHSHAKER_BODY, {
-			mark: RED$3,
+			mark: RED$4,
 			sets: TINT,
 			to: (tick) => tick <= 200 ? toUint8(f$88(tick * .125)) : 25
 		}],
@@ -317517,7 +318207,7 @@ function cosine$57(degrees) {
 function random$36(range) {
 	return Math.max(rand$3() % range, 0);
 }
-var f$83, COLORS$1, RED$2, Specks$1, STONES, FloatingDustEffect, FLOATING_DUST;
+var f$83, COLORS$1, RED$3, Specks$1, STONES, FloatingDustEffect, FLOATING_DUST;
 var init_FloatingDust = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -317543,7 +318233,7 @@ var init_FloatingDust = __esmMin((() => {
 			90
 		]
 	];
-	RED$2 = [
+	RED$3 = [
 		255,
 		1,
 		1
@@ -317628,7 +318318,7 @@ var init_FloatingDust = __esmMin((() => {
 					});
 				};
 				teiRect(this, place(1), speck.alpha, speck.color, 2, out, true);
-				teiRect(this, place(1.1), speck.alpha, RED$2, 2, out, true);
+				teiRect(this, place(1.1), speck.alpha, RED$3, 2, out, true);
 			}
 		}
 	};
@@ -317707,7 +318397,7 @@ function steer(turn, step, next) {
 		if (turn.angle >= turn.goal) turn.goal = next();
 	}
 }
-var f$82, level, WHITE$5, RED$1, BLUE, ALLRANGE, NEW_REVERBERATION, NoteFlurry, MELODIES$1, NOTES, NOTES_MINE, NoteFlurryEffect, NOTE_FLURRIES;
+var f$82, level, WHITE$5, RED$2, BLUE, ALLRANGE, NEW_REVERBERATION, NoteFlurry, MELODIES$1, NOTES, NOTES_MINE, NoteFlurryEffect, NOTE_FLURRIES;
 var init_NoteFlurry = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -317722,7 +318412,7 @@ var init_NoteFlurry = __esmMin((() => {
 		255,
 		255
 	];
-	RED$1 = [
+	RED$2 = [
 		255,
 		50,
 		50
@@ -317924,7 +318614,7 @@ var init_NoteFlurry = __esmMin((() => {
 							second,
 							third,
 							fourth
-						], alpha, this.kind === ALLRANGE ? RED$1 : BLUE, 2, out, true);
+						], alpha, this.kind === ALLRANGE ? RED$2 : BLUE, 2, out, true);
 					}
 				}
 			}
@@ -318346,7 +319036,7 @@ function heading$4(x, y) {
 	for (let angle = 0; angle <= 180; angle++) if (normalX >= cosine$53(angle)) return normalY >= 0 ? angle : 360 - angle;
 	return 180;
 }
-var f$79, SHADES$2, TEXTURES$4, HEIGHT$10, Flakes, ColdThrowEffect, COLD_THROWS;
+var f$79, SHADES$2, TEXTURES$4, HEIGHT$13, Flakes, ColdThrowEffect, COLD_THROWS;
 var init_ColdThrow = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -318383,7 +319073,7 @@ var init_ColdThrow = __esmMin((() => {
 		"effect\\E9_snow02.tga",
 		"effect\\E9_snow03.tga"
 	];
-	HEIGHT$10 = 12;
+	HEIGHT$13 = 12;
 	Flakes = class extends Primitive {
 		constructor() {
 			super();
@@ -318464,7 +319154,7 @@ var init_ColdThrow = __esmMin((() => {
 				});
 				for (let trail = 0; trail < 5; trail++) {
 					const along = Math.max(f$79(f$79(f$79(length / this.ticks) * flake.age) - trail * 2), 0);
-					const base = vec3$3(f$79(f$79(along * cosine$53(flake.way)) + at.x), f$79(at.y - HEIGHT$10), f$79(f$79(along * sine$48(flake.way)) + at.z));
+					const base = vec3$3(f$79(f$79(along * cosine$53(flake.way)) + at.x), f$79(at.y - HEIGHT$13), f$79(f$79(along * sine$48(flake.way)) + at.z));
 					const [one, two, three, four] = square.map((point) => vec3$3(f$79(base.x + point.x), f$79(base.y + point.y), f$79(base.z + point.z)));
 					const alpha = trail > 0 ? Math.max(0, toInt16(flake.alpha - 20 * (5 + trail))) : flake.alpha;
 					teiRect(this, [
@@ -321720,7 +322410,7 @@ function corner$8(point, view, color, u, v) {
 	vertex.v = v;
 	return vertex;
 }
-var f$57, FRAMES$2, TICKS_PER_FRAME$2, ALPHA$3, HEIGHT$9, SOURCE_BLEND$10, DESTINATION_BLEND$8, DEFAULT_SIZE, SMALLEST, DEFAULT_TURN, WaterPool, MapWaterBelow;
+var f$57, FRAMES$2, TICKS_PER_FRAME$2, ALPHA$3, HEIGHT$12, SOURCE_BLEND$10, DESTINATION_BLEND$8, DEFAULT_SIZE, SMALLEST, DEFAULT_TURN, WaterPool, MapWaterBelow;
 var init_MapWaterBelow = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -321731,7 +322421,7 @@ var init_MapWaterBelow = __esmMin((() => {
 	FRAMES$2 = 51;
 	TICKS_PER_FRAME$2 = 4;
 	ALPHA$3 = 200;
-	HEIGHT$9 = -2;
+	HEIGHT$12 = -2;
 	SOURCE_BLEND$10 = 5;
 	DESTINATION_BLEND$8 = 6;
 	DEFAULT_SIZE = 20;
@@ -321792,7 +322482,7 @@ var init_MapWaterBelow = __esmMin((() => {
 			const destinationBlend = (channels[3] !== -1 ? channels[3] : this.blend) >>> 0;
 			const radius = f$57(f$57(sine$78(this.swell) + 1) * f$57(this.size * .10000000149011612)) + this.size * .8;
 			const position = this.render.position;
-			const at = (angle) => vec3$3(f$57(f$57(cosine$37(angle) * radius) + position.x), f$57(HEIGHT$9 + position.y), f$57(f$57(sine$78(angle) * radius) + position.z));
+			const at = (angle) => vec3$3(f$57(f$57(cosine$37(angle) * radius) + position.x), f$57(HEIGHT$12 + position.y), f$57(f$57(sine$78(angle) * radius) + position.z));
 			const first = this.turn;
 			const second = first + (first < 270 ? 90 : -270);
 			const third = quarterOn$1(second);
@@ -322776,7 +323466,7 @@ function cosine$31(degrees) {
 function random$22(range) {
 	return Math.max(rand$3() % range, 0);
 }
-var f$51, FRAMES$1, WIDTH$5, FlameJet, FireThrowEffect;
+var f$51, FRAMES$1, WIDTH$8, FlameJet, FireThrowEffect;
 var init_FireThrow = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -322787,7 +323477,7 @@ var init_FireThrow = __esmMin((() => {
 	init_CloudTrail();
 	f$51 = Math.fround;
 	FRAMES$1 = 13;
-	WIDTH$5 = 12;
+	WIDTH$8 = 12;
 	FlameJet = class extends Primitive {
 		constructor() {
 			super();
@@ -322838,7 +323528,7 @@ var init_FireThrow = __esmMin((() => {
 			const dz = f$51(this.target.z - at.z);
 			const twelfth = f$51(f$51(Math.sqrt(f$51(f$51(dx * dx) + f$51(dz * dz)))) / 12);
 			for (let step = 4; step < 18; step++) {
-				const radius = f$51(f$51(f$51(f$51(WIDTH$5 * step) / 14) * (step + 46)) / 50);
+				const radius = f$51(f$51(f$51(f$51(WIDTH$8 * step) / 14) * (step + 46)) / 50);
 				const [first, second, third, fourth] = [
 					135,
 					45,
@@ -323126,7 +323816,7 @@ function place$3(angle) {
 		}
 	};
 }
-var f$49, RADIUS$3, HEIGHT$8, ROUND, STEP$6, COLOR$5, Dome, Burst, HalfSphereEffect;
+var f$49, RADIUS$3, HEIGHT$11, ROUND, STEP$6, COLOR$5, Dome, Burst, HalfSphereEffect;
 var init_HalfSphere = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -323136,7 +323826,7 @@ var init_HalfSphere = __esmMin((() => {
 	init_CastRing$1();
 	f$49 = Math.fround;
 	RADIUS$3 = 8;
-	HEIGHT$8 = 8;
+	HEIGHT$11 = 8;
 	ROUND = 180;
 	STEP$6 = 18;
 	COLOR$5 = [
@@ -323185,7 +323875,7 @@ var init_HalfSphere = __esmMin((() => {
 		point(down, round) {
 			const across = f$49(sine$22(down) * RADIUS$3);
 			const at = this.render.position;
-			return vec3$3(f$49(f$49(f$49(cosine$29(round) * across) + this.offset.x) + at.x), f$49(f$49(f$49(cosine$29(down) * RADIUS$3) - HEIGHT$8) + at.y), f$49(f$49(f$49(sine$22(round) * across) + this.offset.z) + at.z));
+			return vec3$3(f$49(f$49(f$49(cosine$29(round) * across) + this.offset.x) + at.x), f$49(f$49(f$49(cosine$29(down) * RADIUS$3) - HEIGHT$11) + at.y), f$49(f$49(f$49(sine$22(round) * across) + this.offset.z) + at.z));
 		}
 		draw() {
 			if (!g_session.IsEffectRenderEnabled() || !this.IsPartyVisible()) return;
@@ -323268,7 +323958,7 @@ var init_HalfSphere = __esmMin((() => {
 					const round = count === 360 ? ring.round : ring.round + count >= 360 ? ring.round + count - 360 : ring.round + count;
 					const edge = (distance, shift) => {
 						const reach = f$49(sine$22(round) * distance);
-						return vec3$3(f$49(f$49(across.x * reach) + shift.x), f$49(f$49(cosine$29(round) * distance) - HEIGHT$8), f$49(f$49(across.z * reach) + shift.z));
+						return vec3$3(f$49(f$49(across.x * reach) + shift.x), f$49(f$49(cosine$29(round) * distance) - HEIGHT$11), f$49(f$49(across.z * reach) + shift.z));
 					};
 					const current = {
 						foot: edge(RADIUS$3, this.offset),
@@ -323492,7 +324182,7 @@ function cosine$27(degrees) {
 function random$19(range) {
 	return Math.max(rand$3() % range, 0);
 }
-var f$47, SIZE$2, HEIGHT$7, BLUES, SpinningBox, HermodeCubeEffect;
+var f$47, SIZE$2, HEIGHT$10, BLUES, SpinningBox, HermodeCubeEffect;
 var init_HermodeCube = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -323501,7 +324191,7 @@ var init_HermodeCube = __esmMin((() => {
 	init_TeiRect();
 	f$47 = Math.fround;
 	SIZE$2 = f$47(1.6);
-	HEIGHT$7 = -12;
+	HEIGHT$10 = -12;
 	BLUES = [
 		250,
 		220,
@@ -323550,7 +324240,7 @@ var init_HermodeCube = __esmMin((() => {
 			const at = this.render.position;
 			const breath = f$47(f$47(SIZE$2 * f$47(.1)) * f$47(sine$20(this.phase) + 1));
 			const radius = SIZE$2 * .8 + breath;
-			const top = f$47(HEIGHT$7 + f$47(sine$20(this.turn) * 2));
+			const top = f$47(HEIGHT$10 + f$47(sine$20(this.turn) * 2));
 			const [a, b, c, d] = [
 				0,
 				90,
@@ -332980,7 +333670,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 			_fog$1 = fog;
 			syncStatuses();
 			const canvas = gl.canvas;
-			setView(modelView, projection, canvas.clientWidth || gl.drawingBufferWidth, canvas.clientHeight || gl.drawingBufferHeight);
+			setView$1(modelView, projection, canvas.clientWidth || gl.drawingBufferWidth, canvas.clientHeight || gl.drawingBufferHeight);
 		}
 		static afterRender(gl) {
 			flush(gl, viewport(), _fog$1, renderTwoPass(), "early");
@@ -332988,6 +333678,10 @@ var init_RagEffectRenderer = __esmMin((() => {
 		/** the queues the client draws after the actors' sprites: MapRenderer calls it once the entities are drawn */
 		static flushLate(gl) {
 			if (_fog$1) flush(gl, viewport(), _fog$1, renderTwoPass(), "late");
+		}
+		/** what the client draws over its windows (a window's effects, the dimming behind them): UiOverlay.js */
+		static flushOverUI(gl) {
+			flushOverUI(gl, viewport());
 		}
 	};
 	/** before EffectManager adds the first one (it reads this then): see init */
@@ -351314,6 +352008,7 @@ var init_Ez2ScreenEffect = __esmMin((() => {
 	init_RagEffectData();
 	init_EffectListsIds_gen();
 	init_CppRuntime();
+	init_PrimRenderQueue();
 	init_Ez2ScreenEffectData();
 	f32$14 = Math.fround;
 	PI$10 = 3.141592025756836;
@@ -351546,6 +352241,14 @@ var init_Ez2ScreenEffect = __esmMin((() => {
 		Render() {
 			const particle = this.particle;
 			if (!particle) return;
+			if (particle.m_attachToWindow) {
+				submitOverUI(() => this.renderScreen(particle));
+				return;
+			}
+			this.renderScreen(particle);
+		}
+		/** the dimming behind the enchant and rune flashes, then the particle */
+		renderScreen(particle) {
 			const step = DIM_SLOWLY.has(this.id) ? 33554432 : DIM_FAST.has(this.id) ? 268435456 : 0;
 			if (step) {
 				this.overlayColor = Math.min(this.overlayColor + step >>> 0, 0xaa000000);
@@ -353739,15 +354442,15 @@ function hatScriptValue(type, value) {
 		case "d": return Math.trunc(Number(value)) | 0;
 		case "l": return Number(value);
 		case "b": return !!value;
-		case "s": return luaString(value);
+		case "s": return luaString$2(value);
 		default: return value;
 	}
 }
 /** wasmoon gives Lua strings as bytes in the client's codepage */
-function luaString(value) {
+function luaString$2(value) {
 	return typeof value === "string" ? value : CodepageManager.decode(value);
 }
-function loadFile(path) {
+function loadFile$2(path) {
 	return new Promise((resolve, reject) => Client.loadFile(path, resolve, reject));
 }
 async function runBuffer(name, buffer) {
@@ -353771,7 +354474,7 @@ async function loadHatEffectInfo(luaPath, onEnd) {
 	try {
 		const loadedFiles = [];
 		for (const name of HAT_EFFECT_FILES) try {
-			const buffer = await loadFile(path + name);
+			const buffer = await loadFile$2(path + name);
 			loadedFiles.push({
 				name,
 				buffer
@@ -353781,7 +354484,7 @@ async function loadHatEffectInfo(luaPath, onEnd) {
 		}
 		await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
 			lua.ctx.MessageBox = (message) => {
-				console.warn("[HatEffect] " + luaString(message));
+				console.warn("[HatEffect] " + luaString$2(message));
 				return 1;
 			};
 			for (const { name, buffer } of loadedFiles) await runBuffer(name, buffer).catch((error) => console.warn("[HatEffect] " + name, error));
@@ -353792,7 +354495,7 @@ async function loadHatEffectInfo(luaPath, onEnd) {
 				end
 				return table.concat(keys, ',')
 			`);
-			for (const id of luaString(keys || "").split(",")) if (id !== "") hatEffectKeys.add(Number(id));
+			for (const id of luaString$2(keys || "").split(",")) if (id !== "") hatEffectKeys.add(Number(id));
 		});
 		hatScriptLoaded = true;
 	} catch (error) {
@@ -361558,11 +362261,11 @@ function clearEffect(effectId) {
 	};
 }
 /** a message with no values to the actor */
-function message$1(id) {
+function message$2(id) {
 	return (context, actor) => actor.SendMsg(null, id, 0, 0, 0, 0, 0, 0);
 }
 /** CGameActor::SetState(state, 1) */
-function state(id) {
+function state$1(id) {
 	return (context, actor) => actor.SetState(id, 1);
 }
 /** CRenderObject::SetFrameSequence: the actor plays those frames of an action */
@@ -362145,7 +362848,7 @@ var init_SkillUseEffect = __esmMin((() => {
 		[SkillConst_default.SN_WINDWALK, onSource(EF.EF_PORTAL4)],
 		[SkillConst_default.WS_MELTDOWN, onSource(EF.EF_MELTDOWN)],
 		[SkillConst_default.WS_CARTBOOST, onSource("effect\\EF_IncAgility.wav", EF.EF_CARTBOOST)],
-		[SkillConst_default.ST_CHASEWALK, onSource(message$1(AM_MAKE_SMOKE_FFECT))],
+		[SkillConst_default.ST_CHASEWALK, onSource(message$2(AM_MAKE_SMOKE_FFECT))],
 		[SkillConst_default.ST_REJECTSWORD, onSource(EF.EF_REJECTSWORD)],
 		[SkillConst_default.PF_MINDBREAKER, onTarget(EF.EF_MAGICCRASHER2)],
 		[[SkillConst_default.PF_MEMORIZE, SkillConst_default.HLIF_CHANGE], onSource(EF.EF_MEMORIZE)],
@@ -362190,8 +362893,8 @@ var init_SkillUseEffect = __esmMin((() => {
 		[SkillConst_default.NJ_RAIGEKISAI, onSource(EF.EF_THUNDERSTORM2)],
 		[
 			SkillConst_default.MB_M_TELEPORT,
-			onSource(message$1(AM_MAKE_SMOKE_FFECT)),
-			onTarget(message$1(AM_MAKE_SMOKE_FFECT), EF.EF_ENTRY2)
+			onSource(message$2(AM_MAKE_SMOKE_FFECT)),
+			onTarget(message$2(AM_MAKE_SMOKE_FFECT), EF.EF_ENTRY2)
 		],
 		[[SkillConst_default.NV_FIRSTAID, SkillConst_default.RK_VITALITYACTIVATION], onSource(EF.EF_FIRSTAID)],
 		[[SkillConst_default.SA_FLAMELAUNCHER, SkillConst_default.SA_ELEMENTFIRE], onTarget(EF.EF_FLAMELAUNCHER)],
@@ -362479,7 +363182,7 @@ var init_SkillUseEffect = __esmMin((() => {
 			SkillConst_default.LK_PARRYING,
 			SkillConst_default.MS_PARRYING,
 			SkillConst_default.ML_AUTOGUARD
-		], onSource(message$1(AM_MAKE_GUARD))],
+		], onSource(message$2(AM_MAKE_GUARD))],
 		[[SkillConst_default.CR_DEFENDER, SkillConst_default.ML_DEFENDER], onSource(EF.EF_DEFENDER)],
 		[[
 			SkillConst_default.LK_BERSERK,
@@ -362716,7 +363419,7 @@ var init_SkillUseEffect = __esmMin((() => {
 		[SkillConst_default.CD_REPARATIO, reparatio],
 		[SkillConst_default.CD_DILECTIO_HEAL, dilectioHeal],
 		[SkillConst_default.SHC_ETERNAL_SLASH, onSource(rollingCutter, spawn(EF.EF_ETERNAL_SLASH))],
-		[SkillConst_default.ABC_ABYSS_DAGGER, onSource(spawn(EF.EF_ABYSS_DAGGER), state(ST_ATTACK$3))],
+		[SkillConst_default.ABC_ABYSS_DAGGER, onSource(spawn(EF.EF_ABYSS_DAGGER), state$1(ST_ATTACK$3))],
 		[SkillConst_default.IQ_SECOND_JUDGEMENT, onTarget(soundMirrored("effect\\IQ_SECOND_JUDGEMENT.wav"))],
 		[SkillConst_default.ABC_UNLUCKY_RUSH, onTarget(soundMirrored("effect\\ABC_UNLUCKY_RUSH.wav"))],
 		[SkillConst_default.ABC_ABYSS_SLAYER, onSource(soundMirrored("effect\\ABC_ABYSS_SLAYER.wav"))],
@@ -371045,7 +371748,7 @@ function blink(light, chance) {
 	else if (light.blink < 120) light.brightness = Math.min(toInt8(light.brightness + 4), FULL);
 	else light.blink = 0;
 }
-var f$12, TEXTURE$2, LIGHT_SIZE, SQUARE_ANGLE, FULL, REACH, SPEED, BOB_SPEED, BOB_TICKS, YELLOW$1, WHITE$1, RESTART_AT, FOREVER$3, KINDS$5, MapFlyLights, MapFlies;
+var f$12, TEXTURE$2, LIGHT_SIZE, SQUARE_ANGLE, FULL, REACH, SPEED, BOB_SPEED, BOB_TICKS, YELLOW$2, WHITE$1, RESTART_AT, FOREVER$3, KINDS$5, MapFlyLights, MapFlies;
 var init_MapFlies = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -371061,7 +371764,7 @@ var init_MapFlies = __esmMin((() => {
 	SPEED = .05000000074505806;
 	BOB_SPEED = .029999999329447746;
 	BOB_TICKS = 3e3;
-	YELLOW$1 = [[
+	YELLOW$2 = [[
 		250,
 		250,
 		10
@@ -371083,7 +371786,7 @@ var init_MapFlies = __esmMin((() => {
 			super();
 			this.texture = null;
 			this.kind = 0;
-			this.colors = YELLOW$1;
+			this.colors = YELLOW$2;
 			this.swarms = [
 				makeSwarm(),
 				makeSwarm(),
@@ -371103,7 +371806,7 @@ var init_MapFlies = __esmMin((() => {
 		*/
 		light(kind) {
 			this.kind = kind;
-			this.colors = kind === 2 ? WHITE$1 : YELLOW$1;
+			this.colors = kind === 2 ? WHITE$1 : YELLOW$2;
 			this.texture = g_texMgr.Load(TEXTURE$2, 0, 0, 1, 0);
 			this.swarms.forEach((swarm, index) => {
 				swarm.live = kind !== 1 || index === 0;
@@ -374143,7 +374846,7 @@ function corner(point, view, color, u, v) {
 	vertex.v = v;
 	return vertex;
 }
-var f, KINDS, RINGS, RING_STEP, PANELS, PANEL_DEGREES, PANELS_TEXTURE, STAGGER, QUARTER, RISE, SINK, HEIGHT$6, LEAN, SOURCE_BLEND, DESTINATION_BLEND, BOTTOM_V, PillarRings, MapPillar;
+var f, KINDS, RINGS, RING_STEP, PANELS, PANEL_DEGREES, PANELS_TEXTURE, STAGGER, QUARTER, RISE, SINK, HEIGHT$9, LEAN, SOURCE_BLEND, DESTINATION_BLEND, BOTTOM_V, PillarRings, MapPillar;
 var init_MapPillar = __esmMin((() => {
 	init_Effect();
 	init_Primitive();
@@ -374202,7 +374905,7 @@ var init_MapPillar = __esmMin((() => {
 	QUARTER = 90;
 	RISE = 200;
 	SINK = 800;
-	HEIGHT$6 = 120;
+	HEIGHT$9 = 120;
 	LEAN = 89;
 	SOURCE_BLEND = 5;
 	DESTINATION_BLEND = 2;
@@ -374231,7 +374934,7 @@ var init_MapPillar = __esmMin((() => {
 				/** the angle of its first panel's edge, in degrees */
 				turn: index * QUARTER,
 				distance: f(f(index * RING_STEP) + kind.inner),
-				top: HEIGHT$6,
+				top: HEIGHT$9,
 				height: 0
 			}));
 		}
@@ -379251,6 +379954,7 @@ var init_MapRenderer = __esmMin((() => {
 				perfT0 = performance.now();
 			}
 			RagEffectRenderer.flushLate(gl);
+			RagEffectRenderer.flushOverUI(gl);
 			if (perfOn) {
 				PerfProbe.endPhase(PerfProbe.PHASE.MAP_RAG_FLUSH_LATE, perfT0);
 				perfT0 = performance.now();
@@ -379313,12 +380017,12 @@ function quakeJitter(divisor) {
 	return (Math.floor(Math.random() * 5) - 2) / divisor;
 }
 function save$1() {
-	_pending = false;
+	_pending$1 = false;
 	if (!DB.isIndoor(Camera.currentMap)) Camera_default.zoom = Camera.zoomFinal;
 	else Camera_default.indoorZoom = Camera.zoomFinal;
 	Camera_default.save();
 }
-var mat4$12, mat3$1, vec2$2, vec3$1, _position$1, C_MIN_ZOOM, C_MAX_ZOOM, C_MIN_V_ANGLE_ISOMETRIC, C_MAX_V_ANGLE_ISOMETRIC, C_THIRDPERSON_TRESHOLD_ZOOM, C_MIN_V_ANGLE_3RDPERSON, C_MAX_V_ANGLE_3RDPERSON, C_MIN_V_ANGLE_1STPERSON, C_MAX_V_ANGLE_1STPERSON, C_CLIENT_DISTANCE, _shake, _amplitudes, C_CLIENT_MIN_DISTANCE, C_CLIENT_BASE_DISTANCE, C_CLIENT_WHEEL_STEP, C_CLIENT_INDOOR_PITCH_RANGE, C_CLIENT_OUTDOOR_PITCH_RANGE, _pending, Camera;
+var mat4$12, mat3$1, vec2$2, vec3$1, _position$2, C_MIN_ZOOM, C_MAX_ZOOM, C_MIN_V_ANGLE_ISOMETRIC, C_MAX_V_ANGLE_ISOMETRIC, C_THIRDPERSON_TRESHOLD_ZOOM, C_MIN_V_ANGLE_3RDPERSON, C_MAX_V_ANGLE_3RDPERSON, C_MIN_V_ANGLE_1STPERSON, C_MAX_V_ANGLE_1STPERSON, C_CLIENT_DISTANCE, _shake, _amplitudes, C_CLIENT_MIN_DISTANCE, C_CLIENT_BASE_DISTANCE, C_CLIENT_WHEEL_STEP, C_CLIENT_INDOOR_PITCH_RANGE, C_CLIENT_OUTDOOR_PITCH_RANGE, _pending$1, Camera;
 var init_Camera = __esmMin((() => {
 	init_KeyEventHandler();
 	init_MouseEventHandler();
@@ -379331,7 +380035,7 @@ var init_Camera = __esmMin((() => {
 	init_ViewPointTable();
 	init_preload_helper();
 	({mat4: mat4$12, mat3: mat3$1, vec2: vec2$2, vec3: vec3$1} = gl_matrix_default);
-	_position$1 = vec3$1.create();
+	_position$2 = vec3$1.create();
 	C_MIN_ZOOM = 1;
 	C_MAX_ZOOM = 5;
 	C_MIN_V_ANGLE_ISOMETRIC = 190;
@@ -379349,7 +380053,7 @@ var init_Camera = __esmMin((() => {
 	C_CLIENT_WHEEL_STEP = 24.3;
 	C_CLIENT_INDOOR_PITCH_RANGE = 10;
 	C_CLIENT_OUTDOOR_PITCH_RANGE = 20;
-	_pending = false;
+	_pending$1 = false;
 	Camera = class Camera {
 		/**
 		* Projection matrix
@@ -379458,9 +380162,9 @@ var init_Camera = __esmMin((() => {
 		* Save the camera settings
 		*/
 		static save() {
-			if (!_pending) {
+			if (!_pending$1) {
 				Events.setTimeout(save$1, 3e3);
-				_pending = true;
+				_pending$1 = true;
 			}
 		}
 		/**
@@ -379906,11 +380610,11 @@ var init_Camera = __esmMin((() => {
 			mat4$12.translateZ(matrix, (this.altitudeFrom - this.zoom) / 2);
 			mat4$12.rotateX(matrix, matrix, this.angle[0] / 180 * Math.PI);
 			mat4$12.rotateY(matrix, matrix, this.angle[1] / 180 * Math.PI);
-			_position$1[0] = this.position[0] - .5;
-			_position$1[1] = this.position[2] + zOffset;
-			_position$1[2] = this.position[1] - .5;
-			mat4$12.translate(matrix, matrix, _position$1);
-			vec3$1.negate(this.focus, _position$1);
+			_position$2[0] = this.position[0] - .5;
+			_position$2[1] = this.position[2] + zOffset;
+			_position$2[2] = this.position[1] - .5;
+			mat4$12.translate(matrix, matrix, _position$2);
+			vec3$1.negate(this.focus, _position$2);
 			mat4$12.toInverseMat3(matrix, this.normalMat);
 			mat3$1.transpose(this.normalMat, this.normalMat);
 		}
@@ -386920,10 +387624,10 @@ var init_BoltRainSim = __esmMin((() => {
 function loadTexture$2(gl, name) {
 	if (_textures$2.has(name)) return;
 	_textures$2.set(name, null);
-	const generation = _generation$3;
+	const generation = _generation$4;
 	Client.loadFile(`data/texture/effect/${name}`, (buffer) => {
 		WebGL_default.texture(gl, buffer, (texture) => {
-			if (generation !== _generation$3 || !_textures$2.has(name)) {
+			if (generation !== _generation$4 || !_textures$2.has(name)) {
 				gl.deleteTexture(texture);
 				return;
 			}
@@ -386931,7 +387635,7 @@ function loadTexture$2(gl, name) {
 		});
 	});
 }
-var _program$5, _textures$2, _generation$3, RING_VERTICES, BoltRain;
+var _program$5, _textures$2, _generation$4, RING_VERTICES, BoltRain;
 var init_BoltRain = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -386942,7 +387646,7 @@ var init_BoltRain = __esmMin((() => {
 	init_EffectPrim$1();
 	_program$5 = null;
 	_textures$2 = /* @__PURE__ */ new Map();
-	_generation$3 = 0;
+	_generation$4 = 0;
 	RING_VERTICES = primVertexCount(BOLT_RING);
 	BoltRain = class {
 		/**
@@ -387035,7 +387739,7 @@ var init_BoltRain = __esmMin((() => {
 			this.renderBeforeEntities = false;
 		}
 		static free(gl) {
-			_generation$3++;
+			_generation$4++;
 			if (_program$5) {
 				gl.deleteProgram(_program$5);
 				_program$5 = null;
@@ -387247,7 +387951,7 @@ var init_IceSpikesSim = __esmMin((() => {
 	];
 }));
 // src/Renderer/Effects/IceSpikes.js
-var TEXTURE$1, _program$4, _texture$2, _loading$2, _generation$2, IceSpikes;
+var TEXTURE$1, _program$4, _texture$2, _loading$2, _generation$3, IceSpikes;
 var init_IceSpikes = __esmMin((() => {
 	init_WebGL();
 	init_Client();
@@ -387259,7 +387963,7 @@ var init_IceSpikes = __esmMin((() => {
 	_program$4 = null;
 	_texture$2 = null;
 	_loading$2 = false;
-	_generation$2 = 0;
+	_generation$3 = 0;
 	IceSpikes = class {
 		/**
 		* @param {vec3} position effect position (kept by reference: a spike follows it)
@@ -387284,10 +387988,10 @@ var init_IceSpikes = __esmMin((() => {
 			this.buffer = gl.createBuffer();
 			if (!_texture$2 && !_loading$2) {
 				_loading$2 = true;
-				const generation = _generation$2;
+				const generation = _generation$3;
 				Client.loadFile(`data/texture/effect/${TEXTURE$1}`, (buffer) => {
 					WebGL_default.texture(gl, buffer, (texture) => {
-						if (generation !== _generation$2) {
+						if (generation !== _generation$3) {
 							gl.deleteTexture(texture);
 							return;
 						}
@@ -387345,7 +388049,7 @@ var init_IceSpikes = __esmMin((() => {
 				_texture$2 = null;
 			}
 			_loading$2 = false;
-			_generation$2++;
+			_generation$3++;
 			this.ready = false;
 		}
 		static beforeRender(gl, modelView, projection, fog) {
@@ -387812,16 +388516,16 @@ function recoverColor(entity, color) {
 		return done;
 	});
 }
-var RED, YELLOW, WHITE, SCHEDULES, CasterMarks;
+var RED$1, YELLOW$1, WHITE, SCHEDULES, CasterMarks;
 var init_CasterMarks = __esmMin((() => {
 	init_EntityManager();
 	init_EffectPrimSim();
-	RED = [
+	RED$1 = [
 		255,
 		0,
 		0
 	];
-	YELLOW = [
+	YELLOW$1 = [
 		250,
 		250,
 		100
@@ -387847,7 +388551,7 @@ var init_CasterMarks = __esmMin((() => {
 				add: on,
 				glow: on,
 				split: true,
-				color: on ? RED : null
+				color: on ? RED$1 : null
 			};
 		},
 		502: (age) => {
@@ -387857,7 +388561,7 @@ var init_CasterMarks = __esmMin((() => {
 				add: on && even,
 				glow: on,
 				split: false,
-				color: on ? even ? YELLOW : WHITE : null
+				color: on ? even ? YELLOW$1 : WHITE : null
 			};
 		}
 	};
@@ -408692,7 +409396,7 @@ function createDBLoadPlan(DB, context) {
 		loadTable("data/resnametable.txt", "#", 2, function(_index, key, val) {
 			setMapAlias(_index, key, val);
 		}, onLoad());
-		if (PACKETVER.value >= 20230302) loadCSV("data/simplemsg/msg_emotion.csv", MsgEmotionCSV, 0, 2, onLoad());
+		if (PACKETVER.value >= 20230302) loadCSV("data/simplemsg/msg_emotion.csv", null, 0, 2, onLoad(), MsgEmotionCSV);
 		RobeLayer_default.reset();
 		DoramItemOffset_default.reset();
 		ShadowFactor_default.reset();
@@ -441463,7 +442167,7 @@ function createTableLoaders(getUserCharpage) {
 	* Load CSV table with Base64-encoded columns
 	* Can pick which columns to use for key/value
 	* @param {string} filename - path to CSV
-	* @param {object} targetTable - object to populate
+	* @param {?object} targetTable - object to populate by line, or null
 	* @param {number} keyIndex - 0-based index of column to use as key
 	* @param {number} valueIndex - 0-based index of column to use as value
 	* @param {function} onEnd - callback when done
@@ -441476,7 +442180,9 @@ function createTableLoaders(getUserCharpage) {
 			let text = "";
 			let isBase64 = true;
 			for (let i = 0, count = bytes.length; i < count; i++) text += String.fromCharCode(bytes[i]);
-			if (!text.trimEnd().endsWith("=")) {
+			const firstFields = text.trimStart().split(/\r?\n/, 1)[0].trim().split(",");
+			const base64Line = firstFields.length > 1 && firstFields.every((field) => field.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(field));
+			if (!text.trimEnd().endsWith("=") && !base64Line) {
 				text = CodepageManager.decode(bytes, "utf-8");
 				isBase64 = false;
 			}
@@ -441489,10 +442195,10 @@ function createTableLoaders(getUserCharpage) {
 				if (parts.length <= Math.max(keyIndex, valueIndex)) continue;
 				try {
 					const value = isBase64 ? base64DecodeUtf8(parts[valueIndex].trim()) : parts[valueIndex].trim();
-					targetTable[index] = value;
+					if (targetTable) targetTable[index] = value;
 					if (keyTable) {
 						const key = isBase64 ? base64DecodeUtf8(parts[keyIndex].trim()) : parts[keyIndex].trim();
-						keyTable[key] = value;
+						keyTable[key.replace(/^(\uFEFF|\u00EF\u00BB\u00BF)/, "")] = value;
 					}
 					index++;
 				} catch (e) {
@@ -441902,6 +442608,1207 @@ var init_LuaTableLoader = __esmMin((() => {
 	init_ParsedTableCache();
 	LUA_TABLE_PARSER_VERSION = 1;
 	LUA_VALUE_PARSER_VERSION = 1;
+}));
+// src/DB/CashEmotion/CashEmotionManager.js
+/**
+* wasmoon gives Lua strings as bytes; the client reads them as UTF-8 (FromUtf8)
+*
+* @param {*} value
+* @return {string}
+*/
+function luaString$1(value) {
+	if (value === void 0 || value === null) return "";
+	return typeof value === "string" ? value : CodepageManager.decode(value, "utf-8");
+}
+/** luaL_checkinteger */
+function luaInt$1(value) {
+	const number = Number(value);
+	return Number.isFinite(number) ? Math.trunc(number) : 0;
+}
+/**
+* CSimpleStringMgr::TransformFields: the escapes of msg_emotion.csv
+*
+* @param {string} text
+* @return {string}
+*/
+function unescapeSimpleString(text) {
+	return text.replace(/\\([rnt'"\\])/g, (match, c) => ({
+		r: "\r",
+		n: "\n",
+		t: "	"
+	})[c] || c);
+}
+/**
+* fmt::format for the message formats ("{}", "{0}", "{1:02}", "{0:04}")
+*
+* @param {string} format
+* @param {Array} args
+* @return {string}
+*/
+function formatMessage$1(format, ...args) {
+	let next = 0;
+	return String(format).replace(/\{(\d*)(?::0?(\d+))?\}/g, (match, index, width) => {
+		const value = args[index === "" ? next++ : Number(index)];
+		const text = value === void 0 ? "" : String(value);
+		return width ? text.padStart(Number(width), "0") : text;
+	});
+}
+/**
+* CashEmotionPack::IsAvailable
+*
+* @param {object} pack
+* @param {number} now - server seconds
+* @return {boolean}
+*/
+function isPackAvailable(pack, now) {
+	const { startTime, endTime } = pack;
+	if (startTime === 0 && endTime <= 0) return true;
+	if (now >= startTime && endTime === 0) return true;
+	if (startTime === 0 && now < endTime) return true;
+	return now >= startTime && now < endTime;
+}
+/** _mktime32 of a yyyymmdd date at local midnight, as InsertPackInfo reads it */
+function dateToTime(value) {
+	if (!value) return 0;
+	const year = Math.trunc(value / 1e4);
+	const month = Math.trunc(value % 1e4 / 100);
+	const day = value % 100;
+	return Math.trunc(new Date(year, month - 1, day).getTime() / 1e3);
+}
+/** _stricmp */
+function compareTitles(a, b) {
+	const left = a.toLowerCase();
+	const right = b.toLowerCase();
+	return left < right ? -1 : left > right ? 1 : 0;
+}
+function newTables() {
+	return {
+		/** packs: id -> CashEmotionPack */
+		packs: /* @__PURE__ */ new Map(),
+		/** packOrder: the packs in InsertPackInfo order */
+		packOrder: [],
+		/** m_emotionsByPack: pack -> emotion -> CashEmotionData */
+		emotionsByPack: /* @__PURE__ */ new Map(),
+		/** emotionOrder: pack -> emotion ids in InsertOrderList order */
+		emotionOrder: /* @__PURE__ */ new Map(),
+		/** m_searchIndex: name -> [pack, emotion], the first one stays */
+		searchIndex: /* @__PURE__ */ new Map(),
+		/** m_emotionIds: ET_* -> emotion id */
+		emotionIds: /* @__PURE__ */ new Map()
+	};
+}
+/** CCashEmotionMgr::AddEmotion: try_emplace, the first one stays */
+function addEmotion(tables, packId, emotionId, name, actionIndex, frameIndex, act, spr) {
+	let table = tables.emotionsByPack.get(packId);
+	if (!table) {
+		table = /* @__PURE__ */ new Map();
+		tables.emotionsByPack.set(packId, table);
+	}
+	if (table.has(emotionId)) return false;
+	table.set(emotionId, {
+		packId,
+		emotionId,
+		name,
+		actionIndex,
+		frameIndex,
+		act,
+		spr
+	});
+	return true;
+}
+/** AddSearchKey */
+function addSearchKey(tables, key, packId, emotionId) {
+	if (key && !tables.searchIndex.has(key)) tables.searchIndex.set(key, [packId, emotionId]);
+}
+/**
+* The c_* functions LoadScripts registers. Chat shortcuts (AddShortcut) are
+* not kept: roBrowser's chat commands do not use them.
+*
+* @param {object} tables
+* @return {object}
+*/
+function luaFunctions(tables) {
+	const mgr = CashEmotionManager;
+	return {
+		c_InsertEmotionEnum(name, id) {
+			tables.emotionIds.set(luaString$1(name), luaInt$1(id));
+			return 1;
+		},
+		c_InsertOrderList(pack, emotion) {
+			const packId = luaInt$1(pack);
+			const emotionId = luaInt$1(emotion);
+			let order = tables.emotionOrder.get(packId);
+			if (!order) {
+				order = [];
+				tables.emotionOrder.set(packId, order);
+			}
+			if (!order.includes(emotionId)) order.push(emotionId);
+			return 1;
+		},
+		c_InsertEmotionListTable(pack, emotion, key, action, frame, act, spr) {
+			const packId = luaInt$1(pack);
+			const emotionId = luaInt$1(emotion);
+			const msgKey = luaString$1(key);
+			const actFile = luaString$1(act);
+			const sprFile = luaString$1(spr);
+			if (!msgKey) {
+				addEmotion(tables, packId, emotionId, "", luaInt$1(action), luaInt$1(frame), actFile, sprFile);
+				return null;
+			}
+			const name = mgr.getString(msgKey, {
+				packId,
+				emotionId
+			}) ?? "";
+			return addEmotion(tables, packId, emotionId, name, luaInt$1(action), luaInt$1(frame), actFile, sprFile) ? name : null;
+		},
+		c_InsertEmotionMsgListTable(pack, emotion, raw, count, ...names) {
+			const packId = luaInt$1(pack);
+			const emotionId = luaInt$1(emotion);
+			for (let i = 0; i < luaInt$1(count); i++) addSearchKey(tables, luaString$1(names[i]), packId, emotionId);
+			return 1;
+		},
+		c_InsertEmotionMsgListTableForCustom() {
+			return 1;
+		},
+		c_InsertEmotionGroup() {
+			return 1;
+		},
+		c_InsertEmotionVarientListTable(pack, emotion, action, frame, act, spr) {
+			const packId = luaInt$1(pack);
+			const emotionId = luaInt$1(emotion);
+			const packInfo = tables.packs.get(packId);
+			const baseName = tables.emotionsByPack.get(0)?.get(emotionId)?.name;
+			if (!packInfo || !baseName) return 1;
+			const name = `${baseName}_${packInfo.name}`;
+			addEmotion(tables, packId, emotionId, name, luaInt$1(action), luaInt$1(frame), luaString$1(act), luaString$1(spr));
+			addSearchKey(tables, name, packId, emotionId);
+			return 1;
+		},
+		c_InsertPackInfo(pack, title, saleType, price, dateType, start, end, useType, period, limited) {
+			const packId = luaInt$1(pack);
+			const fail = (key) => {
+				console.error("[CashEmotion] " + formatMessage$1(mgr.getString(key) || key + " {}", packId));
+				return 1;
+			};
+			const sale = luaInt$1(saleType);
+			const cost = luaInt$1(price);
+			if (!(sale === 0 && cost === 0 || sale === 1 && cost !== 0)) return fail("EMSG_ERR_SALE_TYPE");
+			const dates = luaInt$1(dateType);
+			const endDate = luaInt$1(end);
+			if (!(dates === 0 && endDate === 0 || dates === 1 && endDate !== 0)) return fail("EMSG_ERR_DATE_TYPE");
+			const use = luaInt$1(useType);
+			const hours = luaInt$1(period);
+			if (!(use === 0 && hours === 0 || use === 1 && hours !== 0)) return fail("EMSG_ERR_USE_TIME");
+			if (tables.packs.has(packId)) return 1;
+			const startTime = dateToTime(luaInt$1(start));
+			const endTime = dateToTime(endDate);
+			tables.packs.set(packId, {
+				name: mgr.getString(luaString$1(title)) ?? "",
+				price: cost,
+				startTime,
+				endTime,
+				period: hours,
+				saleBadge: luaInt$1(limited),
+				originalStartTime: startTime,
+				originalEndTime: endTime
+			});
+			tables.packOrder.push(packId);
+			return 1;
+		}
+	};
+}
+function loadFile$1(path) {
+	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
+}
+async function createVm$3() {
+	const wasmUrl = (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default;
+	return (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
+}
+var CASH_EMOTION_FILES, LUA_FOLDER, NYANGVINE_FRUIT, CashEmotionManager;
+var init_CashEmotionManager = __esmMin((() => {
+	init_Client();
+	init_CodepageManager();
+	init_preload_helper();
+	CASH_EMOTION_FILES = [
+		"Common.lub",
+		"CashEmotion/CashEmotionClientSetting.lub",
+		"CashEmotion/CashEmotionListDefine_F.lub",
+		"CashEmotion/CashEmotionListDefine.lub",
+		"CashEmotion/CashEmotionList_F.lub",
+		"CashEmotion/CashEmotionList.lub"
+	];
+	LUA_FOLDER = "data/luafiles514/lua files/";
+	NYANGVINE_FRUIT = 6909;
+	CashEmotionManager = {
+		tables: newTables(),
+		/** IntendedDelay (CashEmotionClientSetting) */
+		intendedDelay: 0,
+		/** SetServerTime: local - server seconds */
+		serverTimeOffset: 0,
+		/** SetServerTimeZone: (server bias - local bias) * 60 */
+		serverTimezoneOffset: 0,
+		/** m_ownedPacks */
+		ownedPacks: [],
+		/** m_expiry: pack -> expiry time (server seconds) */
+		expiry: /* @__PURE__ */ new Map(),
+		/** m_unownedPacks */
+		unownedPacks: [],
+		/** selectedPackId: the pack picked in the Not Purchased tab */
+		selectedPackId: -1,
+		/** purchaseItemId */
+		purchaseItemId: NYANGVINE_FRUIT,
+		/** Whether a ZC_CASH_EMOTION_LIST came: the client fills m_unownedPacks only then */
+		listReceived: false,
+		/**
+		* A message by key: msg_emotion.csv (EMSG_*), then msgstringtable by
+		* name (MSI_*). Set by the map engine; the emotion is given for a
+		* fallback name.
+		*
+		* @type {function(string, ?{packId: number, emotionId: number}): ?string}
+		*/
+		lookupMessage: () => null,
+		loaded: false,
+		/** @type {Promise<boolean>|null} */
+		_loading: null
+	};
+	/**
+	* A text of msg_emotion.csv (CSimpleStringMgr::GetString), unescaped, or of
+	* msgstringtable (LookupMessage(FindMessageId(key)))
+	*
+	* @param {string} key - e.g. EMSG_PURCHASE_PRICE
+	* @param {?object} [emotion] - the emotion it names
+	* @return {?string}
+	*/
+	CashEmotionManager.getString = function getString(key, emotion = null) {
+		const text = this.lookupMessage(key, emotion);
+		return typeof text === "string" && text ? unescapeSimpleString(text) : null;
+	};
+	/**
+	* CCashEmotionMgr::LoadScripts, once per client data
+	*
+	* @param {{vm?: object}} [options] - the Lua state, for tests
+	* @return {Promise<boolean>} whether the client has emotion packs
+	*/
+	CashEmotionManager.load = function load({ vm = null } = {}) {
+		if (!this._loading) this._loading = this._run(vm).then((ok) => this.loaded = ok, (error) => {
+			console.error("[CashEmotion] load error", error);
+			return this.loaded = false;
+		});
+		return this._loading;
+	};
+	CashEmotionManager._run = async function run(vm) {
+		const files = await Promise.all(CASH_EMOTION_FILES.map((name) => loadFile$1(LUA_FOLDER + name)));
+		if (files.slice(1).some((file) => !file)) return false;
+		vm = vm || await createVm$3();
+		const tables = newTables();
+		const functions = luaFunctions(tables);
+		for (const name in functions) vm.global.set(name, functions[name]);
+		if (!files[0]) await vm.doString(`
+			function enum(t)
+				local r, i = {}, 0
+				for _, v in ipairs(t) do r[v] = i; i = i + 1 end
+				return r
+			end
+		`);
+		const mounted = [];
+		try {
+			for (let i = 0; i < files.length; i++) {
+				if (!files[i]) continue;
+				const path = "cashemotion" + i + ".lub";
+				vm.mountFile(path, files[i]);
+				mounted.push(path);
+				await vm.doFile(path);
+			}
+			this.intendedDelay = luaInt$1(await vm.doString("return getEmotionClientSetting and getEmotionClientSetting(\"IntendedDelay\") or 0"));
+			await vm.doString("main_emotion()");
+		} finally {
+			mounted.forEach((path) => vm.unmountFile(path));
+		}
+		this.tables = tables;
+		this.setServerTimeZone(this._serverBias);
+		if (this.listReceived) this.refreshUnownedPacks();
+		return tables.emotionsByPack.has(0);
+	};
+	/**
+	* Another server's client data
+	*/
+	CashEmotionManager.reset = function reset() {
+		this.tables = newTables();
+		this.loaded = false;
+		this._loading = null;
+		this.intendedDelay = 0;
+		this.clearOwnedPacks();
+	};
+	/** ClearOwnedPacks (and the per-login state) */
+	CashEmotionManager.clearOwnedPacks = function clearOwnedPacks() {
+		this.ownedPacks = [];
+		this.unownedPacks = [];
+		this.expiry = /* @__PURE__ */ new Map();
+		this.selectedPackId = -1;
+		this.listReceived = false;
+		this.serverTimeOffset = 0;
+		this.serverTimezoneOffset = 0;
+		this._serverBias = void 0;
+	};
+	/** GetServerTime: seconds on the server's clock */
+	CashEmotionManager.getServerTime = function getServerTime(now = Math.trunc(Date.now() / 1e3)) {
+		return now - this.serverTimeOffset - this.intendedDelay;
+	};
+	/** SetServerTime */
+	CashEmotionManager.setServerTime = function setServerTime(serverTime, now = Math.trunc(Date.now() / 1e3)) {
+		this.serverTimeOffset = now - serverTime;
+	};
+	/**
+	* SetServerTimeZone: the packs' sale dates are the server's local dates
+	*
+	* @param {number} [serverBias] - minutes east of UTC; undefined keeps the dates
+	*/
+	CashEmotionManager.setServerTimeZone = function setServerTimeZone(serverBias) {
+		this._serverBias = serverBias;
+		if (serverBias === void 0) return;
+		const shift = (time) => (serverBias + (/* @__PURE__ */ new Date(time * 1e3)).getTimezoneOffset()) * 60;
+		this.serverTimezoneOffset = (serverBias + (/* @__PURE__ */ new Date()).getTimezoneOffset()) * 60;
+		this.tables.packs.forEach((pack) => {
+			if (pack.originalStartTime) pack.startTime = pack.originalStartTime - shift(pack.originalStartTime);
+			if (pack.originalEndTime) pack.endTime = pack.originalEndTime - shift(pack.originalEndTime);
+		});
+	};
+	/** GetEmotionData */
+	CashEmotionManager.getEmotion = function getEmotion(packId, emotionId) {
+		if (packId < 0 || emotionId < 0) return null;
+		return this.tables.emotionsByPack.get(packId)?.get(emotionId) || null;
+	};
+	/** GetPack */
+	CashEmotionManager.getPack = function getPack(packId) {
+		return this.tables.packs.get(packId) || null;
+	};
+	/** GetPackTitle */
+	CashEmotionManager.getPackTitle = function getPackTitle(packId) {
+		return this.tables.packs.get(packId)?.name ?? null;
+	};
+	/** GetPackPrice: -1 for no such pack */
+	CashEmotionManager.getPackPrice = function getPackPrice(packId) {
+		return this.tables.packs.get(packId)?.price ?? -1;
+	};
+	/** GetPackPeriod: hours of use after buying, 0 for ever */
+	CashEmotionManager.getPackPeriod = function getPackPeriod(packId) {
+		return this.tables.packs.get(packId)?.period ?? 0;
+	};
+	/** GetPackEmotions: in InsertOrderList order */
+	CashEmotionManager.getPackEmotions = function getPackEmotions(packId) {
+		return (this.tables.emotionOrder.get(packId) || []).slice();
+	};
+	/** GetPackEmotionTable */
+	CashEmotionManager.hasPackEmotions = function hasPackEmotions(packId) {
+		return this.tables.emotionsByPack.has(packId);
+	};
+	/**
+	* FindBaseEmotions: the basic emotions in order. With a filter, the ones
+	* whose name holds it first, by pack title order (which, for basic
+	* emotions, compares no titles and keeps them as they are)
+	*
+	* @param {?string} filter
+	* @return {Array<number>}
+	*/
+	CashEmotionManager.findBaseEmotions = function findBaseEmotions(filter) {
+		const order = this.tables.emotionOrder.get(0);
+		if (!order) return [];
+		if (!filter) return order.slice();
+		const matched = [];
+		const others = [];
+		order.forEach((emotionId) => {
+			const name = this.getEmotion(0, emotionId)?.name;
+			if (name) (name.includes(filter) ? matched : others).push(emotionId);
+		});
+		return matched.concat(others);
+	};
+	/** IsOwnedPack */
+	CashEmotionManager.isOwnedPack = function isOwnedPack(packId) {
+		return this.ownedPacks.includes(packId);
+	};
+	/** IsPackAvailable */
+	CashEmotionManager.isPackAvailable = function isPackAvailableNow(now, packId) {
+		const pack = this.getPack(packId);
+		return pack ? isPackAvailable(pack, now) : false;
+	};
+	/**
+	* SortPacks: by title (_stricmp); with a filter, the titles holding it first
+	*
+	* @param {Array<number>} packs
+	* @param {?string} filter
+	* @return {Array<number>}
+	*/
+	CashEmotionManager.sortPacks = function sortPacks(packs, filter) {
+		const byTitle = (a, b) => {
+			const left = this.getPackTitle(a);
+			const right = this.getPackTitle(b);
+			if (left === null) return right === null ? 0 : 1;
+			if (right === null) return -1;
+			return compareTitles(left, right);
+		};
+		if (!filter) return packs.slice().sort(byTitle);
+		const matched = [];
+		const others = [];
+		packs.forEach((packId) => {
+			const title = this.getPackTitle(packId);
+			(title !== null && title.includes(filter) ? matched : others).push(packId);
+		});
+		return matched.sort(byTitle).concat(others.sort(byTitle));
+	};
+	/** SortOwnedPacks */
+	CashEmotionManager.sortOwnedPacks = function sortOwnedPacks(filter) {
+		return this.sortPacks(this.ownedPacks, filter);
+	};
+	/** SortUnownedPacks */
+	CashEmotionManager.sortUnownedPacks = function sortUnownedPacks(filter) {
+		return this.sortPacks(this.unownedPacks, filter);
+	};
+	/**
+	* Search: every emotion whose search name holds the text, split into the
+	* basic pack, owned packs and the others
+	*
+	* @param {?string} text
+	* @return {{basic: Array, owned: Array, others: Array}} [pack, emotion] pairs
+	*/
+	CashEmotionManager.search = function search(text) {
+		const result = {
+			basic: [],
+			owned: [],
+			others: []
+		};
+		if (!text) return result;
+		const add = (list, entry) => {
+			if (!list.some((item) => item[0] === entry[0] && item[1] === entry[1])) list.push(entry);
+		};
+		this.tables.searchIndex.forEach((entry, name) => {
+			if (!name.includes(text)) return;
+			if (entry[0] === 0) add(result.basic, entry);
+			else if (this.isOwnedPack(entry[0])) add(result.owned, entry);
+			else add(result.others, entry);
+		});
+		return result;
+	};
+	/**
+	* SetOwnedPack
+	*
+	* @param {number} packId
+	* @param {number} expiry - server seconds, 0 for no end
+	*/
+	CashEmotionManager.setOwnedPack = function setOwnedPack(packId, expiry) {
+		if (packId <= 0) return;
+		if (!this.ownedPacks.includes(packId)) {
+			this.ownedPacks.push(packId);
+			const index = this.unownedPacks.indexOf(packId);
+			if (index !== -1) this.unownedPacks.splice(index, 1);
+		}
+		if (expiry) this.expiry.set(packId, expiry);
+		else this.expiry.delete(packId);
+	};
+	/**
+	* RemoveOwnedPack: back with the packs for sale
+	*
+	* @param {number} packId
+	* @param {boolean} clearExpiry
+	*/
+	CashEmotionManager.removeOwnedPack = function removeOwnedPack(packId, clearExpiry) {
+		const index = this.ownedPacks.indexOf(packId);
+		if (index !== -1) this.ownedPacks.splice(index, 1);
+		if (!this.unownedPacks.includes(packId)) this.unownedPacks.push(packId);
+		if (clearExpiry) this.expiry.delete(packId);
+	};
+	/**
+	* RemoveExpiredPacks (and UpdatePurchasedPackExpiry)
+	*
+	* @param {number} [now] - server seconds
+	* @return {boolean} whether one ran out
+	*/
+	CashEmotionManager.removeExpiredPacks = function removeExpiredPacks(now = this.getServerTime()) {
+		let expired = false;
+		Array.from(this.expiry.entries()).forEach(([packId, time]) => {
+			if (time < now + 1) {
+				this.removeOwnedPack(packId, true);
+				expired = true;
+			}
+		});
+		return expired;
+	};
+	/**
+	* RefreshUnownedPacks: the packs on sale now that the character does not own
+	*
+	* @param {number} [now] - server seconds
+	* @return {{changed: boolean, nextTime: number}} nextTime: the next sale start or end
+	*/
+	CashEmotionManager.refreshUnownedPacks = function refreshUnownedPacks(now = this.getServerTime()) {
+		const packs = [];
+		let nextTime = 1e400;
+		this.tables.packOrder.forEach((packId) => {
+			const pack = this.getPack(packId);
+			if (!pack) return;
+			if (isPackAvailable(pack, now) && !this.ownedPacks.includes(packId)) packs.push(packId);
+			const { startTime, endTime } = pack;
+			if (startTime === 0 && endTime === 0 || endTime === 0 && startTime <= now) return;
+			if (startTime > now) nextTime = Math.min(nextTime, startTime);
+			if (endTime > now) nextTime = Math.min(nextTime, endTime);
+		});
+		const changed = packs.length !== this.unownedPacks.length || packs.some((packId, i) => this.unownedPacks[i] !== packId);
+		if (changed) this.unownedPacks = packs;
+		return {
+			changed,
+			nextTime
+		};
+	};
+}));
+// src/DB/RuneSystem/RuneSystemManager.js
+/**
+* wasmoon gives Lua strings as bytes in the client's codepage
+*
+* @param {*} value
+* @return {string}
+*/
+function luaString(value) {
+	if (value === void 0 || value === null) return "";
+	return typeof value === "string" ? value : CodepageManager.decode(value);
+}
+/**
+* Text players read (tag and rune names, set effects): bytes in the language's
+* codepage (DB.userCharpage), not the archive's, which stays for file names
+*
+* @param {*} value
+* @return {string}
+*/
+function luaText(value) {
+	if (value === void 0 || value === null) return "";
+	if (typeof value === "string") return value;
+	return CodepageManager.decode(value, RuneSystemManager.getDisplayCharset() || null);
+}
+/** static_cast<int>(lua_tonumber) */
+function luaInt(value) {
+	const number = Number(value);
+	return Number.isFinite(number) ? Math.trunc(number) : 0;
+}
+/**
+* RuneData: a rune (kind 1) or, with the RuneSetData members, a set (kind 0)
+*
+* @param {number} type - RUNE_TYPE
+* @param {number} tagId
+* @param {number} id
+* @param {string} resName
+* @param {number} activeType - the item list activation costs
+* @return {object}
+*/
+function createRune(type, tagId, id, resName, activeType) {
+	const rune = {
+		kind: type,
+		active: 0,
+		id,
+		name: "NoName",
+		resName,
+		tagId,
+		activeType
+	};
+	if (type === RUNE_TYPE.SET) Object.assign(rune, {
+		slots: [],
+		descriptions: [
+			[],
+			[],
+			[],
+			[],
+			[],
+			[]
+		],
+		gradeList: new Array(15).fill(0),
+		grade: 0,
+		gradeLevel: 0,
+		gradeType: 0,
+		gradeFailType: 0,
+		rewardStep: 0,
+		reward: new Array(8).fill(0)
+	});
+	return rune;
+}
+/** RuneData::IsSame */
+function isSameRune(a, b) {
+	return !!a && !!b && a.id === b.id && a.tagId === b.tagId;
+}
+/** RuneSetData::CountSlots */
+function countSlots(set) {
+	return set.slots.filter(Boolean).length;
+}
+/** RuneSetData::CountActiveSlots */
+function countActiveSlots(set) {
+	return set.slots.reduce((count, rune) => count + (rune && rune.active ? 1 : 0), 0);
+}
+/** RuneSetData::GetGradeValue: the item list of the next upgrade */
+function getSetGradeList(set) {
+	return set.grade < 15 ? set.gradeList[set.grade] : 0;
+}
+/**
+* RuneSetData::FindLastReward: the last slot below count with a reward
+* (slot 0 never counts, as in the client)
+*
+* @param {object} set
+* @param {number} count
+* @return {number} -1 for none
+*/
+function findLastReward(set, count) {
+	if (count > 7) return -1;
+	for (let step = count - 1; step > 0; --step) if (set.reward[step]) return step;
+	return -1;
+}
+/**
+* RuneSetData::IsRewardStep: whether the reward at this step (0..6) is the next to claim
+*
+* @param {object} set
+* @param {number} step
+* @return {boolean}
+*/
+function isRewardStep(set, step) {
+	if (step === 0) return set.rewardStep === 0;
+	return set.rewardStep === findLastReward(set, step + 1);
+}
+/**
+* UIRuneSet_Info::UpdateRewards: each of the seven reward buttons' item and state
+*
+* @param {?object} set
+* @return {Array<{itemId: number, state: number}>}
+*/
+function rewardStates(set) {
+	const states = [];
+	for (let i = 0; i < 7; i++) states.push({
+		itemId: 0,
+		state: REWARD_STATE.EMPTY
+	});
+	if (!set || !set.reward[0]) return states;
+	const active = countActiveSlots(set);
+	for (let index = 0; index < 7; ++index) {
+		const itemId = set.reward[index + 1];
+		if (!itemId) continue;
+		let state;
+		if (index < set.rewardStep) state = REWARD_STATE.CLAIMED;
+		else if (index === 0) state = set.active ? REWARD_STATE.CLAIMABLE : REWARD_STATE.LOCKED;
+		else if (index !== 6 && active <= index) state = REWARD_STATE.LOCKED;
+		else if (findLastReward(set, index + 1) > set.rewardStep) state = REWARD_STATE.LOCKED;
+		else state = REWARD_STATE.CLAIMABLE;
+		states[index] = {
+			itemId,
+			state
+		};
+	}
+	return states;
+}
+/**
+* The decomposition chance as UIRune_Decom::Paint writes it: per 100000,
+* with up to three decimals ("100%", "2.5%", "0.025%")
+*
+* @param {number} percent
+* @return {string}
+*/
+function formatDecomPercent(percent) {
+	const fraction = percent % 1e3;
+	const whole = Math.trunc(Math.fround(percent) * Math.fround(.001));
+	if (fraction <= 0) return whole + "%";
+	let decimals = 3;
+	if (fraction % 10 === 0) decimals = percent % 100 === 0 ? 1 : 2;
+	return (Math.fround(fraction) * Math.fround(.001) + whole).toFixed(decimals) + "%";
+}
+function newState() {
+	return {
+		tags: [],
+		gradeTypes: /* @__PURE__ */ new Map(),
+		gradeFailTypes: /* @__PURE__ */ new Map(),
+		itemLists: /* @__PURE__ */ new Map(),
+		decomItems: [],
+		decomTypes: /* @__PURE__ */ new Map(),
+		itemDecoms: /* @__PURE__ */ new Map()
+	};
+}
+function insertGrade(map, gradeId, index, value) {
+	if (!map.has(gradeId)) map.set(gradeId, new Array(15).fill(0));
+	if (index < 15 && index >= 0) map.get(gradeId)[index] = value;
+}
+function loadFile(path) {
+	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
+}
+/** The first of the file's names (SystemEN copies first with the English project) that loads */
+async function loadRuneFile(name) {
+	const english = Boolean(Configs.get("usingEnglishProject", false));
+	const candidates = getSystemFileCandidates("System/Rune/" + name + ".lub", english);
+	for (const path of candidates) {
+		const file = await loadFile(path);
+		if (file) return file;
+	}
+	return null;
+}
+async function createVm$2() {
+	const wasmUrl = (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default;
+	return (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
+}
+var RUNE_FILES, REWARD_FILE, INFO_FILE, RUNE_TYPE, GRADE_UPDATE, REWARD_STATE, RuneSystemManager;
+var init_RuneSystemManager = __esmMin((() => {
+	init_Client();
+	init_Configs();
+	init_CodepageManager();
+	init_LuaAliases();
+	init_preload_helper();
+	RUNE_FILES = [
+		"runeSystem_table",
+		"itemDecom",
+		"runesystemid",
+		"rune_info",
+		"rune_desc",
+		"runeset_info",
+		"runeset_desc",
+		"runesystem_f"
+	];
+	REWARD_FILE = "runeset_reward";
+	INFO_FILE = "runesystemInfo";
+	RUNE_TYPE = Object.freeze({
+		SET: 0,
+		RUNE: 1
+	});
+	GRADE_UPDATE = Object.freeze({
+		NOT_FOUND: -1,
+		NO_INCREASE: 0,
+		LEVEL_INCREASED: 1,
+		GRADE_INCREASED: 2
+	});
+	REWARD_STATE = Object.freeze({
+		EMPTY: 0,
+		LOCKED: 1,
+		CLAIMABLE: 2,
+		CLAIMED: 3
+	});
+	RuneSystemManager = {
+		tables: newState(),
+		loaded: false,
+		_loading: null,
+		selectTag: 0,
+		curRuneSet: null,
+		curSlotCount: 0,
+		requestPending: false,
+		ownedDecomItems: [],
+		/**
+		* LookupClientItem(itemId).quantity, set by the map engine
+		*
+		* @param {number} itemId
+		* @return {number}
+		*/
+		countItem: () => 0,
+		/**
+		* The inventory's stacks (GetInventoryItemAt), set by the map engine
+		*
+		* @return {Array<{itemId: number, index: number, count: number}>}
+		*/
+		inventoryStacks: () => [],
+		/**
+		* The language's codepage for display text, set by DBServices (getUserCharpage)
+		*
+		* @return {?string}
+		*/
+		getDisplayCharset: () => null
+	};
+	/** AddRune */
+	RuneSystemManager.addRune = function addRune(tagId, type, id, resName, activeType) {
+		const tag = this.getTag(tagId);
+		if (tag) tag.runes[type].push(createRune(type, tagId, id, resName, activeType));
+	};
+	/** InsertTag */
+	RuneSystemManager.insertTag = function insertTag(tagId, name) {
+		this.tables.tags.push({
+			id: tagId,
+			name,
+			locked: false,
+			activeCount: [0, 0],
+			runes: [[], []]
+		});
+	};
+	/**
+	* The Lua functions LoadScripts registers (AddTag, AddRune...), each
+	* answering (true, "good") as the client's do
+	*
+	* @return {object}
+	*/
+	RuneSystemManager.luaFunctions = function luaFunctions() {
+		const ok = () => [true, "good"];
+		const tables = this.tables;
+		return {
+			Add_Decom_ItemNum: (itemId) => {
+				tables.decomItems.push(luaInt(itemId));
+				return ok();
+			},
+			AdditemDecomType: (type, _subType, itemId, minCount, maxCount, percent) => {
+				const key = luaInt(type);
+				if (!tables.decomTypes.has(key)) tables.decomTypes.set(key, []);
+				tables.decomTypes.get(key).push({
+					itemId: luaInt(itemId),
+					minCount: luaInt(minCount),
+					maxCount: luaInt(maxCount),
+					percent: luaInt(percent)
+				});
+				return ok();
+			},
+			AdditemDecom: (itemId, first, second) => {
+				tables.itemDecoms.set(luaInt(itemId), {
+					first: luaInt(first),
+					second: luaInt(second)
+				});
+				return ok();
+			},
+			AddGradeType_Fail: (gradeId, index, value) => {
+				insertGrade(tables.gradeFailTypes, luaInt(gradeId), luaInt(index) - 1, luaInt(value));
+				return ok();
+			},
+			AddGradeType: (gradeId, index, value) => {
+				insertGrade(tables.gradeTypes, luaInt(gradeId), luaInt(index) - 1, luaInt(value));
+				return ok();
+			},
+			AddItemListTable_Type: (listId, _index, itemId, count) => {
+				const key = luaInt(listId);
+				if (!tables.itemLists.has(key)) tables.itemLists.set(key, []);
+				tables.itemLists.get(key).push([luaInt(itemId), luaInt(count)]);
+				return ok();
+			},
+			AddTag: (tagId, name) => {
+				this.insertTag(luaInt(tagId), luaText(name));
+				return ok();
+			},
+			SetRuneSysteminfo: (tagId) => {
+				this.setSelectTag(luaInt(tagId));
+				return ok();
+			},
+			AddRune: (tagId, type, id, resName, activeType) => {
+				this.addRune(luaInt(tagId), luaInt(type) - 1, luaInt(id), luaString(resName), luaInt(activeType));
+				return ok();
+			},
+			SetRune_UpGradeTable: (tagId, id, gradeType, gradeFailType) => {
+				const set = this.getRuneSet(luaInt(tagId), luaInt(id));
+				if (set) {
+					set.gradeType = luaInt(gradeType);
+					set.gradeFailType = luaInt(gradeFailType);
+				}
+				return ok();
+			},
+			AddRune_SlotCollectionList: (tagId, id, runeId) => {
+				const set = this.getRuneSet(luaInt(tagId), luaInt(id));
+				if (set) set.slots.push(this.findRune(luaInt(tagId), RUNE_TYPE.RUNE, luaInt(runeId)));
+				return ok();
+			},
+			AddRune_GradeList: (tagId, id, grade, listId) => {
+				const set = this.getRuneSet(luaInt(tagId), luaInt(id));
+				const index = luaInt(grade) - 1;
+				if (set && index < 15 && index >= 0) set.gradeList[index] = luaInt(listId);
+				return ok();
+			},
+			SetRune_DisplayName: (tagId, type, id, name) => {
+				const rune = this.findRune(luaInt(tagId), luaInt(type) - 1, luaInt(id));
+				if (rune) rune.name = luaText(name);
+				return ok();
+			},
+			AddRune_Description: (tagId, id, index, text) => {
+				const set = this.getRuneSet(luaInt(tagId), luaInt(id));
+				const line = luaInt(index) - 1;
+				if (set && line >= 0 && line <= 5) set.descriptions[line].push(luaText(text));
+				return ok();
+			},
+			__AddRuneSetReward: (packed) => {
+				const values = luaString(packed).split(",").map(luaInt);
+				const set = this.getRuneSet(values[0], values[1]);
+				if (!set) return [false, "ErrData"];
+				set.reward[0] = 1;
+				for (let i = 0; i < 7; i++) set.reward[i + 1] = values[i + 2] || 0;
+				return ok();
+			}
+		};
+	};
+	/**
+	* CRuneSystemMgr::LoadScripts, once per client data
+	*
+	* @param {{vm?: object}} [options] - the Lua state, for tests
+	* @return {Promise<boolean>} whether the client has the rune tablet tables
+	*/
+	RuneSystemManager.load = function load({ vm = null } = {}) {
+		if (!this._loading) this._loading = this._run(vm).then((ok) => this.loaded = ok, (error) => {
+			console.error("[RuneSystem] load error", error);
+			return this.loaded = false;
+		});
+		return this._loading;
+	};
+	RuneSystemManager._run = async function run(vm) {
+		const files = await Promise.all(RUNE_FILES.map(loadRuneFile));
+		if (files.some((file) => !file)) return false;
+		const reward = await loadRuneFile(REWARD_FILE);
+		const info = await loadRuneFile(INFO_FILE);
+		vm = vm || await createVm$2();
+		this.tables = newState();
+		const functions = this.luaFunctions();
+		for (const name in functions) vm.global.set(name, functions[name]);
+		await vm.doString(`
+		function AddRuneSetReward(...)
+			local n, t = select('#', ...), {}
+			for i = 1, n do t[i] = tostring((select(i, ...))) end
+			return __AddRuneSetReward(table.concat(t, ','))
+		end
+	`);
+		const mounted = [];
+		try {
+			for (let i = 0; i < files.length; i++) {
+				const path = "rune_" + RUNE_FILES[i] + ".lub";
+				vm.mountFile(path, files[i]);
+				mounted.push(path);
+				await vm.doFile(path);
+			}
+			if (reward) {
+				const path = "rune_runeset_reward.lub";
+				vm.mountFile(path, reward);
+				mounted.push(path);
+				await vm.doFile(path);
+			}
+			const main = luaString(await vm.doString("local ok, msg = main_rune() return tostring(ok) .. \":\" .. tostring(msg)"));
+			if (!/^true/.test(main)) console.error("[RuneSystem] main_rune", main);
+			if (reward) {
+				const result = luaString(await vm.doString("if not main_runeset_reward then return \"true:none\" end local ok, msg = main_runeset_reward() return tostring(ok) .. \":\" .. tostring(msg)"));
+				if (!/^true/.test(result)) console.error("[RuneSystem] main_runeset_reward", result);
+			}
+			this.tables.tags.sort((a, b) => a.id - b.id);
+			let defaultTag = 0;
+			if (info) {
+				const path = "rune_" + INFO_FILE + ".lub";
+				vm.mountFile(path, info);
+				mounted.push(path);
+				await vm.doString("dofile = function() end");
+				await vm.doFile(path);
+				defaultTag = luaInt(await vm.doString("return GetDefultTag and GetDefultTag() or 0"));
+			}
+			this.defaultTag = defaultTag;
+			this.loadDefaultTag();
+		} finally {
+			mounted.forEach((path) => vm.unmountFile(path));
+		}
+		return this.tables.tags.length > 0;
+	};
+	/**
+	* Another server's client data
+	*/
+	RuneSystemManager.reset = function reset() {
+		this.generation = (this.generation || 0) + 1;
+		this.tables = newState();
+		this.loaded = false;
+		this._loading = null;
+		this.defaultTag = 0;
+		this.selectTag = 0;
+		this.curRuneSet = null;
+		this.curSlotCount = 0;
+		this.requestPending = false;
+		this.ownedDecomItems = [];
+	};
+	/**
+	* The client's check before a disassembly: weight up to 70%, and the inventory (the equipped
+	* arrows are in it) with every equipped item but the arrows (CountDistinctEquippedItems and
+	* CountDistinctCostumeItems, as the inventory window's count) leaving room for eight more. The
+	* client compares with >=: exactly eight free slots is refused too.
+	*
+	* @param {object} entity - weight, max_weight
+	* @param {number} inventoryCount
+	* @param {number} equippedCount - equipped items, the arrows not counted
+	* @param {number} limit - inventory slots
+	* @return {boolean}
+	*/
+	RuneSystemManager.decomHasRoom = function decomHasRoom(entity, inventoryCount, equippedCount, limit) {
+		if (entity.weight > entity.max_weight * .7) return false;
+		return inventoryCount + equippedCount + 8 < limit;
+	};
+	/** LoadDefaultTag: GetDefultTag() if it names a tag, else the first */
+	RuneSystemManager.loadDefaultTag = function loadDefaultTag() {
+		const tags = this.tables.tags;
+		if (!tags.length) return;
+		this.selectTag = this.getTag(this.defaultTag) ? this.defaultTag : tags[0].id;
+	};
+	/**
+	* CRuneSystemMgr::Reset, on each connection to a map server: nothing known
+	* of the character, every tag to be asked again
+	*/
+	RuneSystemManager.resetState = function resetState() {
+		this.loadDefaultTag();
+		this.tables.tags.forEach((tag) => {
+			tag.locked = false;
+			tag.activeCount = [0, 0];
+			tag.runes.forEach((list, type) => list.forEach((rune) => {
+				rune.active = 0;
+				if (type === RUNE_TYPE.SET) {
+					rune.grade = 0;
+					rune.gradeLevel = 0;
+					rune.rewardStep = 0;
+				}
+			}));
+		});
+		this.curRuneSet = null;
+		this.curSlotCount = 0;
+		this.requestPending = false;
+	};
+	/** GetTag: -1 is the selected tag */
+	RuneSystemManager.getTag = function getTag(tagId) {
+		if (tagId === -1) tagId = this.selectTag;
+		if (tagId > 0) return this.tables.tags.find((tag) => tag.id === tagId) || null;
+		return null;
+	};
+	RuneSystemManager.getTagByIndex = function getTagByIndex(index) {
+		return this.tables.tags[index] || null;
+	};
+	RuneSystemManager.getTagCount = function getTagCount() {
+		return this.tables.tags.length;
+	};
+	/** SetSelectTag: an unknown tag selects the first */
+	RuneSystemManager.setSelectTag = function setSelectTag(tagId) {
+		const tags = this.tables.tags;
+		if (!tags.length) return;
+		this.selectTag = this.getTag(tagId) ? tagId : tags[0].id;
+	};
+	/**
+	* FindRune
+	*
+	* @param {number} tagId - -1 for the selected one
+	* @param {number} type - RUNE_TYPE
+	* @param {number} id
+	* @return {?object} the rune, with its index in the tag as .index of the result's second form
+	*/
+	RuneSystemManager.findRune = function findRune(tagId, type, id) {
+		const tag = this.getTag(tagId);
+		if (!tag || type !== 0 && type !== 1) return null;
+		return tag.runes[type].find((rune) => rune.id === id) || null;
+	};
+	/** FindRune with its index (the client's out parameter) */
+	RuneSystemManager.findRuneIndex = function findRuneIndex(tagId, type, id) {
+		const tag = this.getTag(tagId);
+		if (!tag || type !== 0 && type !== 1) return -1;
+		return tag.runes[type].findIndex((rune) => rune.id === id);
+	};
+	RuneSystemManager.getRuneSet = function getRuneSet(tagId, id) {
+		return this.findRune(tagId, RUNE_TYPE.SET, id);
+	};
+	/** GetCurrentRune: the selected tag's rune or set at this index */
+	RuneSystemManager.getCurrentRune = function getCurrentRune(type, index) {
+		const tag = this.getTag(-1);
+		if (!tag || index < 0) return null;
+		return tag.runes[type][index] || null;
+	};
+	/** CTagData::GetRuneCount */
+	RuneSystemManager.getRuneCount = function getRuneCount(type) {
+		const tag = this.getTag(-1);
+		return tag ? tag.runes[type].length : 0;
+	};
+	/** CTagData::UpdateActiveCount */
+	RuneSystemManager.updateActiveCount = function updateActiveCount(tag, type) {
+		tag.activeCount[type] = tag.runes[type].reduce((count, rune) => count + (rune.active ? 1 : 0), 0);
+	};
+	/** GetItemListEntry: [itemId, count], [0, 0] past the list */
+	RuneSystemManager.getItemListEntry = function getItemListEntry(listId, index) {
+		const list = this.tables.itemLists.get(listId);
+		return list && list[index] || [0, 0];
+	};
+	RuneSystemManager.getItemListCount = function getItemListCount(listId) {
+		const list = this.tables.itemLists.get(listId);
+		return list ? list.length : 0;
+	};
+	/** HasRequiredItems: every item of the list in the inventory, enough of each */
+	RuneSystemManager.hasRequiredItems = function hasRequiredItems(listId) {
+		const list = this.tables.itemLists.get(listId);
+		if (!list) return false;
+		return list.every(([itemId, count]) => count <= this.countItem(itemId));
+	};
+	/** GetGradeFailValue: what a failed upgrade adds to the chance, per 100000 */
+	RuneSystemManager.getGradeFailValue = function getGradeFailValue(set) {
+		if (set) {
+			const list = this.tables.gradeFailTypes.get(set.gradeFailType);
+			if (list && list.length > set.grade) return list[set.grade];
+		}
+		return 0;
+	};
+	/** GetGradeValue: the upgrade chance, per 100000 */
+	RuneSystemManager.getGradeValue = function getGradeValue(set) {
+		if (set) {
+			const list = this.tables.gradeTypes.get(set.gradeType);
+			if (list && list.length > set.grade) return set.gradeLevel * this.getGradeFailValue(set) + list[set.grade];
+		}
+		return 0;
+	};
+	/** GetDecomItem: how many of an item each decomposition mode takes (1, 30) */
+	RuneSystemManager.getDecomItem = function getDecomItem(index) {
+		return this.tables.decomItems[index] || 0;
+	};
+	/** GetDecomList: what a mode (0, 1) of an item gives */
+	RuneSystemManager.getDecomList = function getDecomList(itemId, which) {
+		const types = this.tables.itemDecoms.get(itemId);
+		if (!types) return null;
+		return this.tables.decomTypes.get(which === 0 ? types.first : types.second) || null;
+	};
+	/** UpdateOwnedDecomItems: the inventory's stacks that can be decomposed, one row per stack */
+	RuneSystemManager.updateOwnedDecomItems = function updateOwnedDecomItems() {
+		this.ownedDecomItems = this.inventoryStacks().filter((stack) => this.tables.itemDecoms.has(stack.itemId));
+		return this.ownedDecomItems.length;
+	};
+	/** The row's item id, 0 past the end */
+	RuneSystemManager.getOwnedDecomItem = function getOwnedDecomItem(index) {
+		const stack = this.ownedDecomItems[index];
+		return stack ? stack.itemId : 0;
+	};
+	/** The row's stack { itemId, index, count }: its inventory index is what the request names */
+	RuneSystemManager.getOwnedDecomStack = function getOwnedDecomStack(index) {
+		return this.ownedDecomItems[index] || null;
+	};
+	/**
+	* SetRuneGrade: a rune or set the server says is active, with a set's grade
+	*
+	* @return {number} GRADE_UPDATE
+	*/
+	RuneSystemManager.setRuneGrade = function setRuneGrade(tagId, type, id, grade, gradeLevel) {
+		const rune = this.findRune(tagId, type, id);
+		if (!rune) return GRADE_UPDATE.NOT_FOUND;
+		rune.active = 1;
+		if (type === RUNE_TYPE.SET) {
+			const oldGrade = rune.grade;
+			const oldLevel = rune.gradeLevel;
+			rune.grade = grade;
+			rune.gradeLevel = gradeLevel;
+			if (oldGrade < grade) return GRADE_UPDATE.GRADE_INCREASED;
+			if (oldLevel < gradeLevel) return GRADE_UPDATE.LEVEL_INCREASED;
+		}
+		return GRADE_UPDATE.NO_INCREASE;
+	};
+	/** SetRewardStep */
+	RuneSystemManager.setRewardStep = function setRewardStep(tagId, id, step) {
+		const set = this.getRuneSet(tagId, id);
+		if (!set) return false;
+		set.rewardStep = step;
+		return true;
+	};
+	/**
+	* SetCurRuneSet: the equipped set (id 0: none); grade and slot count -1 keep theirs
+	*/
+	RuneSystemManager.setCurRuneSet = function setCurRuneSet(tagId, id, grade = -1, slotCount = -1) {
+		if (!id) {
+			this.curRuneSet = null;
+			return;
+		}
+		const set = this.getRuneSet(tagId, id);
+		this.curRuneSet = set;
+		if (set) {
+			this.curSlotCount = countActiveSlots(set);
+			if (grade !== -1) set.grade = grade;
+			if (slotCount !== -1) this.curSlotCount = slotCount;
+		}
+	};
 }));
 // src/DB/System/OwnerNameResolver.js
 function createOwnerNameResolver(DB) {
@@ -442696,6 +444603,7 @@ function createDBServices(DB) {
 	};
 	const grfCharpage = "windows-1252";
 	CodepageManager.setCharset(grfCharpage);
+	RuneSystemManager.getDisplayCharset = getUserCharpage;
 	const { loadTable, loadCSV, loadXMLFile, loadBSONFile } = createTableLoaders(getUserCharpage);
 	const { loadLuaTable, loadLuaValue } = createLuaTableLoaders(getUserCharpage, grfCharpage);
 	const EquipmentRules = createEquipmentRules(DB, SexTable);
@@ -442747,6 +444655,8 @@ function createDBServices(DB) {
 				ExternalSettings.reset();
 				TipBoxManager.reset();
 				AdventureGuideManager.reset();
+				CashEmotionManager.reset();
+				RuneSystemManager.reset();
 			},
 			setMapAlias,
 			MemoryManager,
@@ -442862,6 +444772,8 @@ var init_DBServices = __esmMin((() => {
 	init_LuaRuntime();
 	init_TipBoxManager();
 	init_AdventureGuideManager();
+	init_CashEmotionManager();
+	init_RuneSystemManager();
 	init_OwnerNameResolver();
 	init_EmblemLoader();
 	init_SystemDatabase();
@@ -448668,7 +450580,7 @@ var init_EntityState = __esmMin((() => {
 function init$8() {
 	this.attachments = new AttachmentManager(this);
 }
-var _defaultFog, _effectColor, _position, AttachmentManager;
+var _defaultFog, _effectColor, _position$1, AttachmentManager;
 var init_EntityAttachments = __esmMin((() => {
 	init_Client();
 	init_SpriteRenderer();
@@ -448688,7 +450600,7 @@ var init_EntityAttachments = __esmMin((() => {
 		])
 	};
 	_effectColor = /* @__PURE__ */ new Float32Array(4);
-	_position = /* @__PURE__ */ new Int32Array(2);
+	_position$1 = /* @__PURE__ */ new Int32Array(2);
 	AttachmentManager = class {
 		constructor(entity) {
 			this.list = [];
@@ -448872,11 +450784,11 @@ var init_EntityAttachments = __esmMin((() => {
 			if (!spr || !act || !spr.frames) return clean;
 			this.entity.effectColor[3] = attachment.opacity;
 			if (!attachment.position) {
-				_position[0] = 0;
-				_position[1] = attachment.head ? -100 : 0;
+				_position$1[0] = 0;
+				_position$1[1] = attachment.head ? -100 : 0;
 			} else {
-				_position[0] = attachment.position[0];
-				_position[1] = attachment.position[1];
+				_position$1[0] = attachment.position[0];
+				_position$1[1] = attachment.position[1];
 			}
 			frame = attachment.direction ? (Camera.direction + this.entity.direction + 8) % 8 : attachment.frame;
 			frame %= act.actions.length;
@@ -448905,7 +450817,7 @@ var init_EntityAttachments = __esmMin((() => {
 			}
 			SpriteRenderer.runWithDepth(true, false, false, function() {
 				SpriteRenderer.zIndex = zIdx;
-				for (i = 0, count = layers.length; i < count; ++i) self.entity.renderLayer(layers[i], spr, spr, 1, _position, false);
+				for (i = 0, count = layers.length; i < count; ++i) self.entity.renderLayer(layers[i], spr, spr, 1, _position$1, false);
 			});
 			if (worldOffset) {
 				SpriteRenderer.position[0] -= worldOffset[0];
@@ -452760,6 +454672,100 @@ var init_GUIComponent = __esmMin((() => {
 		}
 	};
 }));
+// src/UI/Components/MessageBox/MessageBox.html?raw
+var MessageBox_default$1;
+var init_MessageBox$2 = __esmMin((() => {
+	MessageBox_default$1 = "<div id=\"MessageBox\" class=\"window\">\r\n	<div class=\"body\"></div>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<div class=\"base\"><ui-image src=\"basic_interface/sys_base_off.bmp\"></ui-image></div>\r\n		<div class=\"title\"></div>\r\n	</div>\r\n	<div class=\"container\"><div class=\"text\"></div></div>\r\n	<div class=\"btns\"></div>\r\n</div>\r\n";
+}));
+// src/UI/Components/MessageBox/MessageBox.css?raw
+var MessageBox_default;
+var init_MessageBox$1 = __esmMin((() => {
+	MessageBox_default = "/*\r\n * UIMessageBox: 280x120, drawn by its Paint (DrawTitleBar, then\r\n * DrawPanelBackground(17)) with the text box and buttons Configure adds.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#MessageBox {\r\n	position: relative;\r\n	width: 280px;\r\n	height: 120px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	font-weight: normal;\r\n	color: black;\r\n	user-select: none;\r\n	overflow: hidden;\r\n}\r\n\r\n/* DrawPanelBackground: palette (2, 2), white, inside a palette (14, 6) outline, 0xCECECE */\r\n#MessageBox .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n	box-sizing: border-box;\r\n}\r\n\r\n/* DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#MessageBox .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#MessageBox .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#MessageBox .titlebar .left {\r\n	left: 0;\r\n}\r\n#MessageBox .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#MessageBox .titlebar .mid ui-image {\r\n	width: 100%;\r\n}\r\n#MessageBox .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off at (3, 3): a picture, the box has no close button */\r\n#MessageBox .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#MessageBox .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UITextViewer at (10, 22), width - 20 by height - 55: lines 18px apart,\r\n   each drawn at (3, row * 18 + 4) */\r\n#MessageBox .container {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 22px;\r\n	width: 260px;\r\n	height: 65px;\r\n	background: white;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#MessageBox .text {\r\n	padding: 4px 0 0 3px;\r\n	line-height: 18px;\r\n}\r\n/* The client clips a line wider than the box; here it wraps again so a\r\n   wide name stays readable. Lines that fit keep the client's 18px rows */\r\n#MessageBox .text .line {\r\n	min-height: 18px;\r\n	line-height: 16px;\r\n	white-space: pre-wrap;\r\n	overflow-wrap: anywhere;\r\n}\r\n\r\n/* Configure puts the buttons on one row, height - 24 */\r\n#MessageBox .btn {\r\n	position: absolute;\r\n	top: 96px;\r\n	width: 42px;\r\n	height: 20px;\r\n	padding: 0;\r\n	border: 0;\r\n	background-repeat: no-repeat;\r\n	background-color: transparent;\r\n}\r\n";
+}));
+// src/UI/Components/MessageBox/MessageBox.js
+/**
+* UIMessageBox::Configure: where its buttons go, and how long its lines are
+*
+* @param {number} count - 1 (OK) or 2 (OK and Cancel)
+* @param {number} [width]
+* @param {number} [height]
+* @return {{buttons: Array<number>, top: number, wrap: number}}
+*/
+function messageBoxLayout(count, width = 280, height = 120) {
+	return {
+		buttons: count > 1 ? [width - 91, width - 46] : [width - 46],
+		top: height - 24,
+		wrap: Math.trunc(width / 7.5)
+	};
+}
+/**
+* Configure moves it to ((W - 640) / 2 + 185, (H - 480) / 2 + 180)
+*
+* @param {number} screenWidth
+* @param {number} screenHeight
+* @return {{left: number, top: number}}
+*/
+function messageBoxPosition(screenWidth, screenHeight) {
+	return {
+		left: Math.trunc((screenWidth - 640) / 2) + 185,
+		top: Math.trunc((screenHeight - 480) / 2) + 180
+	};
+}
+/**
+* The text as UITextViewer shows it: wrapped, with a colour code carried
+* to the lines after it
+*
+* @param {string} text
+* @param {number} wrap - characters a line
+* @return {Array<string>} html, one entry a line
+*/
+function messageLines(text, wrap) {
+	let color = "";
+	return wrapRichText(String(text ?? ""), wrap).map((line) => {
+		const html = formatMsgToHtml(escapeHtml$4(color + line));
+		const codes = line.match(/\^[0-9a-fA-F]{6}/g);
+		if (codes) color = codes[codes.length - 1];
+		return html;
+	});
+}
+/**
+* Fill a box: its title, text, buttons and place
+*
+* @param {GUIComponent} box - a clone of MessageBox, prepared
+* @param {string} text
+* @param {Array<HTMLElement>} buttons - from left to right
+*/
+function fillMessageBox(box, text, buttons) {
+	const root = box._shadow;
+	const layout = messageBoxLayout(buttons.length);
+	root.querySelector(".title").textContent = DB.getMessage(MSI_MESSAGEWND_TITLE, "Message");
+	root.querySelector(".text").innerHTML = messageLines(text, layout.wrap).map((line) => `<div class="line">${line}</div>`).join("");
+	const btns = root.querySelector(".btns");
+	buttons.forEach((button, index) => {
+		button.style.left = layout.buttons[index] + "px";
+		btns.appendChild(button);
+	});
+	const { left, top } = messageBoxPosition(window.innerWidth, window.innerHeight);
+	Object.assign(box._host.style, {
+		left: left + "px",
+		top: top + "px",
+		zIndex: "100"
+	});
+}
+var MSI_MESSAGEWND_TITLE, MessageBox;
+var init_MessageBox = __esmMin((() => {
+	init_GUIComponent();
+	init_DBManager();
+	init_TextWrap();
+	init_HtmlHelper();
+	init_MessageBox$2();
+	init_MessageBox$1();
+	MSI_MESSAGEWND_TITLE = 3477;
+	MessageBox = new GUIComponent("MessageBox", MessageBox_default);
+	MessageBox.render = () => MessageBox_default$1;
+	MessageBox.needFocus = true;
+	MessageBox.mouseMode = GUIComponent.MouseMode.FREEZE;
+}));
 // src/Utils/Queue.js
 /**
 * Queue Constructor
@@ -452980,7 +454986,7 @@ function setupGuide(root) {
 		_preferences$20.guideNeverShow = event.target.checked;
 		_preferences$20.save();
 	});
-	bindButton(root, "#guideCloseButton", (e) => {
+	bindButton$1(root, "#guideCloseButton", (e) => {
 		hideGuide();
 		stopPropagation$7(e);
 	});
@@ -453020,7 +455026,7 @@ function hideTip() {
 * A tap runs the handler on release; holding for C_LONG_PRESS_DELAY shows
 * the button's help tip instead and suppresses the handler.
 */
-function bindButton(root, selector, handler) {
+function bindButton$1(root, selector, handler) {
 	const el = root.querySelector(selector);
 	if (el) {
 		let touchHandled = false;
@@ -453594,7 +455600,7 @@ function setupTalkToNpcButton() {
 		talkPacket.NAID = nearestNpc.GID;
 		Network.sendPacket(talkPacket);
 	}
-	bindButton(MobileUI.getRoot(), "#talktonpcButton", (e) => {
+	bindButton$1(MobileUI.getRoot(), "#talktonpcButton", (e) => {
 		talkToNearestNpc();
 		stopPropagation$7(e);
 	});
@@ -453784,11 +455790,11 @@ var init_MobileUI = __esmMin((() => {
 	*/
 	MobileUI.init = function init() {
 		const root = MobileUI.getRoot();
-		bindButton(root, "#toggleUIButton", (e) => {
+		bindButton$1(root, "#toggleUIButton", (e) => {
 			toggleButtons();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#fullscreenButton", (e) => {
+		bindButton$1(root, "#fullscreenButton", (e) => {
 			toggleFullScreen();
 			stopPropagation$7(e);
 		});
@@ -453839,48 +455845,48 @@ var init_MobileUI = __esmMin((() => {
 			...nKeyMap,
 			...letterKeyMap
 		].forEach(([selector, keyCode]) => {
-			bindButton(root, selector, (e) => {
+			bindButton$1(root, selector, (e) => {
 				skillKeyPress(keyCode);
 				stopPropagation$7(e);
 			});
 		});
-		bindButton(root, "#f10Button", (e) => {
+		bindButton$1(root, "#f10Button", (e) => {
 			logKeyPress(121);
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#f12Button", (e) => {
+		bindButton$1(root, "#f12Button", (e) => {
 			logKeyPress(123);
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#insButton", (e) => {
+		bindButton$1(root, "#insButton", (e) => {
 			ProcessCommand_default.processCommand("sit");
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#toggleStatusButton", (e) => {
+		bindButton$1(root, "#toggleStatusButton", (e) => {
 			toggleStatus();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#toggleTargetingButton", (e) => {
+		bindButton$1(root, "#toggleTargetingButton", (e) => {
 			toggleTouchTargeting();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#toggleAutoFollowButton", (e) => {
+		bindButton$1(root, "#toggleAutoFollowButton", (e) => {
 			toggleAutoFollow();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#toggleAutoTargetButton", (e) => {
+		bindButton$1(root, "#toggleAutoTargetButton", (e) => {
 			toggleAutoTargeting();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#attackButton", (e) => {
+		bindButton$1(root, "#attackButton", (e) => {
 			attackTargeted();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#pickupButton", (e) => {
+		bindButton$1(root, "#pickupButton", (e) => {
 			pickUpItem();
 			stopPropagation$7(e);
 		});
-		bindButton(root, "#switchshorcutButton", (e) => {
+		bindButton$1(root, "#switchshorcutButton", (e) => {
 			switchSkillButtons();
 			stopPropagation$7(e);
 		});
@@ -454576,7 +456582,7 @@ function showTooltip$2(index) {
 		text = skillText(SkillInfo[entry.ID].SkillName, level, sp);
 	} else {
 		const item = identifiedItem(InventoryController.list, entry.ID);
-		text = DB.getMessage(MSI$9.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count);
+		text = DB.getMessage(MSI$10.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count);
 	}
 	const rect = QuickSlot._host.getBoundingClientRect();
 	showButtonTooltip(text, rect.left + slotX(index) - 1, rect.top - 17);
@@ -454614,7 +456620,7 @@ function setDelay(index, delay) {
 	};
 	_animations[index] = requestAnimationFrame(step);
 }
-var MSI$9, QuickSlot, _entries$1, _delays, _animations, _shortCutShown, _drag, _available, _preferences$19, QuickSlot_default;
+var MSI$10, QuickSlot, _entries$1, _delays, _animations, _shortCutShown, _drag, _available, _preferences$19, QuickSlot_default;
 var init_QuickSlot = __esmMin((() => {
 	init_DBManager();
 	init_SkillInfo();
@@ -454635,7 +456641,7 @@ var init_QuickSlot = __esmMin((() => {
 	init_QuickSlotLogic();
 	init_QuickSlot$2();
 	init_QuickSlot$1();
-	MSI$9 = {
+	MSI$10 = {
 		EA2: 183,
 		CAN_DROP_ITEM_TO_ITEMWND: 1696
 	};
@@ -454799,7 +456805,7 @@ var init_QuickSlot = __esmMin((() => {
 		const entry = _entries$1[drag.slot];
 		if (!entry || entry.ID !== drag.ID || entry.isSkill !== drag.isSkill) return;
 		if (drag.isSkill) change(false, 0, 0, drag.slot);
-		else ChatBox_default.addText(DB.getMessage(MSI$9.CAN_DROP_ITEM_TO_ITEMWND), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+		else ChatBox_default.addText(DB.getMessage(MSI$10.CAN_DROP_ITEM_TO_ITEMWND), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 	};
 	QuickSlot_default = UIManager.addComponent(QuickSlot);
 }));
@@ -458570,7 +460576,7 @@ function onPlayEmoticon(canvas) {
 *
 * @param {HTMLElement} contentEl
 */
-function refreshList(contentEl) {
+function refreshList$1(contentEl) {
 	let index = EMOTICONS_PER_PAGE * _page$1;
 	const end = Math.min(EMOTICONS_COUNT, index + EMOTICONS_PER_PAGE);
 	const pos = [0, 0];
@@ -458700,7 +460706,7 @@ var init_Emoticons = __esmMin((() => {
 		}
 		const currentEl = root.querySelector(".current");
 		if (currentEl) currentEl.textContent = _page$1 + 1;
-		refreshList(root.querySelector(".content"));
+		refreshList$1(root.querySelector(".content"));
 	};
 	/**
 	* Process shortcut
@@ -458709,11 +460715,23 @@ var init_Emoticons = __esmMin((() => {
 	*/
 	Emoticons.onShortCut = function onShortCut(key) {
 		switch (key.cmd) {
-			case "TOGGLE": if (this._host.style.display === "none") {
-				this.ui.show();
-				this.focus();
-			} else this._host.style.display = "none";
+			case "TOGGLE":
+				if (this.cashEmotionWindow && this.cashEmotionWindow.isSupported()) {
+					this.cashEmotionWindow.toggle();
+					break;
+				}
+				this.toggleOld();
 		}
+	};
+	/**
+	* The emotion window of older clients, or of a client without the emotion
+	* list's files
+	*/
+	Emoticons.toggleOld = function toggleOld() {
+		if (this._host.style.display === "none") {
+			this.ui.show();
+			this.focus();
+		} else this._host.style.display = "none";
 	};
 	Emoticons.mouseMode = GUIComponent.MouseMode.STOP;
 	Emoticons_default = UIManager.addComponent(Emoticons);
@@ -459008,6 +461026,51 @@ var init_ShortCuts = __esmMin((() => {
 		}
 		this._host.style.width = `${55 + width * 32}px`;
 		this._host.style.height = `${50 + height * 32}px`;
+	};
+	/**
+	* The selected macro field's command
+	*
+	* @return {?string} null when no macro field is selected
+	*/
+	ShortCuts.getSelectedMacro = function getSelectedMacro() {
+		const input = this.getRoot().querySelector(".macro input.input_macro_focus");
+		return input ? input.value : null;
+	};
+	/**
+	* The selected macro field's slot
+	*
+	* @return {?string} null when no macro field is selected
+	*/
+	ShortCuts.getSelectedMacroSlot = function getSelectedMacroSlot() {
+		const input = this.getRoot().querySelector(".macro input.input_macro_focus");
+		return input ? input.id.split("macro_")[1] : null;
+	};
+	/**
+	* Put a command into a macro slot and save it
+	*
+	* @param {string} slot
+	* @param {string} value
+	*/
+	ShortCuts.setMacro = function setMacro(slot, value) {
+		const input = this.getRoot().querySelector(`.macro input#macro_${slot}`);
+		if (input) input.value = value;
+		_MACRO_INIT[`Num_${slot}`] = value;
+		_MACRO_INIT.save();
+	};
+	/**
+	* Put a command into the selected macro field and save it, as typing then leaving the field does
+	*
+	* @param {string} value
+	* @return {boolean} false when no macro field is selected
+	*/
+	ShortCuts.setSelectedMacro = function setSelectedMacro(value) {
+		const input = this.getRoot().querySelector(".macro input.input_macro_focus");
+		if (!input) return false;
+		input.value = value;
+		const index = input.id.split("macro_")[1];
+		_MACRO_INIT[`Num_${index}`] = value;
+		_MACRO_INIT.save();
+		return true;
 	};
 	ShortCuts_default = UIManager.addComponent(ShortCuts);
 }));
@@ -461594,12 +463657,12 @@ var init_SelectPackageItemBox$1 = __esmMin((() => {
 * @param {function} callback
 */
 function loadImage$1(path, callback) {
-	if (_images$1[path]) {
-		callback(_images$1[path]);
+	if (_images$2[path]) {
+		callback(_images$2[path]);
 		return;
 	}
 	Client.loadFile(DB.INTERFACE_PATH + path, (url) => {
-		_images$1[path] = url;
+		_images$2[path] = url;
 		callback(url);
 	});
 }
@@ -461693,7 +463756,7 @@ function plainText(html) {
 	template.innerHTML = html;
 	return template.content.textContent;
 }
-var MSI$8, BUTTON_FACES, SelectPackageItemBox, _box, _tabs$1, _selected$3, _prompt$1, _images$1, SelectPackageItemBox_default;
+var MSI$9, BUTTON_FACES, SelectPackageItemBox, _box, _tabs$1, _selected$3, _prompt$1, _images$2, SelectPackageItemBox_default;
 var init_SelectPackageItemBox = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -461713,7 +463776,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	init_Elements();
 	init_SelectPackageItemBox$2();
 	init_SelectPackageItemBox$1();
-	MSI$8 = {
+	MSI$9 = {
 		CANT_USE_WHEN_OPENED_EXCHANGEWND: 1699,
 		SWAP_EQUIPITEM_FAIL_DEAD: 2999,
 		CLOSE: 3045,
@@ -461735,13 +463798,13 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	_tabs$1 = [];
 	_selected$3 = -1;
 	_prompt$1 = null;
-	_images$1 = {};
+	_images$2 = {};
 	SelectPackageItemBox.init = function init() {
 		const root = this.getRoot();
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		setupButton(root.querySelector(".button.ok"), DB.getMessage(MSI$8.OK, "OK"), () => this.confirm());
-		setupButton(root.querySelector(".button.cancel"), DB.getMessage(MSI$8.CLOSE, "Close"), () => this.remove());
+		setupButton(root.querySelector(".button.ok"), DB.getMessage(MSI$9.OK, "OK"), () => this.confirm());
+		setupButton(root.querySelector(".button.cancel"), DB.getMessage(MSI$9.CLOSE, "Close"), () => this.remove());
 		root.querySelectorAll(".list").forEach((list) => {
 			list.addEventListener("wheel", (event) => {
 				event.preventDefault();
@@ -461922,7 +463985,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		const tab = _tabs$1[_selected$3];
 		if (!tab || !_box) return;
 		const box = _box;
-		const text = DB.getMessage(MSI$8.PACKAGEITEM_SELECT).replace("%s", tab.name);
+		const text = DB.getMessage(MSI$9.PACKAGEITEM_SELECT).replace("%s", tab.name);
 		closePrompt();
 		_prompt$1 = UIManager.showPromptBox(text, "ok", "cancel", () => {
 			_prompt$1 = null;
@@ -461941,10 +464004,10 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	SelectPackageItemBox.use = function use(box, group) {
 		const entity = SessionStorage_default.Entity;
 		let message = 0;
-		if (Trade_default.__active) message = MSI$8.CANT_USE_WHEN_OPENED_EXCHANGEWND;
-		else if (entity && entity.action === entity.ACTION.DIE) message = MSI$8.SWAP_EQUIPITEM_FAIL_DEAD;
-		else if (entity && entity.effectState & StatusState_default.EffectState.HIDE) message = MSI$8.PACKAGEITEM_BURROWFAIL;
-		else if (entity && (entity.bodyState === StatusState_default.BodyState.SLEEP || entity.bodyState === StatusState_default.BodyState.STONE)) message = MSI$8.PACKAGEITEM_SLEEPSTONECURSEFAIL;
+		if (Trade_default.__active) message = MSI$9.CANT_USE_WHEN_OPENED_EXCHANGEWND;
+		else if (entity && entity.action === entity.ACTION.DIE) message = MSI$9.SWAP_EQUIPITEM_FAIL_DEAD;
+		else if (entity && entity.effectState & StatusState_default.EffectState.HIDE) message = MSI$9.PACKAGEITEM_BURROWFAIL;
+		else if (entity && (entity.bodyState === StatusState_default.BodyState.SLEEP || entity.bodyState === StatusState_default.BodyState.STONE)) message = MSI$9.PACKAGEITEM_SLEEPSTONECURSEFAIL;
 		if (message) {
 			ChatBox_default.addText(DB.getMessage(message), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			return;
@@ -461998,10 +464061,7 @@ function _root$3() {
 	return RodexIcon._shadow || RodexIcon._host;
 }
 function onClickRodexIcon() {
-	Rodex_default.openRodexBox();
-	Rodex_default.append();
-	Rodex_default._host.style.display = "";
-	Rodex_default.focus();
+	Rodex_default.open();
 }
 var RodexIcon, RodexIcon_default;
 var init_RodexIcon = __esmMin((() => {
@@ -463702,21 +465762,21 @@ var init_CashShopIcon = __esmMin((() => {
 	CashShopIcon_default = UIManager.addComponent(CashShopIcon);
 }));
 // src/UI/Components/AchievementTracing/AchievementTracing.js
-var WIDTH$3, HEIGHT$4, DONE_COLOR, cssText, AchievementTracingComponent, AchievementTracing, AchievementTracing_default;
+var WIDTH$5, HEIGHT$6, DONE_COLOR, cssText, AchievementTracingComponent, AchievementTracing, AchievementTracing_default;
 var init_AchievementTracing = __esmMin((() => {
 	init_GUIComponent();
 	init_UIManager();
 	init_Renderer();
 	init_AchievementTracking();
-	WIDTH$3 = 300;
-	HEIGHT$4 = 150;
+	WIDTH$5 = 300;
+	HEIGHT$6 = 150;
 	DONE_COLOR = "#6FFF0D";
 	cssText = `
 :host { pointer-events: none; }
 #AchievementTracing {
 	position: relative;
-	width: ${WIDTH$3}px;
-	height: ${HEIGHT$4}px;
+	width: ${WIDTH$5}px;
+	height: ${HEIGHT$6}px;
 	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;
 	font-size: 12px;
 	pointer-events: none;
@@ -463753,7 +465813,7 @@ var init_AchievementTracing = __esmMin((() => {
 		}
 		onAppend() {
 			this._host.style.left = Renderer.width - 350 + "px";
-			this._host.style.top = Math.trunc((Renderer.height - HEIGHT$4) / 2) + "px";
+			this._host.style.top = Math.trunc((Renderer.height - HEIGHT$6) / 2) + "px";
 			this.refresh();
 		}
 		/**
@@ -464142,7 +466202,7 @@ var init_SlotMachineState = __esmMin((() => {
 	};
 }));
 // src/UI/Components/SlotMachine/SlotMachine.js
-var SlotMachine, WIDTH$2, HEIGHT$3, ORIGIN_X, ORIGIN_Y, _openTime, _steps, _entity$1, rendering, SlotMachine_default;
+var SlotMachine, WIDTH$4, HEIGHT$5, ORIGIN_X, ORIGIN_Y, _openTime, _steps, _entity$1, rendering, SlotMachine_default;
 var init_SlotMachine = __esmMin((() => {
 	init_GUIComponent();
 	init_UIManager();
@@ -464155,9 +466215,9 @@ var init_SlotMachine = __esmMin((() => {
 	init_SlotMachineState();
 	SlotMachine = new GUIComponent("SlotMachine", SlotMachine_default$1);
 	SlotMachine.render = () => SlotMachine_default$2;
-	WIDTH$2 = 196;
-	HEIGHT$3 = 256;
-	ORIGIN_X = WIDTH$2 / 2;
+	WIDTH$4 = 196;
+	HEIGHT$5 = 256;
+	ORIGIN_X = WIDTH$4 / 2;
 	ORIGIN_Y = 146;
 	/**
 	* @var {Sprite,Action} objects
@@ -464200,8 +466260,8 @@ var init_SlotMachine = __esmMin((() => {
 		SlotMachine._state = new SlotMachineState();
 		_openTime = Renderer.tick;
 		_steps = 0;
-		this._host.style.top = `${Math.floor(Renderer.height / 2) - HEIGHT$3 / 2}px`;
-		this._host.style.left = `${Math.floor(Renderer.width / 2) - WIDTH$2 / 2}px`;
+		this._host.style.top = `${Math.floor(Renderer.height / 2) - HEIGHT$5 / 2}px`;
+		this._host.style.left = `${Math.floor(Renderer.width / 2) - WIDTH$4 / 2}px`;
 		if (SlotMachine._sprite && SlotMachine._action) Renderer.render(rendering);
 	};
 	/**
@@ -464239,7 +466299,7 @@ var init_SlotMachine = __esmMin((() => {
 			const action = SlotMachine._action.actions[shown[0]];
 			const animation = action.animations[Math.min(shown[1], action.animations.length - 1)];
 			SpriteRenderer.bind2DContext(SlotMachine._ctx, ORIGIN_X, ORIGIN_Y);
-			SlotMachine._ctx.clearRect(0, 0, WIDTH$2, HEIGHT$3);
+			SlotMachine._ctx.clearRect(0, 0, WIDTH$4, HEIGHT$5);
 			for (let i = 0, count = animation.layers.length; i < count; ++i) _entity$1.renderLayer(animation.layers[i], SlotMachine._sprite, SlotMachine._sprite, 1, position, false);
 		};
 	})();
@@ -468397,9 +470457,9 @@ function twoDigits(value) {
 	return String(value).padStart(2, "0");
 }
 /** EfstActionMessage { text, color } */
-function message(id, color) {
+function message$1(id, color) {
 	return {
-		text: lookupMessage(id),
+		text: lookupMessage$1(id),
 		color
 	};
 }
@@ -468407,10 +470467,10 @@ function message(id, color) {
 function messageMethods([beginId, endId], debuff) {
 	const [onColor, offColor] = debuff ? [COLOR_OFF, COLOR_ON] : [COLOR_ON, COLOR_OFF];
 	const methods = { GetEfstEndMessage() {
-		return message(endId, offColor);
+		return message$1(endId, offColor);
 	} };
 	if (beginId !== null) methods.GetEfstBeginMessage = function() {
-		return message(beginId, onColor);
+		return message$1(beginId, onColor);
 	};
 	return methods;
 }
@@ -468526,7 +470586,7 @@ function hasEfstAction(efstId) {
 function createEfstAction(efstId) {
 	return hasEfstAction(efstId) ? new classes[registry[efstId]]() : null;
 }
-var AM_DELETE_EFFECT$1, TT_MIN_EFFECT_ON_OFF$2, SHAPESHIFT_NONE, SHAPESHIFT_WEREWOLF, SHAPESHIFT_WERERAPTOR, COLOR_ON, COLOR_OFF, GENDER_CHANGE_SCALE, CHARGING_PIERCE_HIT_WAVE, CHANGE_SIZE_STEP, lookupMessage, AGAIN, AGAIN_WITH_ACTOR, NAMED_STATUSES, CEfstAction_AnimalForm, CEfstAction_WEREWOLF, CEfstAction_WERERAPTOR, CEfstAction_BasicAction, CEfstAction_GROUND_GROW, CEfstAction_NATURE_PROTECTION, CEfstAction_THUNDERING_ROD, CEfstAction_THUNDERING_ROD_MAX, CEfstAction_ChangeSize, CEfstAction_ChangeSizeMonster, CEfstAction_ChangeSizeNPC, CEfstAction_ShowEffect, CEfstAction_ShowEffect1, CEfstAction_ShowEffect2, CEfstAction_ShowEffect3, INSANE_OUTLINES, CEfstAction_INSANE, CEfstAction_INSANE2, CEfstAction_INSANE3, CEfstAction_CHARGINGPIERCE_COUNT, CEfstAction_CHOP_CHOP, CEfstAction_FURIOS_STORM, CEfstAction_GenderChange, CEfstAction_INTENSIVE_AIM, CEfstAction_INTENSIVE_AIM_COUNT, CEfstAction_SHADOW_CLOCK, CEfstAction_SHADOW_EXCEED, CEfstAction_UNLIMIT, classes, registry;
+var AM_DELETE_EFFECT$1, TT_MIN_EFFECT_ON_OFF$2, SHAPESHIFT_NONE, SHAPESHIFT_WEREWOLF, SHAPESHIFT_WERERAPTOR, COLOR_ON, COLOR_OFF, GENDER_CHANGE_SCALE, CHARGING_PIERCE_HIT_WAVE, CHANGE_SIZE_STEP, lookupMessage$1, AGAIN, AGAIN_WITH_ACTOR, NAMED_STATUSES, CEfstAction_AnimalForm, CEfstAction_WEREWOLF, CEfstAction_WERERAPTOR, CEfstAction_BasicAction, CEfstAction_GROUND_GROW, CEfstAction_NATURE_PROTECTION, CEfstAction_THUNDERING_ROD, CEfstAction_THUNDERING_ROD_MAX, CEfstAction_ChangeSize, CEfstAction_ChangeSizeMonster, CEfstAction_ChangeSizeNPC, CEfstAction_ShowEffect, CEfstAction_ShowEffect1, CEfstAction_ShowEffect2, CEfstAction_ShowEffect3, INSANE_OUTLINES, CEfstAction_INSANE, CEfstAction_INSANE2, CEfstAction_INSANE3, CEfstAction_CHARGINGPIERCE_COUNT, CEfstAction_CHOP_CHOP, CEfstAction_FURIOS_STORM, CEfstAction_GenderChange, CEfstAction_INTENSIVE_AIM, CEfstAction_INTENSIVE_AIM_COUNT, CEfstAction_SHADOW_CLOCK, CEfstAction_SHADOW_EXCEED, CEfstAction_UNLIMIT, classes, registry;
 var init_EfstActions$1 = __esmMin((() => {
 	init_CppRuntime();
 	init_RagEffectData();
@@ -468541,7 +470601,7 @@ var init_EfstActions$1 = __esmMin((() => {
 	GENDER_CHANGE_SCALE = 1.5;
 	CHARGING_PIERCE_HIT_WAVE = "effect\\DK_CHARGINGPIERCE3.wav";
 	CHANGE_SIZE_STEP = Math.fround(.01);
-	lookupMessage = () => null;
+	lookupMessage$1 = () => null;
 	AGAIN = "again";
 	AGAIN_WITH_ACTOR = "again with actor";
 	NAMED_STATUSES = {
@@ -469271,6 +471331,30 @@ var init_StatusEffects = __esmMin((() => {
 	init_EntityManager();
 	init_SkillActions();
 	init_EfstActions();
+}));
+// src/Engine/MapEngine/Resurrection.js
+/**
+* A token counts outside PK, siege and event PvP maps; Light of Regene counts everywhere
+*
+* @param {function(number): number} itemCount how many of an item id the inventory holds
+* @param {boolean} pvpMap PK zone, siege or event PvP
+* @param {Array<number>} statuses the player's active status ids
+* @return {boolean}
+*/
+function canResurrect(itemCount, pvpMap, statuses) {
+	if (!pvpMap && RESURRECTION_ITEMS.some((id) => itemCount(id) > 0)) return true;
+	return statuses.includes(StatusConst_default.LIGHT_OF_REGENE);
+}
+var RESURRECTION_ITEMS;
+var init_Resurrection = __esmMin((() => {
+	init_StatusConst();
+	RESURRECTION_ITEMS = [
+		7621,
+		6833,
+		6316,
+		6293,
+		25310
+	];
 }));
 // src/Renderer/Effects/RagEffect/StatusChange.js
 /**
@@ -472477,6 +474561,372 @@ var init_Elemental = __esmMin((() => {
 	init_SessionStorage();
 	init_SkillDelayInfo();
 }));
+// src/Engine/MapEngine/CashEmotion.js
+/**
+* msg_emotion.csv by key, else msgstringtable by name; a basic emotion's
+* name falls back to roBrowser's own command list
+*
+* @param {string} key
+* @param {?object} emotion
+* @return {?string}
+*/
+function lookupMessage(key, emotion) {
+	const text = DB.getMessageEmotionCSV(key);
+	if (text) return text;
+	const message = DB.getClientMessage(key, -1, null);
+	if (message) return message;
+	const sprite = emotion && emotion.packId === 0 ? Emotions_default.indexes[emotion.emotionId] : void 0;
+	if (sprite !== void 0 && Emotions_default.names[sprite]) return "/" + Emotions_default.names[sprite];
+	return null;
+}
+/** UIM_PUSHINTOCHATHISTORY with a msg_emotion.csv text */
+function notice$3(key, color = "#FF0000") {
+	const text = CashEmotionManager.getString(key);
+	if (text) ChatBox_default.addText(text, ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG, color);
+}
+/**
+* Whether this client uses the emotion packs (else the old emotion window)
+*
+* @return {boolean}
+*/
+function isSupported$1() {
+	return PacketVerManager_default.value >= MIN_PACKETVER$1;
+}
+/**
+* The window registers itself to hear of owned pack changes
+*
+* @param {?object} window
+*/
+function setWindow(window) {
+	_window = window;
+}
+/**
+* The basic skill level emotions need (also checked before buying)
+*
+* @return {boolean}
+*/
+function hasBasicSkill() {
+	const job = SessionStorage_default.Entity ? SessionStorage_default.Entity._job : 0;
+	const doram = DB.isDoram(job);
+	const skill = Controller$4.getSkillById ? Controller$4.getSkillById(doram ? SU_BASIC_SKILL : NV_BASIC) : null;
+	const level = skill ? skill.level | 0 : 0;
+	return doram ? level > 0 : level > 1;
+}
+/**
+* CCashEmotionAction_Play::Execute: the dice and yut emotions roll one of
+* their faces, then MM_REQ_EMOTION
+*
+* @param {number} packId
+* @param {number} emotionId
+* @param {number} [now]
+* @return {boolean} whether it went out
+*/
+function playEmotion(packId, emotionId, now = Date.now()) {
+	if (packId < 0 || emotionId < 0) return false;
+	const ids = CashEmotionManager.tables.emotionIds;
+	const dice = ids.has("ET_DICE1") ? ids.get("ET_DICE1") : -1;
+	const yut = ids.has("ET_YUT1") ? ids.get("ET_YUT1") : -1;
+	if (emotionId === dice) emotionId = dice + Math.floor(Math.random() * 6);
+	else if (emotionId === yut) emotionId = yut + Math.floor(Math.random() * 7);
+	return requestEmotion(packId, emotionId, now);
+}
+/**
+* CGameMode::SendMsg(MM_REQ_EMOTION)
+*
+* @param {number} packId
+* @param {number} emotionId
+* @param {number} [now]
+* @return {boolean} whether the request went out
+*/
+function requestEmotion(packId, emotionId, now = Date.now()) {
+	if (state.requested || now <= state.requestTick + REQUEST_DELAY) return false;
+	if (!hasBasicSkill()) {
+		notice$3("EMSG_EMOTION_USE_FAIL_SKILL_LEVEL");
+		return false;
+	}
+	if (packId !== 0 && !CashEmotionManager.isOwnedPack(packId)) {
+		notice$3("EMSG_EMOTION_EXPANTION_USE_FAIL_UNPURCHASED");
+		return false;
+	}
+	if (!CashEmotionManager.getEmotion(packId, emotionId)) return false;
+	const pkt = new PACKET.CZ.REQ_EMOTION_EXPANSION();
+	pkt.packId = packId;
+	pkt.emotionId = emotionId;
+	state.requestTick = now;
+	state.requested = true;
+	Network.sendPacket(pkt);
+	return true;
+}
+/**
+* MM_PLAYER_EMOTION_END: an emotion was drawn, so another may be asked for
+*/
+function onEmotionShown() {
+	state.requested = false;
+}
+/** For tests and a new login */
+function resetRequest() {
+	state.requested = false;
+	state.requestTick = -1e400;
+}
+/**
+* The buy button (ID_CASHEMOTION_BUY) once its question was answered yes
+*
+* @param {number} packId
+*/
+function sendBuyRequest(packId) {
+	const pkt = new PACKET.CZ.REQ_BUY_EMOTION_EXPANSION();
+	pkt.packId = packId;
+	pkt.itemId = CashEmotionManager.purchaseItemId;
+	pkt.price = CashEmotionManager.getPackPrice(packId) & 255;
+	Network.sendPacket(pkt);
+}
+/**
+* ZC_CASH_EMOTION: an emotion of a pack over an actor (AM_CASH_EMOTION)
+*
+* @param {object} pkt - PACKET.ZC.EMOTION_SUCCESS
+*/
+function onCashEmotion(pkt) {
+	onEmotionShown();
+	const entity = EntityManager.get(pkt.GID);
+	if (!entity) return;
+	if (pkt.packID === 0 && pkt.emoteID in Emotions_default.indexes) {
+		entity.attachments.add({
+			frame: Emotions_default.indexes[pkt.emoteID],
+			file: "emotion",
+			play: true,
+			worldOffset: [
+				0,
+				0,
+				4
+			],
+			depth: 5
+		});
+		return;
+	}
+	if (!CashEmotionManager.loaded) {
+		CashEmotionManager.load().then((ok) => ok && showPackEmotion(entity, pkt.packID, pkt.emoteID));
+		return;
+	}
+	showPackEmotion(entity, pkt.packID, pkt.emoteID);
+}
+/**
+* An emotion of a pack over an actor: its own .act's action
+*
+* @param {Entity} entity
+* @param {number} packId
+* @param {number} emotionId
+*/
+function showPackEmotion(entity, packId, emotionId) {
+	const emotion = CashEmotionManager.getEmotion(packId, emotionId);
+	if (!emotion || !emotion.act) return;
+	entity.attachments.add({
+		frame: emotion.actionIndex,
+		completeFile: "data/sprite/" + emotion.act.replace(/\\/g, "/").replace(/\.act$/i, ""),
+		play: true,
+		worldOffset: [
+			0,
+			0,
+			4
+		],
+		depth: 5
+	});
+}
+/**
+* ZC_CASH_EMOTION_USE_RESULT
+*
+* @param {object} pkt - PACKET.ZC.EMOTION_FAIL
+*/
+function onUseResult(pkt) {
+	switch (pkt.result) {
+		case USE_EXPIRED:
+			notice$3("EMSG_EMOTION_EXPANTION_USE_FAIL_DATE");
+			CashEmotionManager.removeOwnedPack(pkt.packID, true);
+			_window?.refreshPackLists();
+			break;
+		case USE_NOT_PURCHASED:
+			notice$3("EMSG_EMOTION_EXPANTION_USE_FAIL_UNPURCHASED");
+			break;
+		case USE_SKILL_LEVEL_TOO_LOW:
+			notice$3("EMSG_EMOTION_USE_FAIL_SKILL_LEVEL");
+			break;
+		default: notice$3("EMSG_EMOTION_EXPANTION_USE_FAIL_UNKNOWN");
+	}
+	onEmotionShown();
+}
+/**
+* ZC_CASH_EMOTION_ACQUIRE: a pack was bought (CCashEmotionMgr::AcquirePack)
+*
+* @param {object} pkt - PACKET.ZC.EMOTION_ACQUIRE
+*/
+function onAcquire(pkt) {
+	if (pkt.packID > 0) {
+		CashEmotionManager.setOwnedPack(pkt.packID, pkt.hasExpireTime ? pkt.expireTime : 0);
+		CashEmotionManager.selectedPackId = -1;
+		_window?.resetLists();
+	}
+	notice$3("EMSG_EMOTION_EXPANTION_BUY_SUCCESS", "#FFFF00");
+}
+/**
+* ZC_CASH_EMOTION_PURCHASE_RESULT: a purchase that failed
+*
+* @param {object} pkt - PACKET.ZC.EMOTION_PURCHASE_RESULT
+*/
+function onPurchaseResult(pkt) {
+	notice$3(PURCHASE_MESSAGES[pkt.result] || "EMSG_EMOTION_EXPANTION_FAIL_UNKNOWN");
+	if (pkt.result === 1 || pkt.result === 5) {
+		refreshSaleSchedule();
+		_window?.refreshPackLists();
+	}
+}
+/**
+* ZC_CASH_EMOTION_LIST: the server's clock and the packs owned
+*
+* @param {object} pkt - PACKET.ZC.EMOTION_LIST
+*/
+function onEmotionList(pkt) {
+	CashEmotionManager.setServerTime(pkt.serverTime);
+	CashEmotionManager.setServerTimeZone(pkt.timeZone);
+	CashEmotionManager.ownedPacks = [];
+	CashEmotionManager.expiry = /* @__PURE__ */ new Map();
+	pkt.packList.forEach((entry) => {
+		CashEmotionManager.setOwnedPack(entry.packID, entry.hasExpireTime ? entry.expireTime : 0);
+	});
+	CashEmotionManager.listReceived = true;
+	CashEmotionManager.removeExpiredPacks();
+	refreshSaleSchedule();
+	_window?.refreshPackLists();
+}
+/**
+* Arm the timer for a sale boundary in server seconds (none for Infinity or a past one)
+*
+* @param {number} nextTime
+*/
+function scheduleSaleBoundary(nextTime) {
+	if (!Number.isFinite(nextTime)) return;
+	const delay = (nextTime - CashEmotionManager.getServerTime()) * 1e3;
+	if (delay > 0) _saleTimer = setTimeout(onSaleBoundary, Math.min(delay, MAX_TIMEOUT));
+}
+/**
+* CEmotionSaleExpireSchedule::Process: a sale started or ended, the packs on sale again, the
+* window's lists and buy button, and the timer for the next one
+*/
+function onSaleBoundary() {
+	_saleTimer = null;
+	const refresh = CashEmotionManager.refreshUnownedPacks();
+	if (refresh.changed && _window) _window.refreshPackLists();
+	scheduleSaleBoundary(refresh.nextTime);
+}
+/**
+* CGameMode::RefreshEmotionSaleSchedule: the packs on sale now, and a timer for the next sale
+* start or end so the Not Purchased list follows them without a new packet
+*
+* @return {{changed: boolean, nextTime: number}}
+*/
+function refreshSaleSchedule() {
+	clearTimeout(_saleTimer);
+	_saleTimer = null;
+	const refresh = CashEmotionManager.refreshUnownedPacks();
+	scheduleSaleBoundary(refresh.nextTime);
+	return refresh;
+}
+/**
+* A character enters the game: the last character's packs and request are forgotten (the
+* loaded client data stays)
+*/
+function resetSession() {
+	clearTimeout(_saleTimer);
+	_saleTimer = null;
+	CashEmotionManager.clearOwnedPacks();
+	resetRequest();
+	if (isSupported$1()) CashEmotionManager.load();
+}
+/**
+* A handler that runs only while the current server's client has the emotion packs
+*
+* @param {function} handler
+* @return {function}
+*/
+function whenSupported(handler) {
+	return (pkt) => {
+		if (isSupported$1()) handler(pkt);
+	};
+}
+/**
+* Hook the packets, once per page whatever the first server's version: a later server
+* may be a newer one
+*/
+/**
+* CSession::ProcessEmotionShortcut: chat text that starts with an emotion's name (m_searchIndex: the
+* basic names, /ok..., and the packs' /ok_<pack>) plays it (CCashEmotionAction_Play, so MM_REQ_EMOTION and its checks); the rest of the
+* text goes nowhere. The client takes the first word, lowercased; pack titles can hold spaces and capitals
+* ("/ok_2023 Chuseok"), so here the longest name the text starts with counts, without case.
+*
+* @param {string} text - with its slash
+* @param {number} [now]
+* @return {boolean} whether the text named an emotion
+*/
+function playSearchedEmotion(text, now = Date.now()) {
+	if (!isSupported$1() || !text) return false;
+	const line = text.trim().toLowerCase();
+	let found = null;
+	let length = 0;
+	for (const [name, entry] of CashEmotionManager.tables.searchIndex) {
+		const key = name.toLowerCase();
+		if (key.length > length && line.startsWith(key) && (line.length === key.length || /\s/.test(line[key.length]))) {
+			found = entry;
+			length = key.length;
+		}
+	}
+	if (!found) return false;
+	playEmotion(found[0], found[1], now);
+	return true;
+}
+function CashEmotionEngine() {
+	resetSession();
+	setEmotionShortcut((text) => playSearchedEmotion(text));
+	Network.hookPacket(PACKET.ZC.EMOTION_SUCCESS, whenSupported(onCashEmotion));
+	Network.hookPacket(PACKET.ZC.EMOTION_FAIL, whenSupported(onUseResult));
+	Network.hookPacket(PACKET.ZC.EMOTION_ACQUIRE, whenSupported(onAcquire));
+	Network.hookPacket(PACKET.ZC.EMOTION_PURCHASE_RESULT, whenSupported(onPurchaseResult));
+	Network.hookPacket(PACKET.ZC.EMOTION_LIST, whenSupported(onEmotionList));
+}
+var MIN_PACKETVER$1, NV_BASIC, SU_BASIC_SKILL, REQUEST_DELAY, USE_EXPIRED, USE_NOT_PURCHASED, USE_SKILL_LEVEL_TOO_LOW, PURCHASE_MESSAGES, _window, state, _saleTimer, MAX_TIMEOUT;
+var init_CashEmotion = __esmMin((() => {
+	init_DBManager();
+	init_Emotions();
+	init_NetworkManager();
+	init_PacketStructure();
+	init_PacketVerManager();
+	init_SessionStorage();
+	init_EntityManager();
+	init_ChatBox();
+	init_SkillList();
+	init_CashEmotionManager();
+	init_ProcessCommand();
+	MIN_PACKETVER$1 = 20230705;
+	NV_BASIC = 1;
+	SU_BASIC_SKILL = 5018;
+	REQUEST_DELAY = 2500;
+	USE_EXPIRED = 0;
+	USE_NOT_PURCHASED = 1;
+	USE_SKILL_LEVEL_TOO_LOW = 2;
+	PURCHASE_MESSAGES = {
+		0: "EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE",
+		1: "EMSG_EMOTION_EXPANTION_FAIL_DATE",
+		2: "EMSG_EMOTION_EXPANTION_FAIL_ALREADY_BUY",
+		3: "EMSG_EMOTION_EXPANTION_FAIL_ANOTHER_SALE_BUY",
+		4: "EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL",
+		5: "EMSG_NOT_YET_SALE_START_TIME"
+	};
+	_window = null;
+	state = {
+		requested: false,
+		requestTick: -1e400
+	};
+	_saleTimer = null;
+	MAX_TIMEOUT = 0x7fffffff;
+	CashEmotionManager.lookupMessage = lookupMessage;
+}));
 // src/Engine/MapEngine/Entity.js
 function maybeTriggerPetHuntingTalk(srcEntity) {
 	if (SessionStorage_default.Entity && srcEntity.GID === SessionStorage_default.Entity.GID && SessionStorage_default.petId && EntityManager.get(SessionStorage_default.petId) && (SessionStorage_default.pet.lastTalk || 0) + 6e4 < Date.now() && Math.random() * 100 < 25) {
@@ -472808,6 +475258,7 @@ function onEntityActionPosition(pkt) {
 * @param {object} pkt - PACKET.ZC.EMOTION
 */
 function onEntityEmotion(pkt) {
+	onEmotionShown();
 	const entity = EntityManager.get(pkt.GID);
 	if (entity && pkt.type in Emotions_default.indexes) entity.attachments.add({
 		frame: Emotions_default.indexes[pkt.type],
@@ -474533,13 +476984,13 @@ function onEntityWillBeHitSub(pkt, dstEntity) {
 	}
 }
 /**
-* Does player have a Token of Siegfried?
+* Can the player stand up where they fell? (a Token of Siegfried or Light of Regene)
 */
 function haveSiegfriedItem() {
-	const itemInfo = InventoryController.getItemById(7621);
-	if (SessionStorage_default.IsPKZone || SessionStorage_default.IsSiegeMode || SessionStorage_default.IsEventPVPMode) return false;
-	else if (itemInfo && itemInfo.count > 0) return true;
-	else return false;
+	return canResurrect((id) => {
+		const item = InventoryController.getItemById(id);
+		return item ? item.count : 0;
+	}, !!(SessionStorage_default.mapState && (SessionStorage_default.mapState.isPKZone || SessionStorage_default.mapState.isSiegeMode || SessionStorage_default.mapState.isEventPVPMode)), StatusIcons_default.getActive().map((status) => status.id));
 }
 /**
 * Add/remove effect when state changes
@@ -474743,6 +477194,7 @@ var init_Entity = __esmMin((() => {
 	init_CartItems();
 	init_ScreenEffectManager();
 	init_StatusEffects();
+	init_Resurrection();
 	init_Pet();
 	init_ArrowFlight();
 	init_StatusEffectTable();
@@ -474760,6 +477212,7 @@ var init_Entity = __esmMin((() => {
 	init_PartyMemberEffect();
 	init_Elemental();
 	init_MonsterSizeEffect();
+	init_CashEmotion();
 	MER_TALK_STATUS = {
 		[StatusConst_default.MER_FLEE]: "FLEE UP!",
 		[StatusConst_default.MER_ATK]: "ATK UP!",
@@ -476275,11 +478728,11 @@ var init_MergeItem$1 = __esmMin((() => {
 * @param {string} path - under the interface folder
 * @return {Promise<string>} its data URI
 */
-function loadBitmap(path) {
-	if (!_bitmaps[path]) _bitmaps[path] = new Promise((resolve) => {
+function loadBitmap$1(path) {
+	if (!_bitmaps$1[path]) _bitmaps$1[path] = new Promise((resolve) => {
 		Client.loadFile(DB.INTERFACE_PATH + path, resolve, () => resolve(""));
 	});
-	return _bitmaps[path];
+	return _bitmaps$1[path];
 }
 /**
 * The check box under (x, y): the 12px strip at the bottom of its cell
@@ -476303,14 +478756,14 @@ function checkAt(x, y) {
 * @param {MouseEvent} event
 * @return {{x: number, y: number}} the point in the window
 */
-function localPoint(base, event) {
+function localPoint$2(base, event) {
 	const rect = base.getBoundingClientRect();
 	return {
 		x: Math.floor(event.clientX - rect.left),
 		y: Math.floor(event.clientY - rect.top)
 	};
 }
-var MSI$7, MERGE_ITEM_ACK, MergeItem, _entries, _columns, _rows, _scrollRow, _size$2, _bitmaps, MergeItem_default;
+var MSI$8, MERGE_ITEM_ACK, MergeItem, _entries, _columns, _rows, _scrollRow, _size$2, _bitmaps$1, MergeItem_default;
 var init_MergeItem = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -476326,7 +478779,7 @@ var init_MergeItem = __esmMin((() => {
 	init_Elements();
 	init_MergeItem$2();
 	init_MergeItem$1();
-	MSI$7 = {
+	MSI$8 = {
 		EA2: 183,
 		SELECT_ITEM_TO_MERGE: 2170,
 		MERGE_ITEM_SUCCESS: 2171,
@@ -476349,7 +478802,7 @@ var init_MergeItem = __esmMin((() => {
 		width: 195,
 		height: 155
 	};
-	_bitmaps = {};
+	_bitmaps$1 = {};
 	MergeItem.init = function init() {
 		const root = this.getRoot();
 		const base = root.querySelector("#MergeItem");
@@ -476360,7 +478813,7 @@ var init_MergeItem = __esmMin((() => {
 		base.addEventListener("mousedown", (event) => {
 			event.stopPropagation();
 			if (event.button !== 0 || event.target.closest("ui-button")) return;
-			const { x, y } = localPoint(base, event);
+			const { x, y } = localPoint$2(base, event);
 			if (y >= 17) this.onClick(x, y, event.ctrlKey);
 		});
 		base.addEventListener("mousemove", (event) => this.onMouseHover(event));
@@ -476440,7 +478893,7 @@ var init_MergeItem = __esmMin((() => {
 	MergeItem.requestMerge = function requestMerge() {
 		const indexes = _entries.filter((entry) => entry.checked).map((entry) => entry.index);
 		if (indexes.length < GRID.MIN_SELECTION) {
-			ChatBox_default.addText(DB.getMessage(MSI$7.SELECT_ITEM_TO_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+			ChatBox_default.addText(DB.getMessage(MSI$8.SELECT_ITEM_TO_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 			return false;
 		}
 		const pkt = new PACKET.CZ.REQ_MERGE_ITEM();
@@ -476457,13 +478910,13 @@ var init_MergeItem = __esmMin((() => {
 	MergeItem.onResult = function onResult(pkt) {
 		switch (pkt.result) {
 			case MERGE_ITEM_ACK.SUCCESS:
-				ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
+				ChatBox_default.addText(DB.getMessage(MSI$8.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
 				if (this.__active && pkt.count > 0) InventoryController.updateItem(pkt.index, pkt.count);
 				break;
 			case MERGE_ITEM_ACK.FAILED_NOT_MERGE:
-				ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+				ChatBox_default.addText(DB.getMessage(MSI$8.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 				break;
-			case MERGE_ITEM_ACK.FAILED_MAX_COUNT: ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_FAILED_MAX_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+			case MERGE_ITEM_ACK.FAILED_MAX_COUNT: ChatBox_default.addText(DB.getMessage(MSI$8.MERGE_ITEM_FAILED_MAX_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 		}
 		if (this.__active) this.remove();
 	};
@@ -476490,14 +478943,14 @@ var init_MergeItem = __esmMin((() => {
 	MergeItem.onMouseHover = function onMouseHover(event) {
 		const root = this.getRoot();
 		const tooltip = root.querySelector(".tooltip");
-		const { x, y } = localPoint(root.querySelector("#MergeItem"), event);
+		const { x, y } = localPoint$2(root.querySelector("#MergeItem"), event);
 		const position = y >= 17 ? itemAt(x, y, _columns, _rows, _scrollRow, _entries.length) : -1;
 		const item = position >= 0 ? InventoryController.getItemByIndex(_entries[position].index) : null;
 		if (!item) {
 			tooltip.style.display = "none";
 			return;
 		}
-		tooltip.textContent = DB.getMessage(MSI$7.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count || 1);
+		tooltip.textContent = DB.getMessage(MSI$8.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count || 1);
 		tooltip.style.color = item.IsIdentified ? "white" : "#AAAAAA";
 		tooltip.style.display = "block";
 		const left = Math.max(-3, Math.min(event.clientX, Renderer.width - tooltip.offsetWidth + 3));
@@ -476576,7 +479029,7 @@ var init_MergeItem = __esmMin((() => {
 			html += `<div class="slot" style="left:${x}px;top:${y}px"></div>`;
 		}
 		slots.innerHTML = html;
-		loadBitmap("basic_interface/itemwin_mid.bmp").then((uri) => {
+		loadBitmap$1("basic_interface/itemwin_mid.bmp").then((uri) => {
 			slots.querySelectorAll(".slot").forEach((slot) => slot.style.backgroundImage = `url(${uri})`);
 		});
 	};
@@ -476611,7 +479064,7 @@ var init_MergeItem = __esmMin((() => {
 			cell.appendChild(check);
 			container.appendChild(cell);
 			const it = DB.getItemInfo(item.ITID);
-			loadBitmap("item/" + (item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName) + ".bmp").then((uri) => icon.style.backgroundImage = `url(${uri})`);
+			loadBitmap$1("item/" + (item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName) + ".bmp").then((uri) => icon.style.backgroundImage = `url(${uri})`);
 		}
 		this.drawChecks();
 	};
@@ -476620,7 +479073,7 @@ var init_MergeItem = __esmMin((() => {
 	*/
 	MergeItem.drawChecks = function drawChecks() {
 		const root = this.getRoot();
-		Promise.all([loadBitmap("checkbox_1.bmp"), loadBitmap("checkbox_0.bmp")]).then(([on, off]) => {
+		Promise.all([loadBitmap$1("checkbox_1.bmp"), loadBitmap$1("checkbox_0.bmp")]).then(([on, off]) => {
 			root.querySelectorAll(".item").forEach((cell) => {
 				const entry = _entries[parseInt(cell.dataset.position, 10)];
 				if (entry) cell.querySelector(".check").style.backgroundImage = `url(${entry.checked ? on : off})`;
@@ -476788,7 +479241,7 @@ function loadTables() {
 		promise: _tables
 	};
 }
-var WIDTH$1, HEIGHT$2, DEFAULT_POSITION, ARROWS, ItemParamChange, _preferences$5, _tables, _tablesGeneration, _itemId, _anchor, _placed, ItemParamChange_default;
+var WIDTH$3, HEIGHT$4, DEFAULT_POSITION$1, ARROWS, ItemParamChange, _preferences$5, _tables, _tablesGeneration, _itemId, _anchor, _placed, ItemParamChange_default;
 var init_ItemParamChange = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -476800,9 +479253,9 @@ var init_ItemParamChange = __esmMin((() => {
 	init_ItemParamChangeLogic();
 	init_ItemParamChange$2();
 	init_ItemParamChange$1();
-	WIDTH$1 = 280;
-	HEIGHT$2 = 34;
-	DEFAULT_POSITION = {
+	WIDTH$3 = 280;
+	HEIGHT$4 = 34;
+	DEFAULT_POSITION$1 = {
 		x: 280,
 		y: 246
 	};
@@ -476844,12 +479297,12 @@ var init_ItemParamChange = __esmMin((() => {
 		let x = _preferences$5.x;
 		let y = _preferences$5.y;
 		if (x === null || y === null) {
-			x = _anchor ? Math.round(_anchor.left) : DEFAULT_POSITION.x;
-			y = _anchor ? Math.round(_anchor.top) - HEIGHT$2 : DEFAULT_POSITION.y;
+			x = _anchor ? Math.round(_anchor.left) : DEFAULT_POSITION$1.x;
+			y = _anchor ? Math.round(_anchor.top) - HEIGHT$4 : DEFAULT_POSITION$1.y;
 		}
-		if (x < 0 || y < 0 || x > Renderer.width - WIDTH$1 || y > Renderer.height - HEIGHT$2) {
-			x = DEFAULT_POSITION.x;
-			y = DEFAULT_POSITION.y;
+		if (x < 0 || y < 0 || x > Renderer.width - WIDTH$3 || y > Renderer.height - HEIGHT$4) {
+			x = DEFAULT_POSITION$1.x;
+			y = DEFAULT_POSITION$1.y;
 		}
 		this._host.style.left = `${x}px`;
 		this._host.style.top = `${y}px`;
@@ -479084,6 +481537,7 @@ function onSkillResult(pkt) {
 			break;
 		case SkillConst_default.NV_BASIC:
 			error = pkt.NUM < 7 ? 159 + pkt.NUM : pkt.NUM == 7 ? 383 : 0;
+			if (pkt.NUM === 1) onEmotionShown();
 			break;
 		case SkillConst_default.AL_WARP:
 			error = 214;
@@ -479720,6 +482174,7 @@ var init_Skill = __esmMin((() => {
 	init_SakuraWeatherEffect();
 	init_CloudWeatherEffect();
 	init_EquipmentPropertiesManager();
+	init_CashEmotion();
 	NUMBER_COLORS = {
 		[EffectConst_default.EF_HPTIME]: 0xff00ff00,
 		[EffectConst_default.EF_SPTIME]: 0xff0000ff,
@@ -480454,14 +482909,14 @@ var init_Mercenary = __esmMin((() => {
 }));
 // src/UI/GUI/BasicButton.js
 function loadImage(name) {
-	if (!_images.has(name)) _images.set(name, new Promise((resolve) => {
+	if (!_images$1.has(name)) _images$1.set(name, new Promise((resolve) => {
 		Client.loadFile(`${DB.INTERFACE_PATH}basic_interface/${name}.bmp`, (data) => resolve(typeof data === "string" ? data : null), () => resolve(null));
 	}));
-	return _images.get(name);
+	return _images$1.get(name);
 }
 function piece(left, width) {
 	const el = document.createElement("div");
-	el.style.cssText = `position:absolute;top:0;left:${left}px;width:${width}px;height:${HEIGHT$1}px;background-repeat:repeat-x;`;
+	el.style.cssText = `position:absolute;top:0;left:${left}px;width:${width}px;height:${HEIGHT$3}px;background-repeat:repeat-x;`;
 	return el;
 }
 function caption() {
@@ -480479,7 +482934,7 @@ function caption() {
 function createBasicButton({ text, width, onClick }) {
 	const element = document.createElement("div");
 	element.className = "basic-button";
-	element.style.cssText = `position:absolute;width:${width}px;height:${HEIGHT$1}px;cursor:pointer;`;
+	element.style.cssText = `position:absolute;width:${width}px;height:${HEIGHT$3}px;cursor:pointer;`;
 	const left = piece(0, EDGE);
 	const mid = piece(EDGE, Math.max(width - 12, 0));
 	const right = piece(width - EDGE, EDGE);
@@ -480491,7 +482946,7 @@ function createBasicButton({ text, width, onClick }) {
 	let disabled = false;
 	function paint() {
 		const look = STATES[disabled ? "disabled" : state];
-		const x = Math.trunc((width - textWidth(label)) / 2);
+		const x = Math.trunc((width - textWidth$1(label)) / 2);
 		const y = Math.trunc(3);
 		[[back, look.back], [front, look.front]].forEach(([el, [color, shift]]) => {
 			el.textContent = label;
@@ -480541,12 +482996,12 @@ function createBasicButton({ text, width, onClick }) {
 		}
 	};
 }
-var HEIGHT$1, EDGE, STATES, _images;
+var HEIGHT$3, EDGE, STATES, _images$1;
 var init_BasicButton = __esmMin((() => {
 	init_DBManager();
 	init_Client();
 	init_TextWrap();
-	HEIGHT$1 = 20;
+	HEIGHT$3 = 20;
 	EDGE = 6;
 	STATES = {
 		normal: {
@@ -480570,7 +483025,7 @@ var init_BasicButton = __esmMin((() => {
 			front: ["#6f6f6f", 1]
 		}
 	};
-	_images = /* @__PURE__ */ new Map();
+	_images$1 = /* @__PURE__ */ new Map();
 }));
 // src/UI/Components/MemorialDungeon/MemorialDungeon.html?raw
 var MemorialDungeon_default$2;
@@ -480596,7 +483051,7 @@ function msg$1([name, id], defaultText) {
 /**
 * One line of text at (x, y), its ^RRGGBB codes as colours
 */
-function drawText(body, x, y, text, markup = true) {
+function drawText$1(body, x, y, text, markup = true) {
 	const line = document.createElement("div");
 	line.className = "line";
 	line.style.left = `${x}px`;
@@ -480609,9 +483064,9 @@ function drawText(body, x, y, text, markup = true) {
 * A line centred across the window
 */
 function drawCentered(body, y, text) {
-	drawText(body, Math.trunc((WIDTH - coloredTextWidth(text)) / 2), y, text);
+	drawText$1(body, Math.trunc((WIDTH$2 - coloredTextWidth(text)) / 2), y, text);
 }
-var MSI$6, MEMORIAL_STATE, WIDTH, HEIGHT, BODY_TOP, COMMAND_DESTROY, MemorialDungeon, _destroyButton, MemorialDungeon_default;
+var MSI$7, MEMORIAL_STATE, WIDTH$2, HEIGHT$2, BODY_TOP, COMMAND_DESTROY, MemorialDungeon, _destroyButton, MemorialDungeon_default;
 var init_MemorialDungeon$1 = __esmMin((() => {
 	init_DBManager();
 	init_SessionStorage();
@@ -480625,7 +483080,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 	init_Elements();
 	init_MemorialDungeon$3();
 	init_MemorialDungeon$2();
-	MSI$6 = {
+	MSI$7 = {
 		TIME_TYPE2: ["MSI_TIME_TYPE2", 1260],
 		STATE: [
 			["MSI_MEMORIAL_DUN_WAITING", 1337],
@@ -480642,8 +483097,8 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 		READY: 1,
 		IN_PROGRESS: 2
 	});
-	WIDTH = 200;
-	HEIGHT = 150;
+	WIDTH$2 = 200;
+	HEIGHT$2 = 150;
 	BODY_TOP = 17;
 	COMMAND_DESTROY = 3;
 	MemorialDungeon = new GUIComponent("MemorialDungeon", MemorialDungeon_default$1);
@@ -480677,7 +483132,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.hide());
 		this.draggable(root.querySelector(".titlebar"));
 		_destroyButton = createBasicButton({
-			text: msg$1(MSI$6.DESTROY, "Destroy instance"),
+			text: msg$1(MSI$7.DESTROY, "Destroy instance"),
 			width: 125,
 			onClick: () => {
 				if (SessionStorage_default.isPartyLeader) {
@@ -480777,25 +483232,25 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 		body.textContent = "";
 		_destroyButton.element.style.display = SessionStorage_default.isPartyLeader && state === MEMORIAL_STATE.READY ? "" : "none";
 		const label = `^4169E1[${name}]^000000`;
-		drawCentered(body, 30, msg$1(MSI$6.STATE[state], "%s").replace("%s", label));
-		if (state === MEMORIAL_STATE.WAITING) drawCentered(body, Math.trunc(66.5), msg$1(MSI$6.PRIORITY, "%d").replace("%d", queue));
+		drawCentered(body, 30, msg$1(MSI$7.STATE[state], "%s").replace("%s", label));
+		if (state === MEMORIAL_STATE.WAITING) drawCentered(body, Math.trunc(66.5), msg$1(MSI$7.PRIORITY, "%d").replace("%d", queue));
 		else if (state === MEMORIAL_STATE.READY) {
 			if (enterLimitTime) {
-				const time = formatClientTime(msg$1(MSI$6.TIME_TYPE2, "%m/%d %H:%M"), enterLimitTime);
-				const text = msg$1(MSI$6.NOTIFY, "%s").replace("%s", time);
+				const time = formatClientTime(msg$1(MSI$7.TIME_TYPE2, "%m/%d %H:%M"), enterLimitTime);
+				const text = msg$1(MSI$7.NOTIFY, "%s").replace("%s", time);
 				const lines = wrapPixelText(text, 180);
 				if (lines.length > 1) {
-					let y = Math.trunc((HEIGHT - lines.length * 17 - 72) / 2) + 40;
+					let y = Math.trunc((HEIGHT$2 - lines.length * 17 - 72) / 2) + 40;
 					lines.forEach((line) => {
-						drawText(body, 10, y, line);
+						drawText$1(body, 10, y, line);
 						y += 17;
 					});
-				} else if (lines.length) drawText(body, Math.trunc((WIDTH - coloredTextWidth(text)) / 2), 55, lines[0]);
+				} else if (lines.length) drawText$1(body, Math.trunc((WIDTH$2 - coloredTextWidth(text)) / 2), 55, lines[0]);
 			}
 		} else if (state === MEMORIAL_STATE.IN_PROGRESS) {
 			if (destroyTime) {
-				drawText(body, 10, 55, msg$1(MSI$6.NOTIFY2, ""), false);
-				drawCentered(body, 75, `^ff0000${formatClientTime(msg$1(MSI$6.TIME_TYPE2, "%m/%d %H:%M"), destroyTime)}^ffffff`);
+				drawText$1(body, 10, 55, msg$1(MSI$7.NOTIFY2, ""), false);
+				drawCentered(body, 75, `^ff0000${formatClientTime(msg$1(MSI$7.TIME_TYPE2, "%m/%d %H:%M"), destroyTime)}^ffffff`);
 			}
 		}
 	};
@@ -480805,7 +483260,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 /**
 * UIM_PUSHINTOCHATHISTORY with 0x64FFFF
 */
-function notice([name, id]) {
+function notice$2([name, id]) {
 	ChatBox_default.addText(DB.getClientMessage(name, id, ""), null, ChatBox_default.FILTER.PUBLIC_LOG, "#FFFF64");
 }
 function refresh$3() {
@@ -480839,7 +483294,7 @@ function onSubscriptionNotify(pkt) {
 		return;
 	}
 	MemorialDungeon_default.close();
-	notice(MSI$5.CANCEL);
+	notice$2(MSI$6.CANCEL);
 }
 /**
 * CGameMode::ReceiveMemorialDungeonInfo: ready to enter until the entry
@@ -480873,9 +483328,9 @@ function onNotify$1(pkt) {
 		return;
 	}
 	MemorialDungeon_default.close();
-	if (pkt.Type === NOTIFY.LIVE_TIMEOUT) notice(MSI$5.LIVE_TIME_OUT);
-	else if (pkt.Type === NOTIFY.ENTER_TIMEOUT) notice(MSI$5.ENTER_TIME_OUT);
-	else if (pkt.Type === NOTIFY.DESTROY_REQUEST) notice(MSI$5.DESTROY_REQUEST);
+	if (pkt.Type === NOTIFY.LIVE_TIMEOUT) notice$2(MSI$6.LIVE_TIME_OUT);
+	else if (pkt.Type === NOTIFY.ENTER_TIMEOUT) notice$2(MSI$6.ENTER_TIME_OUT);
+	else if (pkt.Type === NOTIFY.DESTROY_REQUEST) notice$2(MSI$6.DESTROY_REQUEST);
 }
 /**
 * Initialize
@@ -480886,14 +483341,14 @@ function MemorialDungeonEngine() {
 	Network.hookPacket(PACKET.ZC.MEMORIALDUNGEON_INFO, onInfo);
 	Network.hookPacket(PACKET.ZC.MEMORIALDUNGEON_NOTIFY, onNotify$1);
 }
-var MSI$5, NOTIFY;
+var MSI$6, NOTIFY;
 var init_MemorialDungeon = __esmMin((() => {
 	init_DBManager();
 	init_NetworkManager();
 	init_PacketStructure();
 	init_ChatBox();
 	init_MemorialDungeon$1();
-	MSI$5 = {
+	MSI$6 = {
 		CANCEL: ["MSI_MEMORIAL_DUN_CANCEL", 1345],
 		LIVE_TIME_OUT: ["MSI_MEMORIAL_DUN_LIVE_TIME_OUT", 1346],
 		ENTER_TIME_OUT: ["MSI_MEMORIAL_DUN_ENTER_TIME_OUT", 1347],
@@ -480933,7 +483388,7 @@ function itemNameWidth(width, price, discounted) {
 * @param {function(string): number} [measure]
 * @return {number}
 */
-function vendingNameWidth(windowWidth, priceText, measure = textWidth) {
+function vendingNameWidth(windowWidth, priceText, measure = textWidth$1) {
 	const used = measure("Z") + measure(` ${priceText} `);
 	return Math.min(windowWidth - used - 40 - 66, 130);
 }
@@ -480948,7 +483403,7 @@ function vendingNameWidth(windowWidth, priceText, measure = textWidth) {
 * @param {function(string): number} [measure]
 * @return {string[]} one or two lines
 */
-function itemNameLines(name, width, measure = textWidth) {
+function itemNameLines(name, width, measure = textWidth$1) {
 	const chars = [...String(name)];
 	if (measure(chars.join("")) < width) return [chars.join("")];
 	const lines = [""];
@@ -482404,11 +484859,11 @@ function toEntry$1(item) {
 		}))
 	};
 }
-var MAX_EXCHANGE_COUNT, MSI$4, CASH_POINT_ITEM, ExpandedBarterCart;
+var MAX_EXCHANGE_COUNT, MSI$5, CASH_POINT_ITEM, ExpandedBarterCart;
 var init_ExpandedBarterCart = __esmMin((() => {
 	init_NpcStoreDeals();
 	MAX_EXCHANGE_COUNT = 3e4;
-	MSI$4 = {
+	MSI$5 = {
 		INSUFFICIENT_MONEY: 55,
 		OVER_WEIGHT: 56,
 		EQUIPITEM_OLNY_ONE: 119,
@@ -482511,7 +484966,7 @@ var init_ExpandedBarterCart = __esmMin((() => {
 			if (requested <= 0) return { count: 0 };
 			if (requested > 3e4) return {
 				count: 0,
-				message: { id: MSI$4.LIMIT_BUY_ITEM }
+				message: { id: MSI$5.LIMIT_BUY_ITEM }
 			};
 			const item = this.findItem(id);
 			const limit = item ? item.unlimited ? MAX_EXCHANGE_COUNT : item.value : 0;
@@ -482546,27 +485001,27 @@ var init_ExpandedBarterCart = __esmMin((() => {
 			const item = this.findItem(id);
 			if (!item) return {
 				ok: false,
-				message: { id: MSI$4.EXCHANGED_FAILED }
+				message: { id: MSI$5.EXCHANGED_FAILED }
 			};
 			for (const chunk of item.chunks) {
 				const owned = player.findItem(chunk.ITID, chunk.refine);
 				if (owned && owned.count <= 0) return {
 					ok: false,
-					message: { id: MSI$4.CANNOT_EXCHANGE_ITEMS }
+					message: { id: MSI$5.CANNOT_EXCHANGE_ITEMS }
 				};
 			}
 			if (isOneEach(item.type) && this.findEntry(id)) return {
 				ok: false,
-				message: { id: MSI$4.EQUIPITEM_OLNY_ONE }
+				message: { id: MSI$5.EQUIPITEM_OLNY_ONE }
 			};
 			if (item.type === CASH_POINT_ITEM && this.findEntry(id)) return {
 				ok: false,
-				message: { id: MSI$4.BUY_ONE_AT_A_TIME }
+				message: { id: MSI$5.BUY_ONE_AT_A_TIME }
 			};
 			if (count + this.inCart(id) > 3e4) return {
 				ok: false,
 				message: {
-					id: MSI$4.EXCHANGE_ITEM_CNT,
+					id: MSI$5.EXCHANGE_ITEM_CNT,
 					value: MAX_EXCHANGE_COUNT
 				}
 			};
@@ -482574,12 +485029,12 @@ var init_ExpandedBarterCart = __esmMin((() => {
 				const remaining = Math.trunc(player.maxWeight / 10) - Math.trunc(player.weight / 10) - this.weight();
 				if (Math.trunc(Math.trunc(remaining) / item.factor) < count) return {
 					ok: false,
-					message: { id: MSI$4.OVER_WEIGHT }
+					message: { id: MSI$5.OVER_WEIGHT }
 				};
 			}
 			if (count * item.price + this.total > player.zeny) return {
 				ok: false,
-				message: { id: MSI$4.INSUFFICIENT_MONEY }
+				message: { id: MSI$5.INSUFFICIENT_MONEY }
 			};
 			return { ok: true };
 		}
@@ -482598,8 +485053,8 @@ var init_ExpandedBarterCart = __esmMin((() => {
 			this.entries.forEach((entry) => {
 				if (isSingleItem(entry.type)) slots += 1;
 			});
-			if (slots > player.maxSlots) return { id: MSI$4.EXCEED_LIMITED_ITEMNUM };
-			if (!this.hasRequiredItems(player.inventory)) return { id: MSI$4.NO_ITEM_FOR_EXCHANGE };
+			if (slots > player.maxSlots) return { id: MSI$5.EXCEED_LIMITED_ITEMNUM };
+			if (!this.hasRequiredItems(player.inventory)) return { id: MSI$5.NO_ITEM_FOR_EXCHANGE };
 			const totals = /* @__PURE__ */ new Map();
 			this.entries.forEach((entry) => {
 				totals.set(entry.ITID, (totals.get(entry.ITID) || 0) + entry.value);
@@ -482607,7 +485062,7 @@ var init_ExpandedBarterCart = __esmMin((() => {
 			for (const [ITID, count] of totals) {
 				const owned = player.inventory.find((item) => item.ITID === ITID);
 				if (count + (owned ? owned.count : 0) > 3e4) return {
-					id: MSI$4.LIMIT_HAVE_ITEM_CNT,
+					id: MSI$5.LIMIT_HAVE_ITEM_CNT,
 					value: MAX_EXCHANGE_COUNT
 				};
 			}
@@ -482863,10 +485318,10 @@ function countHTML$1(count, left, top) {
 	return `<div class="count" style="left:${count < 1e3 ? left : 4}px;top:${top}px">${count}</div>`;
 }
 function nameHTML$1(entry) {
-	const lines = itemNameLines(itemName$2(entry.ITID, entry.refine), 100);
+	const lines = itemNameLines(itemName$3(entry.ITID, entry.refine), 100);
 	return `<div class="name${lines.length > 1 ? " wrapped" : ""}">` + lines.map((line) => `<div>${escapeHtml$4(line)}</div>`).join("") + "</div>";
 }
-function itemName$2(ITID, refine) {
+function itemName$3(ITID, refine) {
 	return DB.getItemName({
 		ITID,
 		RefiningLevel: refine,
@@ -482910,7 +485365,7 @@ function costLine$1(chunk, count) {
 		ITID: chunk.ITID,
 		IsIdentified: true
 	});
-	return (chunk.refine > 0 ? `+${chunk.refine} ` : "") + formatMessage(DB.getMessage(MSI$4.BARTERITEM_NAME_COUNT, "%s %d ea"), [name, count]);
+	return (chunk.refine > 0 ? `+${chunk.refine} ` : "") + formatMessage(DB.getMessage(MSI$5.BARTERITEM_NAME_COUNT, "%s %d ea"), [name, count]);
 }
 function showTooltip$1(text, x, y) {
 	const box = showButtonTooltip(text, x, y);
@@ -482933,7 +485388,7 @@ function showBuyTooltip$1(button) {
 	if (!_cart$1) return;
 	const lines = _cart$1.chunks.slice(0, 30).map((chunk) => costLine$1(chunk, chunk.amount));
 	if (_cart$1.chunks.length > 30) lines.push("...");
-	if (_cart$1.total > 0) lines.push(formatMessage(DB.getMessage(MSI$4.TOTAL_NEED_MONEY, "%d"), [_cart$1.total]));
+	if (_cart$1.total > 0) lines.push(formatMessage(DB.getMessage(MSI$5.TOTAL_NEED_MONEY, "%d"), [_cart$1.total]));
 	if (!lines.length) return;
 	const rect = button.getBoundingClientRect();
 	showTooltip$1(lines.join("\n"), rect.left, rect.top - 4 - Math.min(_cart$1.chunks.length, 30) * 16);
@@ -483066,7 +485521,7 @@ var init_ExpandedBarter = __esmMin((() => {
 				rows.querySelectorAll(".row").forEach((r) => r.classList.toggle("selected", r === row));
 				if (side === "list" && row.classList.contains("soldout")) {
 					event.preventDefault();
-					printMessage$1({ id: MSI$4.ITEM_OUT_OF_STOCK });
+					printMessage$1({ id: MSI$5.ITEM_OUT_OF_STOCK });
 				}
 			});
 			rows.addEventListener("contextmenu", (event) => {
@@ -483239,10 +485694,10 @@ function toEntry(item) {
 		location: item.location
 	};
 }
-var MSI$3, BarterCart;
+var MSI$4, BarterCart;
 var init_BarterCart = __esmMin((() => {
 	init_ExpandedBarterCart();
-	MSI$3 = {
+	MSI$4 = {
 		OVER_WEIGHT: 56,
 		EQUIPITEM_OLNY_ONE: 119,
 		SHOPITEMS: 186,
@@ -483354,7 +485809,7 @@ var init_BarterCart = __esmMin((() => {
 			};
 			if (requested > 3e4) return {
 				count: 0,
-				message: { id: MSI$3.LIMIT_BUY_ITEM }
+				message: { id: MSI$4.LIMIT_BUY_ITEM }
 			};
 			const item = this.findItem(id);
 			let limit = item ? item.value : 0;
@@ -483391,20 +485846,20 @@ var init_BarterCart = __esmMin((() => {
 			const item = this.findItem(id);
 			if (!item) return {
 				ok: false,
-				message: { id: MSI$3.EXCHANGED_FAILED }
+				message: { id: MSI$4.EXCHANGED_FAILED }
 			};
 			if (isEquipped(item.currency)) return {
 				ok: false,
-				message: { id: MSI$3.CANNOT_EXCHANGE_ITEMS }
+				message: { id: MSI$4.CANNOT_EXCHANGE_ITEMS }
 			};
 			if (this.inCartById(item.ITID) > 0 && isSingleItem(item.type)) return {
 				ok: false,
-				message: { id: item.type === 18 ? MSI$3.BUY_ONE_AT_A_TIME : MSI$3.EQUIPITEM_OLNY_ONE }
+				message: { id: item.type === 18 ? MSI$4.BUY_ONE_AT_A_TIME : MSI$4.EQUIPITEM_OLNY_ONE }
 			};
 			if (count + this.inCartById(item.ITID) > 3e4) return {
 				ok: false,
 				message: {
-					id: MSI$3.LIMIT_BUY_ITEM2,
+					id: MSI$4.LIMIT_BUY_ITEM2,
 					value: MAX_EXCHANGE_COUNT
 				}
 			};
@@ -483412,7 +485867,7 @@ var init_BarterCart = __esmMin((() => {
 				const remaining = Math.trunc(maxWeight / 10) - Math.trunc(weight / 10) - this.weight();
 				if (Math.trunc(Math.trunc(remaining) / item.weight) < count) return {
 					ok: false,
-					message: { id: MSI$3.OVER_WEIGHT }
+					message: { id: MSI$4.OVER_WEIGHT }
 				};
 			}
 			return { ok: true };
@@ -483435,12 +485890,12 @@ var init_BarterCart = __esmMin((() => {
 			this.entries.forEach((entry) => {
 				if (isSingleItem(entry.type) || owned(entry.ITID) === 0) count++;
 			});
-			if (count > maxSlots) return { id: MSI$3.EXCEED_LIMITED_ITEMNUM };
-			if (this.totals().some((total) => total.amount > owned(total.ITID))) return { id: MSI$3.NO_ITEM_FOR_EXCHANGE };
+			if (count > maxSlots) return { id: MSI$4.EXCEED_LIMITED_ITEMNUM };
+			if (this.totals().some((total) => total.amount > owned(total.ITID))) return { id: MSI$4.NO_ITEM_FOR_EXCHANGE };
 			const counts = /* @__PURE__ */ new Map();
 			this.entries.forEach((entry) => counts.set(entry.ITID, (counts.get(entry.ITID) || 0) + entry.value));
 			for (const [ITID, total] of counts) if (total + owned(ITID) > 3e4) return {
-				id: MSI$3.LIMIT_BUY_ITEM3,
+				id: MSI$4.LIMIT_BUY_ITEM3,
 				value: MAX_EXCHANGE_COUNT
 			};
 			return null;
@@ -483670,10 +486125,10 @@ function countHTML(count) {
 	return `<div class="count" style="left:${count < 1e3 ? 18 : 4}px;top:19px">${count}</div>`;
 }
 function nameHTML(ITID, width) {
-	const lines = itemNameLines(itemName$1(ITID), width);
+	const lines = itemNameLines(itemName$2(ITID), width);
 	return `<div class="name${lines.length > 1 ? " wrapped" : ""}">` + lines.map((line) => `<div>${escapeHtml$4(line)}</div>`).join("") + "</div>";
 }
-function itemName$1(ITID) {
+function itemName$2(ITID) {
 	return DB.getItemName({
 		ITID,
 		IsIdentified: true
@@ -483708,7 +486163,7 @@ function showItemInfo(ITID) {
 }
 /** "name %d ea" (MSI_BARTERITEM_NAME_COUNT) */
 function costLine(ITID, count) {
-	return formatMessage(DB.getMessage(MSI$3.BARTERITEM_NAME_COUNT, "%s %d ea"), [itemName$1(ITID), count]);
+	return formatMessage(DB.getMessage(MSI$4.BARTERITEM_NAME_COUNT, "%s %d ea"), [itemName$2(ITID), count]);
 }
 function showTooltip(text, x, y) {
 	const box = showButtonTooltip(text, x, y);
@@ -484241,14 +486696,29 @@ function onBuyCashResult(pkt) {
 * @param {object} pkt - FAILED_TRADE_BUYING_STORE_TO_SELLER
 */
 function onSellToBuyingStoreResult(pkt) {
-	switch (pkt.Result) {
-		case 6:
-			ChatBox_default.addText(DB.getMessage(1742), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
-			break;
-		case 7:
-			ChatBox_default.addText(DB.getMessage(1740), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
-			break;
-		default: ChatBox_default.addText(DB.getMessage(57), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+	const text = sellToBuyingStoreMessage(pkt.Result, () => {
+		const owned = InventoryController.getItemById(pkt.ITID);
+		return DB.getItemName(owned || {
+			ITID: pkt.ITID,
+			IsIdentified: true
+		});
+	});
+	if (text) ChatBox_default.addText(text, ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+}
+/**
+* Chat line for a failed sale to a buying store, as CGameMode::ReceiveBuyingStoreSellResult
+* prints it: nothing for results it doesn't know
+*
+* @param {number} result - 5 deal failed, 6 more than the buyer wants, 7 buyer lacks zeny
+* @param {function} itemName - name of the item the result is about
+* @return {string|null}
+*/
+function sellToBuyingStoreMessage(result, itemName) {
+	switch (result) {
+		case 5: return DB.getMessage(57);
+		case 6: return DB.getMessage(1747).replace("%s", itemName());
+		case 7: return DB.getMessage(1745);
+		default: return null;
 	}
 }
 /**
@@ -484731,7 +487201,7 @@ function resultItem(entry) {
 		enchantgrade: entry.enchantgrade || 0
 	};
 }
-var MSI$2, SSI_REFRESH, ROW_HEIGHT, ROWS, MAX_IDS, SearchStoreInfo, _page, _hoverRow, _searchType, _searchPending, _matchOption, _statusText, SearchStoreInfo_default;
+var MSI$3, SSI_REFRESH, ROW_HEIGHT, ROWS, MAX_IDS, SearchStoreInfo, _page, _hoverRow, _searchType, _searchPending, _matchOption, _statusText, SearchStoreInfo_default;
 var init_SearchStoreInfo = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -484746,7 +487216,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 	init_Elements();
 	init_SearchStoreInfo$2();
 	init_SearchStoreInfo$1();
-	MSI$2 = {
+	MSI$3 = {
 		REST_OF_SEARCHES: 1802,
 		ENTER_ITEM_NAME: 1809,
 		ITEM_DOES_NOT_EXIST: 1799,
@@ -484844,7 +487314,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 			if (!event.currentTarget.classList.contains("disabled")) this.find();
 		});
 		const card = root.querySelector("input.card");
-		card.title = DB.getMessage(MSI$2.CARD_TOOLTIP, "");
+		card.title = DB.getMessage(MSI$3.CARD_TOOLTIP, "");
 		root.querySelectorAll("input").forEach((input) => {
 			input.addEventListener("input", () => updateEdits(root));
 			input.addEventListener("keydown", (event) => {
@@ -484932,19 +487402,19 @@ var init_SearchStoreInfo = __esmMin((() => {
 		};
 		_searchPending = true;
 		if (!itemName.length) {
-			fail(MSI$2.ENTER_ITEM_NAME);
+			fail(MSI$3.ENTER_ITEM_NAME);
 			return;
 		}
 		const itemIds = searchItemIds(itemName, false, _matchOption);
 		let cardIds = [];
 		if (!itemIds.length) {
-			fail(MSI$2.ITEM_DOES_NOT_EXIST);
+			fail(MSI$3.ITEM_DOES_NOT_EXIST);
 			return;
 		}
 		if (cardName.length) {
 			cardIds = searchItemIds(cardName, true, _matchOption);
 			if (!cardIds.length) {
-				fail(MSI$2.CARD_DOES_NOT_EXIST);
+				fail(MSI$3.CARD_DOES_NOT_EXIST);
 				return;
 			}
 		}
@@ -484954,7 +487424,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 		}
 		const { valid, minPrice, maxPrice } = parsePrices(minText, maxText);
 		if (!valid) {
-			fail(MSI$2.PRICE_INVALID);
+			fail(MSI$3.PRICE_INVALID);
 			return;
 		}
 		const pkt = new PACKET.CZ.SEARCH_STORE_INFO();
@@ -485001,25 +487471,25 @@ var init_SearchStoreInfo = __esmMin((() => {
 					_page = 1;
 					state.results.length = 0;
 					state.hasNext = false;
-					_statusText = DB.getMessage(MSI$2.NOTHING_FOUND, "");
+					_statusText = DB.getMessage(MSI$3.NOTHING_FOUND, "");
 					--state.count;
 					break;
 				case SSI_REFRESH.OVER_MAXCOUNT:
-					_statusText = DB.getMessage(MSI$2.OVER_MAXCOUNT, "");
+					_statusText = DB.getMessage(MSI$3.OVER_MAXCOUNT, "");
 					break;
 				case SSI_REFRESH.SEARCH_CNT:
-					_statusText = DB.getMessage(MSI$2.SEARCH_CNT, "");
+					_statusText = DB.getMessage(MSI$3.SEARCH_CNT, "");
 					break;
 				case SSI_REFRESH.LIMIT_SEARCH_TIME:
-					UIManager.showMessageBox(DB.getMessage(MSI$2.LIMIT_SEARCH_TIME, ""), "ok");
+					UIManager.showMessageBox(DB.getMessage(MSI$3.LIMIT_SEARCH_TIME, ""), "ok");
 					return;
 				case SSI_REFRESH.SSILIST_CLICK_TO_OPEN_STORE:
 					this.setTarget(-1, -1, -1);
-					UIManager.showMessageBox(DB.getMessage(MSI$2.FAIL_OPEN_STORE, ""), "ok");
+					UIManager.showMessageBox(DB.getMessage(MSI$3.FAIL_OPEN_STORE, ""), "ok");
 					return;
 			}
 			_searchPending = false;
-		} else if (!state.results.length && _searchPending) _statusText = DB.getMessage(MSI$2.SEARCHING, "");
+		} else if (!state.results.length && _searchPending) _statusText = DB.getMessage(MSI$3.SEARCHING, "");
 		this.draw();
 	};
 	/**
@@ -485029,7 +487499,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 		const root = this.getRoot();
 		const state = this.state;
 		const results = state.results;
-		root.querySelector(".attempts").textContent = DB.getMessage(MSI$2.REST_OF_SEARCHES, "Attempts: %d").replace("%d", state.count);
+		root.querySelector(".attempts").textContent = DB.getMessage(MSI$3.REST_OF_SEARCHES, "Attempts: %d").replace("%d", state.count);
 		root.querySelector(".status").textContent = _statusText;
 		root.querySelector(".page").textContent = ` ${_page} `;
 		root.querySelector(".pager.prev").style.display = _page > 1 ? "" : "none";
@@ -485100,7 +487570,7 @@ var init_SearchStoreInfo = __esmMin((() => {
 			this.setTarget(-1, -1, entry.AID);
 		};
 		if (this.state.effect) {
-			UIManager.showPromptBox(DB.getMessage(MSI$2.OPEN_SEARCH_STORE, ""), "ok", "cancel", send);
+			UIManager.showPromptBox(DB.getMessage(MSI$3.OPEN_SEARCH_STORE, ""), "ok", "cancel", send);
 			return;
 		}
 		send();
@@ -485408,13 +487878,13 @@ async function createVm$1() {
 * @returns {Promise<boolean>} whether the functions are there
 */
 function load$2() {
-	if (_loading$1 && _generation$1 === DB.generation) return _loading$1;
+	if (_loading$1 && _generation$2 === DB.generation) return _loading$1;
 	if (_vm$1) {
 		_vm$1.global.close();
 		_vm$1 = null;
 	}
 	const generation = DB.generation;
-	_generation$1 = generation;
+	_generation$2 = generation;
 	_loading$1 = (async () => {
 		const vm = await createVm$1();
 		for (const file of FILES$1) {
@@ -485433,7 +487903,7 @@ function load$2() {
 				vm.unmountFile(path);
 			}
 		}
-		if (generation !== _generation$1) {
+		if (generation !== _generation$2) {
 			vm.global.close();
 			return false;
 		}
@@ -485471,7 +487941,7 @@ function call$1(name, ...args) {
 		return [];
 	}
 }
-var FILES$1, _vm$1, _loading$1, _generation$1, StylingShopLua_default;
+var FILES$1, _vm$1, _loading$1, _generation$2, StylingShopLua_default;
 var init_StylingShopLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -485479,7 +487949,7 @@ var init_StylingShopLua = __esmMin((() => {
 	FILES$1 = ["stylingshop/stylingshopinfo_f.lub", "stylingshop/stylingshopinfo.lub"];
 	_vm$1 = null;
 	_loading$1 = null;
-	_generation$1 = -1;
+	_generation$2 = -1;
 	StylingShopLua_default = {
 		load: load$2,
 		call: call$1
@@ -485804,7 +488274,7 @@ function paymentRows(call, info, display, session) {
 		if (zeny) {
 			const total = zeny + totalZeny;
 			if (session.zeny >= total) entry.payable = true;
-			else entry.tooltip = session.zeny + session.bank >= total ? MSI$1.SUGGEST_TO_GO_TO_BANK : MSI$1.BANK_0_MINI;
+			else entry.tooltip = session.zeny + session.bank >= total ? MSI$2.SUGGEST_TO_GO_TO_BANK : MSI$2.BANK_0_MINI;
 		} else entry.payable = !itemId || session.hasItem(itemId);
 		if (entry.payable) {
 			totalZeny += zeny;
@@ -485820,11 +488290,11 @@ function paymentRows(call, info, display, session) {
 			entry.kind = "item";
 			entry.iconItem = rowIconItem(type, display, itemId);
 			if (!entry.payable) {
-				entry.tooltip = MSI$1.NEED_COUPON;
+				entry.tooltip = MSI$2.NEED_COUPON;
 				if (!costumeItemId) entry.kind = "item icon";
 				else if (session.hasItem(costumeItemId)) {
 					entry.kind = "coupon box";
-					entry.tooltip = MSI$1.OPEN_COUPON;
+					entry.tooltip = MSI$2.OPEN_COUPON;
 				}
 			}
 		} else if (type === STYLE.HEAD_PALETTE) entry.kind = "reset";
@@ -485945,7 +488415,7 @@ function parseLikeList(text) {
 	}
 	return styles;
 }
-var STYLE, MSI$1, int, bool, THIRD_OR_HIGHER;
+var STYLE, MSI$2, int, bool, THIRD_OR_HIGHER;
 var init_StylingShopLogic = __esmMin((() => {
 	init_JobClassification();
 	STYLE = Object.freeze({
@@ -485957,7 +488427,7 @@ var init_StylingShopLogic = __esmMin((() => {
 		BOTTOM_ACCESSORY: 6,
 		BODY_STYLE: 7
 	});
-	MSI$1 = Object.freeze({
+	MSI$2 = Object.freeze({
 		SKILL_FAIL: 1575,
 		BANK_3: 2773,
 		BANK_0_MINI: 2780,
@@ -486176,7 +488646,7 @@ function createTabs(root) {
 		button.style.left = "3px";
 		button.style.top = 21 + index * 40 + "px";
 		button.dataset.tip = DB.getMessage(tab.tip);
-		skinButton(button, tab.id === TAB.COSTUME && !costume ? [
+		skinButton(button, tab.id === TAB$2.COSTUME && !costume ? [
 			tab.bmp[0],
 			tab.bmp[0],
 			tab.bmp[0]
@@ -486193,12 +488663,12 @@ function createTabs(root) {
 * UIStylingShopWnd::SendMsg ID_BASE..: the look carries over to the tab opened
 */
 function showTab$1(id) {
-	if (id === TAB.COSTUME && !hasCostumeTab(_session.displayJob)) return;
-	if (_visible !== TAB.FAVORITE && _tabs[_visible].display && _tabs[_visible].el.classList.contains("visible")) copyStyle(_preview, _tabs[_visible].display);
+	if (id === TAB$2.COSTUME && !hasCostumeTab(_session.displayJob)) return;
+	if (_visible !== TAB$2.FAVORITE && _tabs[_visible].display && _tabs[_visible].el.classList.contains("visible")) copyStyle(_preview, _tabs[_visible].display);
 	for (const tab of TABS$1) {
 		const page = _tabs[tab.id];
 		if (tab.id === id) {
-			if (id !== TAB.FAVORITE) copyStyle(page.display, _preview);
+			if (id !== TAB$2.FAVORITE) copyStyle(page.display, _preview);
 			page.el.classList.add("visible");
 			setPressed(page.button, true);
 		} else {
@@ -486289,9 +488759,9 @@ function createDisplayElements(container, width, height, withButtons, display) {
 }
 function createDisplays(root) {
 	for (const id of [
-		TAB.BASE,
-		TAB.ACCESSORY,
-		TAB.COSTUME
+		TAB$2.BASE,
+		TAB$2.ACCESSORY,
+		TAB$2.COSTUME
 	]) {
 		const page = _tabs[id];
 		const display = createDisplay(_session);
@@ -486301,7 +488771,7 @@ function createDisplays(root) {
 		page.view = createDisplayElements(page.el.querySelector(".display"), 243, 226, true, display);
 		page.infoEl = page.el.querySelector(".info");
 	}
-	const costume = _tabs[TAB.COSTUME];
+	const costume = _tabs[TAB$2.COSTUME];
 	const step = (forward) => () => {
 		stepCostume(costume.display, forward);
 		refresh();
@@ -486318,7 +488788,7 @@ function createDisplays(root) {
 * default colour
 */
 function createPalettes(root) {
-	const page = _tabs[TAB.BASE];
+	const page = _tabs[TAB$2.BASE];
 	const container = page.el.querySelector(".palettes");
 	container.innerHTML = "";
 	const count = call("StylingShop_GetSizeInTable", styleTable(STYLE.HEAD_PALETTE, _session.displayJob))[0] | 0;
@@ -486329,7 +488799,7 @@ function createPalettes(root) {
 			let coloring = true;
 			if (isDoram(_session.displayJob)) coloring = call("StylingShop_GetIsColoring_by_goods", display.head)[0] === true;
 			if (coloring) display.headPalette = index + 1;
-			else UIManager.showMessageBox(DB.getMessage(MSI$1.IS_NOT_COLORING_HEAD), "ok");
+			else UIManager.showMessageBox(DB.getMessage(MSI$2.IS_NOT_COLORING_HEAD), "ok");
 		} else display.headPalette = 0;
 		buttons.forEach((button, i) => setPressed(button, i === index));
 		setPressed(defaultButton, index === -1);
@@ -486367,7 +488837,7 @@ function createPalettes(root) {
 * then lower headgear
 */
 function createShowcase(root) {
-	const page = _tabs[TAB.ACCESSORY];
+	const page = _tabs[TAB$2.ACCESSORY];
 	const container = page.el.querySelector(".showcase");
 	container.innerHTML = "";
 	const frames = [];
@@ -486442,7 +488912,7 @@ function toggleAccessory(display, itemId, slot) {
 * The favourites (UIMyStyleWnd::OnCreate, LoadLikeList)
 */
 function createFavorites(root) {
-	const page = _tabs[TAB.FAVORITE];
+	const page = _tabs[TAB$2.FAVORITE];
 	page.el.querySelector(".slots").innerHTML = "";
 	_slots = [null, null];
 	let saved = "";
@@ -486483,7 +488953,7 @@ function createFavorites(root) {
 		const slot = _slots[_selectedSlot];
 		if (slot) {
 			copyStyle(_preview, slot.display);
-			showTab$1(TAB.BASE);
+			showTab$1(TAB$2.BASE);
 		}
 	};
 	page.el.querySelectorAll(".btn.delete").forEach((button) => {
@@ -486494,7 +488964,7 @@ function createFavorites(root) {
 		]);
 		button.onclick = () => {
 			const index = Number(button.dataset.slot);
-			UIManager.showPromptBox(DB.getMessage(MSI$1.DELETE_CHAR), "ok", "cancel", () => {
+			UIManager.showPromptBox(DB.getMessage(MSI$2.DELETE_CHAR), "ok", "cancel", () => {
 				removeSlot(index);
 				refresh();
 			});
@@ -486537,7 +489007,7 @@ function accessoryItemId(table, view) {
 * A favourite's page (UISlotOfMyStyleWnd): its preview, and its costs under it
 */
 function addSlot(index, from) {
-	const page = _tabs[TAB.FAVORITE];
+	const page = _tabs[TAB$2.FAVORITE];
 	const el = document.createElement("div");
 	el.className = "slot";
 	el.style.left = 220 * index + "px";
@@ -486565,7 +489035,7 @@ function removeSlot(index) {
 	saveFavorites();
 }
 function updateSlotButtons() {
-	const page = _tabs[TAB.FAVORITE];
+	const page = _tabs[TAB$2.FAVORITE];
 	if (!page) return;
 	page.el.querySelectorAll(".btn[data-slot]").forEach((button) => {
 		button.classList.toggle("hidden", !_slots[Number(button.dataset.slot)]);
@@ -486578,14 +489048,14 @@ function addFavorite(display, button) {
 	if (button._favorite) return;
 	const index = _slots.findIndex((slot) => !slot);
 	if (index < 0) {
-		button.dataset.tip = DB.getMessage(MSI$1.FAIL_TO_ADD_CHAR_TO_LIKE);
+		button.dataset.tip = DB.getMessage(MSI$2.FAIL_TO_ADD_CHAR_TO_LIKE);
 		return;
 	}
 	display.slotNumber = index;
 	addSlot(index, display);
 	updateSlotButtons();
 	saveFavorites();
-	UIManager.showMessageBox(DB.getMessage(MSI$1.REGISTER_BOOKMARK), "ok");
+	UIManager.showMessageBox(DB.getMessage(MSI$2.REGISTER_BOOKMARK), "ok");
 }
 /**
 * UIMyStyleWnd::SaveLikeList, kept in the browser instead of savedata\LikeListInfoFile.lua
@@ -486602,9 +489072,9 @@ function saveFavorites() {
 */
 function refresh() {
 	const root = StylingShop.getRoot && StylingShop.__active ? StylingShop.getRoot() : null;
-	if (!root || !_tabs[TAB.BASE] || !_tabs[TAB.BASE].display) return;
+	if (!root || !_tabs[TAB$2.BASE] || !_tabs[TAB$2.BASE].display) return;
 	refreshFavoriteButton();
-	if (_visible === TAB.FAVORITE) {
+	if (_visible === TAB$2.FAVORITE) {
 		_slots.forEach((slot) => {
 			if (slot) drawInfo(slot.infoEl, slot.info, slot.display, "narrow", 13);
 		});
@@ -486612,20 +489082,20 @@ function refresh() {
 		setBuyEnabled(root, !!(slot && slot.info.buyable));
 	} else {
 		const page = _tabs[_visible];
-		const narrow = _visible === TAB.ACCESSORY;
+		const narrow = _visible === TAB$2.ACCESSORY;
 		drawInfo(page.infoEl, page.info, page.display, narrow ? "narrow" : "wide", narrow ? 14 : 35);
 		setBuyEnabled(root, page.info.buyable);
 	}
-	if (_visible === TAB.COSTUME) {
-		const job = _tabs[TAB.COSTUME].display.job;
-		_tabs[TAB.COSTUME].el.querySelector(".jobname").textContent = MonsterTable_default[job] || "";
+	if (_visible === TAB$2.COSTUME) {
+		const job = _tabs[TAB$2.COSTUME].display.job;
+		_tabs[TAB$2.COSTUME].el.querySelector(".jobname").textContent = MonsterTable_default[job] || "";
 	}
 }
 /**
 * UIStylingShopWnd::RefreshFavoriteButton: the heart is full for a look already kept
 */
 function refreshFavoriteButton() {
-	if (_visible === TAB.FAVORITE) return;
+	if (_visible === TAB$2.FAVORITE) return;
 	const page = _tabs[_visible];
 	const button = page.view.favorite;
 	const favorite = isSavedStyle(_slots.map((slot) => slot ? slot.display : null), page.display);
@@ -486688,30 +489158,30 @@ function drawInfo(el, info, display, layout, rowHeight) {
 		const text = (value, strike, textColor) => `<div class="text" style="left:${x}px;top:${y}px;color:${textColor || color}"${strike ? " data-strike=\"1\"" : ""}>${escapeHtml(value)}</div>`;
 		switch (row.kind) {
 			case "zeny":
-				html += icon(row.iconItem ? itemIcon(row.iconItem) : "styleshop/icon_zeny.bmp", row.payable);
+				html += icon(row.iconItem ? itemIcon$1(row.iconItem) : "styleshop/icon_zeny.bmp", row.payable);
 				html += text(row.zeny + "Zeny", !row.payable);
 				break;
 			case "item":
-				html += icon(itemIcon(row.iconItem), row.payable);
-				html += text(itemName(row.itemId), !row.payable);
+				html += icon(itemIcon$1(row.iconItem), row.payable);
+				html += text(itemName$1(row.itemId), !row.payable);
 				break;
 			case "item icon":
-				html += icon(itemIcon(row.iconItem), false);
+				html += icon(itemIcon$1(row.iconItem), false);
 				break;
 			case "coupon box":
-				html += icon(itemIcon(row.iconItem), true);
-				html += text(itemName(row.costumeItemId), false);
+				html += icon(itemIcon$1(row.iconItem), true);
+				html += text(itemName$1(row.costumeItemId), false);
 				break;
 			case "reset":
 				html += icon("styleshop/icon_color_off.bmp", true);
-				html += text(DB.getMessage(MSI$1.COLOR_RESET), false, "#5a5a84");
+				html += text(DB.getMessage(MSI$2.COLOR_RESET), false, "#5a5a84");
 				break;
 			case "costume":
 				html += icon("styleshop/icon_zeny.bmp", true);
 				html += text("0Zeny", false, "#5a5a84");
 		}
 	});
-	if (!rows.length && wide) html += `<div class="comment">${escapeHtml(DB.getMessage(MSI$1.OPENING_COMMENT))}</div>`;
+	if (!rows.length && wide) html += `<div class="comment">${escapeHtml(DB.getMessage(MSI$2.OPENING_COMMENT))}</div>`;
 	el.innerHTML = html;
 	el.querySelectorAll("[data-bmp]").forEach((node) => setBmp(node, node.dataset.bmp));
 	el.querySelectorAll("[data-icon]").forEach((node) => setBmp(node, node.dataset.icon, true, !!node.dataset.grey));
@@ -486724,10 +489194,10 @@ function drawInfo(el, info, display, layout, rowHeight) {
 		el.appendChild(line);
 	});
 }
-function itemIcon(itemId) {
+function itemIcon$1(itemId) {
 	return "item/" + (DB.getItemInfo(itemId).identifiedResourceName || "") + ".bmp";
 }
-function itemName(itemId) {
+function itemName$1(itemId) {
 	return DB.getItemInfo(itemId).identifiedDisplayName || "";
 }
 function escapeHtml(text) {
@@ -486787,7 +489257,7 @@ function drawPreview(key, canvas, display) {
 }
 function renderDisplays() {
 	if (!StylingShop.__active || !_session) return;
-	if (_visible === TAB.FAVORITE) _slots.forEach((slot, index) => {
+	if (_visible === TAB$2.FAVORITE) _slots.forEach((slot, index) => {
 		if (slot) drawPreview("slot" + index, slot.view.canvas, slot.display);
 	});
 	else {
@@ -486795,7 +489265,7 @@ function renderDisplays() {
 		drawPreview(_visible, page.view.canvas, page.display);
 	}
 }
-var StylingShop, TAB, TABS$1, ARROW, ARROW_R, _session, _tabs, _visible, _preview, _slots, _selectedSlot, _buyEnabled, _purchase, _prompt, _opening$1, _bmpCache, call, escapeAttr, _entities, _animation$1, _cleanColor$1, _savedColor$1, StylingShop_default;
+var StylingShop, TAB$2, TABS$1, ARROW, ARROW_R, _session, _tabs, _visible, _preview, _slots, _selectedSlot, _buyEnabled, _purchase, _prompt, _opening$1, _bmpCache, call, escapeAttr, _entities, _animation$1, _cleanColor$1, _savedColor$1, StylingShop_default;
 var init_StylingShop = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -486822,7 +489292,7 @@ var init_StylingShop = __esmMin((() => {
 	StylingShop = new GUIComponent("StylingShop", StylingShop_default$1);
 	StylingShop.render = () => StylingShop_default$2;
 	StylingShop.captureKeyEvents = true;
-	TAB = Object.freeze({
+	TAB$2 = Object.freeze({
 		BASE: "base",
 		ACCESSORY: "accessory",
 		COSTUME: "costume",
@@ -486830,40 +489300,40 @@ var init_StylingShop = __esmMin((() => {
 	});
 	TABS$1 = [
 		{
-			id: TAB.BASE,
+			id: TAB$2.BASE,
 			bmp: [
 				"tab_hair_off",
 				"tab_hair_off",
 				"tab_hair_on"
 			],
-			tip: MSI$1.BASICSTYLE
+			tip: MSI$2.BASICSTYLE
 		},
 		{
-			id: TAB.ACCESSORY,
+			id: TAB$2.ACCESSORY,
 			bmp: [
 				"tab_accessories_off",
 				"tab_accessories_off_over",
 				"tab_accessories_on"
 			],
-			tip: MSI$1.ACCESSORYWND
+			tip: MSI$2.ACCESSORYWND
 		},
 		{
-			id: TAB.COSTUME,
+			id: TAB$2.COSTUME,
 			bmp: [
 				"tab_2ndcostume_off",
 				"tab_2ndcostume_on_over",
 				"tab_2ndcostume_on"
 			],
-			tip: MSI$1.SECOND_COSTUMEWND
+			tip: MSI$2.SECOND_COSTUMEWND
 		},
 		{
-			id: TAB.FAVORITE,
+			id: TAB$2.FAVORITE,
 			bmp: [
 				"tab_favorite_off",
 				"tab_favorite_off_over",
 				"tab_favorite_on"
 			],
-			tip: MSI$1.LIKELISTWND
+			tip: MSI$2.LIKELISTWND
 		}
 	];
 	ARROW = [
@@ -486878,7 +489348,7 @@ var init_StylingShop = __esmMin((() => {
 	];
 	_session = null;
 	_tabs = {};
-	_visible = TAB.BASE;
+	_visible = TAB$2.BASE;
 	_preview = null;
 	_slots = [null, null];
 	_selectedSlot = 0;
@@ -486907,7 +489377,7 @@ var init_StylingShop = __esmMin((() => {
 	*/
 	StylingShop.create = function create() {
 		_session = sessionLook$1();
-		_visible = TAB.BASE;
+		_visible = TAB$2.BASE;
 		_selectedSlot = 0;
 		this.append();
 		this._host.style.left = Math.max(0, Math.floor((window.innerWidth - 480) / 2)) + "px";
@@ -486919,10 +489389,10 @@ var init_StylingShop = __esmMin((() => {
 		createPalettes(root);
 		createShowcase(root);
 		createFavorites(root);
-		const zeny = DB.getMessage(MSI$1.BANK_3) + " " + Number(_session.zeny).toLocaleString("en-US") + "z";
+		const zeny = DB.getMessage(MSI$2.BANK_3) + " " + Number(_session.zeny).toLocaleString("en-US") + "z";
 		root.querySelector(".onhand").textContent = zeny;
 		_preview = createDisplay(_session);
-		showTab$1(TAB.BASE);
+		showTab$1(TAB$2.BASE);
 		Renderer.render(renderDisplays);
 	};
 	StylingShop.init = function init() {
@@ -486975,12 +489445,12 @@ var init_StylingShop = __esmMin((() => {
 			const bought = _purchase && _purchase.slot ? _slots.indexOf(_purchase.slot) : -1;
 			_purchase = null;
 			if (bought >= 0) removeSlot(bought);
-			UIManager.showMessageBox(DB.getMessage(MSI$1.SUCCESS).replace(/\\n/g, "\n"), "ok");
+			UIManager.showMessageBox(DB.getMessage(MSI$2.SUCCESS).replace(/\\n/g, "\n"), "ok");
 			this.close();
 		} else if (flag === 1 || flag === 2) {
 			_purchase = null;
 			refresh();
-			UIManager.showMessageBox(DB.getMessage(MSI$1.SKILL_FAIL), "ok");
+			UIManager.showMessageBox(DB.getMessage(MSI$2.SKILL_FAIL), "ok");
 		}
 	};
 	/**
@@ -486988,14 +489458,14 @@ var init_StylingShop = __esmMin((() => {
 	*/
 	StylingShop.buy = function buy() {
 		if (!_buyEnabled || _purchase) return;
-		const slot = _visible === TAB.FAVORITE ? _slots[_selectedSlot] : null;
-		const source = _visible === TAB.FAVORITE ? slot : _tabs[_visible];
+		const slot = _visible === TAB$2.FAVORITE ? _slots[_selectedSlot] : null;
+		const source = _visible === TAB$2.FAVORITE ? slot : _tabs[_visible];
 		const fields = source && styleChange(call, source.info, source.display, _session);
 		if (!fields) return;
 		const purchase = { slot };
 		_purchase = purchase;
 		setBusy(true);
-		_prompt = UIManager.showPromptBox(DB.getMessage(MSI$1.ADJUST_NEW_CHAR_STYLE), "ok", "cancel", () => {
+		_prompt = UIManager.showPromptBox(DB.getMessage(MSI$2.ADJUST_NEW_CHAR_STYLE), "ok", "cancel", () => {
 			if (!this.__active || _purchase !== purchase) return;
 			_prompt = null;
 			setBusy(false);
@@ -487175,13 +489645,13 @@ async function createVm() {
 * @returns {Promise<boolean>} whether the lua is there
 */
 function load$1() {
-	if (_loading && _generation === DB.generation) return _loading;
+	if (_loading && _generation$1 === DB.generation) return _loading;
 	if (_vm) {
 		_vm.global.close();
 		_vm = null;
 	}
 	const generation = DB.generation;
-	_generation = generation;
+	_generation$1 = generation;
 	_loading = (async () => {
 		const vm = await createVm();
 		let ran = 0;
@@ -487202,7 +489672,7 @@ function load$1() {
 				vm.unmountFile(path);
 			}
 		}
-		if (generation !== _generation) {
+		if (generation !== _generation$1) {
 			vm.global.close();
 			return false;
 		}
@@ -487250,7 +489720,7 @@ function lists(sex, job) {
 	const doram = DB.isDoram(job);
 	return TABS.map((tab) => filterTabEntries(readTable(tableName(tab.table, sex), tab.byJob ? job : void 0), tab, doram));
 }
-var FILES, _vm, _loading, _generation, DressRoomLua_default;
+var FILES, _vm, _loading, _generation$1, DressRoomLua_default;
 var init_DressRoomLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -487260,7 +489730,7 @@ var init_DressRoomLua = __esmMin((() => {
 	FILES = ["dressroom/dress_f.lub", "dressroom/jobdresslist.lub"];
 	_vm = null;
 	_loading = null;
-	_generation = -1;
+	_generation$1 = -1;
 	DressRoomLua_default = {
 		load: load$1,
 		lists
@@ -487345,12 +489815,12 @@ function hoverOption(index) {
 * @param {number} tab
 */
 function showTab(tab) {
-	_tab = tab;
+	_tab$1 = tab;
 	const root = DressRoom.getRoot();
 	root.querySelector(".combo .label").textContent = DB.getMessage(TABS[tab].msg);
 	const list = root.querySelector(".list");
 	list.textContent = "";
-	_lists[tab].forEach((entry, index) => {
+	_lists$1[tab].forEach((entry, index) => {
 		const row = document.createElement("div");
 		row.className = "row" + (index === _selected[tab] ? " selected" : "");
 		row.dataset.index = String(index);
@@ -487363,7 +489833,7 @@ function showTab(tab) {
 * What the preview wears (DrawCharacterPreview)
 */
 function previewLook() {
-	const value = (index) => selectedValue(_lists[index], _selected[index]);
+	const value = (index) => selectedValue(_lists$1[index], _selected[index]);
 	const costume = value(3);
 	let body = 0;
 	if (costume > 0) body = PacketVerManager_default.value > 20231220 ? secondCostumeJob(_look.job) : 1;
@@ -487417,7 +489887,7 @@ function renderPreview() {
 	entity.renderEntity(ctx);
 	entity.effectColor.set(_savedColor);
 }
-var DressRoom, _look, _lists, _selected, _tab, _direction, _entity, _opening, _animation, _cleanColor, _savedColor, DressRoom_default;
+var DressRoom, _look, _lists$1, _selected, _tab$1, _direction, _entity, _opening, _animation, _cleanColor, _savedColor, DressRoom_default;
 var init_DressRoom = __esmMin((() => {
 	init_Client();
 	init_DBManager();
@@ -487440,7 +489910,7 @@ var init_DressRoom = __esmMin((() => {
 	DressRoom.render = () => DressRoom_default$2;
 	DressRoom.captureKeyEvents = true;
 	_look = null;
-	_lists = [
+	_lists$1 = [
 		[],
 		[],
 		[],
@@ -487452,7 +489922,7 @@ var init_DressRoom = __esmMin((() => {
 		0,
 		0
 	];
-	_tab = 0;
+	_tab$1 = 0;
 	_direction = 0;
 	_entity = null;
 	_opening = 0;
@@ -487481,9 +489951,9 @@ var init_DressRoom = __esmMin((() => {
 		DressRoomLua_default.load().then(() => {
 			if (opening !== _opening || this.__active || !SessionStorage_default.Entity) return;
 			_look = sessionLook();
-			_lists = DressRoomLua_default.lists(_look.sex, _look.displayJob);
-			_selected = TABS.map((tab, index) => findEntryIndex(_lists[index], _look[tab.look]));
-			_tab = 0;
+			_lists$1 = DressRoomLua_default.lists(_look.sex, _look.displayJob);
+			_selected = TABS.map((tab, index) => findEntryIndex(_lists$1[index], _look[tab.look]));
+			_tab$1 = 0;
 			_direction = 0;
 			this.append();
 			this._host.style.left = Math.max(0, Math.floor((Renderer.width - 640) / 2) + 200) + "px";
@@ -487524,7 +489994,7 @@ var init_DressRoom = __esmMin((() => {
 		root.querySelector(".list").addEventListener("mousedown", (event) => {
 			const row = event.target.closest(".row");
 			if (row) {
-				_selected[_tab] = Number(row.dataset.index);
+				_selected[_tab$1] = Number(row.dataset.index);
 				root.querySelectorAll(".list .row.selected").forEach((el) => el.classList.remove("selected"));
 				row.classList.add("selected");
 			}
@@ -489261,7 +491731,7 @@ var init_EntryQueueRequest = __esmMin((() => {
 	EntryQueueRequest.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$15.REQUEST_JOIN);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$16.REQUEST_JOIN);
 		root.querySelector(".ok").addEventListener("click", () => this.answer(true));
 		root.querySelector(".cancel").addEventListener("click", () => this.answer(false));
 	};
@@ -489271,13 +491741,13 @@ var init_EntryQueueRequest = __esmMin((() => {
 		this._host.style.top = top + "px";
 		const current = queueState.applied;
 		setViewerText(this.getRoot().querySelector(".viewer"), [
-			current ? format$1(MSI$15.START, current.displayName) : "",
-			DB.getMessage(MSI$15.DOYOU_MOVE),
+			current ? format$1(MSI$16.START, current.displayName) : "",
+			DB.getMessage(MSI$16.DOYOU_MOVE),
 			"",
-			DB.getMessage(MSI$15.WARNINGMSG1),
-			DB.getMessage(MSI$15.WARNINGMSG1 + 1),
-			DB.getMessage(MSI$15.WARNINGMSG1 + 2),
-			DB.getMessage(MSI$15.WARNINGMSG1 + 3)
+			DB.getMessage(MSI$16.WARNINGMSG1),
+			DB.getMessage(MSI$16.WARNINGMSG1 + 1),
+			DB.getMessage(MSI$16.WARNINGMSG1 + 2),
+			DB.getMessage(MSI$16.WARNINGMSG1 + 3)
 		]);
 		_start = Date.now();
 		this.tick();
@@ -489293,7 +491763,7 @@ var init_EntryQueueRequest = __esmMin((() => {
 			this.answer(false);
 			return;
 		}
-		this.getRoot().querySelector(".countdown").textContent = format$1(MSI$15.WAITTIME_D, remaining);
+		this.getRoot().querySelector(".countdown").textContent = format$1(MSI$16.WAITTIME_D, remaining);
 	};
 	/**
 	* OK goes to the battle, cancel declines; both close the waiting window too
@@ -489381,7 +491851,7 @@ function onApplyResult(pkt) {
 		setApplied(pkt.name);
 		showStandby();
 		SoundManager.play("se_btg_request.wav");
-		queueNotice(MSI$15.MSG_REQUEST_JOINWAIT, COLOR_QUEUE);
+		queueNotice(MSI$16.MSG_REQUEST_JOINWAIT, COLOR_QUEUE);
 		return;
 	}
 	if (APPLY_ERRORS[pkt.result]) messageBox(APPLY_ERRORS[pkt.result]);
@@ -489413,22 +491883,22 @@ function onStatus(pkt) {
 function onCancelResult(pkt) {
 	switch (pkt.result) {
 		case NOTICE.CANCELLED:
-			messageBox(MSI$15.MSG_CANCEL_JOINWAIT);
+			messageBox(MSI$16.MSG_CANCEL_JOINWAIT);
 			EntryQueueStandby_default.remove();
 			queueState.ready = 0;
 			break;
 		case NOTICE.WRONG_NAME:
-			messageBox(MSI$15.MSG_WRONG_NAME);
+			messageBox(MSI$16.MSG_WRONG_NAME);
 			break;
 		case NOTICE.NOT_RANKED:
-			messageBox(MSI$15.MSG_NOTRANK);
+			messageBox(MSI$16.MSG_NOTRANK);
 			break;
 		case NOTICE.FAIL_CHOICE:
-			messageBox(MSI$15.MSG_FAIL_CHOICE);
+			messageBox(MSI$16.MSG_FAIL_CHOICE);
 			EntryQueueStandby_default.remove();
 			queueState.ready = 0;
 	}
-	queueNotice(MSI$15.MSG_CANCEL_JOIN, COLOR_CANCEL);
+	queueNotice(MSI$16.MSG_CANCEL_JOIN, COLOR_CANCEL);
 	if (!queueState.ready) forgetApplication();
 }
 /**
@@ -489437,8 +491907,8 @@ function onCancelResult(pkt) {
 * @param {object} pkt - PACKET.ZC.REPLY_ACK_ENTRY_QUEUE_ADMISSION
 */
 function onResultNotice(pkt) {
-	if (pkt.result === NOTICE.WRONG_NAME) messageBox(MSI$15.MSG_WRONG_NAME);
-	else if (pkt.result === NOTICE.NOT_RANKED) messageBox(MSI$15.MSG_NOTRANK);
+	if (pkt.result === NOTICE.WRONG_NAME) messageBox(MSI$16.MSG_WRONG_NAME);
+	else if (pkt.result === NOTICE.NOT_RANKED) messageBox(MSI$16.MSG_NOTRANK);
 }
 /**
 * OnReady: the battleground is ready, go now?
@@ -489451,7 +491921,7 @@ function onReady(pkt) {
 		if (EntryQueueRequest_default.__active || queueState.queueName !== pkt.name) return;
 		EntryQueueRequest_default.append();
 		SoundManager.play("se_btg_ready.wav");
-		queueNotice(MSI$15.MSG_DOYOU_JOIN, COLOR_QUEUE);
+		queueNotice(MSI$16.MSG_DOYOU_JOIN, COLOR_QUEUE);
 	});
 }
 /**
@@ -489511,7 +491981,7 @@ function sendCancel() {
 */
 function sendAdmissionReply(accept) {
 	EntryQueueStandby_default.remove();
-	if (accept) ChatBox_default.addText(DB.getMessage(MSI$15.WAIT_PLAYER), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.BATTLEFIELD, COLOR_WAIT);
+	if (accept) ChatBox_default.addText(DB.getMessage(MSI$16.WAIT_PLAYER), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.BATTLEFIELD, COLOR_WAIT);
 	else queueState.ready = 0;
 	if (!queueState.queueName) return;
 	const pkt = new PACKET.CZ.REPLY_LOBBY_ADMISSION();
@@ -489547,16 +492017,16 @@ var init_EntryQueue = __esmMin((() => {
 	init_EntryQueueData();
 	APPLY_ACCEPT = 1;
 	APPLY_ERRORS = {
-		2: MSI$15.MSG_FULL,
-		3: MSI$15.MSG_UNKNOWN_NAME,
-		4: MSI$15.MSG_UNKNOWN_TYPE,
-		5: MSI$15.MSG_MAXOVER,
-		6: MSI$15.MSG_JOIN_NOTLEVEL,
-		7: MSI$15.MSG_JOIN_OVERLAP,
-		8: MSI$15.MSG_RESTART,
-		9: MSI$15.MSG_JOIN_ONLYBOSS,
-		10: MSI$15.MSG_NOTJOB,
-		15: MSI$15.MSG_BUSY_PARTYMEMBER
+		2: MSI$16.MSG_FULL,
+		3: MSI$16.MSG_UNKNOWN_NAME,
+		4: MSI$16.MSG_UNKNOWN_TYPE,
+		5: MSI$16.MSG_MAXOVER,
+		6: MSI$16.MSG_JOIN_NOTLEVEL,
+		7: MSI$16.MSG_JOIN_OVERLAP,
+		8: MSI$16.MSG_RESTART,
+		9: MSI$16.MSG_JOIN_ONLYBOSS,
+		10: MSI$16.MSG_NOTJOB,
+		15: MSI$16.MSG_BUSY_PARTYMEMBER
 	};
 	NOTICE = {
 		CANCELLED: 1,
@@ -489672,6 +492142,3702 @@ var init_Achievement = __esmMin((() => {
 	init_AchievementTracking();
 	init_EffectConst();
 	init_EffectManager();
+}));
+// src/UI/Components/CashEmotionList/CashEmotionLayout.js
+/**
+* UICashEmotionListChildWnd_Basic::Refresh: from (15, 4)
+*
+* @param {number} index
+* @return {{x: number, y: number}}
+*/
+function basicPiecePosition(index) {
+	return {
+		x: 15 + index % 5 * 47,
+		y: 4 + Math.floor(index / 5) * 47
+	};
+}
+/**
+* UICashEmotionPack::SetPack: from (8, 63) inside the pack
+*
+* @param {number} index
+* @return {{x: number, y: number}}
+*/
+function packPiecePosition(index) {
+	return {
+		x: 8 + index % 5 * 47,
+		y: 63 + Math.floor(index / 5) * 47
+	};
+}
+/**
+* UICashEmotionPack_Search::SetResults: from (8, 39); a new row only when a
+* result is left for it. 50px under the last row, or 10 with no results.
+*
+* @param {number} count
+* @return {{height: number, positions: Array<{x: number, y: number}>}}
+*/
+function searchPackLayout(count) {
+	const positions = [];
+	let x = 8;
+	let y = 39;
+	for (let index = 0; index < count; index++) {
+		positions.push({
+			x,
+			y
+		});
+		if (index % 5 === 4 && index + 1 < count) {
+			y += 47;
+			x = 8;
+		} else x += 47;
+	}
+	return {
+		height: y + (count > 0 ? 50 : 10),
+		positions
+	};
+}
+/**
+* UIScrollWnd::UpdateScrollRange and UIScrollBar's thumb, for a list with
+* content down to bottom (no horizontal bar in these lists)
+*
+* @param {number} bottom - the lowest child's bottom edge
+* @param {number} position - scroll position wanted
+* @param {number} [height] - the list's height
+* @return {{scrollable: boolean, maximum: number, position: number, thumbOffset: number, thumbLength: number}}
+*/
+function scrollState(bottom, position, height = LIST.height) {
+	const scrollable = bottom > height;
+	const view = height;
+	const total = Math.max(bottom, view);
+	const maximum = scrollable ? total - view : 0;
+	const clamped = Math.min(Math.max(position, 0), maximum);
+	const track = height - 2 * SCROLLBAR.arrow;
+	const thumbLength = Math.max(2, Math.max(8, Math.trunc(track * view / total)));
+	const travel = track - thumbLength;
+	return {
+		scrollable,
+		maximum,
+		position: clamped,
+		thumbOffset: maximum ? Math.trunc(travel * clamped / maximum) : 0,
+		thumbLength,
+		travel
+	};
+}
+/**
+* UICashEmotionScrollBar::Paint: the thumb's top, middle tiles and bottom.
+* The top piece starts 2px into the up arrow, the bottom ends 2px into the
+* down one.
+*
+* @param {{thumbOffset: number, thumbLength: number}} state
+* @param {number} [pieceHeight] - scrollbar_top/mid/bottom are 3px tall
+* @return {{top: number, middle: Array<number>, bottom: number}}
+*/
+function thumbPieces(state, pieceHeight = 3) {
+	const top = state.thumbOffset + SCROLLBAR.arrow - 2;
+	const end = top - pieceHeight + state.thumbLength + 4;
+	const middle = [];
+	for (let y = top + pieceHeight; y < end; y += pieceHeight) middle.push(y);
+	return {
+		top,
+		middle,
+		bottom: end
+	};
+}
+var LIST, PACK, SCROLLBAR;
+var init_CashEmotionLayout = __esmMin((() => {
+	LIST = {
+		x: 28,
+		y: 47,
+		width: 271,
+		height: 303
+	};
+	PACK = {
+		x: 9,
+		width: 243,
+		height: 159
+	};
+	SCROLLBAR = {
+		width: 11,
+		arrow: 13,
+		step: 135,
+		wheel: 15
+	};
+}));
+// src/UI/Components/CashEmotionList/CashEmotionList.html?raw
+var CashEmotionList_default$2;
+var init_CashEmotionList$2 = __esmMin((() => {
+	CashEmotionList_default$2 = "<div id=\"CashEmotionList\">\r\n	<div class=\"panel\"></div>\r\n	<div class=\"line\"></div>\r\n	<div class=\"btnbar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/btnbar_left2.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/btnbar_mid2.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/btnbar_right2.bmp\"></ui-image></div>\r\n	</div>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<div class=\"title\"></div>\r\n	</div>\r\n	<div class=\"base\"><ui-image src=\"basic_interface/sys_base_off.bmp\"></ui-image></div>\r\n	<ui-button\r\n		class=\"sys-close\"\r\n		bg=\"basic_interface/sys_close_off.bmp\"\r\n		hover=\"basic_interface/sys_close_on.bmp\"\r\n		down=\"basic_interface/sys_close_on.bmp\"\r\n	></ui-button>\r\n\r\n	<div class=\"tabs\">\r\n		<div class=\"tab\" data-tab=\"1\"></div>\r\n		<div class=\"tab\" data-tab=\"2\"></div>\r\n		<div class=\"tab\" data-tab=\"3\"></div>\r\n		<div class=\"tab\" data-tab=\"4\"></div>\r\n	</div>\r\n\r\n	<div class=\"edit-outline\"></div>\r\n	<input class=\"search-edit\" maxlength=\"20\" spellcheck=\"false\" autocomplete=\"off\" />\r\n	<div class=\"button back\" data-name=\"btn_arrowback\"></div>\r\n	<div class=\"button search\" data-name=\"btn_search\" data-disable=\"1\"></div>\r\n	<div class=\"button shortcut\" data-name=\"btn_shortui\"></div>\r\n	<div class=\"button buy\" data-name=\"btn_buy\" data-disable=\"1\"></div>\r\n\r\n	<div class=\"list\">\r\n		<div class=\"content\"></div>\r\n		<div class=\"scrollbar\">\r\n			<div class=\"arrow up\"></div>\r\n			<div class=\"thumb\">\r\n				<div class=\"thumb-top\"></div>\r\n				<div class=\"thumb-mid\"></div>\r\n				<div class=\"thumb-bottom\"></div>\r\n			</div>\r\n			<div class=\"arrow down\"></div>\r\n		</div>\r\n	</div>\r\n\r\n	<div class=\"period\"></div>\r\n</div>\r\n";
+}));
+// src/UI/Components/CashEmotionList/CashEmotionList.css?raw
+var CashEmotionList_default$1;
+var init_CashEmotionList$1 = __esmMin((() => {
+	CashEmotionList_default$1 = "/*\r\n * UICashEmotionListWnd (WID_CASHEMOTIONLISTWND): 298x380, the tabs hang in\r\n * the transparent 29px on the left; everything else starts at x 29.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#CashEmotionList {\r\n	position: relative;\r\n	width: 298px;\r\n	height: 380px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#CashEmotionList .bmp,\r\n#CashEmotionList .piece,\r\n#CashEmotionList .button,\r\n#CashEmotionList .tab {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* DrawPanelBackgroundAt(29, 17, 268): white, its sides in palette (14, 6) */\r\n#CashEmotionList .panel {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 17px;\r\n	width: 268px;\r\n	height: 363px;\r\n	box-sizing: border-box;\r\n	background: #ffffff;\r\n	border-left: 1px solid #c8c8c8;\r\n	border-right: 1px solid #c8c8c8;\r\n}\r\n\r\n/* FillRegion(29, 46, 268, 1) under the search row */\r\n#CashEmotionList .line {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 46px;\r\n	width: 268px;\r\n	height: 1px;\r\n	background: #cecece;\r\n}\r\n\r\n/* DrawButtonBarAt(2, 29, 268, 1): btnbar_left2, btnbar_right2, then the\r\n   btnbar_mid2 tiles over the right one's first 5px */\r\n#CashEmotionList .btnbar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 351px;\r\n	width: 268px;\r\n	height: 29px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .btnbar .piece {\r\n	top: 0;\r\n	height: 29px;\r\n}\r\n#CashEmotionList .btnbar .left {\r\n	left: 0;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .right {\r\n	left: 247px;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .mid {\r\n	left: 21px;\r\n	width: 231px;\r\n	background-repeat: repeat-x;\r\n}\r\n\r\n/* DrawTitleBarAt(29, 268): the same, titlebar_mid over titlebar_right's first 8px */\r\n#CashEmotionList .titlebar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 0;\r\n	width: 268px;\r\n	height: 17px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .titlebar .piece {\r\n	top: 0;\r\n	height: 17px;\r\n}\r\n#CashEmotionList .titlebar .left {\r\n	left: 0;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .right {\r\n	left: 256px;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .mid {\r\n	left: 12px;\r\n	width: 252px;\r\n	background-repeat: repeat-x;\r\n}\r\n/* the title at (18, 3) with a white shadow 1px under and right */\r\n#CashEmotionList .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* AddBaseButton at (32, 3), AddCloseButton at width - 14 */\r\n#CashEmotionList .base {\r\n	position: absolute;\r\n	left: 32px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#CashEmotionList .sys-close {\r\n	position: absolute;\r\n	left: 284px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* UIBmpRadioBtn2: 30x66 at (0, 46 + 66 n) */\r\n#CashEmotionList .tab {\r\n	left: 0;\r\n	width: 30px;\r\n	height: 66px;\r\n}\r\n#CashEmotionList .tab[data-tab='1'] {\r\n	top: 46px;\r\n}\r\n#CashEmotionList .tab[data-tab='2'] {\r\n	top: 112px;\r\n}\r\n#CashEmotionList .tab[data-tab='3'] {\r\n	top: 178px;\r\n}\r\n#CashEmotionList .tab[data-tab='4'] {\r\n	top: 244px;\r\n}\r\n\r\n/* DrawRectOutline(60, 22, 161, 18) round the edit */\r\n#CashEmotionList .edit-outline {\r\n	position: absolute;\r\n	left: 60px;\r\n	top: 22px;\r\n	width: 161px;\r\n	height: 18px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #b5b5b5;\r\n}\r\n/* UIEditCtrl2: 160x16 at (61, 23), 20 characters; greyed (255 - 30) when off */\r\n#CashEmotionList .search-edit {\r\n	position: absolute;\r\n	left: 61px;\r\n	top: 23px;\r\n	width: 159px;\r\n	height: 16px;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	/* the client's text starts 3px in and sits 2px lower than a centred line */\r\n	padding: 4px 0 0 3px;\r\n	border: none;\r\n	outline: none;\r\n	background: #ffffff;\r\n	font: inherit;\r\n	line-height: 12px;\r\n	color: black;\r\n}\r\n#CashEmotionList .search-edit:disabled {\r\n	background: #e1e1e1;\r\n}\r\n\r\n#CashEmotionList .button.back {\r\n	left: 36px;\r\n	top: 22px;\r\n	width: 20px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.search {\r\n	left: 221px;\r\n	top: 22px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.shortcut {\r\n	left: 252px;\r\n	top: 22px;\r\n	width: 37px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.buy {\r\n	left: 247px;\r\n	top: 355px;\r\n	width: 42px;\r\n	height: 20px;\r\n}\r\n\r\n/* SetPeriod: 200x14 at (39, 359) in red, cut with \"...\" */\r\n#CashEmotionList .period {\r\n	position: absolute;\r\n	left: 39px;\r\n	top: 359px;\r\n	width: 200px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	color: rgb(214, 24, 16);\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n}\r\n\r\n/* The lists: 271x303 at (28, 47) */\r\n#CashEmotionList .list {\r\n	position: absolute;\r\n	left: 28px;\r\n	top: 47px;\r\n	width: 271px;\r\n	height: 303px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .list .content {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 258px;\r\n}\r\n\r\n/* UICashEmotionPiece: a 40x40 sprite button, a rounded outline in palette\r\n   (14, 6) under the mouse when hoverable */\r\n#CashEmotionList .piece {\r\n	width: 40px;\r\n	height: 40px;\r\n}\r\n#CashEmotionList .piece canvas {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n}\r\n#CashEmotionList .piece.hoverable:hover::after {\r\n	content: '';\r\n	position: absolute;\r\n	inset: 0;\r\n	border: 1px solid #c8c8c8;\r\n	border-radius: 2px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UICashEmotionPack: 243x159 (the search ones 243 wide, as tall as their rows) */\r\n#CashEmotionList .pack {\r\n	position: absolute;\r\n	width: 243px;\r\n	height: 159px;\r\n}\r\n#CashEmotionList .pack .bg {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .pack.search .bg {\r\n	bottom: auto;\r\n	height: 33px;\r\n}\r\n#CashEmotionList .pack .badge {\r\n	position: absolute;\r\n	left: 171px;\r\n	top: 12px;\r\n	width: 72px;\r\n	height: 16px;\r\n}\r\n#CashEmotionList .pack .limited {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 33px;\r\n	height: 33px;\r\n}\r\n/* the title: 145x14 at (33, 14) with a white shadow */\r\n#CashEmotionList .pack-title {\r\n	position: absolute;\r\n	left: 33px;\r\n	top: 14px;\r\n	width: 145px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n}\r\n/* the expiry or sale end: 145x14 at (10, 42), 11px, red */\r\n#CashEmotionList .pack-red {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 42px;\r\n	width: 145px;\r\n	height: 14px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	color: rgb(214, 24, 16);\r\n}\r\n#CashEmotionList .pack-title.cut,\r\n#CashEmotionList .pack-red.cut {\r\n	text-overflow: ellipsis;\r\n}\r\n/* DrawRightAlignedText(233, 42), bold, 0xE68C5A */\r\n#CashEmotionList .pack .price {\r\n	position: absolute;\r\n	right: 10px;\r\n	top: 42px;\r\n	line-height: 16px;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	color: #5a8ce6;\r\n}\r\n\r\n/* UICashEmotionScrollBar: 11 wide at x 258, an outline, 11x13 arrows and a\r\n   thumb of 3px pieces */\r\n#CashEmotionList .scrollbar {\r\n	position: absolute;\r\n	left: 258px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 303px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #bdcede;\r\n}\r\n#CashEmotionList .scrollbar .arrow {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n	height: 13px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .scrollbar .arrow.up {\r\n	top: -2px;\r\n}\r\n#CashEmotionList .scrollbar .arrow.down {\r\n	top: 290px;\r\n}\r\n#CashEmotionList .scrollbar .thumb {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n}\r\n#CashEmotionList .thumb > div {\r\n	position: absolute;\r\n	left: 0;\r\n	width: 11px;\r\n	height: 3px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .thumb .thumb-top {\r\n	top: 0;\r\n}\r\n#CashEmotionList .thumb .thumb-mid {\r\n	top: 3px;\r\n	background-repeat: repeat-y;\r\n}\r\n";
+}));
+// src/UI/Components/CashEmotionList/CashEmotionList.js
+/**
+* A bitmap of the interface folder as a data URI
+*
+* @param {string} path
+* @param {function(string)} callback
+*/
+function loadBitmap(path, callback) {
+	let entry = _bitmaps.get(path);
+	if (!entry) {
+		entry = {
+			uri: null,
+			waiting: []
+		};
+		_bitmaps.set(path, entry);
+		Client.loadFile(DB.INTERFACE_PATH + path, (uri) => {
+			entry.uri = typeof uri === "string" ? uri : null;
+			entry.waiting.splice(0).forEach((fn) => entry.uri && fn(entry.uri));
+		}, () => {
+			entry.waiting.length = 0;
+		});
+	}
+	if (entry.uri) callback(entry.uri);
+	else entry.waiting.push(callback);
+}
+/**
+* Give an element a bitmap as its background
+*
+* @param {HTMLElement} el
+* @param {?string} path
+*/
+function setBitmap(el, path) {
+	el.dataset.bitmap = path || "";
+	if (!path) {
+		el.style.backgroundImage = "";
+		return;
+	}
+	loadBitmap(path, (uri) => {
+		if (el.dataset.bitmap === path) el.style.backgroundImage = `url(${uri})`;
+	});
+}
+/**
+* An emotion's .spr and .act, once
+*
+* @param {object} emotion
+* @param {function({spr: Sprite, act: Action})} callback
+*/
+function loadSprite(emotion, callback) {
+	const key = emotion.spr + "|" + emotion.act;
+	let entry = _sprites.get(key);
+	if (!entry) {
+		entry = {
+			data: null,
+			waiting: []
+		};
+		_sprites.set(key, entry);
+		const path = (file) => "data/sprite/" + file.replace(/\\/g, "/");
+		const fail = (error) => {
+			console.error("[CashEmotion] " + (error && error.message ? error.message : error));
+			entry.waiting.length = 0;
+		};
+		Client.getRawFile(path(emotion.spr), (spr) => Client.getRawFile(path(emotion.act), (act) => {
+			try {
+				entry.data = {
+					spr: new SPR(spr),
+					act: new ACT(act)
+				};
+			} catch (error) {
+				fail(error);
+				return;
+			}
+			entry.waiting.splice(0).forEach((fn) => fn(entry.data));
+		}, fail), fail);
+	}
+	if (entry.data) callback(entry.data);
+	else entry.waiting.push(callback);
+}
+/**
+* UISpriteButton::Paint: one frame, still, its first layer centred on the
+* button and the others where the .act puts them from it
+*
+* @param {HTMLCanvasElement} canvas - 40x40
+* @param {{spr: Sprite, act: Action}} data
+* @param {object} emotion
+*/
+function drawEmotion(canvas, { spr, act }, emotion) {
+	const ctx = canvas.getContext("2d");
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	const action = act.actions[Math.max(emotion.actionIndex, 0)] || act.actions[0];
+	const frame = action && (action.animations[Math.max(emotion.frameIndex, 0)] || action.animations[0]);
+	if (!frame) return;
+	let base = null;
+	frame.layers.forEach((layer) => {
+		if (layer.index < 0) return;
+		const index = layer.index + (layer.spr_type === 1 ? spr.rgba_index : 0);
+		const image = spr.frames[index];
+		if (!image || image.width <= 0 || image.height <= 0) return;
+		if (!base) base = layer.pos;
+		const x = (canvas.width >> 1) + layer.pos[0] - base[0] - (image.width >> 1);
+		const y = (canvas.height >> 1) + layer.pos[1] - base[1] - (image.height >> 1);
+		const source = spr.getCanvasFromFrame(index);
+		ctx.save();
+		if (layer.is_mirror) {
+			ctx.translate(x + image.width, y);
+			ctx.scale(-1, 1);
+			ctx.drawImage(source, 0, 0);
+		} else ctx.drawImage(source, x, y);
+		ctx.restore();
+	});
+}
+/**
+* CCashEmotionAction_Register: the emotion's command into the macro window's
+* input when that window is open, else into the chat input
+*
+* @param {number} packId
+* @param {number} emotionId
+*/
+function registerEmotion(packId, emotionId) {
+	const name = CashEmotionManager.getEmotion(packId, emotionId)?.name;
+	_lastRegistered = null;
+	if (!name) return false;
+	if (ShortCuts_default.__active && ShortCuts_default._host && ShortCuts_default._host.style.display !== "none") {
+		const previous = ShortCuts_default.getSelectedMacro();
+		const slot = ShortCuts_default.getSelectedMacroSlot();
+		if (previous !== null && ShortCuts_default.setSelectedMacro(name)) {
+			_lastRegistered = {
+				packId,
+				emotionId,
+				slot,
+				previous,
+				tile: _clickedTile,
+				time: Date.now()
+			};
+			return true;
+		}
+	}
+	const chat = ChatBox_default.ui && ChatBox_default.ui.find(".input .message");
+	if (chat && chat.length) chat.text(name);
+	return true;
+}
+/**
+* A double-click plays the emotion. Its first click registered it: in the client that writes into the macro
+* field under the mouse (UIEmotionWnd::SetMacroText(name, -1)), so never into a macro from this list; here
+* the selected macro gets its command back.
+*
+* @param {number} packId
+* @param {number} emotionId
+* @param {?HTMLElement} [tile] - the tile double-clicked
+*/
+function undoRegister(packId, emotionId, tile = null) {
+	const last = _lastRegistered;
+	_lastRegistered = null;
+	if (!last || last.packId !== packId || last.emotionId !== emotionId || last.tile !== tile) return;
+	if (Date.now() - last.time <= DOUBLE_CLICK_TIME) ShortCuts_default.setMacro(last.slot, last.previous);
+}
+/**
+* CCashEmotionAction_SelectedUnPurchasedPack: the pack in the Not Purchased
+* tab, or why it cannot be bought
+*
+* @param {number} packId
+*/
+function selectUnpurchasedPack(packId) {
+	const now = CashEmotionManager.getServerTime();
+	if (CashEmotionManager.isPackAvailable(now, packId)) {
+		CashEmotionList.showPack(packId);
+		return;
+	}
+	const pack = CashEmotionManager.getPack(packId);
+	if (!pack) return;
+	if (pack.endTime) notice$1(now < pack.endTime ? "EMSG_NOT_YET_SALE_START_TIME" : "EMSG_EMOTION_EXPANTION_FAIL_DATE");
+	else if (pack.startTime > now) notice$1("EMSG_NOT_YET_SALE_START_TIME");
+}
+function notice$1(key) {
+	const text = CashEmotionManager.getString(key);
+	if (text) ChatBox_default.addText(text, ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG, "#FF0000");
+}
+/**
+* UICashEmotionListWnd's bitmap buttons: normal, over, press, and disable
+* when the button has one
+*
+* @param {HTMLElement} el
+* @param {function} onClick
+*/
+function bindButton(el, onClick) {
+	const name = FOLDER + el.dataset.name;
+	const state = {
+		hover: false,
+		down: false
+	};
+	const paint = () => {
+		if (el.classList.contains("disabled")) setBitmap(el, name + (el.dataset.disable ? "_disable.bmp" : "_normal.bmp"));
+		else if (state.down && state.hover) setBitmap(el, name + "_press.bmp");
+		else if (state.hover) setBitmap(el, name + "_over.bmp");
+		else setBitmap(el, name + "_normal.bmp");
+	};
+	el.paint = paint;
+	el.addEventListener("mouseenter", () => {
+		state.hover = true;
+		paint();
+	});
+	el.addEventListener("mouseleave", () => {
+		state.hover = false;
+		paint();
+	});
+	el.addEventListener("mousedown", (event) => {
+		event.stopPropagation();
+		if (event.button !== 0 || el.classList.contains("disabled")) return;
+		state.down = true;
+		paint();
+		const up = () => {
+			window.removeEventListener("mouseup", up, true);
+			const clicked = state.down && state.hover && !el.classList.contains("disabled");
+			state.down = false;
+			paint();
+			if (clicked) onClick();
+		};
+		window.addEventListener("mouseup", up, true);
+	});
+	paint();
+}
+function setDisabled(el, disabled) {
+	el.classList.toggle("disabled", disabled);
+	if (el.paint) el.paint();
+}
+function closeBuyPrompt() {
+	const prompt = _buyPrompt;
+	_buyPrompt = null;
+	if (prompt && prompt.__active) prompt.remove();
+}
+/**
+* UICashEmotionPiece: an emotion's sprite in a 40x40 button, with a rounded
+* outline under the mouse when hoverable
+*
+* @param {number} packId
+* @param {number} emotionId
+* @param {{tooltip: boolean, hoverable: boolean, onClick: function, onDoubleClick: function}} options
+* @return {HTMLElement}
+*/
+function createPiece(packId, emotionId, { tooltip, hoverable, onClick, onDoubleClick }) {
+	const el = document.createElement("div");
+	el.className = hoverable ? "piece hoverable" : "piece";
+	const canvas = document.createElement("canvas");
+	canvas.width = 40;
+	canvas.height = 40;
+	el.appendChild(canvas);
+	const emotion = CashEmotionManager.getEmotion(packId, emotionId);
+	if (!emotion) return el;
+	if (emotion.act && emotion.spr) loadSprite(emotion, (data) => drawEmotion(canvas, data, emotion));
+	if (tooltip && emotion.name) {
+		el.addEventListener("mouseenter", () => {
+			const rect = el.getBoundingClientRect();
+			showButtonTooltip(emotion.name, rect.left, rect.top - 20);
+		});
+		el.addEventListener("mouseleave", hideButtonTooltip);
+	}
+	el.addEventListener("mousedown", (event) => event.stopPropagation());
+	el.addEventListener("click", (event) => {
+		event.stopPropagation();
+		if (event.detail > 1) return;
+		_clickedTile = el;
+		try {
+			onClick(packId, emotionId);
+		} finally {
+			_clickedTile = null;
+		}
+	});
+	el.addEventListener("dblclick", (event) => {
+		event.stopPropagation();
+		undoRegister(packId, emotionId, el);
+		onDoubleClick(packId, emotionId);
+	});
+	return el;
+}
+function positioned(el, { x, y }) {
+	el.style.left = `${x}px`;
+	el.style.top = `${y}px`;
+	return el;
+}
+function textElement(className, text) {
+	const el = document.createElement("div");
+	el.className = className;
+	el.textContent = text;
+	return el;
+}
+/**
+* UICashEmotionListChildWnd_Basic::Refresh
+*
+* @param {HTMLElement} content
+* @return {number} the content's height
+*/
+function drawBasic(content) {
+	const emotions = CashEmotionManager.findBaseEmotions(_lists[TAB$1.BASIC].filter);
+	let bottom = 0;
+	let index = 0;
+	emotions.forEach((emotionId) => {
+		if (!CashEmotionManager.getEmotion(0, emotionId)) return;
+		const position = basicPiecePosition(index++);
+		content.appendChild(positioned(createPiece(0, emotionId, {
+			tooltip: false,
+			hoverable: true,
+			onClick: registerEmotion,
+			onDoubleClick: playEmotion
+		}), position));
+		bottom = Math.max(bottom, position.y + 40);
+	});
+	return bottom;
+}
+/**
+* The expiry of a pack bought (UICashEmotionPack_Purchase::ShowExpiry):
+* days, hours and minutes left
+*
+* @param {string} format
+* @param {number} expiry - server seconds
+* @return {string}
+*/
+function purchaseExpiryText(format, expiry, now = CashEmotionManager.getServerTime()) {
+	let remaining = expiry - now >>> 0;
+	if (remaining <= 60) return CashEmotionManager.getString("EMSG_PERIOD_OF_LAST_TIME") || "";
+	const days = Math.trunc(remaining / 86400);
+	remaining -= days * 86400;
+	const hours = Math.trunc(remaining / 3600);
+	remaining -= hours * 3600;
+	return formatMessage$1(format, days, hours, Math.trunc(remaining / 60));
+}
+/**
+* UICashEmotionPack::ShowExpiry: a date, as year, month, day, hour, minute
+*
+* @param {string} format
+* @param {number} time - seconds
+* @return {string}
+*/
+function dateText(format, time) {
+	const date = /* @__PURE__ */ new Date(time * 1e3);
+	return formatMessage$1(format, date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes());
+}
+/**
+* UICashEmotionPack::GetPriceText
+*
+* @param {number} packId
+* @return {string}
+*/
+function priceText(packId) {
+	const price = CashEmotionManager.getPackPrice(packId);
+	if (price > 0) {
+		const format = CashEmotionManager.getString("EMSG_PURCHASE_PRICE");
+		return format ? formatMessage$1(format, price) : String(price);
+	}
+	if (price === 0) return CashEmotionManager.getString("EMSG_PURCHASE_FREE_PRICE") || "";
+	return "";
+}
+/**
+* UICashEmotionPack: a pack's background, badges, title, the red line and
+* its emotions
+*
+* @param {number} packId
+* @param {boolean} owned
+* @return {HTMLElement}
+*/
+function createPack(packId, owned) {
+	const info = CashEmotionManager.getPack(packId);
+	const el = document.createElement("div");
+	el.className = owned ? "pack purchased" : "pack unpurchased";
+	el.dataset.pack = packId;
+	const bg = document.createElement("div");
+	bg.className = "bg";
+	el.appendChild(bg);
+	const pressed = !owned && CashEmotionManager.selectedPackId === packId;
+	setBitmap(bg, FOLDER + (owned ? "bg_list_bought.bmp" : pressed ? "bg_list_press.bmp" : "bg_list_normal.bmp"));
+	el.classList.toggle("pressed", pressed);
+	const badge = {
+		1: "sale_account.bmp",
+		2: "sale_char.bmp"
+	}[info.saleBadge];
+	if (badge) {
+		const img = document.createElement("div");
+		img.className = "badge";
+		setBitmap(img, FOLDER + badge);
+		el.appendChild(img);
+	}
+	if (info.period > 0) {
+		const icon = document.createElement("div");
+		icon.className = "limited";
+		setBitmap(icon, FOLDER + "icon_limitemotion.bmp");
+		el.appendChild(icon);
+	}
+	el.appendChild(fitted(textElement("pack-title", info.name)));
+	let red = "";
+	if (owned) {
+		const expiry = CashEmotionManager.expiry.get(packId);
+		const format = CashEmotionManager.getString("EMSG_EMOTION_USEABLE_EXPIRE_TIME");
+		if (expiry && format) red = purchaseExpiryText(format, expiry);
+	} else if (info.endTime) {
+		const format = CashEmotionManager.getString("EMSG_EMOTION_SALE_END_TIME");
+		if (format) red = dateText(format, info.endTime);
+	}
+	if (red) el.appendChild(fitted(textElement("pack-red", red)));
+	if (!owned) {
+		const price = priceText(packId);
+		if (price) el.appendChild(textElement("price", price));
+	}
+	const select = () => {
+		if (!el.classList.contains("pressed")) CashEmotionList.selectPack(packId);
+	};
+	CashEmotionManager.getPackEmotions(packId).forEach((emotionId, index) => {
+		if (!CashEmotionManager.getEmotion(packId, emotionId)) return;
+		const piece = owned ? createPiece(packId, emotionId, {
+			tooltip: true,
+			hoverable: true,
+			onClick: registerEmotion,
+			onDoubleClick: playEmotion
+		}) : createPiece(packId, emotionId, {
+			tooltip: false,
+			hoverable: false,
+			onClick: select,
+			onDoubleClick: noop
+		});
+		el.appendChild(positioned(piece, packPiecePosition(index)));
+	});
+	if (!owned) el.addEventListener("mousedown", (event) => {
+		event.stopPropagation();
+		if (event.button === 0) select();
+	});
+	return el;
+}
+/**
+* UIStaticText::SetTextFitted: cut with "...", the whole text as a tooltip
+*
+* @param {HTMLElement} el
+* @return {HTMLElement}
+*/
+function fitted(el) {
+	el.dataset.fitted = "1";
+	return el;
+}
+/**
+* The purchase and Not Purchased lists: one pack under the other
+*
+* @param {HTMLElement} content
+* @param {boolean} owned
+* @return {number}
+*/
+function drawPacks(content, owned) {
+	const tab = owned ? TAB$1.PURCHASED : TAB$1.UNPURCHASED;
+	const filter = _lists[tab].filter;
+	const packs = owned ? CashEmotionManager.sortOwnedPacks(filter) : CashEmotionManager.sortUnownedPacks(filter);
+	let y = 0;
+	packs.forEach((packId) => {
+		if (!CashEmotionManager.getPack(packId) || !CashEmotionManager.hasPackEmotions(packId)) return;
+		content.appendChild(positioned(createPack(packId, owned), {
+			x: PACK.x,
+			y
+		}));
+		y += PACK.height;
+	});
+	return y;
+}
+/**
+* UICashEmotionListChildWnd_Search::Refresh: three groups, when anything matched
+*
+* @param {HTMLElement} content
+* @return {number}
+*/
+function drawSearch(content) {
+	const results = CashEmotionManager.search(_lists[TAB$1.SEARCH].filter);
+	if (!results.basic.length && !results.owned.length && !results.others.length) return 0;
+	let y = 0;
+	[
+		[
+			"EMSG_SEARCH_WND_BASIC_TITLE",
+			results.basic,
+			false
+		],
+		[
+			"EMSG_SEARCH_WND_PURCHASE_TITLE",
+			results.owned,
+			false
+		],
+		[
+			"EMSG_SEARCH_WND_UNPURCHASED_TITLE",
+			results.others,
+			true
+		]
+	].forEach(([key, list, unowned]) => {
+		const layout = searchPackLayout(list.length);
+		const el = document.createElement("div");
+		el.className = "pack search";
+		el.style.height = `${layout.height}px`;
+		const bg = document.createElement("div");
+		bg.className = "bg";
+		setBitmap(bg, FOLDER + "bg_list_search.bmp");
+		el.appendChild(bg);
+		el.appendChild(fitted(textElement("pack-title", CashEmotionManager.getString(key) || "")));
+		list.forEach(([packId, emotionId], index) => {
+			const piece = createPiece(packId, emotionId, {
+				tooltip: false,
+				hoverable: true,
+				onClick: unowned ? selectUnpurchasedPack : playEmotion,
+				onDoubleClick: noop
+			});
+			el.appendChild(positioned(piece, layout.positions[index]));
+		});
+		content.appendChild(positioned(el, {
+			x: PACK.x,
+			y
+		}));
+		y += layout.height;
+	});
+	return y;
+}
+var MSI_EMOTION_LIST, TAB$1, TAB_FILES, FOLDER, DEFAULT_POSITION, CashEmotionList, _tab, _lists, _position, _bitmaps, _sprites, _lastRegistered, _clickedTile, DOUBLE_CLICK_TIME, _buyPrompt, noop, CashEmotionList_default;
+var init_CashEmotionList = __esmMin((() => {
+	init_Client();
+	init_DBManager();
+	init_Sprite();
+	init_Action();
+	init_KeyEventHandler();
+	init_UIManager();
+	init_GUIComponent();
+	init_ChatBox();
+	init_ShortCuts();
+	init_SkillTargetSelection();
+	init_Emoticons();
+	init_Inventory();
+	init_ButtonTooltip();
+	init_CashEmotionManager();
+	init_CashEmotion();
+	init_CashEmotionLayout();
+	init_CashEmotionList$2();
+	init_CashEmotionList$1();
+	MSI_EMOTION_LIST = 542;
+	TAB$1 = {
+		BASIC: 1,
+		PURCHASED: 2,
+		UNPURCHASED: 3,
+		SEARCH: 4
+	};
+	TAB_FILES = {
+		[TAB$1.BASIC]: "tap_basic",
+		[TAB$1.PURCHASED]: "tap_bought",
+		[TAB$1.UNPURCHASED]: "tap_unbought",
+		[TAB$1.SEARCH]: "tap_search"
+	};
+	FOLDER = "cashemotion/";
+	DEFAULT_POSITION = {
+		x: 200,
+		y: 150
+	};
+	CashEmotionList = new GUIComponent("CashEmotionList", CashEmotionList_default$1);
+	CashEmotionList.render = () => CashEmotionList_default$2;
+	CashEmotionList.captureKeyEvents = true;
+	_tab = TAB$1.BASIC;
+	_lists = {
+		[TAB$1.BASIC]: {
+			filter: null,
+			scroll: 0,
+			height: 0
+		},
+		[TAB$1.PURCHASED]: {
+			filter: "",
+			scroll: 0,
+			height: 0
+		},
+		[TAB$1.UNPURCHASED]: {
+			filter: "",
+			scroll: 0,
+			height: 0
+		},
+		[TAB$1.SEARCH]: {
+			filter: "",
+			scroll: 0,
+			height: 0
+		}
+	};
+	_position = null;
+	_bitmaps = /* @__PURE__ */ new Map();
+	_sprites = /* @__PURE__ */ new Map();
+	_lastRegistered = null;
+	_clickedTile = null;
+	DOUBLE_CLICK_TIME = 1e3;
+	CashEmotionList.init = function init() {
+		const root = this.getRoot();
+		root.querySelector(".title").textContent = DB.getMessage(MSI_EMOTION_LIST, "Emoji List");
+		const close = root.querySelector(".sys-close");
+		close.addEventListener("mousedown", (event) => event.stopPropagation());
+		close.addEventListener("click", () => this.remove());
+		attachButtonTooltip(close, () => shortcutText("Emoticons", "TOGGLE"));
+		root.querySelectorAll(".tab").forEach((el) => {
+			const tab = Number(el.dataset.tab);
+			el.addEventListener("mousedown", (event) => {
+				event.stopPropagation();
+				if (event.button === 0) this.selectTab(tab);
+			});
+		});
+		bindButton(root.querySelector(".button.back"), () => {
+			this.getRoot().querySelector(".search-edit").value = "";
+			this.refreshList(_tab, null);
+		});
+		bindButton(root.querySelector(".button.search"), () => this.refreshCurrentList());
+		bindButton(root.querySelector(".button.shortcut"), () => {
+			ShortCuts_default.onShortCut({ cmd: "TOGGLE" });
+		});
+		bindButton(root.querySelector(".button.buy"), () => this.buy());
+		const edit = root.querySelector(".search-edit");
+		edit.addEventListener("mousedown", (event) => event.stopPropagation());
+		edit.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") return;
+			event.stopPropagation();
+			if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) this.refreshCurrentList();
+		});
+		setBitmap(root.querySelector(".thumb-top"), FOLDER + "scrollbar_top.bmp");
+		setBitmap(root.querySelector(".thumb-mid"), FOLDER + "scrollbar_mid.bmp");
+		setBitmap(root.querySelector(".thumb-bottom"), FOLDER + "scrollbar_bottom.bmp");
+		this.bindScroll();
+		this.draggable(root.querySelector(".titlebar"));
+	};
+	CashEmotionList.onAppend = function onAppend() {
+		if (!_position) _position = { ...DEFAULT_POSITION };
+		if (_position.x < 0 || _position.y < 0 || _position.x + 298 > window.innerWidth || _position.y + 380 > window.innerHeight) _position = { ...DEFAULT_POSITION };
+		this._host.style.left = `${_position.x}px`;
+		this._host.style.top = `${_position.y}px`;
+		setWindow(this);
+		_tab = 0;
+		Object.values(_lists).forEach((list) => {
+			list.filter = list.filter === null ? null : "";
+			list.scroll = 0;
+		});
+		this.selectTab(TAB$1.BASIC);
+	};
+	CashEmotionList.onRemove = function onRemove() {
+		if (this._host) _position = {
+			x: parseInt(this._host.style.left, 10) || 0,
+			y: parseInt(this._host.style.top, 10) || 0
+		};
+		setWindow(null);
+		hideButtonTooltip();
+		closeBuyPrompt();
+	};
+	_buyPrompt = null;
+	CashEmotionList.onKeyDown = function onKeyDown(event) {
+		if (SkillTargetSelection_default.__active && SkillTargetSelection_default._host?.style.display !== "none") return true;
+		if ((event.which || event.keyCode) === KEYS.ESCAPE && this.__active) {
+			this.remove();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/**
+	* Whether Alt+L opens this window: a 2023-07 client (toggle() falls back
+	* to the old window when its data has no packs)
+	*
+	* @return {boolean}
+	*/
+	CashEmotionList.isSupported = function isSupportedClient() {
+		return isSupported$1();
+	};
+	/**
+	* Open it or close it (Alt+L, the macro window's emotion button). The Lua
+	* files load the first time; without them the old window opens.
+	*/
+	CashEmotionList.toggle = function toggle() {
+		if (this.__active) {
+			this.remove();
+			return;
+		}
+		CashEmotionManager.lookupMessage = lookupMessage;
+		CashEmotionManager.load().then((ok) => {
+			if (ok) {
+				if (CashEmotionManager.listReceived) refreshSaleSchedule();
+				this.append();
+			} else Emoticons_default.toggleOld();
+		});
+	};
+	/**
+	* SetTab (and the radio buttons' states)
+	*
+	* @param {number} tab
+	*/
+	CashEmotionList.selectTab = function selectTab(tab) {
+		if (tab === _tab) return;
+		_tab = tab;
+		const root = this.getRoot();
+		root.querySelectorAll(".tab").forEach((el) => {
+			const selected = Number(el.dataset.tab) === tab;
+			setBitmap(el, `${FOLDER}${TAB_FILES[el.dataset.tab]}_${selected ? "press" : "normal"}.bmp`);
+		});
+		this.refreshSelection();
+		const basic = tab === TAB$1.BASIC;
+		const edit = root.querySelector(".search-edit");
+		edit.disabled = basic;
+		if (basic) edit.blur();
+		setDisabled(root.querySelector(".button.back"), basic);
+		setDisabled(root.querySelector(".button.search"), basic);
+		edit.value = _lists[tab].filter || "";
+		this.drawList();
+	};
+	/**
+	* RefreshSelection: the buy button and the period of the pack picked, on
+	* the Not Purchased tab only
+	*/
+	CashEmotionList.refreshSelection = function refreshSelection() {
+		const root = this.getRoot();
+		const packId = _tab === TAB$1.UNPURCHASED ? CashEmotionManager.selectedPackId : 0;
+		root.querySelector(".button.buy").style.display = packId > 0 ? "" : "none";
+		this.setPeriod(packId);
+	};
+	/**
+	* SetPeriod: "use for N days" under the list
+	*
+	* @param {number} packId
+	*/
+	CashEmotionList.setPeriod = function setPeriod(packId) {
+		const el = this.getRoot().querySelector(".period");
+		const period = packId > 0 ? CashEmotionManager.getPackPeriod(packId) : 0;
+		if (period > 0) {
+			const text = formatMessage$1(CashEmotionManager.getString("EMSG_PERIOD_OF_USE") || "{}", Math.trunc(period / 24));
+			el.textContent = text;
+			el.title = "";
+			el.style.display = "";
+			if (el.scrollWidth > el.clientWidth) el.title = text;
+		} else el.style.display = "none";
+	};
+	/**
+	* RefreshCurrentList: the current list with the edit's text
+	*/
+	CashEmotionList.refreshCurrentList = function refreshCurrentList() {
+		this.refreshList(_tab, this.getRoot().querySelector(".search-edit").value);
+	};
+	/**
+	* A list's Refresh(filter): back to its top
+	*
+	* @param {number} tab
+	* @param {?string} filter
+	*/
+	CashEmotionList.refreshList = function refreshList(tab, filter) {
+		const list = _lists[tab];
+		list.filter = tab === TAB$1.BASIC ? null : filter || "";
+		list.scroll = 0;
+		if (tab === _tab) this.drawList();
+	};
+	/**
+	* RefreshPackLists: the owned packs changed
+	*/
+	CashEmotionList.refreshPackLists = function refreshPackLists() {
+		if (!this.__active) return;
+		const text = this.getRoot().querySelector(".search-edit").value;
+		[
+			TAB$1.PURCHASED,
+			TAB$1.UNPURCHASED,
+			TAB$1.SEARCH
+		].forEach((tab) => {
+			_lists[tab].filter = tab === _tab ? text : "";
+			_lists[tab].scroll = 0;
+		});
+		this.refreshSelection();
+		this.drawList();
+	};
+	/**
+	* ResetLists: a pack was bought
+	*/
+	CashEmotionList.resetLists = function resetLists() {
+		if (!this.__active) return;
+		this.getRoot().querySelector(".search-edit").value = "";
+		[
+			TAB$1.PURCHASED,
+			TAB$1.UNPURCHASED,
+			TAB$1.SEARCH
+		].forEach((tab) => {
+			_lists[tab].filter = "";
+			_lists[tab].scroll = 0;
+		});
+		this.refreshSelection();
+		this.drawList();
+	};
+	/**
+	* ShowPack: the Not Purchased tab with the pack picked
+	*
+	* @param {number} packId
+	*/
+	CashEmotionList.showPack = function showPack(packId) {
+		const title = CashEmotionManager.getPackTitle(packId);
+		if (title === null) return;
+		if (!this.__active) this.append();
+		this.selectTab(TAB$1.UNPURCHASED);
+		this.getRoot().querySelector(".search-edit").value = title;
+		this.refreshCurrentList();
+		this.getRoot().querySelector(".search-edit").value = "";
+		this.selectPack(packId);
+	};
+	/**
+	* UM_TOGGLEPUSH: a pack of the Not Purchased tab picked
+	*
+	* @param {number} packId
+	*/
+	CashEmotionList.selectPack = function selectPack(packId) {
+		CashEmotionManager.selectedPackId = packId;
+		this.refreshSelection();
+		this.getRoot().querySelectorAll(".pack.unpurchased").forEach((el) => {
+			const pressed = Number(el.dataset.pack) === packId;
+			setBitmap(el.querySelector(".bg"), FOLDER + (pressed ? "bg_list_press.bmp" : "bg_list_normal.bmp"));
+			el.classList.toggle("pressed", pressed);
+		});
+	};
+	/**
+	* ID_CASHEMOTION_BUY: ask, then CZ_REQ_BUY_EMOTION_EXPANSION
+	*/
+	CashEmotionList.buy = function buy() {
+		const packId = CashEmotionManager.selectedPackId;
+		if (packId <= 0) return;
+		if (!hasBasicSkill()) {
+			notice$1("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL");
+			return;
+		}
+		const price = CashEmotionManager.getPackPrice(packId);
+		if (price < 0) return;
+		const free = price === 0;
+		const item = InventoryController.getItemById ? InventoryController.getItemById(CashEmotionManager.purchaseItemId) : null;
+		if (!free && (!item || item.count < price)) {
+			notice$1("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE");
+			return;
+		}
+		const title = CashEmotionManager.getPackTitle(packId);
+		const format = CashEmotionManager.getString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
+		if (title === null || !format) return;
+		const text = free ? formatMessage$1(format, title) : formatMessage$1(format, title, price);
+		closeBuyPrompt();
+		const prompt = UIManager.showPromptBox(text, "ok", "cancel", () => {
+			if (_buyPrompt === prompt && this.__active) {
+				_buyPrompt = null;
+				sendBuyRequest(packId);
+			}
+		}, () => {
+			if (_buyPrompt === prompt) _buyPrompt = null;
+		});
+		_buyPrompt = prompt;
+	};
+	noop = () => {};
+	/**
+	* Draw the current list and its scroll bar
+	*/
+	CashEmotionList.drawList = function drawList() {
+		if (!this.__active) return;
+		const content = this.getRoot().querySelector(".list .content");
+		hideButtonTooltip();
+		content.textContent = "";
+		let height = 0;
+		switch (_tab) {
+			case TAB$1.BASIC:
+				height = drawBasic(content);
+				break;
+			case TAB$1.PURCHASED:
+				height = drawPacks(content, true);
+				break;
+			case TAB$1.UNPURCHASED:
+				height = drawPacks(content, false);
+				break;
+			case TAB$1.SEARCH: height = drawSearch(content);
+		}
+		_lists[_tab].height = height;
+		content.querySelectorAll("[data-fitted]").forEach((el) => {
+			if (el.scrollWidth > el.clientWidth) {
+				el.title = el.textContent;
+				el.classList.add("cut");
+			}
+		});
+		this.scrollTo(_lists[_tab].scroll);
+	};
+	/**
+	* UM_SCROLLVERT: move the list, then the thumb
+	*
+	* @param {number} position
+	*/
+	CashEmotionList.scrollTo = function scrollTo(position) {
+		const list = _lists[_tab];
+		const state = scrollState(list.height, position);
+		list.scroll = state.position;
+		const root = this.getRoot();
+		root.querySelector(".list .content").style.top = `${-state.position}px`;
+		const bar = root.querySelector(".scrollbar");
+		bar.classList.toggle("disabled", !state.scrollable);
+		const pieces = thumbPieces(state);
+		const thumb = bar.querySelector(".thumb");
+		thumb.style.display = state.scrollable ? "" : "none";
+		thumb.style.top = `${pieces.top - 1}px`;
+		thumb.style.height = `${pieces.bottom + 3 - pieces.top}px`;
+		thumb.querySelector(".thumb-mid").style.height = `${Math.max(0, pieces.bottom - pieces.top - 3)}px`;
+		thumb.querySelector(".thumb-bottom").style.top = `${pieces.bottom - pieces.top}px`;
+		this.paintArrows();
+		return state;
+	};
+	CashEmotionList.paintArrows = function paintArrows() {
+		const bar = this.getRoot().querySelector(".scrollbar");
+		const disabled = bar.classList.contains("disabled");
+		["up", "down"].forEach((name) => {
+			const el = bar.querySelector(".arrow." + name);
+			let state = "normal";
+			if (disabled) state = name === "up" ? "diasble" : "disable";
+			else if (el.classList.contains("pressed")) state = "press";
+			else if (el.classList.contains("over")) state = "over";
+			setBitmap(el, `${FOLDER}scroll_btn_${name}_${state}.bmp`);
+		});
+	};
+	/**
+	* UICashEmotionScrollBar and the wheel (UICashEmotionListChildWnd_Abstract::OnWheel)
+	*/
+	CashEmotionList.bindScroll = function bindScroll() {
+		const root = this.getRoot();
+		const list = root.querySelector(".list");
+		const bar = root.querySelector(".scrollbar");
+		list.addEventListener("wheel", (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			this.scrollTo(_lists[_tab].scroll + (event.deltaY > 0 ? SCROLLBAR.wheel : -SCROLLBAR.wheel));
+		});
+		["up", "down"].forEach((name) => {
+			const el = bar.querySelector(".arrow." + name);
+			el.addEventListener("mouseenter", () => {
+				el.classList.add("over");
+				this.paintArrows();
+			});
+			el.addEventListener("mouseleave", () => {
+				el.classList.remove("over");
+				this.paintArrows();
+			});
+			el.addEventListener("mousedown", (event) => {
+				event.stopPropagation();
+				if (bar.classList.contains("disabled")) return;
+				el.classList.add("pressed");
+				this.paintArrows();
+				this.scrollTo(_lists[_tab].scroll + (name === "up" ? -SCROLLBAR.step : SCROLLBAR.step));
+				const up = () => {
+					window.removeEventListener("mouseup", up, true);
+					el.classList.remove("pressed");
+					this.paintArrows();
+				};
+				window.addEventListener("mouseup", up, true);
+			});
+		});
+		bar.addEventListener("mousedown", (event) => {
+			event.stopPropagation();
+			if (bar.classList.contains("disabled") || event.target.classList.contains("arrow")) return;
+			const thumb = bar.querySelector(".thumb");
+			const rect = thumb.getBoundingClientRect();
+			const state = scrollState(_lists[_tab].height, _lists[_tab].scroll);
+			if (thumb.contains(event.target)) {
+				const startY = event.clientY;
+				const start = state.position;
+				const move = (moveEvent) => {
+					const travel = state.travel || 1;
+					this.scrollTo(start + Math.round((moveEvent.clientY - startY) * state.maximum / travel));
+				};
+				const up = () => {
+					window.removeEventListener("mousemove", move, true);
+					window.removeEventListener("mouseup", up, true);
+				};
+				window.addEventListener("mousemove", move, true);
+				window.addEventListener("mouseup", up, true);
+				return;
+			}
+			this.scrollTo(state.position + (event.clientY < rect.top ? -LIST.height : LIST.height));
+		});
+	};
+	Emoticons_default.cashEmotionWindow = CashEmotionList;
+	CashEmotionList_default = UIManager.addComponent(CashEmotionList);
+}));
+// src/Engine/MapEngine/RuneSystemRequest.js
+/**
+* A client message by its name (msgstringtable.csv rows drift from the ids)
+*
+* @param {string} name
+* @return {string}
+*/
+function message(name) {
+	return DB.getClientMessage(name, MSI$1[name] || 0, "") || "";
+}
+/** UIM_PUSHINTOCHATHISTORY */
+function notice(name, color = RED) {
+	const text = message(name);
+	if (text) ChatBox_default.addText(text, ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG, color);
+}
+/** UIWindowMgr::Confirm with an OK button */
+function confirm(name) {
+	const text = message(name);
+	if (text) UIManager.showMessageBox(text, "ok", null, true);
+}
+/**
+* Whether this client has the rune tablet
+*
+* @return {boolean}
+*/
+function isSupported() {
+	return PacketVerManager_default.value >= MIN_PACKETVER;
+}
+/**
+* Whether this client has the collection rewards
+*
+* @return {boolean}
+*/
+function hasRewards() {
+	return PacketVerManager_default.value >= REWARD_PACKETVER;
+}
+/** LookupClientItem(itemId).quantity: the first stack's */
+function countItem(itemId) {
+	const item = InventoryController.getItemById ? InventoryController.getItemById(itemId) : null;
+	return item ? item.count || 1 : 0;
+}
+/** GetInventoryItemAt(i) for every item: each stack with its inventory index */
+function inventoryStacks() {
+	return (InventoryController.list || []).map((item) => ({
+		itemId: item.ITID,
+		index: item.index,
+		count: item.count || 1
+	}));
+}
+/**
+* CRuneSystemMgr::SendRequest
+*
+* @param {number} id - REQUEST
+* @param {?object} rune - the rune or set, unused for TAG_INFO
+* @param {number} value - the tag for TAG_INFO (-1 the selected one), the step for a reward
+* @return {number} 0 not sent, 1 sent, 4 no such tag
+*/
+function sendRequest(id, rune, value = -1) {
+	const mgr = RuneSystemManager;
+	if (mgr.requestPending) return 0;
+	let pkt;
+	switch (id) {
+		case REQUEST.RUNESET_REWARD:
+			if (!hasRewards()) return 0;
+			pkt = new PACKET.CZ.RUNESET_REQ_REWARD();
+			pkt.tagId = rune.tagId;
+			pkt.runeId = rune.id;
+			pkt.step = value;
+			break;
+		case REQUEST.TAG_INFO: {
+			const tag = mgr.getTag(value);
+			if (!tag) return 4;
+			if (tag.locked) return 0;
+			pkt = new PACKET.CZ.RUNE_REQ_TAG_INFO();
+			pkt.tagId = tag.id;
+			break;
+		}
+		case REQUEST.RUNE_ACTIVATE:
+		case REQUEST.RUNESET_ACTIVATE:
+			if (!mgr.hasRequiredItems(rune.activeType)) return 0;
+			pkt = new (id === REQUEST.RUNE_ACTIVATE ? PACKET.CZ.RUNE_REQ_ACTIVATE : PACKET.CZ.RUNESET_REQ_ACTIVATE)();
+			pkt.tagId = rune.tagId;
+			pkt.runeId = rune.id;
+			mgr.requestPending = true;
+			break;
+		case REQUEST.RUNESET_UPGRADE:
+			if (!mgr.hasRequiredItems(getSetGradeList(rune))) return 0;
+			pkt = new PACKET.CZ.RUNESET_REQ_UPGRADE();
+			pkt.tagId = rune.tagId;
+			pkt.runeId = rune.id;
+			mgr.requestPending = true;
+			break;
+		default: return 1;
+	}
+	Network.sendPacket(pkt);
+	return 1;
+}
+/**
+* CZ_RUNESET_REQ_EQUIP: put a set on, or (no set) take the tag's set off
+*
+* @param {number} tagId
+* @param {number} runeId - 0 to take it off
+*/
+function sendEquip(tagId, runeId) {
+	const pkt = new PACKET.CZ.RUNESET_REQ_EQUIP();
+	pkt.tagId = tagId;
+	pkt.runeId = runeId;
+	Network.sendPacket(pkt);
+}
+/**
+* CZ_RUNE_REQ_DECOMPOSE (UIRune_Decom::SendMsg)
+*
+* @param {object} item - the inventory item
+* @param {number} type - 1 or 2
+*/
+function sendDecompose(item, type) {
+	const pkt = new PACKET.CZ.RUNE_REQ_DECOMPOSE();
+	pkt.itemId = item.ITID;
+	pkt.index = item.index;
+	pkt.type = type;
+	Network.sendPacket(pkt);
+	RuneSystemManager.requestPending = true;
+}
+/**
+* CZ_RUNE_UI_OPEN
+*
+* @param {number} open
+*/
+function sendWindowState(open) {
+	const pkt = new PACKET.CZ.RUNE_UI_OPEN();
+	pkt.open = open;
+	Network.sendPacket(pkt);
+}
+var MIN_PACKETVER, REWARD_PACKETVER, REQUEST, MSI$1, RESULT_MESSAGES, DECOMPOSE_MESSAGES, REWARD_MESSAGES, RED, YELLOW;
+var init_RuneSystemRequest = __esmMin((() => {
+	init_DBManager();
+	init_NetworkManager();
+	init_PacketStructure();
+	init_PacketVerManager();
+	init_UIManager();
+	init_ChatBox();
+	init_Inventory();
+	init_RuneSystemManager();
+	MIN_PACKETVER = 20230802;
+	REWARD_PACKETVER = 20241016;
+	REQUEST = Object.freeze({
+		TAG_INFO: 3019,
+		RUNE_ACTIVATE: 3022,
+		RUNESET_ACTIVATE: 3024,
+		RUNESET_UPGRADE: 3026,
+		RUNESET_EQUIP: 3030,
+		RUNESET_REWARD: 3094
+	});
+	MSI$1 = Object.freeze({
+		MSI_CLOSE: 3045,
+		MSI_RUNESYSTEM_EQUIP_OUT: 4040,
+		MSI_RUNESYSTEM_EQUIP_NOTPUT: 4041,
+		MSI_RUNESYSTEM_RUNESET_TITLE: 4042,
+		MSI_RUNESYSTEM_RUNE_TITLE: 4043,
+		MSI_RUNESYSTEM_RUNE_UPGRADEPER: 4044,
+		MSI_RUNESYSTEM_RUNE_FAILDESC: 4045,
+		MSI_RUNESYSTEM_RUNE_UPGRADEMAXDESC: 4046,
+		MSI_RUNESYSTEM_RUNE_UNACTIVEDESC: 4047,
+		MSI_RUNESYSTEM_RUNE_RUNE_NULL: 4048,
+		MSI_RUNESYSTEM_RUNESET_DESC: 4049,
+		MSI_RUNESYSTEM_TITLE: 4050,
+		MSI_RUNESYSTEM_EQUIP_NOT: 4051,
+		MSI_RUNESYSTEM_EQUIP_PUTERR: 4052,
+		MSI_RUNESYSTEM_DURING_CANNOT_OPEN_RODEX: 4054,
+		MSI_RUNESYSTEM_DURING_CANNOT_OPEN_BANKING: 4055,
+		MSI_RUNESYSTEM_CLOSE_RODEX: 4056,
+		MSI_RUNESYSTEM_CLOSE_BANKING: 4057,
+		MSI_RUNESYSTEM_FAILED_ITEMCREATE: 4064,
+		MSI_DECOM_NUM: 4074,
+		MSI_DECOM_FAIL: 4075,
+		MSI_DECOM_CANNOT_FIND_ITEM: 4076,
+		MSI_DECOM_NOT_ENOUGH_INVENTORY: 4077,
+		MSI_DECOM_HEAVY_INVENTORY: 4078,
+		MSI_DECOM_OVER_ITEM_COUNT: 4079,
+		MSI_DECOM_RUNE_UI_NOT_OPENED: 4080,
+		MSI_DECOM_TABLE_NOT_EXIT: 4081,
+		MSI_DECOM_NOT_ENOUGH_ITEM_COUNT: 4082,
+		MSI_RUNESYSTEM_ALREADY_EXIST: 4084,
+		MSI_RUNESYSTEM_NOT_EXIST: 4085,
+		MSI_RUNESYSTEM_LACK_OF_ITEM: 4086,
+		MSI_RUNESYSTEM_ALREADY_EQUIPED: 4087,
+		MSI_RUNESYSTEM_NOTHING_EQUIPED: 4088,
+		MSI_RUNESYSTEM_INVALID_ID: 4089,
+		MSI_RUNESYSTEM_MAX_LEVEL: 4090,
+		MSI_RUNESYSTEM_INVALID_OWNER: 4091,
+		MSI_RUNESYSTEM_TABLE_NOT_EXIT: 4092,
+		MSI_RUNESYSTEM_DB_LOAD_NOT_YET: 4093,
+		MSI_RUNESYSTEM_INVALID_TABLE_DATA: 4094,
+		MSI_RUNESYSTEM_REWARD_NOTMET: 4199,
+		MSI_RUNESYSTEM_REWARD_COMPLETE: 4200,
+		MSI_RUNESYSTEM_REWARD_EMPTY: 4201,
+		MSI_RUNESYSTEM_REWARD_FAIL: 4202,
+		MSI_RUNESYSTEM_REWARD_TITLE: 4203,
+		MSI_RUNESYSTEM_REWARD_CANNOT_FIND_ITEM: 4210,
+		MSI_RUNESYSTEM_REWARD_MAX_INVENTORY: 4211,
+		MSI_RUNESYSTEM_REWARD_HEAVY_INVENTORY: 4212,
+		MSI_RUNESYSTEM_REWARD_OVER_ITEM_COUNT: 4213,
+		MSI_RUNESYSTEM_REWARD_RUNE_UI_NOT_OPENED: 4214,
+		MSI_RUNESYSTEM_REWARD_TABLE_NOT_EXIT: 4215,
+		MSI_RUNESYSTEM_RUNETITLE: 4239
+	});
+	RESULT_MESSAGES = {
+		1: "MSI_RUNESYSTEM_ALREADY_EXIST",
+		2: "MSI_RUNESYSTEM_NOT_EXIST",
+		3: "MSI_RUNESYSTEM_LACK_OF_ITEM",
+		4: "MSI_RUNESYSTEM_ALREADY_EQUIPED",
+		5: "MSI_RUNESYSTEM_NOTHING_EQUIPED",
+		6: "MSI_RUNESYSTEM_INVALID_ID",
+		7: "MSI_RUNESYSTEM_MAX_LEVEL",
+		8: "MSI_RUNESYSTEM_INVALID_OWNER",
+		10: "MSI_RUNESYSTEM_TABLE_NOT_EXIT",
+		11: "MSI_RUNESYSTEM_DB_LOAD_NOT_YET",
+		12: "MSI_RUNESYSTEM_INVALID_TABLE_DATA",
+		13: "MSI_RUNESYSTEM_INVALID_TABLE_DATA"
+	};
+	DECOMPOSE_MESSAGES = {
+		1: "MSI_DECOM_FAIL",
+		2: "MSI_DECOM_CANNOT_FIND_ITEM",
+		3: "MSI_DECOM_NOT_ENOUGH_INVENTORY",
+		4: "MSI_DECOM_HEAVY_INVENTORY",
+		5: "MSI_DECOM_OVER_ITEM_COUNT",
+		6: "MSI_DECOM_RUNE_UI_NOT_OPENED",
+		7: "MSI_DECOM_TABLE_NOT_EXIT",
+		8: "MSI_DECOM_NOT_ENOUGH_ITEM_COUNT"
+	};
+	REWARD_MESSAGES = {
+		1: "MSI_RUNESYSTEM_REWARD_FAIL",
+		2: "MSI_RUNESYSTEM_REWARD_CANNOT_FIND_ITEM",
+		3: "MSI_RUNESYSTEM_REWARD_MAX_INVENTORY",
+		4: "MSI_RUNESYSTEM_REWARD_HEAVY_INVENTORY",
+		5: "MSI_RUNESYSTEM_REWARD_OVER_ITEM_COUNT",
+		6: "MSI_RUNESYSTEM_REWARD_RUNE_UI_NOT_OPENED",
+		7: "MSI_RUNESYSTEM_REWARD_TABLE_NOT_EXIT"
+	};
+	RED = "#FF0000";
+	YELLOW = "#FFFF64";
+	RuneSystemManager.countItem = countItem;
+	RuneSystemManager.inventoryStacks = inventoryStacks;
+}));
+// src/UI/Components/RuneSystem/RuneSystemDraw.js
+/**
+* Repaint once the bitmaps asked for in this frame arrive
+*
+* @param {function} listener
+* @return {function} to stop listening
+*/
+function onImageLoaded(listener) {
+	_listeners.add(listener);
+	return () => _listeners.delete(listener);
+}
+function notify() {
+	if (_pending) return;
+	_pending = true;
+	requestAnimationFrame(() => {
+		_pending = false;
+		_listeners.forEach((listener) => listener());
+	});
+}
+/**
+* The loaded bitmaps of the current client data: another archive (RuneSystemManager.reset) starts
+* again, and a load still under way fills only its own old entry, never the new cache
+*
+* @return {Map<string, object>}
+*/
+function images() {
+	const generation = RuneSystemManager.generation || 0;
+	if (generation !== _generation) {
+		_generation = generation;
+		_images.clear();
+	}
+	return _images;
+}
+/**
+* A bitmap under the interface folder, null until loaded (or missing)
+*
+* @param {string} path - e.g. 'runesystem/bg_main.bmp'
+* @return {?HTMLImageElement}
+*/
+function image(path) {
+	if (!path) return null;
+	let entry = images().get(path);
+	if (!entry) {
+		entry = {
+			img: null,
+			missing: false
+		};
+		_images.set(path, entry);
+		Client.loadFile(DB.INTERFACE_PATH + path, (data) => {
+			let url = data;
+			if (data instanceof ArrayBuffer) try {
+				const tga = new Targa();
+				tga.load(new Uint8Array(data));
+				url = tga.getDataURL();
+			} catch (_error) {
+				entry.missing = true;
+				return;
+			}
+			const img = new Image();
+			img.onload = () => {
+				entry.img = img;
+				notify();
+			};
+			img.onerror = () => {
+				entry.missing = true;
+				notify();
+			};
+			img.src = url;
+		}, () => {
+			entry.missing = true;
+			notify();
+		});
+	}
+	return entry.img;
+}
+/** Whether a bitmap is known to be missing (ResourceMgr::Exists) */
+function isMissing(path) {
+	const entry = images().get(path);
+	return !!entry && entry.missing;
+}
+/**
+* The icon of an item (CSession::IconPath, identified)
+*
+* @param {number} itemId
+* @return {string}
+*/
+function itemIconPath(itemId) {
+	const info = DB.getItemInfo(itemId);
+	const name = info && info.identifiedResourceName;
+	return name ? "item/" + name + ".bmp" : APPLE_ICON;
+}
+/**
+* The icon of an item, the apple while it is missing
+*
+* @param {number} itemId
+* @return {?HTMLImageElement}
+*/
+function itemIcon(itemId) {
+	const path = itemIconPath(itemId);
+	const img = image(path);
+	if (!img && isMissing(path)) return image(APPLE_ICON);
+	return img;
+}
+/**
+* A COLORREF (0x00BBGGRR) as CSS
+*
+* @param {number} color
+* @return {string}
+*/
+function colorRef(color) {
+	return `rgb(${color & 255},${color >> 8 & 255},${color >> 16 & 255})`;
+}
+/** "Gulim", which an English client draws in Arial */
+function font(size, bold) {
+	return `${bold ? "bold " : ""}${size}px Arial, 'Liberation Sans', Arimo, sans-serif`;
+}
+/**
+* UIWindow::TextWidth
+*
+* @return {number}
+*/
+function textWidth(ctx, text, size, bold = false) {
+	ctx.font = font(size, bold);
+	return Math.round(ctx.measureText(text).width);
+}
+/**
+* UIWindow::DrawTextAt: GDI puts a 12px capital 3px below y
+*/
+function drawText(ctx, x, y, text, size, color, bold = false) {
+	if (!text) return;
+	ctx.font = font(size, bold);
+	ctx.textBaseline = "alphabetic";
+	ctx.fillStyle = colorRef(color);
+	ctx.fillText(text, x, y + Math.round(size * .92) + 1);
+}
+/** UIWindow::DrawBitmap */
+function drawBitmap(ctx, x, y, path) {
+	const img = typeof path === "string" ? image(path) : path;
+	if (img) ctx.drawImage(img, x, y);
+	return img;
+}
+/** UIWindow::FillRegion */
+function fillRegion(ctx, x, y, w, h, color) {
+	ctx.fillStyle = colorRef(color);
+	ctx.fillRect(x, y, w, h);
+}
+/**
+* CDCBitmap::Dim: every colour times (100 - percent) / 100 in the rectangle
+* (in the canvas's own pixels: the transform is a translation)
+*/
+function dim(ctx, x, y, w, h, percent = 55) {
+	const transform = ctx.getTransform();
+	const left = Math.round(x + transform.e);
+	const top = Math.round(y + transform.f);
+	const right = Math.min(ctx.canvas.width, left + w);
+	const bottom = Math.min(ctx.canvas.height, top + h);
+	if (left < 0 || top < 0 || right <= left || bottom <= top) return;
+	const data = ctx.getImageData(left, top, right - left, bottom - top);
+	const factor = Math.fround((100 - percent) * Math.fround(.01));
+	const pixels = data.data;
+	for (let i = 0; i < pixels.length; i += 4) {
+		if (pixels[i + 3] === 0) continue;
+		pixels[i] = Math.trunc(pixels[i] * factor);
+		pixels[i + 1] = Math.trunc(pixels[i + 1] * factor);
+		pixels[i + 2] = Math.trunc(pixels[i + 2] * factor);
+	}
+	ctx.putImageData(data, left, top);
+}
+/**
+* DrawScaledSurface: the image at width / its width, cut to the box
+*/
+function drawScaled(ctx, x, y, boxWidth, boxHeight, img) {
+	if (!img) return;
+	const scale = boxWidth / img.width;
+	ctx.save();
+	ctx.beginPath();
+	ctx.rect(x, y, boxWidth, boxHeight);
+	ctx.clip();
+	ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+	ctx.restore();
+}
+/**
+* Draw a child window: its origin moved and its surface's edges kept
+*/
+function child(ctx, x, y, w, h, paint) {
+	ctx.save();
+	ctx.translate(x, y);
+	ctx.beginPath();
+	ctx.rect(0, 0, w, h);
+	ctx.clip();
+	paint();
+	ctx.restore();
+}
+var RUNE_PATH, APPLE_ICON, _images, _generation, _listeners, _pending;
+var init_RuneSystemDraw = __esmMin((() => {
+	init_DBManager();
+	init_Client();
+	init_Targa();
+	init_RuneSystemManager();
+	RUNE_PATH = "runesystem/";
+	APPLE_ICON = "item/»ç°ú.bmp";
+	_images = /* @__PURE__ */ new Map();
+	_generation = 0;
+	_listeners = /* @__PURE__ */ new Set();
+	_pending = false;
+}));
+// src/UI/Components/RuneSystem/RuneSystemList.js
+/**
+* @param {number} x - in its parent
+* @param {number} y
+* @param {number} width
+* @param {number} height
+* @param {number} itemHeight
+* @return {object}
+*/
+function createList(x, y, width, height, itemHeight) {
+	return {
+		x,
+		y,
+		width,
+		height,
+		itemHeight,
+		arrowLength: 6,
+		position: 0,
+		maximum: 0,
+		visible: 0,
+		total: 0,
+		selected: -1
+	};
+}
+/** UIScrollBar::SetRange */
+function setRange(list, maximum, visible, total) {
+	list.maximum = maximum;
+	list.visible = visible;
+	list.total = total;
+	if (list.position > list.maximum) list.position = list.maximum;
+}
+/** UIRuneSetList::ScrollBy, OnWheel */
+function scrollBy(list, delta) {
+	const previous = list.position;
+	list.position = Math.min(Math.max(previous + delta, 0), list.maximum);
+	return list.position !== previous;
+}
+/** UIRuneSetList::Select */
+function select(list, index) {
+	list.position = Math.min(index, list.maximum);
+	list.selected = index;
+}
+/** UIScrollBar::ThumbLength */
+function thumbLength(list) {
+	let length = list.height - 2 * list.arrowLength;
+	if (list.total !== 0) length = Math.trunc(length * list.visible / list.total);
+	return Math.max(2, length);
+}
+/** UIScrollBar::Travel */
+function travel(list) {
+	return list.height - 2 * list.arrowLength - thumbLength(list);
+}
+/** UIScrollBar::ThumbOffset */
+function thumbOffset(list) {
+	return list.maximum ? Math.trunc(travel(list) * list.position / list.maximum) : 0;
+}
+/** UIScrollBar::Part (vertical) */
+function part(list, x, y) {
+	if (list.maximum === 0 || x < 0 || x >= list.width || y < 0 || y >= list.height) return PART.NONE;
+	const arrow = list.arrowLength;
+	const offset = thumbOffset(list);
+	if (y < arrow) return PART.UP;
+	if (y < arrow + offset) return PART.PAGE_UP;
+	if (y < arrow + thumbLength(list) + offset) return PART.THUMB;
+	if (y < list.height - arrow) return PART.PAGE_DOWN;
+	return PART.DOWN;
+}
+/**
+* UIRuneSetList::OnLBtnDown: the row under the point, or -1 off the rows
+* (the scroll bar, the space under the last row)
+*
+* @return {number}
+*/
+function rowAt(list, x, y) {
+	if (y === 0) return -1;
+	if (list.width - 7 > x && list.visible * list.itemHeight > y) return Math.trunc(y / list.itemHeight) + list.position;
+	return -1;
+}
+/**
+* UIRuneSetList::DrawScrollBar
+*
+* @param {CanvasRenderingContext2D} ctx - at the list's origin
+* @param {object} list
+* @param {boolean} drawLine - the line over the list
+*/
+function drawScrollBar(ctx, list, drawLine) {
+	const x = list.width - 7;
+	fillRegion(ctx, x, 0, 7, list.height, 0xdcc4b1);
+	fillRegion(ctx, x + 1, 1, 5, list.height - 2, 0xffffff);
+	if (drawLine) fillRegion(ctx, 0, 0, list.width, 1, 0xd1af9e);
+	if (list.maximum === 0) return;
+	drawBitmap(ctx, x, 1, RUNE_PATH + "scrollbar_arrow_upper.bmp");
+	drawBitmap(ctx, x, list.height - list.arrowLength - 1, RUNE_PATH + "scrollbar_arrow_down.bmp");
+	const top = list.arrowLength + 1 + thumbOffset(list);
+	drawBitmap(ctx, x, top, RUNE_PATH + "scrollBar_up.bmp");
+	const bottom = thumbLength(list) - 5 + top;
+	for (let y = top + 3; y < bottom; y += 3) drawBitmap(ctx, x, y, RUNE_PATH + "scrollBar_m.bmp");
+	drawBitmap(ctx, x, bottom, RUNE_PATH + "scrollBar_down.bmp");
+}
+var PART;
+var init_RuneSystemList = __esmMin((() => {
+	init_RuneSystemDraw();
+	PART = Object.freeze({
+		NONE: -1,
+		UP: 0,
+		PAGE_UP: 1,
+		THUMB: 2,
+		PAGE_DOWN: 3,
+		DOWN: 4
+	});
+}));
+// src/UI/Components/RuneSystem/RuneDecomResult.js
+/** The OK button: centred at 154 */
+function okRect() {
+	const img = image(RUNE_PATH + "bt_ok_nomal.bmp");
+	const w = img ? img.width : 0;
+	const h = img ? img.height : 0;
+	return {
+		x: Math.trunc((WIDTH$1 - w) * .5),
+		y: 154,
+		w,
+		h
+	};
+}
+function overOk(x, y) {
+	const r = okRect();
+	return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
+}
+function localPoint$1(canvas, event) {
+	const rect = canvas.getBoundingClientRect();
+	return {
+		x: Math.floor(event.clientX - rect.left),
+		y: Math.floor(event.clientY - rect.top)
+	};
+}
+var WIDTH$1, HEIGHT$1, RuneDecomResult, _ctx$1, _itemIds, _counts, _total, _mouse, _pressed, _stopListening$1, RuneDecomResult_default;
+var init_RuneDecomResult = __esmMin((() => {
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_RuneSystemDraw();
+	WIDTH$1 = 240;
+	HEIGHT$1 = 180;
+	RuneDecomResult = new GUIComponent("RuneDecomResult", `
+	:host { top: 0; left: 0; }
+	#RuneDecomResult { position: relative; width: ${WIDTH$1}px; height: ${HEIGHT$1}px; user-select: none; }
+	#RuneDecomResult canvas { position: absolute; left: 0; top: 0; }
+`);
+	RuneDecomResult.render = () => `<div id="RuneDecomResult"><canvas width="${WIDTH$1}" height="${HEIGHT$1}"></canvas></div>`;
+	_ctx$1 = null;
+	_itemIds = new Array(8).fill(0);
+	_counts = new Array(8).fill(0);
+	_total = 0;
+	_mouse = {
+		x: -1,
+		y: -1
+	};
+	_pressed = false;
+	_stopListening$1 = null;
+	RuneDecomResult.init = function init() {
+		const root = this.getRoot();
+		const base = root.querySelector("#RuneDecomResult");
+		const canvas = root.querySelector("canvas");
+		_ctx$1 = canvas.getContext("2d");
+		this.draggable(base);
+		canvas.addEventListener("mousedown", (event) => {
+			const { x, y } = localPoint$1(canvas, event);
+			if (event.button === 0 && overOk(x, y)) {
+				event.stopImmediatePropagation();
+				event.stopPropagation();
+				_pressed = true;
+				this.paint();
+			}
+		}, true);
+		canvas.addEventListener("mouseup", (event) => {
+			const { x, y } = localPoint$1(canvas, event);
+			const ok = _pressed && overOk(x, y);
+			_pressed = false;
+			if (ok) this.close();
+			else this.paint();
+		});
+		canvas.addEventListener("mousemove", (event) => {
+			_mouse = localPoint$1(canvas, event);
+			this.paint();
+		});
+		canvas.addEventListener("mouseleave", () => {
+			_mouse = {
+				x: -1,
+				y: -1
+			};
+			this.paint();
+		});
+	};
+	/**
+	* EnsureWindow(WID_RUNESYSTEM_DECOMRESULTWND) and UM_SETSTATE
+	*
+	* @param {Array<number>} itemIds
+	* @param {Array<number>} counts
+	*/
+	RuneDecomResult.open = function open(itemIds, counts) {
+		_itemIds = itemIds.slice(0, 8);
+		_counts = counts.slice(0, 8);
+		_total = _counts.reduce((sum, count) => sum + count, 0);
+		if (!this.__active) {
+			this.append();
+			const RuneSystem = UIManager.components.RuneSystem;
+			if (RuneSystem && RuneSystem._host) {
+				this._host.style.left = parseInt(RuneSystem._host.style.left, 10) + 478 + "px";
+				this._host.style.top = parseInt(RuneSystem._host.style.top, 10) + 129 + "px";
+			}
+		}
+		this.focus();
+		this.paint();
+	};
+	/** CloseWindow(WID_RUNESYSTEM_DECOMRESULTWND) */
+	RuneDecomResult.close = function close() {
+		if (this.__active) this.remove();
+	};
+	RuneDecomResult.onAppend = function onAppend() {
+		_stopListening$1 = onImageLoaded(() => this.paint());
+	};
+	RuneDecomResult.onRemove = function onRemove() {
+		if (_stopListening$1) {
+			_stopListening$1();
+			_stopListening$1 = null;
+		}
+	};
+	RuneDecomResult.onKeyDown = function onKeyDown(event) {
+		if ((event.which === KEYS.ENTER || event.which === KEYS.ESCAPE) && this.__active) {
+			this.close();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/** UIRuneSystem_DecomResultWnd::Paint */
+	RuneDecomResult.paint = function paint() {
+		if (!_ctx$1 || !this.__active) return;
+		const ctx = _ctx$1;
+		ctx.clearRect(0, 0, WIDTH$1, HEIGHT$1);
+		drawBitmap(ctx, 0, 0, `${RUNE_PATH}bg_decomResult_${_total > 0 ? 1 : 0}.bmp`);
+		if (_total > 0) for (let row = 0; row < 2; row++) for (let column = 0; column < 4; column++) {
+			const index = row * 4 + column;
+			if (!_itemIds[index]) continue;
+			const x = column * 54 + 19;
+			const y = row * 54 + 77;
+			drawBitmap(ctx, x + 8, y - 35, itemIcon(_itemIds[index]));
+			const count = String(_counts[index]);
+			drawText(ctx, x - Math.trunc(textWidth(ctx, count, 12) * .5) + 19, y, count, 12, 0);
+		}
+		const r = okRect();
+		const hover = overOk(_mouse.x, _mouse.y);
+		const name = _pressed && hover ? "pressed" : hover ? "mouseon" : "nomal";
+		drawBitmap(ctx, r.x, r.y, `${RUNE_PATH}bt_ok_${name}.bmp`);
+	};
+	RuneDecomResult_default = UIManager.addComponent(RuneDecomResult);
+}));
+// src/UI/Components/RuneSystem/RuneSystem.html?raw
+var RuneSystem_default$2;
+var init_RuneSystem$3 = __esmMin((() => {
+	RuneSystem_default$2 = "<div id=\"RuneSystem\">\r\n	<canvas class=\"body\" width=\"910\" height=\"539\"></canvas>\r\n	<div class=\"titlebar\">\r\n		<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n		<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n		<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n		<div class=\"base\"><ui-image src=\"basic_interface/sys_base_off.bmp\"></ui-image></div>\r\n		<div class=\"title\"></div>\r\n		<ui-button\r\n			class=\"close\"\r\n			bg=\"basic_interface/sys_close_off.bmp\"\r\n			hover=\"basic_interface/sys_close_on.bmp\"\r\n			down=\"basic_interface/sys_close_on.bmp\"\r\n		></ui-button>\r\n	</div>\r\n</div>\r\n";
+}));
+// src/UI/Components/RuneSystem/RuneSystem.css?raw
+var RuneSystem_default$1;
+var init_RuneSystem$2 = __esmMin((() => {
+	RuneSystem_default$1 = "/*\r\n * UIRuneSystemWnd: a 910x539 UIFrameWnd. Its children draw on its surface,\r\n * so the body is one canvas painted as the client's Paint calls do; the\r\n * title bar is the common one.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#RuneSystem {\r\n	position: relative;\r\n	width: 910px;\r\n	height: 539px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#RuneSystem .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 910px;\r\n	height: 539px;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#RuneSystem .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#RuneSystem .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#RuneSystem .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#RuneSystem .titlebar .left {\r\n	left: 0;\r\n}\r\n#RuneSystem .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#RuneSystem .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); AddCloseButton at (width - 14, 3) */\r\n#RuneSystem .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#RuneSystem .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#RuneSystem .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n";
+}));
+// src/UI/Components/RuneSystem/RuneSystem.js
+/**
+* UM_SET_DISABLE: whether a button may act now, then not for this long
+*
+* @param {number} ms
+* @return {boolean}
+*/
+function setDisable(ms) {
+	const now = Date.now();
+	if (_state.nextTick < now) {
+		_state.nextTick = now + ms;
+		return true;
+	}
+	return false;
+}
+/** UIRuneSetList UM_REFRESH */
+function refreshList(list, count) {
+	if (count > 0 && list.total !== count) {
+		setRange(list, Math.max(count - list.visible, 0), list.visible, count);
+		list.position = 0;
+	}
+}
+/**
+* The windows the rune tablet closes when it opens (UIWindowMgr::EnsureWindow)
+*/
+function closeOtherWindows() {
+	const Rodex = UIManager.components.Rodex;
+	if (Rodex && Rodex.__active && Rodex._host && Rodex._host.style.display !== "none") {
+		["WriteRodex", "ReadRodex"].forEach((name) => {
+			const component = UIManager.components[name];
+			if (component && component.__active) component.remove();
+		});
+		Rodex.toggle();
+		notice("MSI_RUNESYSTEM_CLOSE_RODEX");
+	}
+	const Bank = UIManager.components.Bank;
+	if (Bank && Bank.__active) {
+		Bank.remove();
+		notice("MSI_RUNESYSTEM_CLOSE_BANKING");
+	}
+}
+/** UIRuneSet_Info::RefreshDescription: each set effect's header and lines */
+function refreshDescription() {
+	const info = _state.setInfo;
+	info.lines = [];
+	const set = info.set;
+	if (!set) return;
+	const active = countActiveSlots(set);
+	for (let count = 2; count !== 7; ++count) {
+		const lines = set.descriptions[count - 1];
+		if (!lines.length) continue;
+		const reached = active >= count;
+		addLine(message("MSI_RUNESYSTEM_RUNESET_DESC").replace("%d", count), reached ? 0xff7b00 : 0xb0a29a, true);
+		addLine("", 0, false);
+		lines.forEach((line) => addLine(line, reached ? 0 : 0xb0a29a, false));
+		addLine("", 0, false);
+	}
+	const visible = Math.trunc((info.list.height - 60) / 15);
+	const total = info.lines.length;
+	setRange(info.list, Math.max(total - visible, 0), visible, total);
+	info.list.position = 0;
+}
+/** UIRuneSetinfoList::AddLine: centred */
+function addLine(text, color, bold) {
+	const width = _ctx ? textWidth(_ctx, text, 12, bold) : 0;
+	const x = Math.trunc(Math.max(0, (_state.setInfo.list.width - width) * .5));
+	_state.setInfo.lines.push({
+		text,
+		color,
+		bold,
+		x
+	});
+}
+/** UIRuneSet_Info::Refresh: an inactive set shows only its effects */
+function refreshSetInfo() {
+	const info = _state.setInfo;
+	if (info.set && !info.set.active) info.tab = 0;
+}
+/**
+* What the set page shows (UIRuneSet_Info::Refresh)
+*
+* @return {object}
+*/
+function setView() {
+	const mgr = RuneSystemManager;
+	const info = _state.setInfo;
+	const set = info.set;
+	const view = {
+		activeList: false,
+		activate: false,
+		activateDisabled: true,
+		equip: false,
+		unequip: false,
+		tab: false,
+		gauge: false,
+		gaugeMax: false,
+		gaugeValue: 0,
+		gradeText: false,
+		gradeItems: false,
+		grade: false,
+		gradeDisabled: true,
+		infoList: false,
+		rewards: [],
+		rewardStates: rewardStates(set)
+	};
+	if (!set) return view;
+	if (set.active) {
+		if (set === mgr.curRuneSet) view.unequip = true;
+		else view.equip = true;
+	} else {
+		view.activeList = true;
+		view.activate = true;
+		view.activateDisabled = !mgr.hasRequiredItems(set.activeType);
+	}
+	view.tab = true;
+	if (info.tab === 1) {
+		if (set.reward[0] === 1) {
+			const slots = countSlots(set);
+			for (let i = 0; i < slots && i < 6; i++) view.rewards.push(i);
+			view.rewards.push(6);
+		}
+	} else if (info.tab === 2) {
+		view.gradeText = set.grade < 15;
+		view.gaugeMax = set.grade >= 15;
+		view.gaugeValue = mgr.getGradeValue(set);
+		view.gauge = true;
+		if (set.grade < 15) {
+			view.gradeItems = true;
+			view.grade = true;
+			view.gradeDisabled = isSameRune(mgr.curRuneSet, set) || !mgr.hasRequiredItems(getSetGradeList(set));
+		}
+	} else view.infoList = true;
+	return view;
+}
+/** UIRune_Decom::Reset */
+function decomReset() {
+	Object.assign(_state.decom, {
+		itemId: 0,
+		index: -1,
+		name: "",
+		resource: "",
+		ownedCount: 0,
+		list: null,
+		type: 0,
+		disabled: true,
+		radios: false
+	});
+}
+/**
+* The inventory stack a decomposition row names, if it still holds that item
+*
+* @param {?object} stack - { itemId, index }
+* @return {?object} the inventory item
+*/
+function stackItem(stack) {
+	if (!stack || !stack.itemId) return null;
+	const item = InventoryController.getItemByIndex ? InventoryController.getItemByIndex(stack.index) : null;
+	return item && item.ITID === stack.itemId ? item : null;
+}
+/** The stack's quantity, 0 once it is gone */
+function quantity(stack) {
+	const item = stackItem(stack);
+	return item ? item.count || 1 : 0;
+}
+/** ITEM_INFO::DisplayName, identified */
+function itemName(itemId) {
+	if (!itemId) return "";
+	return DB.getItemName({
+		ITID: itemId,
+		IsIdentified: true
+	});
+}
+/**
+* UIRune_Decom::SetItem: the item's name, its illustration, what it gives
+*
+* @param {?object} stack - the row's { itemId, index }
+*/
+function decomSetItem(stack) {
+	const decom = _state.decom;
+	const itemId = stack ? stack.itemId : 0;
+	const owned = quantity(stack);
+	decom.index = stack ? stack.index : -1;
+	if (decom.itemId !== itemId) {
+		decom.itemId = itemId;
+		decom.name = itemName(itemId);
+		const info = itemId ? DB.getItemInfo(itemId) : null;
+		decom.resource = info && (info.illustResourcesName || info.identifiedResourceName) || "";
+		decom.list = RuneSystemManager.getDecomList(itemId, decom.type);
+	}
+	decom.radios = owned !== 0;
+	decom.ownedCount = owned;
+	if (owned) decomSelectType(decom.type);
+	else decom.disabled = true;
+}
+/**
+* UIRune_Decom::SelectDecomType: one at a time, or thirty at once
+*
+* @param {number} type - 0, 1
+*/
+function decomSelectType(type) {
+	const decom = _state.decom;
+	if (decom.type > 1) return;
+	if (decom.type !== type) {
+		decom.type = type;
+		decom.list = RuneSystemManager.getDecomList(decom.itemId, type);
+	}
+	decom.disabled = decom.type === 1 && RuneSystemManager.getDecomItem(1) > decom.ownedCount;
+}
+/** The decomposed item's illustration: Illust\%s.bmp, else cardbmp\%s.bmp */
+function decomImagePath() {
+	const resource = _state.decom.resource;
+	if (!resource) return "";
+	const illust = "illust/" + resource + ".bmp";
+	image(illust);
+	if (!isMissing(illust)) return illust;
+	const card = "cardbmp/" + resource + ".bmp";
+	image(card);
+	return isMissing(card) ? "" : card;
+}
+/**
+* UIRune_Decom RUNE_BUTTON_DECOMPOSE: room for eight more items and 30% of the weight
+*/
+function decompose() {
+	const decom = _state.decom;
+	RuneDecomResult_default.close();
+	if (RuneSystemManager.requestPending || !setDisable(50) || !decom.ownedCount) return;
+	const entity = SessionStorage_default.Entity || {};
+	if (!RuneSystemManager.decomHasRoom(entity, (InventoryController.list || []).length, EquipmentController.getNumber(), inventoryLimit())) {
+		confirm("MSI_RUNESYSTEM_FAILED_ITEMCREATE");
+		return;
+	}
+	const item = stackItem(decom);
+	if (item) sendDecompose(item, decom.type + 1);
+}
+/** g_session.extraInventorySlots + 100, as the inventory window shows it */
+function inventoryLimit() {
+	const ui = InventoryController.ui;
+	const node = ui && ui.find ? ui.find(".mcnt") : null;
+	const value = node && node.text ? parseInt(node.text(), 10) : NaN;
+	return Number.isFinite(value) && value > 0 ? value : 100;
+}
+/**
+* A UIBitmapButton: four bitmaps, its size the first's
+*/
+function bitmapButton(id, x, y, prefix, disabled, disabledSuffix = "disabled", ext = "bmp") {
+	const names = [
+		"nomal",
+		"mouseon",
+		"pressed",
+		disabledSuffix
+	].map((name) => `${RUNE_PATH}${prefix}_${name}.${ext}`);
+	const img = image(names[0]);
+	return {
+		id,
+		x,
+		y,
+		w: img ? img.width : 0,
+		h: img ? img.height : 0,
+		names,
+		disabled
+	};
+}
+/**
+* The visible buttons, in the order the client adds them (the last on top)
+*
+* @return {Array<object>}
+*/
+function buttons() {
+	const list = [];
+	const tab = _state.tab;
+	if (tab !== TAB.DECOMPOSE) {
+		const tagY = tagListY();
+		const paged = RuneSystemManager.getTagCount() < 9;
+		list.push(bitmapButton(BUTTON.NEXT_PAGE, 267, tagY + 9, "bt_tag_right", paged, "disable"));
+		list.push(bitmapButton(BUTTON.PREV_PAGE, 7, tagY + 9, "bt_tag_left", paged, "disable"));
+	}
+	if (tab === TAB.RUNESET) {
+		const view = setView();
+		const X = PAGE_X;
+		const Y = PAGE_Y;
+		if (view.activate) list.push(bitmapButton(BUTTON.ACTIVATE, 394, 509, "bt_active", view.activateDisabled));
+		if (view.equip) list.push(bitmapButton(BUTTON.EQUIP, 394, 509, "bt_equip", false));
+		if (view.unequip) list.push(bitmapButton(BUTTON.UNEQUIP, 394, 509, "bt_equiptakeoff", false));
+		if (view.grade) list.push(bitmapButton(BUTTON.GRADE, 728, 474, "bt_upgrade", view.gradeDisabled));
+		view.rewards.forEach((index) => {
+			const prefix = index === 6 ? "bt_reward_l" : "bt_reward";
+			const button = bitmapButton(BUTTON.REWARD_1 + index, X + REWARD_X[index], Y + REWARD_Y[index], prefix, false, "disabled", "tga");
+			const reward = view.rewardStates[index];
+			button.reward = reward.state;
+			button.itemId = reward.itemId;
+			button.disabled = reward.state !== REWARD_STATE.CLAIMABLE;
+			button.prefix = prefix;
+			list.push(button);
+		});
+	} else if (tab === TAB.RUNE) {
+		const rune = _state.runeInfo.rune;
+		if (rune && !rune.active) {
+			const disabled = !RuneSystemManager.hasRequiredItems(rune.activeType);
+			list.push(bitmapButton(BUTTON.ACTIVATE, 521, 509, "bt_active", disabled));
+		}
+	} else {
+		list.push(bitmapButton(BUTTON.DECOMPOSE, 541, 510, "bt_decom", _state.decom.disabled));
+		if (_state.decom.radios) {
+			list.push({
+				id: BUTTON.RADIO_1,
+				x: 504,
+				y: 356,
+				w: 104,
+				h: 14,
+				radio: 0
+			});
+			list.push({
+				id: BUTTON.RADIO_2,
+				x: 609,
+				y: 356,
+				w: 104,
+				h: 14,
+				radio: 1
+			});
+		}
+	}
+	return list;
+}
+function inside(x, y, rx, ry, rw, rh) {
+	return x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+}
+function buttonAt(x, y) {
+	const list = buttons();
+	for (let i = list.length - 1; i >= 0; i--) if (inside(x, y, list[i].x, list[i].y, list[i].w, list[i].h)) return list[i];
+	return null;
+}
+/** The tag bar: under the equipped set on the set tab (UM_RUNE_SELECT_TAB) */
+function tagListY() {
+	return _state.tab === TAB.RUNESET ? 126 : 44;
+}
+/**
+* The item boxes (UIRuneSystem_ActiveWnd) shown now, with their item list
+*
+* @return {Array<{x: number, y: number, listId: number}>}
+*/
+function itemBoxes() {
+	const boxes = [];
+	if (_state.tab === TAB.RUNESET) {
+		const set = _state.setInfo.set;
+		const view = setView();
+		if (view.activeList) boxes.push({
+			x: 353,
+			y: 359,
+			w: 230,
+			h: 140,
+			listId: set.activeType
+		});
+		if (view.gradeItems) boxes.push({
+			x: 664,
+			y: 321,
+			w: 230,
+			h: 140,
+			listId: getSetGradeList(set)
+		});
+	} else if (_state.tab === TAB.RUNE) {
+		const rune = _state.runeInfo.rune;
+		if (rune && !rune.active) boxes.push({
+			x: 480,
+			y: 362,
+			w: 234,
+			h: 120,
+			listId: rune.activeType
+		});
+	}
+	return boxes;
+}
+/**
+* UIRuneSystem_ActiveWnd::HitTestItem
+*
+* @return {number} the entry, -1 for none
+*/
+function activeHitTest(listId, x, y) {
+	if (listId === -1 || x < 18 || y < 11 || y > 119) return -1;
+	const column = x - 18 > 0 ? Math.min(Math.trunc((x - 18) / 54), 3) : 0;
+	const index = (y - 11 > 54 ? 4 : 0) + column;
+	return RuneSystemManager.getItemListCount(listId) > index ? index : -1;
+}
+/**
+* A disassembly output slot on the page, as UIRune_Decom::Paint lays them out: four a row,
+* two rows, 54 pixels apart; the slot frame at (x - 1, y - 6), the icon at (x + 7, y)
+*
+* @param {number} index - 0..7
+* @return {{x: number, y: number, w: number, h: number}} the frame, which holds the icon
+*/
+function decomSlotRect(index) {
+	const x = 216 + index % 4 * 54;
+	const y = 375 + Math.trunc(index / 4) * 54;
+	return {
+		x: x - 1,
+		y: y - 6,
+		w: 42,
+		h: 42
+	};
+}
+/**
+* UIRune_Decom::HitTestItem: the slot under the point, the gutters between slots none
+*
+* @return {number} the entry, -1 for none
+*/
+function decomHitTest(list, x, y) {
+	if (!list) return -1;
+	for (let index = 0; index < 8 && index < list.length; index++) {
+		const rect = decomSlotRect(index);
+		if (inside(x, y, rect.x, rect.y, rect.w, rect.h)) return index;
+	}
+	return -1;
+}
+/** The list of the open tab, with the set effects' list on the set page */
+function listAt(x, y) {
+	const list = _state.lists[_state.tab];
+	if (inside(x, y, list.x, list.y, list.width, list.height)) return list;
+	const info = _state.setInfo;
+	if (_state.tab === TAB.RUNESET && setView().infoList) {
+		const il = info.list;
+		if (inside(x, y, PAGE_X + il.x, PAGE_Y + il.y, il.width, il.height)) return il;
+	}
+	return null;
+}
+function listOrigin(list) {
+	return list === _state.setInfo.list ? {
+		x: PAGE_X + list.x,
+		y: PAGE_Y + list.y
+	} : {
+		x: list.x,
+		y: list.y
+	};
+}
+/**
+* Another episode: the set and rune rows and pages were the old episode's, so nothing
+* stays selected (the highlight and the buttons would name different runes)
+*/
+function clearEpisodeSelection() {
+	[_state.lists[0], _state.lists[1]].forEach((list) => {
+		list.selected = -1;
+		list.position = 0;
+	});
+	_state.setInfo.set = null;
+	_state.setInfo.tab = 0;
+	_state.setInfo.lines = [];
+	setRange(_state.setInfo.list, 0, 0, 0);
+	_state.runeInfo.rune = null;
+	if (_state.tab === TAB.RUNESET) refreshDescription();
+}
+/** UIEquipRuneSetWnd::Paint */
+function paintEquipped(ctx) {
+	const set = RuneSystemManager.curRuneSet;
+	if (!set) {
+		drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_runeequip_empty.bmp");
+		return;
+	}
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_runeequip.bmp");
+	set.slots.forEach((rune, index) => {
+		if (!rune) return;
+		const x = index * 40 + 25;
+		const img = drawBitmap(ctx, x, 35, `${RUNE_PATH}rune_icon/${rune.resName}.bmp`);
+		if (img && !rune.active) dim(ctx, x, 35, img.width, img.height);
+	});
+	let titleX = 37;
+	if (set.grade) {
+		const grade = "+" + set.grade;
+		drawText(ctx, 37, 12, grade, 13, 0xfcdde5, true);
+		drawText(ctx, 37, 11, grade, 13, 0xff7e00, true);
+		titleX = set.grade > 9 ? 62 : 55;
+	}
+	titleX += 2;
+	const title = message("MSI_RUNESYSTEM_RUNESET_TITLE").replace("%s", set.name);
+	drawText(ctx, titleX, 12, title, 13, 0xfcdee6, true);
+	drawText(ctx, titleX, 11, title, 13, 8801603, true);
+	drawBitmap(ctx, 9, 6, `${RUNE_PATH}tag/bt_tag_${set.tagId}_equip.bmp`);
+}
+/** UIRuneSystem_tagListWnd::Paint */
+function paintTags(ctx, tagY) {
+	const mgr = RuneSystemManager;
+	drawBitmap(ctx, 0, 0, `${RUNE_PATH}bg_tag${tagY === 44 ? 2 : 1}.bmp`);
+	const selected = mgr.getTag(-1);
+	for (let index = 0; index < 9; index++) {
+		const x = index * 27 + 22;
+		const tag = mgr.getTagByIndex(_state.firstTag + index);
+		if (!tag) {
+			drawBitmap(ctx, x, 4, RUNE_PATH + "tag/bt_tag_bg.bmp");
+			continue;
+		}
+		drawBitmap(ctx, x, 4, `${RUNE_PATH}tag/bt_tag_${tag.id}${selected === tag ? "_1" : "_0"}.bmp`);
+	}
+}
+/** UIRuneSetList::DrawRuneIcon */
+function drawRuneIcon(ctx, x, y, resName, active) {
+	drawBitmap(ctx, x, y, RUNE_PATH + "collection_stroke_small.bmp");
+	const img = drawBitmap(ctx, x + 1, y + 1, `${RUNE_PATH}rune_icon/${resName}.bmp`);
+	if (img && !active) dim(ctx, x + 1, y + 1, img.width, img.height);
+}
+/** UIRuneSetList::Paint */
+function paintSetList(ctx, list) {
+	const mgr = RuneSystemManager;
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_runeset_list.bmp");
+	const tag = mgr.getTag(-1);
+	if (!tag || !tag.locked) {
+		drawBitmap(ctx, 57, 100, RUNE_PATH + "loding.bmp");
+		return;
+	}
+	for (let row = 0; row < 5; row++) {
+		const index = list.position + row;
+		const set = mgr.getCurrentRune(RUNE_TYPE.SET, index);
+		if (!set) continue;
+		const y = row * list.itemHeight + 1;
+		drawBitmap(ctx, 0, y, `${RUNE_PATH}list_runeset_item_${set.active ? 1 : 0}_${index === list.selected ? 1 : 0}.bmp`);
+		set.slots.forEach((rune, slot) => {
+			if (rune) drawRuneIcon(ctx, 40 * slot + 20, y + 25, rune.resName, !!rune.active);
+		});
+		const title = message("MSI_RUNESYSTEM_RUNESET_TITLE").replace("%s", set.name);
+		const titleWidth = textWidth(ctx, title, 12);
+		const grade = set.grade ? "+" + set.grade : "";
+		const gradeWidth = grade ? textWidth(ctx, grade, 12) : 0;
+		let x = Math.trunc((list.width - gradeWidth - titleWidth) * .5);
+		if (grade) {
+			drawText(ctx, x, y + 7, grade, 12, 0xff7e00);
+			x += gradeWidth + 5;
+		}
+		drawText(ctx, x, y + 7, title, 12, 0);
+	}
+	drawScrollBar(ctx, list, true);
+}
+/** UIRuneList::Paint */
+function paintRuneList(ctx, list) {
+	const mgr = RuneSystemManager;
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_rune_list.bmp");
+	for (let row = 0; row < 9; row++) {
+		const index = list.position + row;
+		const rune = mgr.getCurrentRune(RUNE_TYPE.RUNE, index);
+		if (!rune) continue;
+		const y = list.itemHeight * row + 1;
+		const active = rune.active ? 1 : 0;
+		drawBitmap(ctx, 0, y, `${RUNE_PATH}list_rune_item_${active}_${index === list.selected ? 1 : 0}.bmp`);
+		drawRuneIcon(ctx, 18, y + 6, rune.resName, !!active);
+		drawText(ctx, 62, y + 9, message("MSI_RUNESYSTEM_RUNE_TITLE").replace("%s", rune.name), 12, 0);
+	}
+	drawScrollBar(ctx, list, true);
+}
+/** UIDecomlist::Paint */
+function paintDecomList(ctx, list) {
+	const mgr = RuneSystemManager;
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_decom_list.bmp");
+	if (!mgr.ownedDecomItems.length) {
+		drawBitmap(ctx, 56, 175, RUNE_PATH + "decom_empty.bmp");
+		return;
+	}
+	for (let row = 0; row < list.visible; row++) {
+		const index = list.position + row;
+		const stack = mgr.getOwnedDecomStack(index);
+		if (!stack) continue;
+		const itemId = stack.itemId;
+		const y = list.itemHeight * row + 4;
+		drawBitmap(ctx, 0, y, `${RUNE_PATH}list_decom_item_1_${index === list.selected ? 1 : 0}.bmp`);
+		drawBitmap(ctx, 19, y + 5, itemIcon(itemId));
+		drawText(ctx, 57, y + 8, itemName(itemId), 13, 0);
+		drawText(ctx, 58, y + 28, String(quantity(stack)), 13, 0);
+	}
+	drawScrollBar(ctx, list, false);
+}
+/** UIRuneSet_Info::Paint, then its gauge, upgrade title and effects list */
+function paintSetInfo(ctx) {
+	const mgr = RuneSystemManager;
+	const info = _state.setInfo;
+	const set = info.set;
+	if (!set) {
+		drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_main.bmp");
+		drawBitmap(ctx, 244, 183, RUNE_PATH + "bg_runeset.bmp");
+		return;
+	}
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_runeset_center.bmp");
+	const setImage = `${RUNE_PATH}runeset/${set.resName}.bmp`;
+	if (set.active) {
+		drawBitmap(ctx, 118, 191, RUNE_PATH + "bg_runeset.bmp");
+		drawBitmap(ctx, 118, 191, setImage);
+		for (let slot = 0; slot < 6; slot++) {
+			const rune = set.slots[slot];
+			if (!rune) {
+				drawBitmap(ctx, SLOT_X[slot] - 3, SLOT_Y[slot] - 3, RUNE_PATH + "rune_empty.bmp");
+				continue;
+			}
+			drawBitmap(ctx, SLOT_X[slot] - 3, SLOT_Y[slot] - 3, RUNE_PATH + "rune_edge.bmp");
+			const img = image(`${RUNE_PATH}rune/${rune.resName}.bmp`);
+			if (img) {
+				drawScaled(ctx, SLOT_X[slot], SLOT_Y[slot], 90, 120, img);
+				if (!rune.active) dim(ctx, SLOT_X[slot], SLOT_Y[slot], 90, 120);
+			}
+		}
+	} else {
+		drawBitmap(ctx, 118, 149, RUNE_PATH + "bg_runeset.bmp");
+		drawBitmap(ctx, 118, 149, setImage);
+	}
+	if (info.tab === 0) {
+		drawBitmap(ctx, 377, 0, RUNE_PATH + "bg_runeset_desc_title.bmp");
+		drawBitmap(ctx, 377, 450, RUNE_PATH + "bg_runeset_desc_down.bmp");
+	} else if (info.tab === 1) {
+		drawBitmap(ctx, 377, 0, RUNE_PATH + "bg_runeset_reward.bmp");
+		if (set.reward[0] === 1) {
+			const count = Math.min(countSlots(set), 6);
+			for (let index = 1; index <= count; index++) if (set.reward[index]) drawBitmap(ctx, REWARD_ICON_X[index], REWARD_ICON_Y[index], itemIcon(set.reward[index]));
+			const last = set.reward[7] ? DB.getItemInfo(set.reward[7]) : null;
+			if (last && last.identifiedResourceName) drawBitmap(ctx, 392, 225, `collection/${last.identifiedResourceName}.bmp`);
+			const title = message("MSI_RUNESYSTEM_REWARD_TITLE");
+			drawText(ctx, 444, 48, title, 13, 0xfff0e1, true);
+			drawText(ctx, 444, 49, title, 13, 8801603, true);
+		}
+	} else {
+		drawBitmap(ctx, 377, 0, RUNE_PATH + "bg_runeset_upgrade.bmp");
+		let text;
+		if (set.grade < 15) {
+			const fail = Math.fround(mgr.getGradeFailValue(set) * Math.fround(.001));
+			text = message("MSI_RUNESYSTEM_RUNE_FAILDESC").replace("%.2f", fail.toFixed(2)).replace("%%", "%");
+		} else text = message("MSI_RUNESYSTEM_RUNE_UPGRADEMAXDESC");
+		const width = textWidth(ctx, text, 12);
+		drawText(ctx, 501 - Math.trunc(width * .5), 259, text, 12, 0);
+	}
+	const title = message("MSI_RUNESYSTEM_RUNESET_TITLE").replace("%s", set.name);
+	const titleWidth = textWidth(ctx, title, 13, true);
+	let x = Math.trunc(186 - titleWidth * .5);
+	if (set.grade) x += set.grade > 9 ? 13 : 10;
+	drawText(ctx, x, 25, title, 13, 0xfff0e1, true);
+	drawText(ctx, x, 26, title, 13, 8801603, true);
+	if (set.grade) {
+		const grade = "+" + set.grade;
+		const gradeX = x - (set.grade > 9 ? 5 : 0) - 20;
+		drawText(ctx, gradeX, 26, grade, 12, 0xfff0e1, true);
+		drawText(ctx, gradeX, 27, grade, 12, 0xec720f, true);
+	}
+	const view = setView();
+	if (view.tab) child(ctx, 384, 1, 196, 26, () => drawBitmap(ctx, 0, 0, `${RUNE_PATH}runeset_tab_${info.tab}.bmp`));
+	if (view.gauge) child(ctx, 433, 81, 137, 127, () => paintGauge(ctx, view.gaugeMax, view.gaugeValue));
+	if (view.gradeText) {
+		const text = message("MSI_RUNESYSTEM_RUNE_UPGRADEPER");
+		child(ctx, Math.trunc(500 - textWidth(ctx, text, 12) * .5), 130, 137, 127, () => {
+			drawText(ctx, -1, 0, text, 12, 9868950);
+			drawText(ctx, 1, 0, text, 12, 9868950);
+			drawText(ctx, 0, 1, text, 12, 9868950);
+			drawText(ctx, 0, 0, text, 12, 0xffffff);
+		});
+	}
+	if (view.infoList) {
+		const list = info.list;
+		child(ctx, list.x, list.y, list.width, list.height, () => {
+			drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_runeset_desc.bmp");
+			for (let row = 0; row < list.visible; row++) {
+				const line = info.lines[list.position + row];
+				if (line) drawText(ctx, line.x, list.itemHeight * row + 30, line.text, 12, line.color, line.bold);
+			}
+			drawScrollBar(ctx, list, false);
+		});
+	}
+}
+/** UIGage_Circle::Paint: the empty bitmap over the full one, down to the chance */
+function paintGauge(ctx, max, value) {
+	if (max) {
+		drawBitmap(ctx, 0, 0, RUNE_PATH + "gage_max.bmp");
+		return;
+	}
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "gage_full.bmp");
+	const empty = image(RUNE_PATH + "gage_empty.bmp");
+	if (empty) {
+		const height = Math.trunc(Math.fround(1 - Math.fround(value * Math.fround(1e-5))) * empty.height);
+		if (height > 0) ctx.drawImage(empty, 0, 0, empty.width, height, 0, 0, empty.width, height);
+	}
+	const text = Math.fround(value * Math.fround(.001)).toFixed(2) + "%";
+	drawText(ctx, Math.trunc((137 - textWidth(ctx, text, 12)) * .5), 69, text, 12, 0xffffff, true);
+}
+/** UIRune_Info::Paint */
+function paintRuneInfo(ctx) {
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_main.bmp");
+	const rune = _state.runeInfo.rune;
+	if (!rune) return;
+	const img = image(`${RUNE_PATH}rune/${rune.resName}.bmp`);
+	if (rune.active) {
+		drawBitmap(ctx, 225, 134, img);
+		drawBitmap(ctx, 214, 123, RUNE_PATH + "card_stone_frame.bmp");
+	} else {
+		drawBitmap(ctx, 221, 80, RUNE_PATH + "rune_edge_big.bmp");
+		if (img) {
+			drawBitmap(ctx, 225, 84, img);
+			dim(ctx, 225, 84, img.width, img.height);
+		}
+	}
+	const name = message("MSI_RUNESYSTEM_RUNETITLE").replace("%s", rune.name);
+	const x = Math.trunc((627 - textWidth(ctx, name, 13, true)) * .5 + 2);
+	drawText(ctx, x, 25, name, 13, 0xfff0e1, true);
+	drawText(ctx, x - 1, 26, name, 13, 8801603, true);
+}
+/** UIRune_Decom::Paint */
+function paintDecom(ctx) {
+	const decom = _state.decom;
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_main.bmp");
+	drawBitmap(ctx, 221, 142, RUNE_PATH + "rune_edge_big.bmp");
+	const imagePath = decomImagePath();
+	if (!decom.list || !imagePath) return;
+	drawBitmap(ctx, 0, 0, RUNE_PATH + "bg_main.bmp");
+	drawBitmap(ctx, 221, 71, RUNE_PATH + "rune_edge_big.bmp");
+	drawScaled(ctx, 225, 75, 180, 240, image(imagePath));
+	if (decom.name) {
+		const x = Math.trunc((627 - textWidth(ctx, decom.name, 13)) * .5);
+		drawText(ctx, x, 25, decom.name, 13, 0xfff0e1, true);
+		drawText(ctx, x - 1, 26, decom.name, 13, 8801603, true);
+	}
+	drawBitmap(ctx, 200, 329, RUNE_PATH + "bg_radio2.bmp");
+	for (let index = 0; index < 8; index++) {
+		const rect = decomSlotRect(index);
+		const x = rect.x + 1;
+		const y = rect.y + 6;
+		drawBitmap(ctx, rect.x, rect.y, RUNE_PATH + "iconslot_yellow.bmp");
+		const entry = decom.list[index];
+		if (!entry) continue;
+		drawBitmap(ctx, x + 7, y, itemIcon(entry.itemId));
+		const percent = formatDecomPercent(entry.percent);
+		let width = textWidth(ctx, percent, 12);
+		drawText(ctx, x - width + 35, y + 19, percent, 12, 0xfff7e7);
+		drawText(ctx, x - width + 34, y + 18, percent, 12, 8871761);
+		const range = `${entry.minCount} ~ ${entry.maxCount}`;
+		width = textWidth(ctx, range, 12);
+		drawText(ctx, x - Math.trunc(width * .5) + 19, y + 35, range, 11, 8871761);
+	}
+}
+/** UIRuneSystem_ActiveWnd::Paint: each item, red while short of it */
+function paintItemBoxes(ctx) {
+	const mgr = RuneSystemManager;
+	itemBoxes().forEach((box) => {
+		child(ctx, box.x, box.y, box.w, box.h, () => {
+			for (let row = 0; row < 2; row++) for (let column = 0; column < 4; column++) {
+				const x = column * 54 + 18;
+				const y = row * 54 + 11;
+				drawBitmap(ctx, x, y, RUNE_PATH + "iconslot_blue.bmp");
+				const [itemId, need] = mgr.getItemListEntry(box.listId, row * 4 + column);
+				if (!itemId) continue;
+				const owned = mgr.countItem(itemId);
+				const lacking = need > owned;
+				drawBitmap(ctx, x, y, RUNE_PATH + (lacking ? "iconslot_red.bmp" : "iconslot_blue.bmp"));
+				drawBitmap(ctx, x + 8, y + 4, itemIcon(itemId));
+				const text = `${Math.min(owned, need)} / ${need}`;
+				drawText(ctx, Math.trunc(x + 18 - textWidth(ctx, text, 10) * .5), y + 39, text, 10, lacking ? 255 : 8871761);
+			}
+		});
+	});
+}
+/** The buttons: normal, under the mouse, pressed, disabled */
+function paintButtons(ctx) {
+	const { x: mx, y: my } = _state.mouse;
+	buttons().forEach((button) => {
+		const hover = inside(mx, my, button.x, button.y, button.w, button.h);
+		const pressed = _state.pressed === button.id && hover;
+		if (button.radio !== void 0) {
+			paintRadio(ctx, button);
+			return;
+		}
+		let path;
+		if (button.reward !== void 0) {
+			const base = `${RUNE_PATH}${button.prefix}_`;
+			switch (button.reward) {
+				case REWARD_STATE.CLAIMED:
+					path = base + "complete.tga";
+					break;
+				case REWARD_STATE.EMPTY:
+					path = base + "empty.tga";
+					break;
+				case REWARD_STATE.LOCKED:
+					path = base + (hover ? "disabled_mouseon.tga" : "disabled.tga");
+					break;
+				default: path = button.names[pressed ? 2 : hover ? 1 : 0];
+			}
+		} else if (button.disabled) path = button.names[3];
+		else path = button.names[pressed ? 2 : hover ? 1 : 0];
+		drawBitmap(ctx, button.x, button.y, path);
+	});
+}
+/** UIRuneSystem_Decom_RadioBtn::Paint: "Dismantle %d" beside its bullet */
+function paintRadio(ctx, button) {
+	const checked = _state.decom.type === button.radio;
+	const img = image(RUNE_PATH + (checked ? "btn_radio_on.bmp" : "btn_radio_off.bmp"));
+	child(ctx, button.x, button.y, button.w, button.h, () => {
+		if (!img) return;
+		drawBitmap(ctx, 0, Math.trunc((button.h - img.height) * .5), img);
+		const text = message("MSI_DECOM_NUM").replace("%d", RuneSystemManager.getDecomItem(button.radio));
+		drawText(ctx, img.width + 3, Math.trunc((button.h - 14) * .5), text, 12, 0);
+	});
+}
+/**
+* @param {HTMLCanvasElement} canvas
+* @param {MouseEvent} event
+* @return {{x: number, y: number}} the point in the window
+*/
+function localPoint(canvas, event) {
+	const rect = canvas.getBoundingClientRect();
+	return {
+		x: Math.floor(event.clientX - rect.left),
+		y: Math.floor(event.clientY - rect.top)
+	};
+}
+var TAB, BUTTON, SLOT_X, SLOT_Y, REWARD_X, REWARD_Y, REWARD_ICON_X, REWARD_ICON_Y, PAGE_X, PAGE_Y, RuneSystem, _state, _ctx, _stopListening, RuneSystem_default;
+var init_RuneSystem$1 = __esmMin((() => {
+	init_DBManager();
+	init_Renderer();
+	init_SessionStorage();
+	init_UIManager();
+	init_GUIComponent();
+	init_KeyEventHandler();
+	init_Inventory();
+	init_Equipment();
+	init_ItemInfo();
+	init_ButtonTooltip();
+	init_RuneSystemManager();
+	init_RuneSystemRequest();
+	init_RuneSystemDraw();
+	init_RuneSystemList();
+	init_RuneDecomResult();
+	init_Elements();
+	init_RuneSystem$3();
+	init_RuneSystem$2();
+	TAB = Object.freeze({
+		RUNESET: 0,
+		RUNE: 1,
+		DECOMPOSE: 2
+	});
+	BUTTON = Object.freeze({
+		UNEQUIP: 344,
+		DECOMPOSE: 407,
+		GRADE: 509,
+		ACTIVATE: 572,
+		REWARD_1: 590,
+		REWARD_7: 596,
+		EQUIP: "equip",
+		PREV_PAGE: "prev",
+		NEXT_PAGE: "next",
+		RADIO_1: "radio0",
+		RADIO_2: "radio1"
+	});
+	SLOT_X = [
+		87,
+		201,
+		19,
+		269,
+		87,
+		201
+	];
+	SLOT_Y = [
+		70,
+		70,
+		207,
+		207,
+		344,
+		344
+	];
+	REWARD_X = [
+		398,
+		486,
+		540,
+		540,
+		486,
+		398,
+		377
+	];
+	REWARD_Y = [
+		97,
+		122,
+		197,
+		290,
+		365,
+		391,
+		207
+	];
+	REWARD_ICON_X = [
+		0,
+		417,
+		505,
+		559,
+		559,
+		505,
+		417
+	];
+	REWARD_ICON_Y = [
+		0,
+		116,
+		141,
+		216,
+		309,
+		384,
+		410
+	];
+	PAGE_X = 283;
+	PAGE_Y = 17;
+	RuneSystem = new GUIComponent("RuneSystem", RuneSystem_default$1);
+	RuneSystem.render = () => RuneSystem_default$2;
+	RuneSystem.captureKeyEvents = true;
+	_state = {
+		tab: TAB.RUNESET,
+		lists: [
+			createList(0, 158, 283, 345, 68),
+			createList(0, 76, 283, 427, 47),
+			createList(0, 44, 283, 459, 45)
+		],
+		firstTag: 0,
+		nextTick: 0,
+		setInfo: {
+			set: null,
+			tab: 0,
+			lines: [],
+			list: createList(377, 72, 249, 402, 15)
+		},
+		runeInfo: { rune: null },
+		decom: {
+			itemId: 0,
+			index: -1,
+			name: "",
+			resource: "",
+			ownedCount: 0,
+			list: null,
+			type: 0,
+			disabled: true,
+			radios: false
+		},
+		mouse: {
+			x: -1,
+			y: -1,
+			down: false
+		},
+		pressed: null,
+		drag: null
+	};
+	_ctx = null;
+	_stopListening = null;
+	/**
+	* The window's state, for tests
+	*
+	* @return {object}
+	*/
+	RuneSystem.getState = () => _state;
+	RuneSystem.init = function init() {
+		const root = this.getRoot();
+		const canvas = root.querySelector("canvas");
+		_ctx = canvas.getContext("2d", { willReadFrequently: true });
+		this.draggable(root.querySelector(".titlebar"));
+		root.querySelector(".titlebar .title").textContent = message("MSI_RUNESYSTEM_TITLE");
+		const close = root.querySelector(".titlebar .close");
+		close.addEventListener("click", (event) => {
+			event.stopPropagation();
+			this.close();
+		});
+		attachButtonTooltip(close, message("MSI_CLOSE"));
+		canvas.addEventListener("mousedown", (event) => {
+			event.stopPropagation();
+			const { x, y } = localPoint(canvas, event);
+			if (event.button === 0) this.onMouseDown(x, y);
+			else if (event.button === 2) this.onRightDown(x, y);
+		});
+		canvas.addEventListener("dblclick", (event) => {
+			event.stopPropagation();
+			const { x, y } = localPoint(canvas, event);
+			this.onDoubleClick(x, y);
+		});
+		canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+		canvas.addEventListener("mousemove", (event) => {
+			const { x, y } = localPoint(canvas, event);
+			this.onMouseMove(x, y, event);
+		});
+		canvas.addEventListener("mouseleave", () => {
+			_state.mouse.x = -1;
+			_state.mouse.y = -1;
+			hideButtonTooltip();
+			this.paint();
+		});
+		canvas.addEventListener("wheel", (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			const { x, y } = localPoint(canvas, event);
+			this.onWheel(x, y, event.deltaY > 0 ? 1 : -1);
+		}, { passive: false });
+		this._onWindowUp = (event) => {
+			if (event.button !== 0 || !_state.mouse.down) return;
+			const { x, y } = localPoint(canvas, event);
+			this.onMouseUp(x, y);
+		};
+		this._onWindowMove = (event) => {
+			if (_state.drag) {
+				const { x, y } = localPoint(canvas, event);
+				this.onDrag(x, y);
+			}
+		};
+	};
+	/**
+	* EnsureWindow(WID_RUNESYSTEMWND): ask for the selected tag, close the mail
+	* and bank windows, centre the window; the constructor tells the server
+	*/
+	RuneSystem.open = function open() {
+		return RuneSystemManager.load().then((loaded) => {
+			if (!loaded || this.__active) {
+				if (this.__active) this.paint();
+				return;
+			}
+			sendRequest(REQUEST.TAG_INFO, null, -1);
+			closeOtherWindows();
+			this.append();
+			this._host.style.left = Math.max(0, Math.trunc((Renderer.width - 910) * .5)) + "px";
+			this._host.style.top = Math.max(0, Math.trunc((Renderer.height - 539) * .5)) + "px";
+			sendWindowState(1);
+			this.create();
+		});
+	};
+	/**
+	* CloseWindow(WID_RUNESYSTEMWND): the destructor tells the server
+	*/
+	RuneSystem.close = function close() {
+		if (!this.__active) return;
+		this.remove();
+	};
+	RuneSystem.onAppend = function onAppend() {
+		window.addEventListener("mouseup", this._onWindowUp, true);
+		window.addEventListener("mousemove", this._onWindowMove, true);
+		_stopListening = onImageLoaded(() => this.paint());
+	};
+	RuneSystem.onRemove = function onRemove() {
+		window.removeEventListener("mouseup", this._onWindowUp, true);
+		window.removeEventListener("mousemove", this._onWindowMove, true);
+		if (_stopListening) {
+			_stopListening();
+			_stopListening = null;
+		}
+		hideButtonTooltip();
+		RuneDecomResult_default.close();
+		sendWindowState(0);
+	};
+	RuneSystem.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE && this.__active) {
+			if (RuneDecomResult_default.__active) RuneDecomResult_default.close();
+			else this.close();
+			event.stopImmediatePropagation();
+			return false;
+		}
+		return true;
+	};
+	/**
+	* Whether the window is open (CGameMode::IsMenuWindowOpen counts it)
+	*
+	* @return {boolean}
+	*/
+	RuneSystem.isOpen = function isOpen() {
+		return !!this.__active;
+	};
+	/**
+	* UIRuneSystemWnd::OnCreate: the lists sized to the selected tag, the first tab
+	*/
+	RuneSystem.create = function create() {
+		const mgr = RuneSystemManager;
+		_state.tab = TAB.RUNESET;
+		_state.firstTag = 0;
+		_state.nextTick = 0;
+		_state.pressed = null;
+		_state.drag = null;
+		_state.lists.forEach((list) => {
+			list.position = 0;
+			list.selected = -1;
+			setRange(list, 0, 0, 0);
+		});
+		_state.setInfo.set = null;
+		_state.setInfo.tab = 0;
+		_state.setInfo.lines = [];
+		setRange(_state.setInfo.list, 0, 0, 0);
+		_state.runeInfo.rune = null;
+		decomReset();
+		let count = mgr.getRuneCount(RUNE_TYPE.SET);
+		setRange(_state.lists[0], Math.max(count - 5, 0), 5, count);
+		count = mgr.getRuneCount(RUNE_TYPE.RUNE);
+		setRange(_state.lists[1], Math.max(count - 9, 0), 9, count);
+		this.selectTab();
+	};
+	/**
+	* UIRuneSystemWnd::SelectTab
+	*/
+	RuneSystem.selectTab = function selectTab() {
+		if (_state.tab === TAB.RUNESET) refreshDescription();
+		else if (_state.tab === TAB.DECOMPOSE) {
+			const count = RuneSystemManager.updateOwnedDecomItems();
+			setRange(_state.lists[2], Math.max(count - 10, 0), 10, count);
+		}
+		this.refresh();
+	};
+	/**
+	* UIRuneSystemWnd UM_REFRESH: the open tab's list and page
+	*/
+	RuneSystem.refresh = function refresh() {
+		if (!this.__active) return;
+		const mgr = RuneSystemManager;
+		switch (_state.tab) {
+			case TAB.RUNESET:
+				refreshSetInfo();
+				refreshList(_state.lists[0], mgr.getRuneCount(RUNE_TYPE.SET));
+				break;
+			case TAB.RUNE:
+				refreshList(_state.lists[1], mgr.getRuneCount(RUNE_TYPE.RUNE));
+				break;
+			case TAB.DECOMPOSE: {
+				const count = mgr.updateOwnedDecomItems();
+				const list = _state.lists[2];
+				if (list.total !== count) {
+					setRange(list, Math.max(count - 10, 0), 10, count);
+					list.selected = -1;
+					list.position = 0;
+					decomReset();
+				} else if (_state.decom.itemId) {
+					const decom = _state.decom;
+					const row = mgr.ownedDecomItems.findIndex((stack) => stack.index === decom.index && stack.itemId === decom.itemId);
+					if (row === -1) {
+						list.selected = -1;
+						decomReset();
+					} else {
+						list.selected = row;
+						decomSetItem(mgr.getOwnedDecomStack(row));
+					}
+				}
+				break;
+			}
+		}
+		this.paint();
+	};
+	/**
+	* UM_SET_PRESSED: no button for this long
+	*
+	* @param {number} ms
+	*/
+	RuneSystem.setPressed = function setPressed(ms) {
+		_state.nextTick = Date.now() + ms;
+	};
+	RuneSystem.onMouseDown = function onMouseDown(x, y) {
+		_state.mouse.down = true;
+		const button = buttonAt(x, y);
+		if (button) {
+			if (button.radio !== void 0) {
+				decomSelectType(button.radio);
+				this.paint();
+				return;
+			}
+			if (!button.disabled || button.reward !== void 0) _state.pressed = button.id;
+			this.paint();
+			return;
+		}
+		if (inside(x, y, 9, 18, 265, 26)) {
+			const index = Math.min(Math.max(Math.trunc((x - 9) / 66), 0), 3);
+			if (index < 3 && index !== _state.tab) {
+				_state.tab = index;
+				RuneDecomResult_default.close();
+				this.selectTab();
+			}
+			return;
+		}
+		if (_state.tab === TAB.RUNESET && inside(x, y, 0, 44, 283, 82)) {
+			this.selectItem(-1);
+			return;
+		}
+		if (_state.tab !== TAB.DECOMPOSE) {
+			if (inside(x, y, 0, tagListY(), 283, 32)) {
+				this.onTagClick(x);
+				return;
+			}
+		}
+		if (_state.tab === TAB.RUNESET && setView().tab && inside(x, y, 667, 18, 196, 26)) {
+			const index = Math.min(Math.max(Math.trunc((x - PAGE_X - 384) / 65), 0), 2);
+			if (index !== _state.setInfo.tab) this.onSetTab(index);
+			return;
+		}
+		const list = listAt(x, y);
+		if (list) {
+			const origin = listOrigin(list);
+			const lx = x - origin.x;
+			const ly = y - origin.y;
+			const row = rowAt(list, lx, ly);
+			if (row >= 0) {
+				list.selected = row;
+				if (list !== _state.setInfo.list) this.selectItem(row);
+				this.paint();
+				return;
+			}
+			this.onScrollBarDown(list, lx, ly);
+		}
+	};
+	/**
+	* UIScrollBar::OnLBtnDown: the arrows a row, the track a page, the thumb dragged
+	*/
+	RuneSystem.onScrollBarDown = function onScrollBarDown(list, x, y) {
+		if (list.maximum === 0 || x < list.width - 7) return;
+		switch (part(list, x, y)) {
+			case PART.UP:
+				scrollBy(list, -1);
+				break;
+			case PART.DOWN:
+				scrollBy(list, 1);
+				break;
+			case PART.PAGE_UP:
+				scrollBy(list, -list.visible);
+				break;
+			case PART.PAGE_DOWN:
+				scrollBy(list, list.visible);
+				break;
+			case PART.THUMB: _state.drag = {
+				list,
+				y,
+				position: list.position
+			};
+		}
+		this.paint();
+	};
+	/** UIScrollBar::OnMouseMove while the thumb is held */
+	RuneSystem.onDrag = function onDrag(x, y) {
+		const { list, position } = _state.drag;
+		const origin = listOrigin(list);
+		const length = travel(list);
+		if (!length) return;
+		const delta = Math.trunc((y - origin.y - _state.drag.y) * (list.maximum + 1) / length);
+		const next = Math.min(Math.max(position + delta, 0), list.maximum);
+		if (next !== list.position) {
+			list.position = next;
+			this.paint();
+		}
+	};
+	RuneSystem.onMouseUp = function onMouseUp(x, y) {
+		_state.mouse.down = false;
+		_state.drag = null;
+		const pressed = _state.pressed;
+		_state.pressed = null;
+		if (pressed === null) return;
+		const button = buttonAt(x, y);
+		if (button && button.id === pressed) {
+			if (button.reward !== void 0) this.onRewardUp(button);
+			else if (!button.disabled) this.command(button.id);
+		}
+		this.paint();
+	};
+	/** UIRuneSetReWard::OnLBtnUp */
+	RuneSystem.onRewardUp = function onRewardUp(button) {
+		switch (button.reward) {
+			case REWARD_STATE.CLAIMABLE:
+				this.command(button.id);
+				break;
+			case REWARD_STATE.CLAIMED:
+				notice("MSI_RUNESYSTEM_REWARD_COMPLETE");
+				break;
+			case REWARD_STATE.EMPTY: notice("MSI_RUNESYSTEM_REWARD_EMPTY");
+		}
+	};
+	/**
+	* UM_COMMAND from a button
+	*
+	* @param {number|string} id
+	*/
+	RuneSystem.command = function command(id) {
+		const set = _state.setInfo.set;
+		switch (id) {
+			case BUTTON.PREV_PAGE:
+				_state.firstTag = Math.max(_state.firstTag - 1, 0);
+				break;
+			case BUTTON.NEXT_PAGE:
+				if (RuneSystemManager.getTagCount() >= _state.firstTag + 1 + 10) _state.firstTag++;
+				break;
+			case BUTTON.ACTIVATE:
+				if (_state.tab === TAB.RUNE) {
+					const rune = _state.runeInfo.rune;
+					if (setDisable(3e3) && rune) sendRequest(REQUEST.RUNE_ACTIVATE, rune);
+				} else if (!set) confirm("MSI_RUNESYSTEM_RUNE_RUNE_NULL");
+				else if (setDisable(100)) sendRequest(REQUEST.RUNESET_ACTIVATE, set);
+				break;
+			case BUTTON.GRADE:
+				if (!set) confirm("MSI_RUNESYSTEM_RUNE_RUNE_NULL");
+				else if (setDisable(100)) sendRequest(REQUEST.RUNESET_UPGRADE, set);
+				break;
+			case BUTTON.EQUIP:
+				if (set && setDisable(1500)) this.equip(set);
+				break;
+			case BUTTON.UNEQUIP:
+				if (setDisable(1500)) this.unequip();
+				break;
+			case BUTTON.DECOMPOSE:
+				decompose();
+				break;
+			default: if (id >= BUTTON.REWARD_1 && id <= BUTTON.REWARD_7 && set) {
+				if (!isRewardStep(set, id - BUTTON.REWARD_1)) notice("MSI_RUNESYSTEM_REWARD_NOTMET");
+				else sendRequest(REQUEST.RUNESET_REWARD, set, id - BUTTON.REWARD_1 + 1);
+			}
+		}
+		this.paint();
+	};
+	/** UIRuneSystemWnd UM_SELECT_ITEM ID_EQUIP: one set at a time */
+	RuneSystem.equip = function equip(set) {
+		if (RuneSystemManager.curRuneSet) confirm("MSI_RUNESYSTEM_EQUIP_PUTERR");
+		else if (!set) confirm("MSI_RUNESYSTEM_EQUIP_NOTPUT");
+		else sendEquip(set.tagId, set.id);
+	};
+	/** UIRuneSystemWnd UM_SELECT_ITEM RUNE_BUTTON_UNEQUIP: asked first */
+	RuneSystem.unequip = function unequip() {
+		const set = RuneSystemManager.curRuneSet;
+		if (!set) {
+			confirm("MSI_RUNESYSTEM_EQUIP_NOT");
+			return;
+		}
+		UIManager.showPromptBox(message("MSI_RUNESYSTEM_EQUIP_OUT"), "ok", "cancel", () => sendEquip(set.tagId, 0), () => {});
+	};
+	/**
+	* UIRuneSystemWnd UM_SELECT_ITEM ID_ITEMS: the row's page (-1: the equipped set)
+	*
+	* @param {number} index
+	*/
+	RuneSystem.selectItem = function selectItem(index) {
+		const mgr = RuneSystemManager;
+		switch (_state.tab) {
+			case TAB.RUNESET: {
+				const set = index === -1 ? mgr.curRuneSet : mgr.getCurrentRune(RUNE_TYPE.SET, index);
+				if (!set) return;
+				_state.setInfo.set = set;
+				refreshDescription();
+				refreshSetInfo();
+				break;
+			}
+			case TAB.RUNE: {
+				const rune = mgr.getCurrentRune(RUNE_TYPE.RUNE, index);
+				if (rune) _state.runeInfo.rune = rune;
+				break;
+			}
+			case TAB.DECOMPOSE: decomSetItem(mgr.getOwnedDecomStack(index));
+		}
+		this.paint();
+	};
+	/**
+	* UIRuneSystem_tagListWnd::OnLBtnDown: select the tag, ask the server for it
+	*
+	* @param {number} x
+	*/
+	RuneSystem.onTagClick = function onTagClick(x) {
+		if (x < 20 || 260 < x) return;
+		const index = Math.trunc((x - 20) / 27);
+		const tag = RuneSystemManager.getTagByIndex(_state.firstTag + index);
+		if (index < 9 && tag) {
+			const previous = RuneSystemManager.selectTag;
+			RuneSystemManager.setSelectTag(tag.id);
+			if (RuneSystemManager.selectTag !== previous) clearEpisodeSelection();
+			sendRequest(REQUEST.TAG_INFO, null, -1);
+			this.refresh();
+		}
+	};
+	/**
+	* UIRuneSet_Info UM_TAB: an inactive set stays on its effects, with a word why
+	*
+	* @param {number} index
+	*/
+	RuneSystem.onSetTab = function onSetTab(index) {
+		const info = _state.setInfo;
+		info.tab = index;
+		if (!info.set) {
+			this.paint();
+			return;
+		}
+		if (!info.set.active) {
+			info.tab = 0;
+			confirm("MSI_RUNESYSTEM_RUNE_UNACTIVEDESC");
+		}
+		refreshSetInfo();
+		this.paint();
+	};
+	RuneSystem.onDoubleClick = function onDoubleClick(x, y) {
+		if (_state.tab === TAB.RUNESET && inside(x, y, 0, 44, 283, 82)) {
+			this.unequip();
+			return;
+		}
+		const set = _state.setInfo.set;
+		if (_state.tab !== TAB.RUNESET || !set) return;
+		const lx = x - PAGE_X;
+		const ly = y - PAGE_Y;
+		let slot = -1;
+		for (let index = lx >= 201 ? 1 : 0; index < 6; index += 2) if (SLOT_X[index] < lx && SLOT_X[index] + 90 > lx && SLOT_Y[index] < ly && SLOT_Y[index] + 120 > ly) {
+			slot = index;
+			break;
+		}
+		if (slot === -1 || !set.slots[slot]) return;
+		const mgr = RuneSystemManager;
+		if (set.tagId !== mgr.selectTag) {
+			mgr.setSelectTag(set.tagId);
+			sendRequest(REQUEST.TAG_INFO, null, -1);
+		}
+		this.selectRune(set.slots[slot].id);
+	};
+	/**
+	* UIRuneSystemWnd UM_RUNE_SELECT_TAB to the rune tab
+	*
+	* @param {number} runeId
+	*/
+	RuneSystem.selectRune = function selectRune(runeId) {
+		_state.tab = TAB.RUNE;
+		this.selectTab();
+		const index = RuneSystemManager.findRuneIndex(-1, RUNE_TYPE.RUNE, runeId);
+		if (index >= 0) {
+			select(_state.lists[1], index);
+			this.selectItem(index);
+		}
+		this.paint();
+	};
+	/** OnRBtnDown: the item's description */
+	RuneSystem.onRightDown = function onRightDown(x, y) {
+		const itemId = this.itemAt(x, y);
+		if (itemId) {
+			const item = {
+				ITID: itemId,
+				IsIdentified: true
+			};
+			if (ItemInfo_default.uid === itemId) {
+				ItemInfo_default.remove();
+				return;
+			}
+			ItemInfo_default.append();
+			ItemInfo_default.uid = itemId;
+			ItemInfo_default.setItem(item);
+		}
+	};
+	/**
+	* The item under the mouse (item boxes, decomposition results, rewards)
+	*
+	* @return {number}
+	*/
+	RuneSystem.itemAt = function itemAt(x, y) {
+		return this.hoverAt(x, y).itemId || 0;
+	};
+	/**
+	* What the mouse is over: a tooltip's text and place, and its item
+	*
+	* @return {{text?: string, x?: number, y?: number, itemId?: number}}
+	*/
+	RuneSystem.hoverAt = function hoverAt(x, y) {
+		const mgr = RuneSystemManager;
+		const button = buttonAt(x, y);
+		if (button) {
+			if (button.reward !== void 0 && button.itemId) {
+				const info = DB.getItemInfo(button.itemId);
+				if (info && info.identifiedDisplayName && info.identifiedDisplayName !== "Unknown Item") return {
+					text: itemName(button.itemId),
+					x: button.x,
+					y: button.y - 10,
+					itemId: button.itemId
+				};
+				return { itemId: button.itemId };
+			}
+			return {};
+		}
+		for (const box of itemBoxes()) if (inside(x, y, box.x, box.y, box.w, box.h)) {
+			const index = activeHitTest(box.listId, x - box.x, y - box.y);
+			if (index < 0) return {};
+			const [itemId] = mgr.getItemListEntry(box.listId, index);
+			if (!itemId) return {};
+			return {
+				text: itemName(itemId),
+				x: box.x + index % 4 * 54 + 14,
+				y: box.y + (index > 3 ? 44 : -10),
+				itemId
+			};
+		}
+		if (_state.tab === TAB.DECOMPOSE) {
+			const list = _state.decom.list;
+			const index = decomHitTest(list, x - PAGE_X, y - PAGE_Y);
+			if (index >= 0) {
+				const itemId = list[index].itemId;
+				return {
+					text: itemName(itemId),
+					x: PAGE_X + index % 4 * 54 + 211,
+					y: PAGE_Y + (index > 3 ? 387 : 333),
+					itemId
+				};
+			}
+			return {};
+		}
+		const tagY = tagListY();
+		if (inside(x, y, 0, tagY, 283, 32)) {
+			if (x < 20 || 260 < x) return {};
+			const index = Math.trunc((x - 20) / 27);
+			const tag = mgr.getTagByIndex(_state.firstTag + index);
+			if (index < 9 && tag && tag.name) return {
+				text: tag.name,
+				x: index * 27 + 19,
+				y: tagY - 18
+			};
+			return {};
+		}
+		if (_state.tab === TAB.RUNESET) {
+			if (inside(x, y, 0, 44, 283, 82)) {
+				const set = mgr.curRuneSet;
+				const lx = x;
+				const ly = y - 44;
+				if (!set) return {};
+				if (lx >= 11 && lx <= 36 && ly >= 8 && ly <= 27) {
+					const tag = mgr.getTag(set.tagId);
+					return tag ? {
+						text: tag.name,
+						x: 6,
+						y: 29
+					} : {};
+				}
+				if (lx < 22 || 259 < lx || ly < 34 || 71 < ly) return {};
+				const column = Math.trunc((lx - 22) / 40);
+				const rune = lx - column * 40 - 22 > 37 ? null : set.slots[column];
+				return rune ? {
+					text: rune.name,
+					x: column * 40 + 21,
+					y: 56
+				} : {};
+			}
+			const list = _state.lists[0];
+			if (inside(x, y, list.x, list.y, list.width, list.height)) {
+				const lx = x - list.x;
+				const ly = y - list.y;
+				if (lx < 19 || lx > 256 || ly < 25 || list.height - 10 < ly) return {};
+				const row = Math.trunc((ly - 1) / list.itemHeight);
+				const cellY = ly - row * list.itemHeight;
+				const column = Math.trunc((lx - 19) / 40);
+				if (cellY < 24 || cellY > 61 || lx - column * 40 - 19 > 37) return {};
+				const set = mgr.getCurrentRune(RUNE_TYPE.SET, list.position + row);
+				const rune = set && set.slots[column];
+				return rune ? {
+					text: rune.name,
+					x: list.x + column * 40 + 17,
+					y: list.y + row * list.itemHeight + 4
+				} : {};
+			}
+			const set = _state.setInfo.set;
+			if (set && set.active) {
+				const lx = x - PAGE_X;
+				const ly = y - PAGE_Y;
+				for (let index = 0; index < set.slots.length; index++) if (SLOT_X[index] < lx && SLOT_X[index] + 90 > lx && SLOT_Y[index] < ly && SLOT_Y[index] + 120 > ly) {
+					const rune = set.slots[index];
+					return rune ? {
+						text: rune.name,
+						x: PAGE_X + SLOT_X[index] - 6,
+						y: PAGE_Y + SLOT_Y[index] - 24
+					} : {};
+				}
+			}
+		}
+		return {};
+	};
+	RuneSystem.onMouseMove = function onMouseMove(x, y, event) {
+		_state.mouse.x = x;
+		_state.mouse.y = y;
+		const hover = this.hoverAt(x, y);
+		if (hover.text) {
+			const rect = event.currentTarget.getBoundingClientRect();
+			showButtonTooltip(hover.text, rect.left + hover.x, rect.top + hover.y);
+		} else hideButtonTooltip();
+		this.paint();
+	};
+	/** UIRuneSetList::OnWheel: a row at a time */
+	RuneSystem.onWheel = function onWheel(x, y, step) {
+		const list = listAt(x, y);
+		if (list && scrollBy(list, step)) this.paint();
+	};
+	RuneSystem.paint = function paint() {
+		if (!_ctx || !this.__active) return;
+		const ctx = _ctx;
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, 910, 539);
+		drawBitmap(ctx, 0, 16, RUNE_PATH + "bg_left_title.bmp");
+		drawBitmap(ctx, 0, 503, RUNE_PATH + "bg_left_down.bmp");
+		child(ctx, 9, 18, 265, 26, () => drawBitmap(ctx, 0, 0, `${RUNE_PATH}runesystam_tab_${_state.tab}.bmp`));
+		if (_state.tab === TAB.RUNESET) child(ctx, 0, 44, 283, 82, () => paintEquipped(ctx));
+		if (_state.tab !== TAB.DECOMPOSE) {
+			const tagY = tagListY();
+			child(ctx, 0, tagY, 283, 32, () => paintTags(ctx, tagY));
+		}
+		const list = _state.lists[_state.tab];
+		child(ctx, list.x, list.y, list.width, list.height, () => {
+			if (_state.tab === TAB.RUNESET) paintSetList(ctx, list);
+			else if (_state.tab === TAB.RUNE) paintRuneList(ctx, list);
+			else paintDecomList(ctx, list);
+		});
+		child(ctx, PAGE_X, PAGE_Y, 627, 522, () => {
+			if (_state.tab === TAB.RUNESET) paintSetInfo(ctx);
+			else if (_state.tab === TAB.RUNE) paintRuneInfo(ctx);
+			else paintDecom(ctx);
+		});
+		paintItemBoxes(ctx);
+		paintButtons(ctx);
+	};
+	RuneSystem_default = UIManager.addComponent(RuneSystem);
+}));
+// src/Engine/MapEngine/RuneSystemEffects.js
+/** The tablet, for LookupWindow(WID_RUNESYSTEMWND): its top left on the game's canvas while it is open */
+function registerWindow() {
+	if (_registered) return;
+	_registered = true;
+	setEffectWindow(361, () => {
+		if (!RuneSystem_default.__active || !RuneSystem_default._host || !Renderer.canvas) return null;
+		const window = RuneSystem_default._host.getBoundingClientRect();
+		const canvas = Renderer.canvas.getBoundingClientRect();
+		return { geometry: {
+			x: window.left - canvas.left,
+			y: window.top - canvas.top
+		} };
+	});
+}
+/**
+* EffectLists::Spawn on the player, then SetWindowOffset(offset, 1, WID_RUNESYSTEMWND)
+*
+* @param {number} effectId
+* @param {number} x - on the tablet
+* @param {number} y
+*/
+function playWindowEffect(effectId, x, y) {
+	registerWindow();
+	bindRagEffects(EffectManager);
+	const effect = g_effectMgr.Spawn(SessionStorage_default.AID, effectId, 0, 0, 0, 0, -1, 0, 0);
+	if (effect && typeof effect.SetWindowOffset === "function") effect.SetWindowOffset({
+		x,
+		y,
+		z: 0
+	}, 1, 361);
+}
+/** ReceiveRuneRewardPacket: a disassembly went through */
+function playDecomposeEffect() {
+	playWindowEffect(EF.EF_RUNE_BROKEN, 598, 219);
+}
+/**
+* ReceiveRuneGradeResult
+*
+* @param {number} state - GRADE_UPDATE from setRuneGrade
+* @param {number} type - RUNE_TYPE
+*/
+function playGradeEffect(state, type) {
+	if (state === GRADE_UPDATE.GRADE_INCREASED) playWindowEffect(EF.EF_RUNESET_UPGRADE_SUCCESS, 784, 161);
+	else if (state === GRADE_UPDATE.LEVEL_INCREASED) playWindowEffect(EF.EF_RUNESET_UPGRADE_FAIL, 784, 161);
+	else if (type === RUNE_TYPE.SET) playWindowEffect(EF.EF_RUNESET_ACTIVE, 473, 286);
+	else playWindowEffect(EF.EF_RUNE_ACTIVE_FINISH, 598, 271);
+}
+/**
+* ReceiveRuneRewardResult: the step just rewarded (from 1), while the tablet is open
+*
+* @param {number} step
+*/
+function playRewardEffect(step) {
+	const place = REWARD_PLACES[step - 1];
+	if (!place || !RuneSystem_default.__active) return;
+	playWindowEffect(step === REWARD_PLACES.length ? EF.EF_RUNE_SLOT_BIG : EF.EF_RUNE_SLOT_SMALL, place[0], place[1]);
+}
+var REWARD_PLACES, _registered;
+var init_RuneSystemEffects = __esmMin((() => {
+	init_EffectManager();
+	init_Renderer();
+	init_RagEffectEngine();
+	init_CppRuntime();
+	init_RagEffectData();
+	init_SessionStorage();
+	init_RuneSystemManager();
+	init_RuneSystem$1();
+	REWARD_PLACES = [
+		[712, 144],
+		[799, 169],
+		[853, 244],
+		[853, 337],
+		[799, 412],
+		[711, 438],
+		[712, 290]
+	];
+	_registered = false;
+}));
+// src/Engine/MapEngine/RuneSystem.js
+/** CGameMode::HandleRuneResult: the message of a failure; the result back */
+function handleResult(result) {
+	const name = RESULT_MESSAGES[result];
+	if (name) {
+		notice(result === 10 ? "MSI_RUNESYSTEM_DB_LOAD_NOT_YET" : name);
+		confirm(name);
+	}
+	return result;
+}
+/**
+* The equipment attributes window's rune set (SetCurRuneSet's Remove/AddExpansion, RefreshExpansion): the
+* equipped set, its active slots and grade
+*
+* @param {boolean} [refresh] - the active slots changed
+*/
+function syncEquipmentRuneSet(refresh = false) {
+	const mgr = RuneSystemManager;
+	const set = mgr.curRuneSet;
+	EquipmentPropertiesManager.setRuneSet(set ? set.id : 0, set ? mgr.curSlotCount : 0, set ? set.grade : 0, refresh);
+}
+/** The window's UM_REFRESH, then UM_SET_PRESSED 1000 */
+function refreshPressed() {
+	if (RuneSystem_default.__active) {
+		RuneSystem_default.refresh();
+		RuneSystem_default.setPressed(1e3);
+	}
+}
+/**
+* ZC_RUNE_ACTIVATION_LIST (ReceiveRuneActivation)
+*
+* @param {object} pkt
+*/
+function onActivationList(pkt) {
+	RuneSystemManager.load().then(() => {
+		const mgr = RuneSystemManager;
+		pkt.ids.forEach((id) => mgr.setRuneGrade(pkt.tagId, RUNE_TYPE.RUNE, id, 0, 0));
+		const tag = mgr.getTag(pkt.tagId);
+		if (!tag) return;
+		mgr.updateActiveCount(tag, RUNE_TYPE.RUNE);
+		RuneSystem_default.refresh();
+	});
+}
+/**
+* ZC_RUNESET_GRADE_LIST (ReceiveRuneSetGrades): the tag is now known
+*
+* @param {object} pkt
+*/
+function onGradeList(pkt) {
+	RuneSystemManager.load().then(() => {
+		const mgr = RuneSystemManager;
+		pkt.sets.forEach((set) => mgr.setRuneGrade(pkt.tagId, RUNE_TYPE.SET, set.id, set.grade, set.gradeLevel));
+		const tag = mgr.getTag(pkt.tagId);
+		if (!tag) return;
+		mgr.updateActiveCount(tag, RUNE_TYPE.SET);
+		tag.locked = true;
+		if (mgr.curRuneSet && mgr.curRuneSet.tagId === pkt.tagId) syncEquipmentRuneSet();
+		RuneSystem_default.refresh();
+	});
+}
+/**
+* ReceiveRuneGradeResult: a rune or set activated, a set upgraded
+*
+* @param {number} type - RUNE_TYPE
+* @return {function(object)}
+*/
+function onGradeResult(type) {
+	return (pkt) => RuneSystemManager.load().then(() => {
+		const mgr = RuneSystemManager;
+		if (handleResult(pkt.result) === 0) {
+			const previous = mgr.curSlotCount;
+			playGradeEffect(mgr.setRuneGrade(pkt.tagId, type, pkt.runeId, pkt.grade | 0, pkt.gradeLevel | 0), type);
+			const set = mgr.curRuneSet;
+			if (set) {
+				const slots = countActiveSlots(set);
+				if (previous !== slots) mgr.curSlotCount = slots;
+				syncEquipmentRuneSet(previous !== slots);
+			}
+		}
+		mgr.requestPending = false;
+		refreshPressed();
+	});
+}
+/**
+* ApplyRuneSetResultWithRequest: the equipped set, then the tag's state
+*
+* @param {object} pkt
+* @param {boolean} withGrade - ZC_RUNESET_CURRENT_WITH_GRADE
+*/
+function applyCurrent(pkt, withGrade) {
+	return RuneSystemManager.load().then(() => {
+		const mgr = RuneSystemManager;
+		if (withGrade) mgr.curRuneSet = null;
+		if (handleResult(pkt.result) === 0) {
+			mgr.setCurRuneSet(pkt.tagId, pkt.runeId, withGrade ? pkt.grade : -1, withGrade ? pkt.gradeLevel : -1);
+			syncEquipmentRuneSet();
+		}
+		sendRequest(REQUEST.TAG_INFO, null, pkt.tagId);
+		RuneSystem_default.refresh();
+	});
+}
+/**
+* ZC_RUNESET_EQUIP_RESULT (ApplyRuneSetResult)
+*
+* @param {object} pkt
+*/
+function onEquipResult(pkt) {
+	return RuneSystemManager.load().then(() => {
+		if (handleResult(pkt.result) === 0) {
+			RuneSystemManager.setCurRuneSet(pkt.tagId, pkt.runeId, -1, -1);
+			syncEquipmentRuneSet();
+		}
+		RuneSystem_default.refresh();
+	});
+}
+/**
+* ZC_RUNE_DECOMPOSE_RESULT (ReceiveRuneRewardPacket)
+*
+* @param {object} pkt
+*/
+function onDecomposeResult(pkt) {
+	if (pkt.result === 0) {
+		playDecomposeEffect();
+		RuneSystem_default.refresh();
+		RuneDecomResult_default.open(pkt.itemIds, pkt.counts);
+	} else if (DECOMPOSE_MESSAGES[pkt.result]) {
+		notice(DECOMPOSE_MESSAGES[pkt.result]);
+		if (pkt.result !== 1) confirm(DECOMPOSE_MESSAGES[pkt.result]);
+	}
+	RuneSystemManager.requestPending = false;
+	refreshPressed();
+}
+/**
+* ZC_RUNE_UI_TOGGLE (ToggleWindow169)
+*
+* @param {object} pkt
+*/
+function onToggle(pkt) {
+	if (pkt.open) RuneSystem_default.open();
+	else RuneSystem_default.close();
+}
+/**
+* ZC_RUNE_UI_OPEN_REQUEST (RequestWindow169): the client asks back with CZ_RUNE_UI_OPEN 0
+*
+* @param {object} pkt
+*/
+function onOpenRequest(pkt) {
+	if (pkt.open) {
+		if (!RuneSystem_default.__active) sendWindowState(0);
+	} else RuneSystem_default.close();
+}
+/**
+* ZC_RUNESET_REWARD_STEPS (ReceiveRuneRewardSteps)
+*
+* @param {object} pkt
+*/
+function onRewardSteps(pkt) {
+	return RuneSystemManager.load().then(() => {
+		pkt.steps.forEach((entry) => RuneSystemManager.setRewardStep(pkt.tagId, entry.id, entry.step));
+		RuneSystem_default.refresh();
+	});
+}
+/**
+* ZC_RUNESET_REWARD_RESULT (ReceiveRuneRewardResult)
+*
+* @param {object} pkt
+*/
+function onRewardResult(pkt) {
+	if (pkt.result === 0) return RuneSystemManager.load().then(() => {
+		RuneSystemManager.setRewardStep(pkt.tagId, pkt.runeId, pkt.step);
+		RuneSystem_default.refresh();
+		playRewardEffect(pkt.step);
+	});
+	if (REWARD_MESSAGES[pkt.result]) notice(REWARD_MESSAGES[pkt.result], YELLOW);
+	return Promise.resolve();
+}
+/**
+* A handler that runs only while the current server's client version has the feature:
+* the map engine hooks once per page, and another server can have another version
+*
+* @param {function(): boolean} supported
+* @param {function(object)} handler
+* @return {function(object)}
+*/
+function when(supported, handler) {
+	return (pkt) => supported() ? handler(pkt) : void 0;
+}
+/**
+* Hook the packets, whatever the first server's version: each checks the current one
+*/
+function RuneSystemEngine() {
+	const hook = (packet, handler) => Network.hookPacket(packet, when(isSupported, handler));
+	hook(PACKET.ZC.RUNE_ACTIVATION_LIST, onActivationList);
+	hook(PACKET.ZC.RUNESET_GRADE_LIST, onGradeList);
+	hook(PACKET.ZC.RUNE_ACTIVATE_RESULT, onRuneActivateResult);
+	hook(PACKET.ZC.RUNESET_ACTIVATE_RESULT, onRuneSetResult);
+	hook(PACKET.ZC.RUNESET_UPGRADE_RESULT, onRuneSetResult);
+	hook(PACKET.ZC.RUNESET_CURRENT, onCurrent);
+	hook(PACKET.ZC.RUNESET_CURRENT_WITH_GRADE, onCurrentWithGrade);
+	hook(PACKET.ZC.RUNESET_EQUIP_RESULT, onEquipResult);
+	hook(PACKET.ZC.RUNE_DECOMPOSE_RESULT, onDecomposeResult);
+	hook(PACKET.ZC.RUNE_UI_TOGGLE, onToggle);
+	hook(PACKET.ZC.RUNE_UI_OPEN_REQUEST, onOpenRequest);
+	Network.hookPacket(PACKET.ZC.RUNESET_REWARD_STEPS, when(hasRewards, onRewardSteps));
+	Network.hookPacket(PACKET.ZC.RUNESET_REWARD_RESULT, when(hasRewards, onRewardResult));
+}
+var onRuneActivateResult, onRuneSetResult, onCurrent, onCurrentWithGrade;
+var init_RuneSystem = __esmMin((() => {
+	init_NetworkManager();
+	init_PacketStructure();
+	init_RuneSystemManager();
+	init_RuneSystem$1();
+	init_RuneDecomResult();
+	init_EquipmentPropertiesManager();
+	init_RuneSystemEffects();
+	init_RuneSystemRequest();
+	onRuneActivateResult = onGradeResult(RUNE_TYPE.RUNE);
+	onRuneSetResult = onGradeResult(RUNE_TYPE.SET);
+	onCurrent = (pkt) => applyCurrent(pkt, false);
+	onCurrentWithGrade = (pkt) => applyCurrent(pkt, true);
 }));
 // src/Engine/MapEngine.js
 /**
@@ -489840,8 +496006,13 @@ function onConnectionRefused$2(pkt) {
 */
 function onMapChange(pkt) {
 	SearchStore_default.close();
+	CashEmotionList_default.remove();
+	onEmotionShown();
 	Battleground_default.onMapChange();
 	SessionStorage_default.mapState.partyRestricted = false;
+	SessionStorage_default.mapState.isPKZone = false;
+	SessionStorage_default.mapState.isSiegeMode = false;
+	SessionStorage_default.mapState.isEventPVPMode = false;
 	MapRenderer.onLoad = () => {
 		SessionStorage_default.Entity.set({
 			PosDir: [
@@ -490486,6 +496657,11 @@ var init_MapEngine = __esmMin((() => {
 	init_Bank();
 	init_EntryQueue();
 	init_Achievement();
+	init_CashEmotion();
+	init_CashEmotionList();
+	init_RuneSystem();
+	init_RuneSystemManager();
+	init_RuneSystem$1();
 	init_MovementController();
 	init_ChatRoom$1();
 	init_AgencyJoinRequest();
@@ -490517,6 +496693,7 @@ var init_MapEngine = __esmMin((() => {
 			const forceAddress = Configs.get("forceUseAddress");
 			const server_info = Configs.getServer();
 			const current_ip = forceAddress ? server_info.address : typeof ip === "string" ? ip : Network.utils.longToIP(ip);
+			if (isSupported()) RuneSystemManager.load().then(() => RuneSystemManager.resetState());
 			Network.connect(current_ip, port, (success) => {
 				MapRenderer.currentMap = "";
 				if (!success) {
@@ -490573,7 +496750,7 @@ var init_MapEngine = __esmMin((() => {
 				MapControl.onRequestWalk = onRequestWalk;
 				MapControl.onRequestStopWalk = onRequestStopWalk;
 				MapControl.onRequestDropItem = onDropItem;
-				MovementController_default.setMenuWindowCheck(() => LaphineSys_default.__loaded && LaphineSys_default.__active && LaphineSys_default.ui.is(":visible") || LaphineUpg_default.__loaded && LaphineUpg_default.__active && LaphineUpg_default.ui.is(":visible") || ItemReform_default.__loaded && ItemReform_default.__active && ItemReform_default.ui.is(":visible"));
+				MovementController_default.setMenuWindowCheck(() => LaphineSys_default.__loaded && LaphineSys_default.__active && LaphineSys_default.ui.is(":visible") || LaphineUpg_default.__loaded && LaphineUpg_default.__active && LaphineUpg_default.ui.is(":visible") || ItemReform_default.__loaded && ItemReform_default.__active && ItemReform_default.ui.is(":visible") || RuneSystem_default.isOpen());
 				Network.hookPacket(PACKET.ZC.AID, onReceiveAccountID);
 				Network.hookPacket(PACKET.ZC.ACCEPT_ENTER, onConnectionAccepted$2);
 				Network.hookPacket(PACKET.ZC.ACCEPT_ENTER2, onConnectionAccepted$2);
@@ -490632,6 +496809,8 @@ var init_MapEngine = __esmMin((() => {
 				Battleground_default.init();
 				CameraInfoEngine();
 				MainEngine$2();
+				CashEmotionEngine();
+				RuneSystemEngine();
 				if (Configs.get("enableCashShop")) MainEngine$1();
 				if (Configs.get("enableAchievements") && PacketVerManager_default.value >= 20150513) MainEngine();
 				if (Configs.get("enableBank")) BankEngine.init();
@@ -493868,6 +500047,7 @@ function onCharListNotify(charListInfo) {
 function onReceiveMapInfo(pkt) {
 	Network.expectClose();
 	SessionStorage_default.GID = pkt.GID;
+	resetSession();
 	MapEngine.init(pkt.addr.ip, pkt.addr.port, pkt.mapName);
 }
 var _server$1, _creationSlot, _pincodeAttempts, _inAuthPincodeReset, _resettingPincode, _creatingPincode, CharEngine;
@@ -493891,6 +500071,7 @@ var init_CharEngine = __esmMin((() => {
 	init_CharSelect();
 	init_CharCreate();
 	init_Player();
+	init_CashEmotion();
 	init_preload_helper();
 	_server$1 = null;
 	_creationSlot = 0;
@@ -501643,6 +507824,7 @@ var init_UIManager = __esmMin((() => {
 	init_Common$1();
 	init_UIVersionManager();
 	init_KeyEventHandler();
+	init_MessageBox();
 	init_preload_helper();
 	(function injectCommonCSS() {
 		let style = document.querySelector("style[data-common]");
@@ -501767,16 +507949,14 @@ var init_UIManager = __esmMin((() => {
 		* @param {function} callback once the button is pressed
 		*/
 		static showMessageBox(text, btn_name, callback, keydown) {
-			const WinMSG = this.getComponent("WinPopup").clone("WinMSG");
+			const WinMSG = MessageBox.clone("WinMSG");
 			WinMSG.init = function Init() {
 				this.draggable();
-				const root = this._shadow;
-				root.querySelector(".text").textContent = text;
-				Object.assign(this._host.style, _popupPosition());
-				if (btn_name) root.querySelector(".btns").appendChild(_createButton(btn_name, () => {
+				const buttons = btn_name ? [_createButton(btn_name, () => {
 					WinMSG.remove();
 					if (callback) callback();
-				}));
+				})] : [];
+				fillMessageBox(this, text, buttons);
 			};
 			if (keydown) {
 				WinMSG.onKeyDown = function(event) {
@@ -501803,21 +507983,16 @@ var init_UIManager = __esmMin((() => {
 		* @param {function} callback when cancel is pressed
 		*/
 		static showPromptBox(text, btn_yes, btn_no, onYes, onNo) {
-			const WinPrompt = this.getComponent("WinPopup").clone("WinPrompt");
+			const WinPrompt = MessageBox.clone("WinPrompt");
 			WinPrompt.init = function Init() {
 				this.draggable();
-				const root = this._shadow;
-				root.querySelector(".text").textContent = text;
-				Object.assign(this._host.style, _popupPosition());
-				const btnsContainer = root.querySelector(".btns");
-				btnsContainer.appendChild(_createButton(btn_yes, () => {
+				fillMessageBox(this, text, [_createButton(btn_yes, () => {
 					WinPrompt.remove();
 					if (onYes) onYes();
-				}));
-				btnsContainer.appendChild(_createButton(btn_no, () => {
+				}), _createButton(btn_no, () => {
 					WinPrompt.remove();
 					if (onNo) onNo();
-				}));
+				})]);
 			};
 			WinPrompt.append();
 			return WinPrompt;
