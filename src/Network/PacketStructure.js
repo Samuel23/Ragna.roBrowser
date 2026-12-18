@@ -467,6 +467,34 @@ PACKET.CZ.STATUS_CHANGE.prototype.build = function () {
 	return pkt_buf;
 };
 
+// 0xbe9 (clients from 2023-07-05): an emotion of a pack
+PACKET.CZ.REQ_EMOTION_EXPANSION = function PACKET_CZ_REQ_EMOTION_EXPANSION() {
+	this.packId = 0;
+	this.emotionId = 0;
+};
+PACKET.CZ.REQ_EMOTION_EXPANSION.prototype.build = function () {
+	const pkt_buf = new BinaryWriter(6);
+	pkt_buf.writeShort(0xbe9);
+	pkt_buf.writeUShort(this.packId);
+	pkt_buf.writeUShort(this.emotionId);
+	return pkt_buf;
+};
+
+// 0xbec: buy an emotion pack with an item (CashEmotionPurchasePacket)
+PACKET.CZ.REQ_BUY_EMOTION_EXPANSION = function PACKET_CZ_REQ_BUY_EMOTION_EXPANSION() {
+	this.packId = 0;
+	this.itemId = 0;
+	this.price = 0;
+};
+PACKET.CZ.REQ_BUY_EMOTION_EXPANSION.prototype.build = function () {
+	const pkt_buf = new BinaryWriter(7);
+	pkt_buf.writeShort(0xbec);
+	pkt_buf.writeUShort(this.packId);
+	pkt_buf.writeUShort(this.itemId);
+	pkt_buf.writeUChar(this.price);
+	return pkt_buf;
+};
+
 // 0xbf
 PACKET.CZ.REQ_EMOTION = function PACKET_CZ_REQ_EMOTION() {
 	this.type = 0;
@@ -4066,7 +4094,9 @@ PACKET.CZ.REQ_TRADE_BUYING_STORE = function PACKET_CZ_REQ_TRADE_BUYING_STORE() {
 };
 PACKET.CZ.REQ_TRADE_BUYING_STORE.prototype.build = function () {
 	const ver = this.getPacketVersion();
-	const len = 2 + 2 + 4 + 4 + this.itemList.length * 6; // ver[2] = -1
+	// The item id grew to 4 bytes in 2018-11-21: 8 bytes per item (index, id, count)
+	const wideId = PACKETVER.value >= 20181121;
+	const len = 2 + 2 + 4 + 4 + this.itemList.length * (wideId ? 8 : 6); // ver[2] = -1
 	const pkt = new BinaryWriter(len);
 	let i, count;
 
@@ -4077,7 +4107,11 @@ PACKET.CZ.REQ_TRADE_BUYING_STORE.prototype.build = function () {
 
 	for (i = 0, count = this.itemList.length; i < count; ++i) {
 		pkt.writeUShort(this.itemList[i].index);
-		pkt.writeUShort(this.itemList[i].ITID);
+		if (wideId) {
+			pkt.writeULong(this.itemList[i].ITID);
+		} else {
+			pkt.writeUShort(this.itemList[i].ITID);
+		}
 		pkt.writeShort(this.itemList[i].count);
 	}
 
@@ -5274,13 +5308,47 @@ PACKET.ZC.EMOTION_SUCCESS = function PACKET_ZC_EMOTION_SUCCESS(fp, end) {
 };
 PACKET.ZC.EMOTION_SUCCESS.size = 10;
 
-// 0x0beb
+// 0x0beb (ZC_CASH_EMOTION_USE_RESULT)
 PACKET.ZC.EMOTION_FAIL = function PACKET_ZC_EMOTION_FAIL(fp, end) {
-	this.GID = fp.readULong();
 	this.packID = fp.readUShort();
 	this.emoteID = fp.readUShort();
+	this.result = fp.readUChar();
 };
-PACKET.ZC.EMOTION_FAIL.size = 10;
+PACKET.ZC.EMOTION_FAIL.size = 7;
+
+// 0x0bed (ZC_CASH_EMOTION_ACQUIRE)
+PACKET.ZC.EMOTION_ACQUIRE = function PACKET_ZC_EMOTION_ACQUIRE(fp, end) {
+	this.packID = fp.readUShort();
+	this.hasExpireTime = fp.readUChar();
+	this.expireTime = fp.readULong();
+};
+PACKET.ZC.EMOTION_ACQUIRE.size = 9;
+
+// 0x0bee (ZC_CASH_EMOTION_PURCHASE_RESULT)
+PACKET.ZC.EMOTION_PURCHASE_RESULT = function PACKET_ZC_EMOTION_PURCHASE_RESULT(fp, end) {
+	this.packID = fp.readUShort();
+	this.result = fp.readUChar();
+};
+PACKET.ZC.EMOTION_PURCHASE_RESULT.size = 5;
+
+// 0x0bf6 (ZC_CASH_EMOTION_LIST): the packs the character owns
+PACKET.ZC.EMOTION_LIST = function PACKET_ZC_EMOTION_LIST(fp, end) {
+	this.serverTime = fp.readLong();
+	this.timeZone = fp.readShort();
+	this.packList = (function () {
+		const count = ((end - fp.tell()) / 7) | 0;
+		const out = new Array(count);
+		for (let i = 0; i < count; ++i) {
+			out[i] = {
+				packID: fp.readUShort(),
+				hasExpireTime: fp.readUChar(),
+				expireTime: fp.readULong()
+			};
+		}
+		return out;
+	})();
+};
+PACKET.ZC.EMOTION_LIST.size = -1;
 
 // 0xc2
 PACKET.ZC.USER_COUNT = function PACKET_ZC_USER_COUNT(fp, end) {
@@ -10083,9 +10151,9 @@ PACKET.AC.OTP_AUTH_ACK.size = 6;
 // 0x824
 PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER = function PACKET_ZC_FAILED_TRADE_BUYING_STORE_TO_SELLER(fp, end) {
 	this.Result = fp.readShort();
-	this.ITID = fp.readUShort();
+	this.ITID = PACKETVER.value >= 20181121 ? fp.readULong() : fp.readUShort();
 };
-PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER.size = 6;
+PACKET.ZC.FAILED_TRADE_BUYING_STORE_TO_SELLER.size = PACKETVER.value >= 20181121 ? 8 : 6;
 
 // 0x826
 PACKET.AC.SSO_LOGIN_ACK = function PACKET_AC_SSO_LOGIN_ACK(fp, end) {
