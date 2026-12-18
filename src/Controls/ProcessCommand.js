@@ -48,7 +48,9 @@ import SakuraWeatherEffect from 'Renderer/Effects/SakuraWeatherEffect.js';
 import PokJukWeatherEffect from 'Renderer/Effects/PokJukWeatherEffect.js';
 import CloudWeatherEffect from 'Renderer/Effects/CloudWeatherEffect.js';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
+import { naviCommandTarget } from 'UI/Components/Navigation/NavigationWindowModel.js';
 import Navigation from 'UI/Components/Navigation/Navigation.js';
+import PCGoldTimer from 'UI/Components/PCGoldTimer/PCGoldTimer.js';
 import TipBox from 'UI/Components/TipBox/TipBox.js';
 import AdventurerAgency from 'UI/Components/AdventurerAgency/AdventurerAgency.js';
 import RankingTypes from 'DB/Jobs/RankingTypes.js';
@@ -237,6 +239,15 @@ const CommandStore = {
 			this.addText(DB.getMessage(CameraPreferences.quake ? 2805 : 2806), this.TYPE.INFO, this.FILTER.PUBLIC_LOG);
 			CameraPreferences.save();
 			setServiceOption(TT.TT_QUAKE_ON_OFF, CameraPreferences.quake);
+			return;
+		}
+	},
+
+	goldpc: {
+		description: 'Shows or hides the Gold PC Cafe mileage window',
+		callback: function () {
+			// TT_SHOW_GOLDPCCAFE_ON_OFF: no message in the client
+			PCGoldTimer.toggle();
 			return;
 		}
 	},
@@ -922,22 +933,27 @@ const CommandStore = {
 		}
 	},
 	navi: {
-		description: 'Navigate to a map location. Usage: /navi mapname x y (use -1 -1 for map center)',
+		description:
+			'Navigate to a map location. Usage: /navi mapname x y (use -1 -1 for map center, 1000 1000 for the map only)',
 		callback: function (text) {
 			const matches = text.match(/^navi\s+(\S+)\s+(-?\d+)\s+(-?\d+)/);
 			if (matches) {
-				const x = parseInt(matches[2], 10);
-				const y = parseInt(matches[3], 10);
-				if (!((x === -1 && y === -1) || (x >= 0 && y >= 0))) return;
+				const target = naviCommandTarget(parseInt(matches[2], 10), parseInt(matches[3], 10));
+				if (!target) return;
 
 				Navigation.append();
+				// the map only: as Find on a map, to its point and ending on it
+				if (target.mapOnly) {
+					Navigation.navigateToMap(matches[1]);
+					return;
+				}
 				Navigation.navigateTo({
 					startMap: MapRenderer.currentMap,
 					startX: Session.Entity.position[0] | 0,
 					startY: Session.Entity.position[1] | 0,
 					endMap: matches[1],
-					endX: x,
-					endY: y,
+					endX: target.x,
+					endY: target.y,
 					displayName: matches[1] + ' (' + matches[2] + ', ' + matches[3] + ')'
 				});
 				return;

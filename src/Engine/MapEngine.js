@@ -91,6 +91,8 @@ import PlayerViewEquip from 'UI/Components/PlayerViewEquip/PlayerViewEquip.js';
 import JoystickUI from 'UI/Components/JoystickUI/JoystickUI.js';
 import CashShopIcon from 'UI/Components/CashShopIcon/CashShopIcon.js';
 import Achievement from 'UI/Components/Achievement/Achievement.js';
+import AchievementTracing from 'UI/Components/AchievementTracing/AchievementTracing.js';
+import { hasTracked, clearTracked } from 'UI/Components/Achievement/AchievementTracking.js';
 
 import MainEngine from './MapEngine/Main.js';
 import MapStateEngine from './MapEngine/MapState.js';
@@ -127,6 +129,9 @@ import CashShopEngine from './MapEngine/CashShop.js';
 import BankEngine from './MapEngine/Bank.js';
 import EntryQueueEngine from './MapEngine/EntryQueue.js';
 import AchievementEngine from './MapEngine/Achievement.js';
+import RuneSystemEngine, { isSupported as isRuneSystemSupported } from './MapEngine/RuneSystem.js';
+import RuneSystemManager from 'DB/RuneSystem/RuneSystemManager.js';
+import RuneSystem from 'UI/Components/RuneSystem/RuneSystem.js';
 import MovementController from './MapEngine/MovementController.js';
 import ChatRoom from 'UI/Components/ChatRoom/ChatRoom.js';
 import AgencyJoinRequest from 'UI/Components/AdventurerAgency/AgencyJoinRequest.js';
@@ -178,6 +183,11 @@ class MapEngine {
 			: typeof ip === 'string'
 				? ip
 				: Network.utils.longToIP(ip);
+		// CRuneSystemMgr::Reset: what the rune tablet knows is the last character's
+		if (isRuneSystemSupported()) {
+			RuneSystemManager.load().then(() => RuneSystemManager.resetState());
+		}
+
 		Network.connect(
 			current_ip,
 			port,
@@ -286,7 +296,8 @@ class MapEngine {
 				() =>
 					(LaphineSys.__loaded && LaphineSys.__active && LaphineSys.ui.is(':visible')) ||
 					(LaphineUpg.__loaded && LaphineUpg.__active && LaphineUpg.ui.is(':visible')) ||
-					(ItemReform.__loaded && ItemReform.__active && ItemReform.ui.is(':visible'))
+					(ItemReform.__loaded && ItemReform.__active && ItemReform.ui.is(':visible')) ||
+					RuneSystem.isOpen()
 			);
 
 			// Hook packets
@@ -354,6 +365,8 @@ class MapEngine {
 			BattlegroundEngine.init();
 			CameraInfoEngine();
 			ClanEngine();
+			// every version: the handlers check the current server's
+			RuneSystemEngine();
 			if (Configs.get('enableCashShop')) {
 				CashShopEngine();
 			}
@@ -717,6 +730,10 @@ function onMapChange(pkt) {
 	BattlegroundEngine.onMapChange();
 	// a new world: not party-restricted until ZC_NOTIFY_MAPPROPERTY2 says so (CWorld's constructor)
 	Session.mapState.partyRestricted = false;
+	// nor a PK, siege or event PvP world until the map properties say so (CWorld's constructor)
+	Session.mapState.isPKZone = false;
+	Session.mapState.isSiegeMode = false;
+	Session.mapState.isEventPVPMode = false;
 	MapRenderer.onLoad = () => {
 		Session.Entity.set({
 			PosDir: [pkt.xPos, pkt.yPos, 0],
@@ -838,13 +855,12 @@ function onMapChange(pkt) {
 		Navigation.append();
 		Roulette.append();
 		showCameraInfo();
-		if (Configs.get('enableAchievements') && PACKETVER.value >= 20150513) {
-			Achievement.append();
+		// UIWindowMgr: the tracing window comes back on each map while something is followed
+		if (Configs.get('enableAchievements') && PACKETVER.value >= 20150513 && hasTracked()) {
+			AchievementTracing.open();
 		}
 
-		if (Session.PCGoldTimer) {
-			PCGoldTimer.append();
-		}
+		PCGoldTimer.open();
 
 		WinStats.append();
 
@@ -1015,6 +1031,9 @@ function onExitSuccess() {
 	GuildEngine.guild_id = 0;
 	cleanGameUI();
 	Session.Achievement = null;
+	Session.PCGoldTimer = null;
+	// CSession::Init: nothing is followed after a new login
+	clearTracked();
 	Mouse.intersect = false;
 	UIManager.removeComponents();
 	Network.close();
@@ -1063,6 +1082,8 @@ function onRestartAnswer(pkt) {
 	} else {
 		GuildEngine.guild_id = 0;
 		Session.Achievement = null;
+		Session.PCGoldTimer = null;
+		clearTracked();
 		Mouse.intersect = false;
 		onRestart();
 	}
