@@ -482657,7 +482657,7 @@ function onBuyingStoreList(_pkt) {
 	NpcStore_default.ui.find(".seller").text(entity ? entity.display.name : "");
 	NpcStore_default.onSubmit = function(itemList) {
 		if (itemList.reduce((sum, item) => sum + item.price * item.count, 0) > _pkt.limitZeny) {
-			UIManager.showMessageBox(DB.getMessage(1740), "ok", void 0, true);
+			UIManager.showMessageBox(DB.getMessage(1740), "ok", void 0, true)._shadow?.querySelector("button")?.focus();
 			return false;
 		}
 		NpcStore_default.setClosePacketSent(true);
