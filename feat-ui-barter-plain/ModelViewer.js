@@ -482874,6 +482874,24 @@ function makeDraggable$1(win, handle) {
 		window.addEventListener("mousemove", move);
 		window.addEventListener("mouseup", up);
 	});
+	handle.addEventListener("touchstart", (event) => {
+		if (event.touches.length !== 1) return;
+		event.preventDefault();
+		const dx = win.offsetLeft - event.touches[0].pageX;
+		const dy = win.offsetTop - event.touches[0].pageY;
+		const move = (ev) => {
+			ev.preventDefault();
+			place$1(win, ev.touches[0].pageX + dx, ev.touches[0].pageY + dy);
+		};
+		const end = () => {
+			handle.removeEventListener("touchmove", move);
+			handle.removeEventListener("touchend", end);
+			handle.removeEventListener("touchcancel", end);
+		};
+		handle.addEventListener("touchmove", move, { passive: false });
+		handle.addEventListener("touchend", end);
+		handle.addEventListener("touchcancel", end);
+	}, { passive: false });
 }
 /**
 * UIResizer: the cart only grows down, the list also sideways
@@ -483655,6 +483673,24 @@ function makeDraggable(win, handle) {
 		window.addEventListener("mousemove", move);
 		window.addEventListener("mouseup", up);
 	});
+	handle.addEventListener("touchstart", (event) => {
+		if (event.touches.length !== 1) return;
+		event.preventDefault();
+		const dx = win.offsetLeft - event.touches[0].pageX;
+		const dy = win.offsetTop - event.touches[0].pageY;
+		const move = (ev) => {
+			ev.preventDefault();
+			place(win, ev.touches[0].pageX + dx, ev.touches[0].pageY + dy);
+		};
+		const end = () => {
+			handle.removeEventListener("touchmove", move);
+			handle.removeEventListener("touchend", end);
+			handle.removeEventListener("touchcancel", end);
+		};
+		handle.addEventListener("touchmove", move, { passive: false });
+		handle.addEventListener("touchend", end);
+		handle.addEventListener("touchcancel", end);
+	}, { passive: false });
 }
 /**
 * UIResizer: both windows resize both ways, in 32px steps
