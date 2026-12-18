@@ -482895,10 +482895,10 @@ function makeDraggable(win, handle) {
 		const move = (ev) => place(win, ev.pageX + dx, ev.pageY + dy);
 		const up = () => {
 			window.removeEventListener("mousemove", move);
-			window.removeEventListener("mouseup", up);
+			window.removeEventListener("mouseup", up, true);
 		};
 		window.addEventListener("mousemove", move);
-		window.addEventListener("mouseup", up);
+		window.addEventListener("mouseup", up, true);
 	});
 	handle.addEventListener("touchstart", (event) => {
 		if (event.touches.length !== 1) return;
@@ -482945,10 +482945,10 @@ function startResize(event, side) {
 	};
 	const up = () => {
 		window.removeEventListener("mousemove", move);
-		window.removeEventListener("mouseup", up);
+		window.removeEventListener("mouseup", up, true);
 	};
 	window.addEventListener("mousemove", move);
-	window.addEventListener("mouseup", up);
+	window.addEventListener("mouseup", up, true);
 }
 var ExpandedBarter, WINDOW_SIZE, ROW_HEIGHT$1, MIN_SIZE, MAX_HEIGHT, MAX_WIDTH, _cart, _onBuy, _selected$1, _size, ExpandedBarter_default;
 var init_ExpandedBarter = __esmMin((() => {
