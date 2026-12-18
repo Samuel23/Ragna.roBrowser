@@ -466028,8 +466028,9 @@ function onDealSelection(pkt) {
 		if (answered) return;
 		answered = true;
 		WinDeal.remove();
-		Network.sendPacket(new PACKET.CZ.NPC_TRADE_QUIT());
+		if (PacketVerManager_default.value >= 20130911) Network.sendPacket(new PACKET.CZ.NPC_TRADE_QUIT());
 	}
+	WinDeal.captureKeyEvents = true;
 	WinDeal.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
 			event.stopImmediatePropagation();
@@ -466181,6 +466182,7 @@ var init_NPC = __esmMin((() => {
 	init_ChatBox();
 	init_GUIComponent();
 	init_KeyEventHandler();
+	init_PacketVerManager();
 	/**
 	* Next button pressed
 	*
@@ -481298,7 +481300,7 @@ var init_NpcStore$2 = __esmMin((() => {
 // src/UI/Components/NpcStore/NpcStore.css?raw
 var NpcStore_default$1;
 var init_NpcStore$1 = __esmMin((() => {
-	NpcStore_default$1 = ":host {\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n\r\n#NpcStore {\r\n	position: absolute;\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n#NpcStore .titlebar {\r\n	width: 100%;\r\n	height: 17px;\r\n	background-color: white;\r\n	background-repeat: repeat-x;\r\n	border-radius: 3px 3px 0px 0px;\r\n	text-shadow: 1px 1px white;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n}\r\n#NpcStore .titlebar .text {\r\n	position: relative;\r\n	top: 2px;\r\n	left: 15px;\r\n	white-space: nowrap;\r\n}\r\n#NpcStore .footer {\r\n	width: 100%;\r\n	height: 27px;\r\n	background-repeat: repeat-x;\r\n	background-color: transparent;\r\n	position: relative;\r\n	border-radius: 0px 0px 3px 3px;\r\n}\r\n#NpcStore .resize {\r\n	position: absolute;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n}\r\n#NpcStore .btn {\r\n	width: 42px;\r\n	height: 20px;\r\n	margin: 0;\r\n}\r\n#NpcStore .selectall {\r\n	display: inline-block;\r\n	vertical-align: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n#NpcStore .ask_quantity {\r\n	padding-top: 7px;\r\n	padding-left: 20px;\r\n}\r\n\r\n/* Rows as UIItemShopWnd::Paint draws them: slot frames from (40, 17), 32px apart */\r\n#NpcStore .container {\r\n	padding-left: 40px;\r\n	border-right: 1px solid #ccc;\r\n	background: white;\r\n	background-repeat: repeat-y;\r\n	padding-right: 2px;\r\n	padding-top: 0;\r\n	padding-bottom: 10px;\r\n}\r\n#NpcStore .content {\r\n	overflow-y: auto;\r\n	overflow-x: hidden;\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat-y;\r\n	background-attachment: local;\r\n}\r\n#NpcStore .content.contentAvailable {\r\n	background-repeat: repeat;\r\n	overflow-y: unset;\r\n}\r\n#NpcStore .content .item {\r\n	display: block;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n}\r\n\r\n#NpcStore .content .item.selected {\r\n	background-color: #346ae180;\r\n}\r\n#NpcStore .content .item.itemAvailable {\r\n	display: block;\r\n	float: left;\r\n	width: 28px;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#NpcStore .content .item.itemAvailable.selected {\r\n	background-color: transparent;\r\n}\r\n\r\n#NpcStore .content .item .icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 4px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 19px;\r\n	left: 18px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	text-align: left;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#NpcStore .content .item .amount.wide {\r\n	left: 4px;\r\n}\r\n#NpcStore .content .item .amountBuying {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	left: 160px;\r\n	line-height: 16px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n	color: red;\r\n}\r\n#NpcStore .content .item .name {\r\n	position: absolute;\r\n	top: 12px;\r\n	left: 36px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	/* DrawShadowedText: a #E0E0E0 copy 1px right and down */\r\n	text-shadow: 1px 1px #e0e0e0;\r\n}\r\n/* Two lines start lineHeight / 2 higher and sit 13px apart (DrawItemNameSegments) */\r\n#NpcStore .content .item .name.wrapped {\r\n	top: 6px;\r\n}\r\n#NpcStore .content .item .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n/* Fixed x whether the scroll bar shows or not: the price ends at 251 and the\r\n   \"Z\" at width - 18 = 262 (rows start at 40, so 211 and 222 into the row) */\r\n#NpcStore .content .item .price {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 211px);\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n}\r\n/* \" 45 Zeny\" ends at width - 18 */\r\n#NpcStore .content .item .price.zeny {\r\n	right: calc(100% - 222px);\r\n}\r\n#NpcStore .content .item .unity {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 222px);\r\n	width: 10px;\r\n	line-height: 16px;\r\n	text-align: right;\r\n}\r\n\r\n/* UIParaItemShopWnd::Paint (markets): slot frames from (30, 17), name at 70, price still at width - 18 */\r\n#NpcStore .InputWindow.market .container {\r\n	padding-left: 30px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .name {\r\n	left: 40px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .price {\r\n	right: calc(100% - 221px);\r\n}\r\n#NpcStore .InputWindow.market .content .item .unity {\r\n	right: calc(100% - 232px);\r\n}\r\n\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .cashuser {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .limitZeny {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .InputWindow,\r\n#NpcStore .OutputWindow,\r\n#NpcStore .AvailableItemsWindow,\r\n#NpcStore .PurchaseResult {\r\n	width: 280px;\r\n	position: absolute;\r\n	z-index: 50;\r\n	pointer-events: auto;\r\n}\r\n#NpcStore .btn.buy,\r\n#NpcStore .btn.sell {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 62px;\r\n}\r\n#NpcStore .btn.ok {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 20px;\r\n}\r\n#NpcStore .btn.cancel {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 15px;\r\n}\r\n\r\n#NpcStore .content .item .nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .nameOverlay {\r\n	display: none;\r\n}\r\n";
+	NpcStore_default$1 = ":host {\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n\r\n#NpcStore {\r\n	position: absolute;\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n#NpcStore .titlebar {\r\n	width: 100%;\r\n	height: 17px;\r\n	background-color: white;\r\n	background-repeat: repeat-x;\r\n	border-radius: 3px 3px 0px 0px;\r\n	text-shadow: 1px 1px white;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n}\r\n#NpcStore .titlebar .text {\r\n	position: relative;\r\n	top: 2px;\r\n	left: 15px;\r\n	white-space: nowrap;\r\n}\r\n#NpcStore .footer {\r\n	width: 100%;\r\n	height: 27px;\r\n	background-repeat: repeat-x;\r\n	background-color: transparent;\r\n	position: relative;\r\n	border-radius: 0px 0px 3px 3px;\r\n}\r\n#NpcStore .resize {\r\n	position: absolute;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n}\r\n#NpcStore .btn {\r\n	width: 42px;\r\n	height: 20px;\r\n	margin: 0;\r\n}\r\n#NpcStore .selectall {\r\n	display: inline-block;\r\n	vertical-align: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n#NpcStore .ask_quantity {\r\n	padding-top: 7px;\r\n	padding-left: 20px;\r\n}\r\n\r\n/* Rows as UIItemShopWnd::Paint draws them: slot frames from (40, 17), 32px apart */\r\n#NpcStore .container {\r\n	padding-left: 40px;\r\n	border-right: 1px solid #ccc;\r\n	background: white;\r\n	background-repeat: repeat-y;\r\n	padding-right: 2px;\r\n	padding-top: 0;\r\n	padding-bottom: 10px;\r\n}\r\n#NpcStore .content {\r\n	overflow-y: auto;\r\n	overflow-x: hidden;\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat-y;\r\n	background-attachment: local;\r\n}\r\n#NpcStore .content.contentAvailable {\r\n	background-repeat: repeat;\r\n	overflow-y: unset;\r\n}\r\n#NpcStore .content .item {\r\n	display: block;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n}\r\n\r\n#NpcStore .content .item.selected {\r\n	background-color: #346ae180;\r\n}\r\n#NpcStore .content .item.itemAvailable {\r\n	display: block;\r\n	float: left;\r\n	width: 28px;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#NpcStore .content .item.itemAvailable.selected {\r\n	background-color: transparent;\r\n}\r\n\r\n#NpcStore .content .item .icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 4px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 19px;\r\n	left: 18px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	text-align: left;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#NpcStore .content .item .amount.wide {\r\n	left: 4px;\r\n}\r\n/* Buying stores: \"%d ea.\" ends where \"  100,000,000Z\" (81px) would start before\r\n   width - 18, so the price never runs into it (UIMerchantItemShopWnd::Paint) */\r\n#NpcStore .content .item .amount.amountBuying {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	left: auto;\r\n	font-size: 12px;\r\n	right: calc(100% - 141px);\r\n	line-height: 16px;\r\n	text-align: right;\r\n	text-shadow: -1px -1px white;\r\n	color: red;\r\n}\r\n#NpcStore .content .item .name {\r\n	position: absolute;\r\n	top: 12px;\r\n	left: 36px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	/* DrawShadowedText: a #E0E0E0 copy 1px right and down */\r\n	text-shadow: 1px 1px #e0e0e0;\r\n}\r\n/* Two lines start lineHeight / 2 higher and sit 13px apart (DrawItemNameSegments) */\r\n#NpcStore .content .item .name.wrapped {\r\n	top: 6px;\r\n}\r\n#NpcStore .content .item .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n/* Fixed x whether the scroll bar shows or not: the price ends at 251 and the\r\n   \"Z\" at width - 18 = 262 (rows start at 40, so 211 and 222 into the row) */\r\n#NpcStore .content .item .price {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 211px);\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n}\r\n/* \" 45 Zeny\" ends at width - 18 */\r\n#NpcStore .content .item .price.zeny {\r\n	right: calc(100% - 222px);\r\n}\r\n#NpcStore .content .item .unity {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 222px);\r\n	width: 10px;\r\n	line-height: 16px;\r\n	text-align: right;\r\n}\r\n\r\n/* UIParaItemShopWnd::Paint (markets): slot frames from (30, 17), name at 70, price still at width - 18 */\r\n#NpcStore .InputWindow.market .container {\r\n	padding-left: 30px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .name {\r\n	left: 40px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .price {\r\n	right: calc(100% - 221px);\r\n}\r\n#NpcStore .InputWindow.market .content .item .unity {\r\n	right: calc(100% - 232px);\r\n}\r\n\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .cashuser {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .limitZeny {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .InputWindow,\r\n#NpcStore .OutputWindow,\r\n#NpcStore .AvailableItemsWindow,\r\n#NpcStore .PurchaseResult {\r\n	width: 280px;\r\n	position: absolute;\r\n	z-index: 50;\r\n	pointer-events: auto;\r\n}\r\n#NpcStore .btn.buy,\r\n#NpcStore .btn.sell {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 62px;\r\n}\r\n#NpcStore .btn.ok {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 20px;\r\n}\r\n#NpcStore .btn.cancel {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 15px;\r\n}\r\n\r\n#NpcStore .content .item .nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .nameOverlay {\r\n	display: none;\r\n}\r\n";
 }));
 // src/UI/Components/NpcStore/NpcStore.js
 /**
@@ -481540,10 +481542,13 @@ function onDrop(event) {
 	} catch (_e) {
 		return false;
 	}
-	if (data.type !== "item" || data.from !== "NpcStore" || data.container === this.className) return false;
+	const target = windowKey(this);
+	if (data.type !== "item" || data.from !== "NpcStore" || !WINDOW_KEYS.includes(data.container) || data.container === target) return false;
 	if (_type === NpcStore.Type.BUYING_STORE && this.classList.contains("InputWindow")) return false;
-	const root = NpcStore.getRoot();
-	requestMoveItem(data.index, root.querySelector("." + data.container + " .content"), this.querySelector(".content"), this.className.indexOf("OutputWindow") !== -1);
+	const from = NpcStore.getRoot().querySelector("." + data.container + " .content");
+	const to = this.querySelector(".content");
+	if (!from || !to) return false;
+	requestMoveItem(data.index, from, to, target === "OutputWindow");
 	return false;
 }
 /**
@@ -481609,18 +481614,15 @@ function onScroll(event) {
 	this.scrollTop = Math.floor(this.scrollTop / 32) * 32 - delta * 32;
 	event.preventDefault();
 }
+function windowKey(element) {
+	const win = element.closest(".InputWindow, .OutputWindow, .AvailableItemsWindow");
+	return win ? WINDOW_KEYS.find((key) => win.classList.contains(key)) : void 0;
+}
 /**
 * Start dragging an item
 */
 function onDragStart(event) {
-	const root = NpcStore.getRoot();
-	const InputWindow = root.querySelector(".InputWindow");
-	const OutputWindow = root.querySelector(".OutputWindow");
-	const AvailableItemsWindow = root.querySelector(".AvailableItemsWindow");
-	let container;
-	if (InputWindow.contains(this)) container = InputWindow.className;
-	else if (AvailableItemsWindow.contains(this)) container = AvailableItemsWindow.className;
-	else container = OutputWindow.className;
+	const container = windowKey(this);
 	const img = new Image();
 	const match = this.firstChild.style.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
 	if (match) {
@@ -481651,7 +481653,7 @@ function getCurrentPref() {
 	if (!_preferences$3[_type]) _preferences$3[_type] = JSON.parse(JSON.stringify(initialPreferences[_type] || initialPreferences.DEFAULT));
 	return _preferences$3[_type];
 }
-var NpcStore, initialPreferences, _preferences$3, _input, _output, _type, _closePacketSent, transferItem, NpcStore_default;
+var NpcStore, initialPreferences, _preferences$3, _input, _output, _type, _closePacketSent, transferItem, WINDOW_KEYS, NpcStore_default;
 var init_NpcStore = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -482006,7 +482008,7 @@ var init_NpcStore = __esmMin((() => {
 		if (_type === NpcStore.Type.BUY || _type === NpcStore.Type.SELL) {
 			const holdsItems = _type !== NpcStore.Type.SELL || output.every((item) => {
 				const owned = InventoryController.getItemByIndex(item.index);
-				return owned && owned.count >= item.count;
+				return owned && (owned.count ?? 1) >= item.count;
 			});
 			if (output.length && holdsItems) {
 				NpcStore.onSubmit(output);
@@ -482132,6 +482134,11 @@ var init_NpcStore = __esmMin((() => {
 	NpcStore.receiveInventoryItemStack = function receiveInventoryItemStack(item) {
 		return item ? transferSellItemStack(item.index) : false;
 	};
+	WINDOW_KEYS = [
+		"InputWindow",
+		"OutputWindow",
+		"AvailableItemsWindow"
+	];
 	/**
 	* Handles the packet to send to the server when closing stores
 	*/
@@ -482537,7 +482544,7 @@ var init_ExpandedBarterCart = __esmMin((() => {
 		* @return {boolean}
 		*/
 		hasRequiredItems(inventory) {
-			const stacks = inventory.filter((item) => item.identified !== false).map((item) => ({ ...item }));
+			const stacks = inventory.filter((item) => item.identified !== false).map((item) => ({ ...item })).sort((a, b) => (a.refine || 0) - (b.refine || 0));
 			return this.chunks.every((chunk) => {
 				let required = chunk.amount;
 				for (const stack of stacks) {
@@ -482662,9 +482669,15 @@ function printMessage$1(message) {
 function rowCount$1(side) {
 	return Math.floor((_size$1[side].height - 46) / ROW_HEIGHT$2);
 }
-function place$1(win, x, y) {
-	win.style.left = `${x}px`;
-	win.style.top = `${y}px`;
+/**
+* The client's places, (200, 200) and (586, 200), pulled back inside a screen
+* too small to hold them (the client's never is)
+*/
+function place$1(win, x, y, width, height) {
+	const left = Math.max(0, Math.min(x, Renderer.width - width));
+	const top = Math.max(0, Math.min(y, Renderer.height - height));
+	win.style.left = `${left}px`;
+	win.style.top = `${top}px`;
 }
 function applySize$1(side) {
 	const win = ExpandedBarter.getRoot().querySelector(`.win.${side}`);
@@ -482873,6 +482886,7 @@ var init_ExpandedBarter = __esmMin((() => {
 	init_Inventory();
 	init_Equipment();
 	init_ButtonTooltip();
+	init_Renderer();
 	init_HtmlHelper();
 	init_NpcStoreRows();
 	init_NpcStoreDeals();
@@ -482974,6 +482988,16 @@ var init_ExpandedBarter = __esmMin((() => {
 			rows.addEventListener("dragend", () => {
 				delete window._OBJ_DRAG_;
 			});
+			attachTouchDrag(rows, {
+				itemSelector: ".row[data-id]",
+				getPayload: (row) => side === "list" && row.classList.contains("soldout") ? null : {
+					type: "item",
+					from: "ExpandedBarter",
+					side,
+					id: Number(row.dataset.id)
+				},
+				createGhost: (row) => (row.querySelector(".slot.main .icon") || row).cloneNode(true)
+			});
 			win.addEventListener("dragover", (event) => {
 				event.preventDefault();
 				event.stopImmediatePropagation();
@@ -483012,8 +483036,8 @@ var init_ExpandedBarter = __esmMin((() => {
 		_selected$2.cart = 0;
 		this.append();
 		const root = this.getRoot();
-		place$1(root.querySelector(".win.list"), 200, 200);
-		place$1(root.querySelector(".win.cart"), 586, 200);
+		place$1(root.querySelector(".win.list"), 200, 200, _size$1.list.width, _size$1.list.height);
+		place$1(root.querySelector(".win.cart"), 586, 200, _size$1.cart.width, _size$1.cart.height);
 		["list", "cart"].forEach(applySize$1);
 		refresh$2();
 	};
@@ -483623,6 +483647,7 @@ var init_Barter = __esmMin((() => {
 	init_Inventory();
 	init_Equipment();
 	init_ButtonTooltip();
+	init_Renderer();
 	init_HtmlHelper();
 	init_NpcStoreRows();
 	init_NpcStoreDeals();
@@ -483738,6 +483763,16 @@ var init_Barter = __esmMin((() => {
 			rows.addEventListener("dragend", () => {
 				delete window._OBJ_DRAG_;
 			});
+			attachTouchDrag(rows, {
+				itemSelector: ".row[data-id]",
+				getPayload: (row) => ({
+					type: "item",
+					from: "Barter",
+					side,
+					id: Number(row.dataset.id)
+				}),
+				createGhost: (row) => (row.querySelector(".slot .icon") || row).cloneNode(true)
+			});
 			win.addEventListener("dragover", (event) => {
 				event.preventDefault();
 				event.stopImmediatePropagation();
@@ -483779,7 +483814,7 @@ var init_Barter = __esmMin((() => {
 		["list", "cart"].forEach((side) => {
 			const saved = _preferences$2[side];
 			_size[side] = snapSize(saved.width, saved.height);
-			place(root.querySelector(`.win.${side}`), saved.x, saved.y);
+			place(root.querySelector(`.win.${side}`), Math.max(0, Math.min(saved.x, Renderer.width - _size[side].width)), Math.max(0, Math.min(saved.y, Renderer.height - _size[side].height)));
 			applySize(side);
 		});
 		refresh$1();
@@ -484125,7 +484160,7 @@ function onBuyingStoreList(_pkt) {
 	NpcStore_default.ui.find(".seller").text(entity ? entity.display.name : "");
 	NpcStore_default.onSubmit = function(itemList) {
 		if (itemList.reduce((sum, item) => sum + item.price * item.count, 0) > _pkt.limitZeny) {
-			UIManager.showMessageBox(DB.getMessage(1740), "ok");
+			UIManager.showMessageBox(DB.getMessage(1740), "ok", void 0, true);
 			return false;
 		}
 		NpcStore_default.setClosePacketSent(true);
