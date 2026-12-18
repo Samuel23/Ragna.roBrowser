@@ -483007,7 +483007,6 @@ function makeDraggable$1(win, handle) {
 	});
 	handle.addEventListener("touchstart", (event) => {
 		if (event.touches.length !== 1) return;
-		event.preventDefault();
 		const dx = win.offsetLeft - event.touches[0].pageX;
 		const dy = win.offsetTop - event.touches[0].pageY;
 		const move = (ev) => {
@@ -483806,7 +483805,6 @@ function makeDraggable(win, handle) {
 	});
 	handle.addEventListener("touchstart", (event) => {
 		if (event.touches.length !== 1) return;
-		event.preventDefault();
 		const dx = win.offsetLeft - event.touches[0].pageX;
 		const dy = win.offsetTop - event.touches[0].pageY;
 		const move = (ev) => {
