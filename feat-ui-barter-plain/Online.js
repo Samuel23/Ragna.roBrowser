@@ -483473,7 +483473,9 @@ function place$1(win, x, y) {
 /**
 * The client's places, (200, 200) and (586, 200), kept inside a screen too small
 * to hold them (the client's never is): side by side with up to the client's
-* 20px between them, slid left as far as needed, while the two fit across; otherwise the cart goes under the list
+* 20px between them, slid left as far as needed, while the two fit across;
+* otherwise the cart goes under the list, or, when the screen is too short for
+* that too, the two go to opposite corners
 */
 function placeWindows(root) {
 	const onScreen = (x, y, size) => ({
@@ -483482,13 +483484,17 @@ function placeWindows(root) {
 	});
 	let list, cart;
 	const room = Renderer.width - _size$1.list.width - _size$1.cart.width;
+	const below = Renderer.height - _size$1.list.height - _size$1.cart.height;
 	if (room >= 0) {
 		const cartX = Math.min(586, Renderer.width - _size$1.cart.width);
 		list = onScreen(Math.min(200, cartX - Math.min(20, room) - _size$1.list.width), 200, _size$1.list);
 		cart = onScreen(cartX, 200, _size$1.cart);
-	} else {
-		list = onScreen(200, 200, _size$1.list);
+	} else if (below >= 0) {
+		list = onScreen(200, Math.min(200, below), _size$1.list);
 		cart = onScreen(list.x, list.y + _size$1.list.height, _size$1.cart);
+	} else {
+		list = onScreen(0, 0, _size$1.list);
+		cart = onScreen(Renderer.width, Renderer.height, _size$1.cart);
 	}
 	place$1(root.querySelector(".win.list"), list.x, list.y);
 	place$1(root.querySelector(".win.cart"), cart.x, cart.y);
@@ -483552,8 +483558,17 @@ function drawRows$1(rows, side, entries) {
 		html += "<div class=\"slot\" style=\"left:114px;top:32px\"></div>";
 		html += "</div>";
 	}
-	rows.innerHTML = html;
+	setRows$1(rows, html);
 	loadImages$1(rows);
+}
+/**
+* Replaces the rows but keeps the shared scrollbar they carry: rebuilt on each
+* redraw, it would leave its old timer and wheel listener behind
+*/
+function setRows$1(rows, html) {
+	const bar = rows.querySelector(":scope > .ro-custom-scrollbar");
+	rows.innerHTML = html;
+	if (bar) rows.appendChild(bar);
 }
 /**
 * DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
@@ -483888,6 +483903,10 @@ var init_ExpandedBarter = __esmMin((() => {
 	ExpandedBarter.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
 			event.stopImmediatePropagation();
+			if (InputBox_default.__active) {
+				InputBox_default.remove();
+				return false;
+			}
 			this.remove();
 			return false;
 		}
@@ -484325,8 +484344,17 @@ function drawRows(rows, side, entries) {
 	});
 	for (let i = entries.length; i < rowCount(side); i++) html += "<div class=\"row empty\"><div class=\"slot\"></div></div>";
 	html += `<div class="pad" style="height:${Math.max(0, scrollHeight(side) - 3 - rowCount(side) * ROW_HEIGHT$1)}px"></div>`;
-	rows.innerHTML = html;
+	setRows(rows, html);
 	loadImages(rows);
+}
+/**
+* Replaces the rows but keeps the shared scrollbar they carry: rebuilt on each
+* redraw, it would leave its old timer and wheel listener behind
+*/
+function setRows(rows, html) {
+	const bar = rows.querySelector(":scope > .ro-custom-scrollbar");
+	rows.innerHTML = html;
+	if (bar) rows.appendChild(bar);
 }
 /**
 * DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
@@ -484443,7 +484471,7 @@ function startResize(event, side) {
 	window.addEventListener("mousemove", move);
 	window.addEventListener("mouseup", up);
 }
-var Barter, ROW_HEIGHT$1, _preferences$2, _cart, _onBuy, _selected$1, _size, Barter_default;
+var Barter, ROW_HEIGHT$1, _preferences$2, _cart, _onBuy, _selected$1, _opened, _size, Barter_default;
 var init_Barter = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -484491,6 +484519,10 @@ var init_Barter = __esmMin((() => {
 	_selected$1 = {
 		list: -1,
 		cart: -1
+	};
+	_opened = {
+		list: null,
+		cart: null
 	};
 	_size = {
 		list: {
@@ -484626,7 +484658,13 @@ var init_Barter = __esmMin((() => {
 		["list", "cart"].forEach((side) => {
 			const saved = _preferences$2[side];
 			_size[side] = snapSize(saved.width, saved.height);
-			place(root.querySelector(`.win.${side}`), Math.max(0, Math.min(saved.x, Renderer.width - _size[side].width)), Math.max(0, Math.min(saved.y, Renderer.height - _size[side].height)));
+			const x = Math.max(0, Math.min(saved.x, Renderer.width - _size[side].width));
+			const y = Math.max(0, Math.min(saved.y, Renderer.height - _size[side].height));
+			place(root.querySelector(`.win.${side}`), x, y);
+			_opened[side] = {
+				x,
+				y
+			};
 			applySize(side);
 		});
 		refresh$1();
@@ -484658,9 +484696,13 @@ var init_Barter = __esmMin((() => {
 		const root = this.getRoot();
 		["list", "cart"].forEach((side) => {
 			const win = root.querySelector(`.win.${side}`);
+			const x = parseInt(win.style.left, 10) || 0;
+			const y = parseInt(win.style.top, 10) || 0;
+			const opened = _opened[side];
+			const moved = !opened || opened.x !== x || opened.y !== y;
 			_preferences$2[side] = {
-				x: parseInt(win.style.left, 10) || 0,
-				y: parseInt(win.style.top, 10) || 0,
+				x: moved ? x : _preferences$2[side].x,
+				y: moved ? y : _preferences$2[side].y,
 				..._size[side]
 			};
 		});
@@ -484676,6 +484718,10 @@ var init_Barter = __esmMin((() => {
 	Barter.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
 			event.stopImmediatePropagation();
+			if (InputBox_default.__active) {
+				InputBox_default.remove();
+				return false;
+			}
 			this.remove();
 			return false;
 		}
