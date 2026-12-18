@@ -482837,7 +482837,11 @@ function drawRows$1(rows, side, entries) {
 function setRows$1(rows, html) {
 	const bar = rows.querySelector(":scope > .ro-custom-scrollbar");
 	rows.innerHTML = html;
-	if (bar) rows.appendChild(bar);
+	if (bar) {
+		bar.style.top = "0px";
+		rows.appendChild(bar);
+		rows._roScrollbarRestart?.();
+	}
 }
 /**
 * DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
@@ -483623,7 +483627,11 @@ function drawRows(rows, side, entries) {
 function setRows(rows, html) {
 	const bar = rows.querySelector(":scope > .ro-custom-scrollbar");
 	rows.innerHTML = html;
-	if (bar) rows.appendChild(bar);
+	if (bar) {
+		bar.style.top = "0px";
+		rows.appendChild(bar);
+		rows._roScrollbarRestart?.();
+	}
 }
 /**
 * DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
