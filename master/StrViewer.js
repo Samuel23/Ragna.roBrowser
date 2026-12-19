@@ -88329,6 +88329,2551 @@ var init_gl_matrix = __esmMin((() => {
 	};
 	gl_matrix_default = exports$3;
 }));
+// src/DB/Effects/WeatherEffect.js
+function toRgbArray(color) {
+	const arr = Array.isArray(color) ? color : color && typeof color === "object" ? Object.values(color) : null;
+	if (!arr || arr.length < 3) return [
+		255,
+		255,
+		255
+	];
+	return [
+		Number(arr[0]) || 0,
+		Number(arr[1]) || 0,
+		Number(arr[2]) || 0
+	];
+}
+function toList(value) {
+	if (Array.isArray(value)) return value;
+	if (value && typeof value === "object") return Object.keys(value).sort((a, b) => Number(a) - Number(b)).map((k) => value[k]);
+	return [];
+}
+/**
+* Build a Cloud_Effect layer object with the shared MapSkyData defaults.
+*
+* @param {object} params
+* @returns {object}
+*/
+function makeCloudLayer(params) {
+	return {
+		Num: Number(params.Num) || 0,
+		CullDist: params.CullDist !== void 0 ? Number(params.CullDist) : 130,
+		Color: toRgbArray(params.Color),
+		Size: Number(params.Size) || 0,
+		Size_Extra: Number(params.Size_Extra) || 0,
+		Expand_Rate: params.Expand_Rate !== void 0 ? Number(params.Expand_Rate) : .05,
+		Alpha_Inc_Time: params.Alpha_Inc_Time !== void 0 ? Number(params.Alpha_Inc_Time) : 80,
+		Alpha_Inc_Time_Extra: params.Alpha_Inc_Time_Extra !== void 0 ? Number(params.Alpha_Inc_Time_Extra) : 50,
+		Alpha_Inc_Speed: params.Alpha_Inc_Speed !== void 0 ? Number(params.Alpha_Inc_Speed) : 1,
+		Alpha_Dec_Time: params.Alpha_Dec_Time !== void 0 ? Number(params.Alpha_Dec_Time) : 300,
+		Alpha_Dec_Time_Extra: params.Alpha_Dec_Time_Extra !== void 0 ? Number(params.Alpha_Dec_Time_Extra) : 200,
+		Alpha_Dec_Speed: params.Alpha_Dec_Speed !== void 0 ? Number(params.Alpha_Dec_Speed) : .5,
+		Height: Number(params.Height) || 0,
+		Height_Extra: params.Height_Extra !== void 0 ? Number(params.Height_Extra) : 0
+	};
+}
+/**
+* Build the recurring 2-layer dark-night cloud configuration.
+*
+* @param {number[]} color1
+* @param {number} height1
+* @param {number} height2
+* @returns {Array<object>}
+*/
+function darkNightClouds(color1 = [
+	24,
+	16,
+	43
+], height1 = 50, height2 = 50) {
+	return [makeCloudLayer({
+		Num: 400,
+		CullDist: 400,
+		Color: color1,
+		Size: 20,
+		Size_Extra: 20,
+		Height: height1
+	}), makeCloudLayer({
+		Num: 200,
+		CullDist: 400,
+		Color: [
+			13,
+			22,
+			35
+		],
+		Size: 25,
+		Size_Extra: 20,
+		Height: height2
+	})];
+}
+/**
+* Build the recurring 1-layer white daytime cloud configuration.
+*
+* @param {number} height
+* @returns {Array<object>}
+*/
+function whiteSkyClouds(height) {
+	return [makeCloudLayer({
+		Num: 500,
+		CullDist: 200,
+		Color: [
+			255,
+			255,
+			255
+		],
+		Size: 20,
+		Size_Extra: 20,
+		Height: height,
+		Height_Extra: 10
+	})];
+}
+function normalizeSkyEntry(rawEntry) {
+	if (!rawEntry || typeof rawEntry !== "object") return null;
+	const entry = {};
+	if (rawEntry.BG_Color !== void 0) entry.BG_Color = toRgbArray(rawEntry.BG_Color);
+	if (rawEntry.Star_Effect !== void 0) entry.Star_Effect = Boolean(rawEntry.Star_Effect);
+	if (rawEntry.BG_Fog !== void 0) entry.BG_Fog = Boolean(rawEntry.BG_Fog);
+	if (rawEntry.Old_Cloud_Effect !== void 0) entry.Old_Cloud_Effect = toList(rawEntry.Old_Cloud_Effect).map((v) => Number(v)).filter((v) => !Number.isNaN(v));
+	if (rawEntry.Cloud_Effect !== void 0) entry.Cloud_Effect = toList(rawEntry.Cloud_Effect).filter((layer) => layer && typeof layer === "object").map((layer) => makeCloudLayer(layer));
+	return entry;
+}
+/**
+* Reset Weather.sky in-place to the built-in defaults (single source of truth).
+*/
+function resetMapSkyData() {
+	for (const key of Object.keys(Weather.sky)) delete Weather.sky[key];
+	for (const [key, entry] of Object.entries(DEFAULT_SKY)) Weather.sky[key] = normalizeSkyEntry(entry);
+}
+/**
+* Merge parsed Lua MapSkyData entries into Weather.sky in-place (adding or replacing keys),
+* so every module importing WeatherEffect.js shares the same single source of truth.
+*
+* @param {object|null} luaTable
+*/
+function mergeMapSkyData(luaTable) {
+	if (!luaTable || typeof luaTable !== "object") return;
+	for (const [rawKey, rawEntry] of Object.entries(luaTable)) {
+		const mapKey = String(rawKey).trim().replace(/\.gat$/i, ".rsw").toLowerCase();
+		if (!mapKey) continue;
+		const normalized = normalizeSkyEntry(rawEntry);
+		if (normalized) Weather.sky[mapKey] = normalized;
+	}
+}
+var WEATHER_EFFECT, DEFAULT_SKY, Weather;
+var init_WeatherEffect = __esmMin((() => {
+	WEATHER_EFFECT = {
+		CLOUD: 0,
+		CLOUD2: 1,
+		CLOUD3: 2,
+		CLOUD4: 3,
+		CLOUD5: 4,
+		CLOUD6: 5,
+		CLOUD7: 7,
+		CLOUD8: 8,
+		STARS: 9,
+		CLOUD10: 10,
+		CN_METEOR: 11,
+		HAMMER_OF_GOD: 15
+	};
+	DEFAULT_SKY = {
+		"uknw_ruin2.rsw": {
+			BG_Color: [
+				140,
+				60,
+				50
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					150,
+					90,
+					60
+				],
+				Size: 30,
+				Size_Extra: 30,
+				Height: 80
+			}), makeCloudLayer({
+				Num: 200,
+				CullDist: 400,
+				Color: [
+					160,
+					100,
+					90
+				],
+				Size: 30,
+				Size_Extra: 30,
+				Height: 50
+			})]
+		},
+		"ch1_sf02.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds([
+				24,
+				16,
+				42
+			])
+		},
+		"uknw_ruin.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@ch1a.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					24,
+					16,
+					43
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 80,
+				Height_Extra: 10
+			})]
+		},
+		"ygg_edge.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(270)
+		},
+		"moc_akhet.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"jor_crk_p.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"jor_crk.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"t_garden.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: true,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"bl_depth1.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds([
+				24,
+				16,
+				43
+			], 80, 90)
+		},
+		"bl_depth2.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@twas.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"1@twbs.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_tra.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"herosria.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_ent3.rsw": {
+			BG_Color: [
+				7,
+				7,
+				24
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: darkNightClouds()
+		},
+		"hero_out1.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"hero_lb.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"1@exhn.rsw": {
+			BG_Color: [
+				18,
+				18,
+				30
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 1e3,
+				CullDist: 400,
+				Color: [
+					30,
+					30,
+					80
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 100
+			})]
+		},
+		"1@exds.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: whiteSkyClouds(40)
+		},
+		"2@exds.rsw": {
+			BG_Color: [
+				18,
+				18,
+				30
+			],
+			Star_Effect: false,
+			BG_Fog: true,
+			Cloud_Effect: [makeCloudLayer({
+				Num: 400,
+				CullDist: 400,
+				Color: [
+					60,
+					60,
+					75
+				],
+				Size: 20,
+				Size_Extra: 20,
+				Height: 50
+			}), makeCloudLayer({
+				Num: 200,
+				CullDist: 400,
+				Color: [
+					80,
+					80,
+					95
+				],
+				Size: 25,
+				Size_Extra: 20,
+				Height: 50
+			})]
+		},
+		"yuno.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"valkyrie.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"rwc01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"himinn.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"airplane.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [4]
+		},
+		"airplane_01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [4]
+		},
+		"sch_gld.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_fild02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"gld2_ald.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"que_qsch01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qsch05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"que_qaru05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"bat_b01.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b02.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b04.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"bat_b05.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"2009rwc_03.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"2009rwc_07.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"air_evt.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@pdb.rsw": {
+			BG_Color: [
+				153,
+				204,
+				255
+			],
+			Old_Cloud_Effect: [2]
+		},
+		"gonryun.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"gon_dun02.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"ra_temsky.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"que_temsky.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"sky1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"defence02.rsw": { BG_Color: [
+			102,
+			153,
+			204
+		] },
+		"1@def02.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@dth1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@colo.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"1@air1.rsw": {
+			BG_Color: [
+				102,
+				153,
+				204
+			],
+			Old_Cloud_Effect: [1]
+		},
+		"thana_boss.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"1@tnm2.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"8@thts.rsw": {
+			BG_Color: [
+				224,
+				213,
+				194
+			],
+			Old_Cloud_Effect: [5]
+		},
+		"1@mist.rsw": {
+			BG_Color: [
+				41,
+				0,
+				134
+			],
+			Star_Effect: true
+		},
+		"bif_dun01.rsw": {
+			BG_Color: [
+				41,
+				0,
+				134
+			],
+			Star_Effect: true
+		},
+		"bif_fild01.rsw": {
+			BG_Color: [
+				15,
+				58,
+				147
+			],
+			Star_Effect: true
+		},
+		"1@dth3.rsw": {
+			BG_Color: [
+				15,
+				15,
+				98
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"1@air2.rsw": {
+			BG_Color: [
+				15,
+				15,
+				98
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"ecl_fild01.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"dali.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"dali02.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"1@infi.rsw": {
+			BG_Color: [
+				6,
+				21,
+				35
+			],
+			Star_Effect: true
+		},
+		"bif_fild02.rsw": {
+			BG_Color: [
+				19,
+				0,
+				59
+			],
+			Star_Effect: true
+		},
+		"1@dth2.rsw": {
+			BG_Color: [
+				255,
+				170,
+				70
+			],
+			Old_Cloud_Effect: [1],
+			Star_Effect: true
+		},
+		"5@tower.rsw": {
+			BG_Color: [
+				51,
+				0,
+				51
+			],
+			Old_Cloud_Effect: [8]
+		},
+		"t_crack.rsw": {
+			BG_Color: [
+				23,
+				42,
+				72
+			],
+			Old_Cloud_Effect: [11],
+			Star_Effect: true
+		},
+		"1@eom.rsw": {
+			BG_Color: [
+				25,
+				10,
+				8
+			],
+			Old_Cloud_Effect: [10]
+		},
+		"1@sthd.rsw": {
+			BG_Color: [
+				25,
+				10,
+				8
+			],
+			Old_Cloud_Effect: [10]
+		},
+		"gef_fild07.rsw": { Old_Cloud_Effect: [0] },
+		"mjolnir_01.rsw": { Old_Cloud_Effect: [0] },
+		"einbroch.rsw": { Old_Cloud_Effect: [3] },
+		"moc_fild22.rsw": { Old_Cloud_Effect: [5] },
+		"moc_fild22b.rsw": { Old_Cloud_Effect: [5] },
+		"d_mond03.rsw": { Star_Effect: true },
+		"first_sp.rsw": { Old_Cloud_Effect: [15] },
+		"6@tower.rsw": { Old_Cloud_Effect: [7] }
+	};
+	Weather = {
+		sky: {},
+		effects: {}
+	};
+	resetMapSkyData();
+	Weather.effects["xmas.rsw"] = { weather: "snow" };
+	Weather.effects["comodo.rsw"] = { weather: "fireworks" };
+}));
+// src/Core/LuaModuleLoader.js
+var DEFAULT_SEARCH_PATHS, OPTIONAL_RUNTIME_PATTERNS, _bufferCache, _inflight, _failureReasons, _vfsGeneration, _remoteGeneration, _lastClientLoadFile, _vmState, _dependencyTrackers, _vmProvenance, _requireStacks, BUILTIN_LUA_MODULES, _config$1, LUA_BOOTSTRAP_SCRIPT, LuaModuleLoader;
+var init_LuaModuleLoader = __esmMin((() => {
+	init_Client();
+	init_Configs();
+	init_MemoryManager();
+	init_CodepageManager();
+	DEFAULT_SEARCH_PATHS = Object.freeze([
+		"./?.lua",
+		"./?.lub",
+		"./?/init.lua",
+		"./?/init.lub",
+		"AI/?.lua",
+		"AI/?.lub",
+		"AI/USER_AI/?.lua",
+		"AI/USER_AI/?.lub",
+		"System/?.lub",
+		"System/?.lua",
+		"SystemEN/?.lub",
+		"SystemEN/?.lua",
+		"data/luafiles514/lua files/?.lub",
+		"data/luafiles514/lua files/?.lua"
+	]);
+	OPTIONAL_RUNTIME_PATTERNS = Object.freeze(["Timeouts", "AggressiveRelogPath"]);
+	_bufferCache = /* @__PURE__ */ new Map();
+	_inflight = /* @__PURE__ */ new Map();
+	_failureReasons = /* @__PURE__ */ new Map();
+	_vfsGeneration = 0;
+	_remoteGeneration = 0;
+	_lastClientLoadFile = Client.loadFile;
+	_vmState = /* @__PURE__ */ new WeakMap();
+	_dependencyTrackers = /* @__PURE__ */ new WeakMap();
+	_vmProvenance = /* @__PURE__ */ new WeakMap();
+	_requireStacks = /* @__PURE__ */ new WeakMap();
+	BUILTIN_LUA_MODULES = /* @__PURE__ */ new Set([
+		"_G",
+		"base",
+		"package",
+		"coroutine",
+		"string",
+		"table",
+		"math",
+		"io",
+		"os",
+		"debug",
+		"bit"
+	]);
+	_config$1 = {
+		searchPaths: [...DEFAULT_SEARCH_PATHS],
+		vfsLoader: null,
+		urlFetcher: null,
+		remoteBaseUrl: ""
+	};
+	LUA_BOOTSTRAP_SCRIPT = `
+do
+	local _raw_loadfile = _G.__ro_orig_loadfile or loadfile
+	local _raw_dofile = _G.__ro_orig_dofile or dofile
+	local _raw_pcall = _G.__ro_orig_pcall or pcall
+	local _raw_xpcall = _G.__ro_orig_xpcall or xpcall
+
+	_G.__ro_orig_loadfile = _raw_loadfile
+	_G.__ro_orig_dofile = _raw_dofile
+	_G.__ro_orig_pcall = _raw_pcall
+	_G.__ro_orig_xpcall = _raw_xpcall
+
+	package = package or {}
+	package.loaded = package.loaded or {}
+	package.preload = package.preload or {}
+	package.loaders = package.loaders or {}
+	package.searchers = package.loaders
+
+	local _sentinel = {}
+
+	local function pack_vararg(...)
+		return { n = select('#', ...), ... }
+	end
+
+	-- Coroutine-safe pcall so yielding a JS Promise inside an async thread works across pcall
+	pcall = function(fn, ...)
+		if coroutine.running() == nil then
+			return _raw_pcall(fn, ...)
+		end
+		if type(fn) ~= 'function' then
+			local mt = getmetatable(fn)
+			if not (mt and mt.__call) then
+				return _raw_pcall(fn, ...)
+			end
+			local callable = fn
+			fn = function(...)
+				return callable(...)
+			end
+		end
+		local ok_co, co = _raw_pcall(coroutine.create, fn)
+		if not ok_co then
+			local native_fn = fn
+			co = coroutine.create(function(...)
+				return native_fn(...)
+			end)
+		end
+		local args = pack_vararg(...)
+		while true do
+			local res = pack_vararg(coroutine.resume(co, unpack(args, 1, args.n)))
+			if not res[1] then
+				return false, res[2]
+			end
+			if coroutine.status(co) == 'dead' then
+				return unpack(res, 1, res.n)
+			end
+			args = pack_vararg(coroutine.yield(unpack(res, 2, res.n)))
+		end
+	end
+
+	xpcall = function(fn, errhandler)
+		if coroutine.running() == nil then
+			return _raw_xpcall(fn, errhandler)
+		end
+		local res = pack_vararg(pcall(fn))
+		if res[1] then
+			return unpack(res, 1, res.n)
+		end
+		if type(errhandler) == 'function' then
+			local ok, transformed = pcall(errhandler, res[2])
+			if ok then
+				return false, transformed
+			end
+			return false, transformed
+		end
+		return false, res[2]
+	end
+
+	-- Searcher 1: package.preload
+	local function preload_searcher(modname)
+		if type(package.preload) ~= 'table' then
+			return "\\n\\t'package.preload' must be a table"
+		end
+		local loader = package.preload[modname]
+		if loader == nil then
+			return "\\n\\tno field package.preload['" .. tostring(modname) .. "']"
+		end
+		return loader
+	end
+
+	-- Searcher 2: roBrowserLegacy VFS / MemoryManager / Remote URL / MEMFS searcher
+	local function vfs_searcher(modname)
+		local is_async = coroutine.running() ~= nil
+		local search_path = type(package.path) == 'string' and package.path or ''
+		local resolved = __ro_resolve_module(modname, search_path, is_async)
+		if (not resolved or not resolved.found) and is_async and (not resolved or resolved.needsAsync ~= false) then
+			local promise = __ro_fetch_module_async(modname, search_path)
+			if promise ~= nil then
+				coroutine.yield(promise)
+			end
+			resolved = __ro_resolve_module(modname, search_path, false)
+		end
+
+		if not resolved or not resolved.found then
+			if resolved and type(resolved.triedMessage) == 'string' and resolved.triedMessage ~= '' then
+				return resolved.triedMessage
+			end
+			return "\\n\\tno file '" .. tostring(modname) .. "'"
+		end
+
+		local chunk, load_err = _raw_loadfile(resolved.memfsPath)
+		if not chunk then
+			error(
+				"error loading module '" ..
+					tostring(modname) ..
+					"' from file '" ..
+					tostring(resolved.candidate or resolved.memfsPath) ..
+					"':\\n\\t" ..
+					tostring(load_err),
+				3
+			)
+		end
+		return chunk
+	end
+
+	-- Install searchers (replacing native filesystem .lua and .so/.dll C loaders on first init)
+	local existing_custom = {}
+	if _G.__ro_loaders_initialized then
+		for i = 3, #package.loaders do
+			if type(package.loaders[i]) == 'function' then
+				table.insert(existing_custom, package.loaders[i])
+			end
+		end
+	end
+	_G.__ro_loaders_initialized = true
+	for i = #package.loaders, 1, -1 do
+		package.loaders[i] = nil
+	end
+	package.loaders[1] = preload_searcher
+	package.loaders[2] = vfs_searcher
+	for i = 1, #existing_custom do
+		package.loaders[i + 2] = existing_custom[i]
+	end
+	package.searchers = package.loaders
+
+	-- Standard Lua 5.1 require() with circular-dependency detection and VFS/async support
+	require = function(modname)
+		if type(modname) ~= 'string' and type(modname) ~= 'number' then
+			error("bad argument #1 to 'require' (string expected, got " .. type(modname) .. ")", 2)
+		end
+		modname = tostring(modname)
+
+		local current = package.loaded[modname]
+		if current == _sentinel then
+			error("loop or previous error loading module '" .. modname .. "'", 2)
+		end
+		if current ~= nil and current ~= false then
+			if type(__ro_on_require_cached) == 'function' then
+				__ro_on_require_cached(modname)
+			end
+			return current
+		end
+
+		local searchers = package.loaders or package.searchers
+		if type(searchers) ~= 'table' then
+			error("'package.loaders' must be a table", 2)
+		end
+
+		if type(__ro_on_require_start) == 'function' then
+			__ro_on_require_start(modname)
+		end
+
+		local errors = {}
+		local loader = nil
+		local matched_searcher = nil
+		for i = 1, #searchers do
+			local searcher = searchers[i]
+			if type(searcher) == 'function' then
+				local ok, res = pcall(function()
+					return searcher(modname)
+				end)
+				if not ok then
+					if type(__ro_on_require_end) == 'function' then
+						__ro_on_require_end(modname, false)
+					end
+					error(res, 2)
+				end
+				if type(res) == 'function' then
+					loader = res
+					matched_searcher = searcher
+					break
+				elseif type(res) == 'string' then
+					table.insert(errors, res)
+				end
+			end
+		end
+
+		if loader == nil then
+			if type(__ro_on_require_end) == 'function' then
+				__ro_on_require_end(modname, false)
+			end
+			error("module '" .. modname .. "' not found:" .. table.concat(errors), 2)
+		end
+
+		if matched_searcher ~= vfs_searcher and type(__ro_on_require_untracked) == 'function' then
+			__ro_on_require_untracked(modname)
+		end
+
+		package.loaded[modname] = _sentinel
+		local ok, result = pcall(function()
+			return loader(modname)
+		end)
+		if not ok then
+			if package.loaded[modname] == _sentinel then
+				package.loaded[modname] = nil
+			end
+			if type(__ro_on_require_end) == 'function' then
+				__ro_on_require_end(modname, false)
+			end
+			error(result, 2)
+		end
+
+		if result ~= nil then
+			package.loaded[modname] = result
+		elseif package.loaded[modname] == nil or package.loaded[modname] == _sentinel then
+			package.loaded[modname] = true
+		end
+
+		if type(__ro_on_require_end) == 'function' then
+			__ro_on_require_end(modname, true)
+		end
+
+		return package.loaded[modname]
+	end
+
+	-- VFS-aware loadfile()
+	loadfile = function(filename)
+		if filename == nil then
+			return _raw_loadfile()
+		end
+		filename = tostring(filename)
+		local is_async = coroutine.running() ~= nil
+		local search_path = type(package.path) == 'string' and package.path or ''
+		local resolved = __ro_resolve_file(filename, search_path, is_async)
+		if (not resolved or not resolved.found) and is_async and (not resolved or resolved.needsAsync ~= false) then
+			local promise = __ro_fetch_file_async(filename, search_path)
+			if promise ~= nil then
+				coroutine.yield(promise)
+			end
+			resolved = __ro_resolve_file(filename, search_path, false)
+		end
+		if resolved and resolved.found then
+			return _raw_loadfile(resolved.memfsPath)
+		end
+		return _raw_loadfile(filename)
+	end
+
+	-- VFS-aware dofile()
+	dofile = function(filename)
+		local chunk, err = loadfile(filename)
+		if not chunk then
+			error(err, 2)
+		end
+		return chunk()
+	end
+end
+`;
+	LuaModuleLoader = class LuaModuleLoader {
+		/**
+		* Default search path templates.
+		*
+		* @type {ReadonlyArray<string>}
+		*/
+		static DEFAULT_SEARCH_PATHS = DEFAULT_SEARCH_PATHS;
+		/**
+		* Configure global module resolution behavior.
+		*
+		* @param {object} [options={}]
+		* @param {string|string[]} [options.searchPaths] - Replace global search paths
+		* @param {string|string[]} [options.prependSearchPaths] - Prepend search paths to existing list
+		* @param {string|string[]} [options.appendSearchPaths] - Append search paths to existing list
+		* @param {Function|null} [options.vfsLoader] - Custom VFS loader `(filename) => Promise<Uint8Array|ArrayBuffer|string>`
+		* @param {Function|null} [options.urlFetcher] - Custom URL fetcher `(url) => Promise<Uint8Array|ArrayBuffer|string>`
+		* @param {string} [options.remoteBaseUrl] - Optional remote base URL for fallback HTTP resolution
+		*/
+		static configure(options = {}) {
+			if (options.searchPaths !== void 0) _config$1.searchPaths = LuaModuleLoader.parseSearchPathsInput(options.searchPaths);
+			if (options.prependSearchPaths !== void 0) {
+				const prepended = LuaModuleLoader.parseSearchPathsInput(options.prependSearchPaths);
+				_config$1.searchPaths = LuaModuleLoader.dedupeArray([...prepended, ..._config$1.searchPaths]);
+			}
+			if (options.appendSearchPaths !== void 0) {
+				const appended = LuaModuleLoader.parseSearchPathsInput(options.appendSearchPaths);
+				_config$1.searchPaths = LuaModuleLoader.dedupeArray([..._config$1.searchPaths, ...appended]);
+			}
+			if (options.vfsLoader !== void 0) {
+				_config$1.vfsLoader = options.vfsLoader;
+				_vfsGeneration++;
+				for (const key of _failureReasons.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
+				for (const key of _inflight.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
+			}
+			if (options.urlFetcher !== void 0) {
+				_config$1.urlFetcher = options.urlFetcher;
+				_remoteGeneration++;
+				for (const key of _failureReasons.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
+				for (const key of _inflight.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
+			}
+			if (options.remoteBaseUrl !== void 0) {
+				_config$1.remoteBaseUrl = options.remoteBaseUrl || "";
+				_remoteGeneration++;
+				for (const key of _failureReasons.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
+			}
+		}
+		/**
+		* Reset global configuration to defaults.
+		*/
+		static resetConfig() {
+			_config$1.searchPaths = [...DEFAULT_SEARCH_PATHS];
+			_config$1.vfsLoader = null;
+			_config$1.urlFetcher = null;
+			_config$1.remoteBaseUrl = "";
+			_vfsGeneration++;
+			_remoteGeneration++;
+			_inflight.clear();
+			_failureReasons.clear();
+		}
+		/**
+		* Start recording resolved Lua module/file dependencies for a VM.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		*/
+		static startDependencyTracking(lua) {
+			if (!lua || typeof lua !== "object") return;
+			_dependencyTrackers.set(lua, {
+				lookups: /* @__PURE__ */ new Map(),
+				untracked: false
+			});
+		}
+		/**
+		* Mark the active dependency tracker and any in-progress require frames as having
+		* an unprovenanced dependency (preventing persistent parsed-table caching).
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		*/
+		static markUntrackedDependency(lua) {
+			if (!lua || typeof lua !== "object") return;
+			const tracker = _dependencyTrackers.get(lua);
+			if (tracker) tracker.untracked = true;
+			const stack = _requireStacks.get(lua);
+			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].untracked = true;
+		}
+		/**
+		* Record a resolved (or missing) Lua module/file lookup outcome into any active
+		* dependency tracker and in-progress `require()` provenance frames.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {object} lookup
+		* @param {'module'|'file'} [lookup.kind='module']
+		* @param {string} lookup.target - Original requested module name or filename
+		* @param {string|null} [lookup.searchPath=null] - Active Lua `package.path` when resolved
+		* @param {string|null} [lookup.resolvedPath=null] - Winning candidate path/URL, or null if not found
+		* @param {Uint8Array|ArrayBuffer|null} [lookup.bytes=null] - Raw bytes of the winning candidate
+		*/
+		static recordLookup(lua, lookup) {
+			if (!lua || !lookup || !lookup.target) return;
+			const tracker = _dependencyTrackers.get(lua);
+			const stack = _requireStacks.get(lua);
+			if (!tracker && (!stack || stack.length === 0)) return;
+			const kind = lookup.kind === "file" ? "file" : "module";
+			const searchPath = lookup.searchPath ?? null;
+			const resolvedPath = lookup.resolvedPath || null;
+			const bytes = lookup.bytes ? LuaModuleLoader.toLocalUint8Array(lookup.bytes) : null;
+			const key = `${kind}::${lookup.target}::${searchPath === null ? "<default>" : searchPath}`;
+			const entry = {
+				kind,
+				target: lookup.target,
+				searchPath,
+				resolvedPath,
+				bytes: bytes && bytes.byteLength > 0 ? bytes : null
+			};
+			if (tracker) tracker.lookups.set(key, entry);
+			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
+		}
+		/**
+		* Called at the Lua `require()` boundary when a module is returned from `package.loaded`.
+		* Propagates the module's recorded provenance (including transitive lookups) into the
+		* active tracker and any enclosing `require()` frames, or marks untracked if provenance
+		* is unavailable for a non-builtin module.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		*/
+		static onRequireCached(lua, modname) {
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			if (!decoded || BUILTIN_LUA_MODULES.has(decoded)) return;
+			const provenanceMap = _vmProvenance.get(lua);
+			const prov = provenanceMap ? provenanceMap.get(decoded) : null;
+			if (!prov) {
+				LuaModuleLoader.markUntrackedDependency(lua);
+				return;
+			}
+			const tracker = _dependencyTrackers.get(lua);
+			const stack = _requireStacks.get(lua);
+			if (prov.untracked) LuaModuleLoader.markUntrackedDependency(lua);
+			for (const [key, entry] of prov.lookups.entries()) {
+				if (tracker) tracker.lookups.set(key, entry);
+				if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
+			}
+		}
+		/**
+		* Called at the start of a new `require(modname)` load in Lua.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		*/
+		static onRequireStart(lua, modname) {
+			if (!lua || typeof lua !== "object") return;
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			let stack = _requireStacks.get(lua);
+			if (!stack) {
+				stack = [];
+				_requireStacks.set(lua, stack);
+			}
+			stack.push({
+				modname: decoded,
+				lookups: /* @__PURE__ */ new Map(),
+				untracked: false
+			});
+		}
+		/**
+		* Called at the end of a `require(modname)` load in Lua.
+		*
+		* @param {object} lua
+		* @param {string|Uint8Array} modname
+		* @param {boolean} succeeded
+		*/
+		static onRequireEnd(lua, modname, succeeded) {
+			if (!lua || typeof lua !== "object") return;
+			const stack = _requireStacks.get(lua);
+			if (!stack || stack.length === 0) return;
+			const decoded = LuaModuleLoader.decodeLuaString(modname);
+			let matchIdx = stack.length - 1;
+			if (decoded) while (matchIdx >= 0 && stack[matchIdx].modname !== decoded) matchIdx--;
+			if (matchIdx < 0) return;
+			const frame = stack[matchIdx];
+			stack.length = matchIdx;
+			if (succeeded && frame && frame.modname) {
+				let provenanceMap = _vmProvenance.get(lua);
+				if (!provenanceMap) {
+					provenanceMap = /* @__PURE__ */ new Map();
+					_vmProvenance.set(lua, provenanceMap);
+				}
+				provenanceMap.set(frame.modname, {
+					lookups: frame.lookups,
+					untracked: frame.untracked
+				});
+			}
+		}
+		/**
+		* Record a resolved dependency path and its raw bytes if tracking is active for `lua`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} candidate - Resolved module/file path or URL
+		* @param {Uint8Array|ArrayBuffer|null} data - Raw file bytes
+		*/
+		static recordDependency(lua, candidate, data) {
+			if (!lua || !candidate) return;
+			LuaModuleLoader.recordLookup(lua, {
+				kind: "file",
+				target: candidate,
+				searchPath: null,
+				resolvedPath: candidate,
+				bytes: data
+			});
+		}
+		/**
+		* Stop recording dependencies for `lua` and return `{ lookups, untracked }`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @returns {{ lookups: Array<{kind: 'module'|'file', target: string, searchPath: string|null, resolvedPath: string|null, bytes: Uint8Array|null}>, untracked: boolean }}
+		*/
+		static stopDependencyTracking(lua) {
+			if (!lua || typeof lua !== "object") return {
+				lookups: [],
+				untracked: false
+			};
+			const tracker = _dependencyTrackers.get(lua);
+			_dependencyTrackers.delete(lua);
+			if (!tracker) return {
+				lookups: [],
+				untracked: false
+			};
+			return {
+				lookups: Array.from(tracker.lookups.entries()).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(([, entry]) => entry),
+				untracked: tracker.untracked
+			};
+		}
+		/**
+		* Read bytes for a synchronously resolved candidate and record its lookup outcome when tracking is active.
+		*
+		* @param {object} lua
+		* @param {{ kind: 'module'|'file', target: string, searchPath?: string|null, candidate?: string, memfsPath?: string }} info
+		*/
+		static _trackSyncResolution(lua, info) {
+			const stack = _requireStacks.get(lua);
+			if (!lua || !info || !info.target || !_dependencyTrackers.has(lua) && (!stack || stack.length === 0)) return;
+			let bytes = info.candidate ? _bufferCache.get(info.candidate) || null : null;
+			if (!bytes && info.candidate && lua?.luaApi?.module?.FS && info.memfsPath) try {
+				bytes = lua.luaApi.module.FS.readFile(info.memfsPath);
+			} catch (_err) {
+				bytes = null;
+			}
+			LuaModuleLoader.recordLookup(lua, {
+				kind: info.kind,
+				target: info.target,
+				searchPath: info.searchPath ?? null,
+				resolvedPath: info.candidate || null,
+				bytes
+			});
+		}
+		/**
+		* Clear internal module buffer, in-flight, and negative-lookup caches.
+		* Increments the VFS and remote cache generation tokens so any pending in-flight requests
+		* from a previous client/archive or remote session cannot repopulate the cache.
+		*/
+		static clearCache() {
+			_vfsGeneration++;
+			_remoteGeneration++;
+			_bufferCache.clear();
+			_inflight.clear();
+			_failureReasons.clear();
+			_lastClientLoadFile = Client.loadFile;
+		}
+		/**
+		* Invalidate negative lookup cache and drop stale in-flight VFS requests
+		* if `Client.loadFile` reference has changed. Increments `_vfsGeneration` so
+		* an older in-flight VFS request's late failure cannot repopulate negative cache entries.
+		*/
+		static syncClientLoaderState() {
+			if (Client.loadFile !== _lastClientLoadFile) {
+				_lastClientLoadFile = Client.loadFile;
+				_vfsGeneration++;
+				for (const key of _failureReasons.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
+				for (const key of _inflight.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
+			}
+		}
+		static toLocalUint8Array(input) {
+			if (input instanceof Uint8Array) return input;
+			if (ArrayBuffer.isView(input)) {
+				const view = new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+				const copy = new Uint8Array(view.length);
+				copy.set(view);
+				return copy;
+			}
+			if (input instanceof ArrayBuffer || Object.prototype.toString.call(input) === "[object ArrayBuffer]" || input && typeof input === "object" && typeof input.byteLength === "number" && typeof input.slice === "function") {
+				const view = new Uint8Array(input);
+				const copy = new Uint8Array(view.length);
+				copy.set(view);
+				return copy;
+			}
+			return null;
+		}
+		/**
+		* Decode a string value passed from Wasmoon Lua into JavaScript.
+		* In roBrowserLegacy's custom Wasmoon build, non-empty Lua strings arrive in JS callbacks
+		* as `Uint8Array` views into Wasm memory (`HEAPU8`).
+		*
+		* @param {Uint8Array|ArrayBuffer|string|number|null|undefined} value
+		* @returns {string}
+		*/
+		static decodeLuaString(value) {
+			if (typeof value === "string") return value;
+			if (value === null || value === void 0) return "";
+			const bytes = LuaModuleLoader.toLocalUint8Array(value);
+			if (bytes) return CodepageManager.decode(bytes, "utf-8");
+			return String(value);
+		}
+		/**
+		* Convert raw file content (`Uint8Array`, `ArrayBuffer`, view, or `string`) to a `Uint8Array`.
+		* Strips a 3-byte UTF-8 BOM (`0xEF 0xBB 0xBF`) if present on text scripts while preserving
+		* binary `.lub` bytecode (`\x1bLua...`) and non-UTF-8 (EUC-KR / Windows-1252) byte sequences.
+		*
+		* @param {Uint8Array|ArrayBuffer|ArrayBufferView|string} data
+		* @returns {Uint8Array}
+		*/
+		static normalizeBuffer(data) {
+			let bytes = LuaModuleLoader.toLocalUint8Array(data);
+			if (bytes) bytes = new Uint8Array(bytes);
+			else if (typeof data === "string") bytes = CodepageManager.encode(data, "utf-8");
+			else throw new Error(`Unsupported Lua module data type: ${typeof data}`);
+			if (bytes.length >= 3 && bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191) return bytes.subarray(3);
+			return bytes;
+		}
+		/**
+		* Check whether a buffer contains compiled Lua 5.1 binary bytecode (`\x1bLua`).
+		*
+		* @param {Uint8Array} bytes
+		* @returns {boolean}
+		*/
+		static isBinaryLub(bytes) {
+			const buf = LuaModuleLoader.toLocalUint8Array(bytes);
+			return Boolean(buf && buf.length >= 4 && buf[0] === 27 && buf[1] === 76 && buf[2] === 117 && buf[3] === 97);
+		}
+		/**
+		* Check if a target string is an HTTP(S) URL.
+		*
+		* @param {string} target
+		* @returns {boolean}
+		*/
+		static isRemoteUrl(target) {
+			return typeof target === "string" && /^https?:\/\//i.test(target.trim());
+		}
+		/**
+		* Deduplicate an array while preserving order.
+		*
+		* @template T
+		* @param {T[]} items
+		* @returns {T[]}
+		*/
+		static dedupeArray(items) {
+			const seen = /* @__PURE__ */ new Set();
+			const out = [];
+			for (const item of items) if (item && !seen.has(item)) {
+				seen.add(item);
+				out.push(item);
+			}
+			return out;
+		}
+		/**
+		* Parse search paths from a semicolon-delimited string or string array.
+		*
+		* @param {string|string[]} input
+		* @returns {string[]}
+		*/
+		static parseSearchPathsInput(input) {
+			if (!input) return [];
+			if (Array.isArray(input)) {
+				const expanded = [];
+				for (const entry of input) if (typeof entry === "string") for (const part of entry.split(";")) {
+					const trimmed = part.trim();
+					if (trimmed) expanded.push(trimmed);
+				}
+				return LuaModuleLoader.dedupeArray(expanded);
+			}
+			if (typeof input === "string") return LuaModuleLoader.dedupeArray(input.split(";").map((part) => part.trim()).filter(Boolean));
+			return [];
+		}
+		/**
+		* Format an array of search path templates into a Lua `package.path` string.
+		*
+		* @param {string[]} searchPaths
+		* @returns {string}
+		*/
+		static formatPackagePath(searchPaths) {
+			return LuaModuleLoader.parseSearchPathsInput(searchPaths).join(";");
+		}
+		/**
+		* When `usingEnglishProject` is enabled, prefer `SystemEN/` search templates
+		* ahead of `System/` while preserving the relative order of all other entries.
+		*
+		* @param {string[]} searchPaths
+		* @returns {string[]}
+		*/
+		static prioritizeEnglishProjectPaths(searchPaths) {
+			if (!Configs.get("usingEnglishProject", false)) return searchPaths;
+			if (searchPaths.findIndex((p) => /^System\//i.test(p)) === -1) return searchPaths;
+			const systemEnPaths = [];
+			const remaining = [];
+			for (let i = 0; i < searchPaths.length; i++) {
+				const entry = searchPaths[i];
+				if (/^SystemEN\//i.test(entry)) systemEnPaths.push(entry);
+				else remaining.push(entry);
+			}
+			if (systemEnPaths.length === 0) return searchPaths;
+			const insertIdx = remaining.findIndex((p) => /^System\//i.test(p));
+			remaining.splice(insertIdx, 0, ...systemEnPaths);
+			return remaining;
+		}
+		/**
+		* Resolve effective search paths for a Lua VM.
+		* Distinguishes an omitted `overrideSearchPaths` (`undefined`/`null`) from an
+		* explicitly empty path (`''` or `[]`), which returns `[]` to disable path-template lookups.
+		*
+		* @param {object} [lua] - Wasmoon Lua instance
+		* @param {string|string[]|null} [overrideSearchPaths] - Explicit search paths override
+		* @returns {string[]}
+		*/
+		static getSearchPaths(lua = null, overrideSearchPaths = void 0) {
+			if (overrideSearchPaths !== void 0 && overrideSearchPaths !== null) return LuaModuleLoader.parseSearchPathsInput(overrideSearchPaths);
+			const configPaths = Configs.get("luaSearchPaths", null);
+			const fromConfigs = configPaths ? LuaModuleLoader.parseSearchPathsInput(configPaths) : [];
+			if (lua && _vmState.has(lua)) {
+				const state = _vmState.get(lua);
+				if (state && Array.isArray(state.searchPaths)) return LuaModuleLoader.dedupeArray([...fromConfigs, ...LuaModuleLoader.prioritizeEnglishProjectPaths(state.searchPaths)]);
+			}
+			const basePaths = LuaModuleLoader.prioritizeEnglishProjectPaths([..._config$1.searchPaths]);
+			if (fromConfigs.length > 0) return LuaModuleLoader.dedupeArray([...fromConfigs, ...basePaths]);
+			return basePaths;
+		}
+		/**
+		* Read the live `package.path` from a Lua VM (or format an explicit override if provided).
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string|string[]} [overrideSearchPaths]
+		* @returns {string}
+		*/
+		static getCurrentPackagePath(lua, overrideSearchPaths = void 0) {
+			if (overrideSearchPaths !== void 0 && overrideSearchPaths !== null) return LuaModuleLoader.formatPackagePath(overrideSearchPaths);
+			if (lua && typeof lua.doStringSync === "function") {
+				const raw = lua.doStringSync("return (type(package) == \"table\" and type(package.path) == \"string\") and package.path or \"\"");
+				return LuaModuleLoader.decodeLuaString(raw);
+			}
+			return LuaModuleLoader.formatPackagePath(LuaModuleLoader.getSearchPaths(lua));
+		}
+		/**
+		* Normalize a VFS path (converting backslashes to forward slashes, collapsing duplicate
+		* slashes, and stripping leading `./` or `/`).
+		*
+		* @param {string} rawPath
+		* @returns {string}
+		*/
+		static normalizeVfsPath(rawPath) {
+			if (typeof rawPath !== "string") return "";
+			const trimmed = rawPath.trim();
+			if (!trimmed) return "";
+			if (LuaModuleLoader.isRemoteUrl(trimmed)) return trimmed;
+			return trimmed.replace(/\\/g, "/").replace(/\/+/g, "/").replace(/^(?:\.\/)+/, "").replace(/^\/+/, "");
+		}
+		/**
+		* Convert a canonical candidate path or remote URL into an Emscripten `MEMFS` path.
+		* Always returns an absolute POSIX path starting with `/`.
+		*
+		* @param {string} candidate
+		* @returns {string}
+		*/
+		static toMemfsPath(candidate) {
+			if (LuaModuleLoader.isRemoteUrl(candidate)) return `/__remote__/${candidate.trim().replace(/^https?:\/\//i, (match) => `${match.slice(0, -3).toLowerCase()}/`).replace(/[?#*:<>|"\\]/g, "_").replace(/\/+/g, "/")}`;
+			return `/${LuaModuleLoader.normalizeVfsPath(candidate)}`;
+		}
+		/**
+		* Translate a Lua module identifier (e.g., `"module.submodule"`, `"AI\\Const.lua"`,
+		* `"./AI/Util"`, or `"https://example.com/script.lua"`) into an ordered list of
+		* candidate VFS paths and/or remote URLs according to configured search paths.
+		*
+		* @param {string} modname - Module name passed to `require()`
+		* @param {string|string[]} [searchPaths] - Search path templates (`package.path`)
+		* @param {object} [lua] - Optional Lua VM instance for VM-scoped default search paths
+		* @returns {string[]} Ordered list of unique candidate paths/URLs
+		*/
+		static resolveCandidates(modname, searchPaths = void 0, lua = null) {
+			const raw = LuaModuleLoader.decodeLuaString(modname).trim();
+			if (!raw) return [];
+			const candidates = [];
+			if (LuaModuleLoader.isRemoteUrl(raw)) {
+				candidates.push(raw);
+				const withoutQuery = raw.split(/[?#]/)[0];
+				if (!/\.(lua|lub)$/i.test(withoutQuery) && raw === withoutQuery) {
+					candidates.push(`${raw}.lua`);
+					candidates.push(`${raw}.lub`);
+				}
+				return LuaModuleLoader.dedupeArray(candidates);
+			}
+			const templates = LuaModuleLoader.getSearchPaths(lua, searchPaths);
+			if (templates.length === 0) return [];
+			const normalized = LuaModuleLoader.normalizeVfsPath(raw);
+			if (!normalized) return [];
+			const extMatch = normalized.match(/\.(lua|lub)$/i);
+			const hasExplicitExt = Boolean(extMatch);
+			const explicitExt = hasExplicitExt ? extMatch[0].toLowerCase() : null;
+			const baseWithoutExt = hasExplicitExt ? normalized.slice(0, -extMatch[0].length) : normalized;
+			const dottedAsSlash = baseWithoutExt.replace(/\./g, "/").replace(/\/+/g, "/");
+			if (hasExplicitExt) {
+				candidates.push(normalized);
+				if (dottedAsSlash !== baseWithoutExt) candidates.push(`${dottedAsSlash}${explicitExt}`);
+				for (const tpl of templates) if (tpl.toLowerCase().endsWith(explicitExt)) {
+					candidates.push(LuaModuleLoader.applyTemplate(tpl, baseWithoutExt));
+					if (dottedAsSlash !== baseWithoutExt) candidates.push(LuaModuleLoader.applyTemplate(tpl, dottedAsSlash));
+				}
+			}
+			for (const tpl of templates) {
+				candidates.push(LuaModuleLoader.applyTemplate(tpl, dottedAsSlash));
+				if (baseWithoutExt !== dottedAsSlash && baseWithoutExt.includes("/")) candidates.push(LuaModuleLoader.applyTemplate(tpl, baseWithoutExt));
+			}
+			const remoteBase = _config$1.remoteBaseUrl || Configs.get("luaRemoteBaseUrl", "");
+			if (remoteBase && LuaModuleLoader.isRemoteUrl(remoteBase)) {
+				const baseClean = remoteBase.replace(/\/+$/, "");
+				if (hasExplicitExt) candidates.push(`${baseClean}/${normalized}`);
+				else {
+					candidates.push(`${baseClean}/${dottedAsSlash}.lua`);
+					candidates.push(`${baseClean}/${dottedAsSlash}.lub`);
+				}
+			}
+			return LuaModuleLoader.dedupeArray(candidates);
+		}
+		/**
+		* Resolve candidate paths for direct file operations (`loadfile` / `dofile`).
+		* Prioritizes the exact normalized file path before falling back to search paths.
+		*
+		* @param {string} filename
+		* @param {string|string[]} [searchPaths]
+		* @param {object} [lua]
+		* @returns {string[]}
+		*/
+		static resolveFileCandidates(filename, searchPaths = void 0, lua = null) {
+			const raw = LuaModuleLoader.decodeLuaString(filename).trim();
+			if (!raw) return [];
+			if (LuaModuleLoader.isRemoteUrl(raw)) return [raw];
+			const normalized = LuaModuleLoader.normalizeVfsPath(raw);
+			const candidates = [normalized];
+			if (!/\.(lua|lub)$/i.test(normalized)) {
+				candidates.push(`${normalized}.lua`);
+				candidates.push(`${normalized}.lub`);
+			}
+			const moduleCandidates = LuaModuleLoader.resolveCandidates(normalized, searchPaths, lua);
+			return LuaModuleLoader.dedupeArray([...candidates, ...moduleCandidates]);
+		}
+		/**
+		* Apply a single Lua `package.path` template (e.g. `"AI/?.lua"` or `"https://host/?.lua"`)
+		* to a normalized module path.
+		*
+		* @param {string} template
+		* @param {string} modPath
+		* @returns {string}
+		*/
+		static applyTemplate(template, modPath) {
+			const replaced = template.replace(/\?/g, modPath);
+			if (LuaModuleLoader.isRemoteUrl(replaced)) return replaced.replace(/^(https?:\/\/)(.*)$/i, (_, proto, rest) => `${proto}${rest.replace(/\/+/g, "/")}`);
+			return LuaModuleLoader.normalizeVfsPath(replaced);
+		}
+		/**
+		* Check if a file exists at `memfsPath` inside a Wasmoon Lua VM's Emscripten `MEMFS`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} memfsPath
+		* @returns {boolean}
+		*/
+		static hasMemfsFile(lua, memfsPath) {
+			const fs = lua && lua.luaApi && lua.luaApi.module && lua.luaApi.module.FS;
+			if (!fs || !memfsPath) return false;
+			try {
+				const stat = fs.stat(memfsPath);
+				return Boolean(stat && fs.isFile(stat.mode));
+			} catch (_err) {
+				return false;
+			}
+		}
+		/**
+		* Mount a `Uint8Array` buffer into a Wasmoon Lua VM's Emscripten `MEMFS`,
+		* creating parent directories as needed.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} memfsPath - Target path in MEMFS
+		* @param {Uint8Array|ArrayBuffer|string} data - Raw file content
+		* @returns {string} Normalized MEMFS path
+		*/
+		static mountBuffer(lua, memfsPath, data) {
+			const fs = lua && lua.luaApi && lua.luaApi.module && lua.luaApi.module.FS;
+			if (!fs) throw new Error("Invalid Wasmoon Lua instance: missing Emscripten FS");
+			const bytes = LuaModuleLoader.normalizeBuffer(data);
+			const cleanPath = "/" + memfsPath.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "").replace(/^\/+/, "");
+			const lastSlash = cleanPath.lastIndexOf("/");
+			if (lastSlash > 0) {
+				const dirSegments = cleanPath.slice(1, lastSlash).split("/").filter(Boolean);
+				let currentDir = "";
+				for (const segment of dirSegments) {
+					currentDir += `/${segment}`;
+					try {
+						fs.mkdir(currentDir);
+					} catch (_err) {}
+				}
+			}
+			fs.writeFile(cleanPath, bytes);
+			const normalizedCandidate = LuaModuleLoader.normalizeVfsPath(cleanPath);
+			if (normalizedCandidate) _failureReasons.delete(normalizedCandidate);
+			return cleanPath;
+		}
+		/**
+		* Register a module/file buffer directly in the shared cache (and optionally mount into a VM).
+		*
+		* @param {string} candidatePath - VFS path or URL
+		* @param {Uint8Array|ArrayBuffer|string} data - Module content (`.lua` source or `.lub` bytecode)
+		* @param {object} [lua] - Optional Lua VM to immediately mount into
+		* @returns {Uint8Array}
+		*/
+		static registerModuleBuffer(candidatePath, data, lua = null) {
+			const canonical = LuaModuleLoader.isRemoteUrl(candidatePath) ? candidatePath.trim() : LuaModuleLoader.normalizeVfsPath(candidatePath);
+			const bytes = LuaModuleLoader.normalizeBuffer(data);
+			_bufferCache.set(canonical, bytes);
+			_failureReasons.delete(canonical);
+			if (lua) {
+				const memfsPath = LuaModuleLoader.toMemfsPath(canonical);
+				LuaModuleLoader.mountBuffer(lua, memfsPath, bytes);
+			}
+			return bytes;
+		}
+		/**
+		* Check whether a candidate has already been probed and confirmed missing
+		* in the current archive generation.
+		*
+		* @param {object|null} lua - Wasmoon Lua instance
+		* @param {string} candidate - Canonical candidate path or URL
+		* @returns {boolean}
+		*/
+		static isKnownMissing(lua, candidate) {
+			LuaModuleLoader.syncClientLoaderState();
+			if (LuaModuleLoader.isRemoteUrl(candidate)) return false;
+			if (!_failureReasons.has(candidate)) return false;
+			const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
+			if (lua && LuaModuleLoader.hasMemfsFile(lua, memfsPath) || _bufferCache.has(candidate)) {
+				_failureReasons.delete(candidate);
+				return false;
+			}
+			if (MemoryManager.exist(candidate) && MemoryManager.get(candidate) !== null && MemoryManager.get(candidate) !== void 0) {
+				_failureReasons.delete(candidate);
+				return false;
+			}
+			return true;
+		}
+		/**
+		* Attempt to resolve a single candidate synchronously from:
+		* 1. The Lua VM's Emscripten `MEMFS`
+		* 2. `LuaModuleLoader`'s shared `_bufferCache`
+		* 3. `MemoryManager` (if already loaded into roBrowserLegacy's asset memory cache)
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} candidate - Candidate VFS path or remote URL
+		* @returns {{ found: boolean, memfsPath?: string, candidate: string, source?: string }}
+		*/
+		static resolveCandidateSync(lua, candidate) {
+			const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
+			if (LuaModuleLoader.hasMemfsFile(lua, memfsPath)) return {
+				found: true,
+				memfsPath,
+				candidate,
+				source: "memfs"
+			};
+			if (!LuaModuleLoader.isRemoteUrl(candidate)) {
+				const relDotPath = `./${candidate}`;
+				if (LuaModuleLoader.hasMemfsFile(lua, relDotPath)) return {
+					found: true,
+					memfsPath: relDotPath,
+					candidate,
+					source: "memfs"
+				};
+			}
+			if (_bufferCache.has(candidate)) {
+				const cachedBytes = _bufferCache.get(candidate);
+				return {
+					found: true,
+					memfsPath: LuaModuleLoader.mountBuffer(lua, memfsPath, cachedBytes),
+					candidate,
+					source: "cache"
+				};
+			}
+			if (!LuaModuleLoader.isRemoteUrl(candidate) && MemoryManager.exist(candidate)) {
+				const memData = MemoryManager.get(candidate);
+				if (memData !== null && memData !== void 0) {
+					const bytes = LuaModuleLoader.normalizeBuffer(memData);
+					_bufferCache.set(candidate, bytes);
+					_failureReasons.delete(candidate);
+					return {
+						found: true,
+						memfsPath: LuaModuleLoader.mountBuffer(lua, memfsPath, bytes),
+						candidate,
+						source: "memory"
+					};
+				}
+			}
+			return {
+				found: false,
+				candidate
+			};
+		}
+		/**
+		* Format a standard Lua `package.loaders` diagnostic message for a list of tried candidates.
+		*
+		* @param {string[]} candidates
+		* @returns {string}
+		*/
+		static formatTriedMessage(candidates) {
+			if (!candidates || candidates.length === 0) return "\n	no file ''";
+			return candidates.map((candidate) => {
+				const reason = _failureReasons.get(candidate);
+				if (reason && LuaModuleLoader.isRemoteUrl(candidate)) return `\n\tno file '${candidate}' (${reason})`;
+				return `\n\tno file '${candidate}'`;
+			}).join("");
+		}
+		/**
+		* Synchronously resolve a module name across all configured candidate paths.
+		* When `options.asyncMode` is `true`, stops at the first uncached candidate that
+		* has not yet been checked asynchronously so a lower-priority cached candidate
+		* never overrides a higher-priority uncached `package.path` entry.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string|Uint8Array} modname - Module name
+		* @param {string|Uint8Array} [searchPathStr] - Current `package.path` from Lua
+		* @param {object} [options={}]
+		* @param {boolean} [options.asyncMode=false] - Whether caller can yield to fetch unchecked candidates
+		* @returns {{ found: boolean, needsAsync?: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }}
+		*/
+		static resolveModuleSync(lua, modname, searchPathStr = void 0, options = {}) {
+			const decodedMod = LuaModuleLoader.decodeLuaString(modname);
+			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
+			const candidates = LuaModuleLoader.resolveCandidates(decodedMod, decodedSearch, lua);
+			const asyncMode = Boolean(options && options.asyncMode);
+			for (const candidate of candidates) {
+				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
+				if (res.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: "module",
+						target: decodedMod,
+						searchPath: decodedSearch,
+						candidate: res.candidate,
+						memfsPath: res.memfsPath
+					});
+					return {
+						found: true,
+						needsAsync: false,
+						memfsPath: res.memfsPath,
+						candidate: res.candidate,
+						source: res.source,
+						candidates
+					};
+				}
+				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
+					found: false,
+					needsAsync: true,
+					candidates,
+					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
+				};
+			}
+			LuaModuleLoader._trackSyncResolution(lua, {
+				kind: "module",
+				target: decodedMod,
+				searchPath: decodedSearch,
+				candidate: null
+			});
+			return {
+				found: false,
+				needsAsync: false,
+				candidates,
+				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
+			};
+		}
+		/**
+		* Synchronously resolve a direct file path (`loadfile` / `dofile`).
+		* When `options.asyncMode` is `true`, stops at the first uncached candidate that
+		* has not yet been checked asynchronously.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string|Uint8Array} filename - File path or URL
+		* @param {string|Uint8Array} [searchPathStr] - Current `package.path` from Lua
+		* @param {object} [options={}]
+		* @param {boolean} [options.asyncMode=false] - Whether caller can yield to fetch unchecked candidates
+		* @returns {{ found: boolean, needsAsync?: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }}
+		*/
+		static resolveFileSync(lua, filename, searchPathStr = void 0, options = {}) {
+			const decodedFile = LuaModuleLoader.decodeLuaString(filename);
+			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
+			const candidates = LuaModuleLoader.resolveFileCandidates(decodedFile, decodedSearch, lua);
+			const asyncMode = Boolean(options && options.asyncMode);
+			for (const candidate of candidates) {
+				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
+				if (res.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: "file",
+						target: decodedFile,
+						searchPath: decodedSearch,
+						candidate: res.candidate,
+						memfsPath: res.memfsPath
+					});
+					return {
+						found: true,
+						needsAsync: false,
+						memfsPath: res.memfsPath,
+						candidate: res.candidate,
+						source: res.source,
+						candidates
+					};
+				}
+				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
+					found: false,
+					needsAsync: true,
+					candidates,
+					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
+				};
+			}
+			LuaModuleLoader._trackSyncResolution(lua, {
+				kind: "file",
+				target: decodedFile,
+				searchPath: decodedSearch,
+				candidate: null
+			});
+			return {
+				found: false,
+				needsAsync: false,
+				candidates,
+				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
+			};
+		}
+		/**
+		* Load a VFS candidate asynchronously through `Client.loadFile` (or configured `vfsLoader`).
+		*
+		* @param {string} candidate - Normalized VFS path
+		* @param {object} [options={}]
+		* @returns {Promise<Uint8Array>}
+		*/
+		static loadVfsCandidate(candidate, options = {}) {
+			LuaModuleLoader.syncClientLoaderState();
+			if (_bufferCache.has(candidate)) return Promise.resolve(_bufferCache.get(candidate));
+			if (_inflight.has(candidate)) return _inflight.get(candidate);
+			if (!options.vfsLoader && LuaModuleLoader.isKnownMissing(null, candidate)) return Promise.reject(new Error(_failureReasons.get(candidate)));
+			const vfsLoader = options.vfsLoader || _config$1.vfsLoader;
+			const generation = _vfsGeneration;
+			const promise = new Promise((resolve, reject) => {
+				if (typeof vfsLoader === "function") {
+					Promise.resolve().then(() => vfsLoader(candidate)).then((data) => {
+						if (data === null || data === void 0) throw new Error(`VFS file not found: ${candidate}`);
+						const bytes = LuaModuleLoader.normalizeBuffer(data);
+						if (_vfsGeneration === generation) {
+							_bufferCache.set(candidate, bytes);
+							_failureReasons.delete(candidate);
+						}
+						resolve(bytes);
+					}).catch((err) => {
+						const msg = err && err.message || String(err || "VFS load failed");
+						if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
+						reject(new Error(msg));
+					});
+					return;
+				}
+				if (MemoryManager.exist(candidate)) {
+					const existing = MemoryManager.get(candidate);
+					if (existing !== null && existing !== void 0) {
+						const bytes = LuaModuleLoader.normalizeBuffer(existing);
+						if (_vfsGeneration === generation) {
+							_bufferCache.set(candidate, bytes);
+							_failureReasons.delete(candidate);
+						}
+						resolve(bytes);
+						return;
+					}
+				}
+				let settled = false;
+				const onSuccess = (data) => {
+					if (settled) return;
+					settled = true;
+					try {
+						if (_vfsGeneration !== generation) MemoryManager.remove(null, candidate);
+						if (data === null || data === void 0) {
+							const msg = `Empty VFS response for "${candidate}"`;
+							if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
+							reject(new Error(msg));
+							return;
+						}
+						const bytes = LuaModuleLoader.normalizeBuffer(data);
+						if (_vfsGeneration === generation) {
+							_bufferCache.set(candidate, bytes);
+							_failureReasons.delete(candidate);
+						}
+						resolve(bytes);
+					} catch (err) {
+						const msg = err && err.message || String(err);
+						if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
+						reject(err);
+					}
+				};
+				const onError = (err) => {
+					if (settled) return;
+					settled = true;
+					const msg = err && err.message || String(err || `File not found in VFS: ${candidate}`);
+					if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
+					reject(new Error(msg));
+				};
+				try {
+					Client.loadFile(candidate, onSuccess, onError);
+				} catch (err) {
+					onError(err);
+				}
+			}).finally(() => {
+				if (_inflight.get(candidate) === promise) _inflight.delete(candidate);
+			});
+			_inflight.set(candidate, promise);
+			return promise;
+		}
+		/**
+		* Fetch a remote HTTP(S) URL candidate asynchronously using `fetch` (or configured `urlFetcher`).
+		* Validates HTTP status and rejects HTML error pages (e.g. SPA fallback index.html).
+		*
+		* @param {string} url - Remote HTTP(S) URL
+		* @param {object} [options={}]
+		* @returns {Promise<Uint8Array>}
+		*/
+		static fetchUrlCandidate(url, options = {}) {
+			if (_bufferCache.has(url)) return Promise.resolve(_bufferCache.get(url));
+			if (_inflight.has(url)) return _inflight.get(url);
+			const urlFetcher = options.urlFetcher || _config$1.urlFetcher;
+			const generation = _remoteGeneration;
+			const promise = Promise.resolve().then(async () => {
+				let rawData;
+				if (typeof urlFetcher === "function") {
+					rawData = await urlFetcher(url);
+					if (rawData === null || rawData === void 0) throw new Error(`Empty response from URL: ${url}`);
+				} else {
+					if (typeof fetch !== "function") throw new Error(`Global fetch is not available to load URL: ${url}`);
+					const response = await fetch(url, {
+						method: "GET",
+						headers: { Accept: "application/octet-stream, text/plain, */*" }
+					});
+					if (!response || !response.ok) {
+						const status = response ? `${response.status} ${response.statusText}`.trim() : "Network error";
+						throw new Error(`HTTP ${status}`);
+					}
+					rawData = await response.arrayBuffer();
+				}
+				const bytes = LuaModuleLoader.normalizeBuffer(rawData);
+				if (!LuaModuleLoader.isBinaryLub(bytes) && bytes.length > 0) {
+					const preview = CodepageManager.decode(bytes.subarray(0, Math.min(bytes.length, 256)), "utf-8").trimStart().toLowerCase();
+					if (preview.startsWith("<!doctype html") || preview.startsWith("<html")) throw new Error("Server returned HTML page instead of Lua/LUB module");
+				}
+				if (_remoteGeneration === generation) {
+					_bufferCache.set(url, bytes);
+					_failureReasons.delete(url);
+				}
+				return bytes;
+			}).catch((err) => {
+				const msg = err && err.message || String(err || "Remote fetch failed");
+				if (_remoteGeneration === generation) _failureReasons.set(url, msg);
+				throw new Error(msg);
+			}).finally(() => {
+				if (_inflight.get(url) === promise) _inflight.delete(url);
+			});
+			_inflight.set(url, promise);
+			return promise;
+		}
+		/**
+		* Load a single candidate from either a remote URL or VFS.
+		*
+		* @param {string} candidate
+		* @param {object} [options={}]
+		* @returns {Promise<Uint8Array>}
+		*/
+		static loadCandidateData(candidate, options = {}) {
+			if (LuaModuleLoader.isRemoteUrl(candidate)) return LuaModuleLoader.fetchUrlCandidate(candidate, options);
+			return LuaModuleLoader.loadVfsCandidate(candidate, options);
+		}
+		/**
+		* Asynchronously resolve and mount a module (or direct file) across its candidate list
+		* in strict search-path order (checking each candidate synchronously first, then asynchronously
+		* before advancing to the next candidate), and recursively preload any static dependencies
+		* discovered in `.lua` source text.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string|Uint8Array} target - Module name or file path
+		* @param {string|Uint8Array} [searchPathStr] - Lua `package.path` string
+		* @param {object} [options={}]
+		* @param {boolean} [options.isFile=false] - Whether `target` is a direct file (`loadfile`/`dofile`)
+		* @param {boolean} [options.preloadNested=true] - Whether to recursively preload static dependencies
+		* @param {Set<string>} [options.visited] - Internal cycle-prevention set for nested preloading
+		* @returns {Promise<{ found: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }>}
+		*/
+		static async fetchModuleAsync(lua, target, searchPathStr = void 0, options = {}) {
+			const decodedTarget = LuaModuleLoader.decodeLuaString(target);
+			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
+			const isFile = Boolean(options.isFile);
+			const preloadNested = options.preloadNested !== false;
+			const visited = options.visited || /* @__PURE__ */ new Set();
+			const candidates = isFile ? LuaModuleLoader.resolveFileCandidates(decodedTarget, decodedSearch, lua) : LuaModuleLoader.resolveCandidates(decodedTarget, decodedSearch, lua);
+			for (const candidate of candidates) {
+				const syncRes = LuaModuleLoader.resolveCandidateSync(lua, candidate);
+				if (syncRes.found) {
+					LuaModuleLoader._trackSyncResolution(lua, {
+						kind: isFile ? "file" : "module",
+						target: decodedTarget,
+						searchPath: decodedSearch,
+						candidate: syncRes.candidate,
+						memfsPath: syncRes.memfsPath
+					});
+					if (preloadNested && !visited.has(candidate)) {
+						visited.add(candidate);
+						let cachedBytes = _bufferCache.get(candidate);
+						if (!cachedBytes && lua?.luaApi?.module?.FS && syncRes.memfsPath) try {
+							cachedBytes = lua.luaApi.module.FS.readFile(syncRes.memfsPath);
+						} catch (_err) {
+							cachedBytes = null;
+						}
+						if (cachedBytes && !LuaModuleLoader.isBinaryLub(cachedBytes)) await LuaModuleLoader.preloadDependenciesFromBuffer(lua, cachedBytes, decodedSearch, {
+							...options,
+							visited
+						});
+					}
+					return {
+						found: true,
+						memfsPath: syncRes.memfsPath,
+						candidate: syncRes.candidate,
+						source: syncRes.source,
+						candidates
+					};
+				}
+				if (!options.vfsLoader && !LuaModuleLoader.isRemoteUrl(candidate) && LuaModuleLoader.isKnownMissing(lua, candidate)) continue;
+				try {
+					const bytes = await LuaModuleLoader.loadCandidateData(candidate, options);
+					const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
+					const mountedPath = LuaModuleLoader.mountBuffer(lua, memfsPath, bytes);
+					LuaModuleLoader.recordLookup(lua, {
+						kind: isFile ? "file" : "module",
+						target: decodedTarget,
+						searchPath: decodedSearch,
+						resolvedPath: candidate,
+						bytes
+					});
+					if (Configs.get("debugAI", false)) console.log(`[LuaModuleLoader] Loaded "${candidate}" -> "${mountedPath}"`);
+					if (preloadNested && !visited.has(candidate)) {
+						visited.add(candidate);
+						if (!LuaModuleLoader.isBinaryLub(bytes)) await LuaModuleLoader.preloadDependenciesFromBuffer(lua, bytes, decodedSearch, {
+							...options,
+							visited
+						});
+					}
+					return {
+						found: true,
+						memfsPath: mountedPath,
+						candidate,
+						source: LuaModuleLoader.isRemoteUrl(candidate) ? "remote" : "vfs",
+						candidates
+					};
+				} catch (_err) {}
+			}
+			LuaModuleLoader.recordLookup(lua, {
+				kind: isFile ? "file" : "module",
+				target: decodedTarget,
+				searchPath: decodedSearch,
+				resolvedPath: null,
+				bytes: null
+			});
+			return {
+				found: false,
+				candidates,
+				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
+			};
+		}
+		/**
+		* Strip Lua block and single-line comments and extract static `require`, `dofile`,
+		* and `loadfile` string targets from Lua source code.
+		*
+		* @param {string} sourceText - Lua source code
+		* @returns {Array<{ type: 'require'|'dofile'|'loadfile', target: string }>}
+		*/
+		static extractDependencies(sourceText) {
+			if (typeof sourceText !== "string" || !sourceText) return [];
+			const withoutComments = sourceText.replace(/--\[(=*)\[[\s\S]*?\]\1\]/g, "").replace(/--[^\r\n]*/g, "");
+			const dependencies = [];
+			const seen = /* @__PURE__ */ new Set();
+			const addDep = (fnType, rawTarget) => {
+				const target = (rawTarget || "").trim();
+				if (!target) return;
+				if (OPTIONAL_RUNTIME_PATTERNS.some((opt) => target.includes(opt))) return;
+				const key = `${fnType}:${target}`;
+				if (!seen.has(key)) {
+					seen.add(key);
+					dependencies.push({
+						type: fnType,
+						target
+					});
+				}
+			};
+			const directPattern = /\b(require|dofile|loadfile)\s*(?:\(\s*(['"])([^'"\r\n]+)\2\s*\)|(['"])([^'"\r\n]+)\4|\(\s*\[\[([^\]]+)\]\s*\]\s*\)|\[\[([^\]]+)\]\])/g;
+			let match;
+			while ((match = directPattern.exec(withoutComments)) !== null) addDep(match[1], match[3] || match[5] || match[6] || match[7]);
+			const pcallPattern = /\bpcall\s*\(\s*(require|dofile|loadfile)\s*,\s*(['"])([^'"\r\n]+)\2\s*\)/g;
+			while ((match = pcallPattern.exec(withoutComments)) !== null) addDep(match[1], match[3]);
+			return dependencies;
+		}
+		/**
+		* Recursively preload static dependencies discovered inside a `.lua` buffer.
+		* Missing optional/conditional dependencies do not reject preloading so that
+		* runtime `pcall(require, ...)` or conditional branches behave identically to standard Lua.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {Uint8Array} bytes - Raw `.lua` file buffer
+		* @param {string} [searchPathStr] - Lua `package.path` string
+		* @param {object} [options={}]
+		* @returns {Promise<void>}
+		*/
+		static async preloadDependenciesFromBuffer(lua, bytes, searchPathStr = void 0, options = {}) {
+			if (!bytes || LuaModuleLoader.isBinaryLub(bytes)) return;
+			const sourceText = CodepageManager.decode(bytes, "utf-8");
+			const deps = LuaModuleLoader.extractDependencies(sourceText);
+			if (deps.length === 0) return;
+			await Promise.all(deps.map((dep) => LuaModuleLoader.fetchModuleAsync(lua, dep.target, searchPathStr, {
+				...options,
+				isFile: dep.type === "dofile" || dep.type === "loadfile",
+				preloadNested: true
+			}).catch(() => null)));
+		}
+		/**
+		* Preload all static `require`, `dofile`, and `loadfile` dependencies referenced in a Lua script string.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} luaCode - Lua source code string
+		* @param {object} [options={}]
+		* @returns {Promise<void>}
+		*/
+		static async preloadFromCode(lua, luaCode, options = {}) {
+			LuaModuleLoader.ensureSetup(lua, options);
+			const searchPathStr = LuaModuleLoader.getCurrentPackagePath(lua, options.searchPaths);
+			const bytes = LuaModuleLoader.normalizeBuffer(luaCode);
+			await LuaModuleLoader.preloadDependenciesFromBuffer(lua, bytes, searchPathStr, {
+				...options,
+				visited: /* @__PURE__ */ new Set()
+			});
+		}
+		/**
+		* Preload one or more module names or file paths (and their nested dependencies) into a Lua VM.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string|string[]} targets - Module name(s) or file path(s)
+		* @param {object} [options={}]
+		* @param {boolean} [options.isFile=false] - Treat targets as file paths
+		* @param {boolean} [options.strict=false] - Throw if any top-level target cannot be resolved
+		* @returns {Promise<Array<object>>}
+		*/
+		static async preload(lua, targets, options = {}) {
+			LuaModuleLoader.ensureSetup(lua, options);
+			const list = Array.isArray(targets) ? targets : [targets];
+			const searchPathStr = LuaModuleLoader.getCurrentPackagePath(lua, options.searchPaths);
+			const visited = /* @__PURE__ */ new Set();
+			const results = [];
+			for (const target of list) {
+				const res = await LuaModuleLoader.fetchModuleAsync(lua, target, searchPathStr, {
+					...options,
+					visited
+				});
+				if (!res.found && options.strict) {
+					const err = /* @__PURE__ */ new Error(`Failed to preload Lua resource "${target}":${res.triedMessage || ""}`);
+					err.code = "LUA_FILE_NOT_FOUND";
+					throw err;
+				}
+				results.push(res);
+			}
+			return results;
+		}
+		/**
+		* Set up a Wasmoon `Lua` instance with `LuaModuleLoader`'s `require()`, `package.loaders`,
+		* `package.searchers`, `package.path`, `loadfile()`, and `dofile()` pipeline.
+		*
+		* Safe and idempotent to call multiple times on the same VM (updates search paths if provided).
+		*
+		* @param {object} lua - Wasmoon `Lua` instance
+		* @param {object} [options={}]
+		* @param {string|string[]} [options.searchPaths] - VM-specific search paths
+		* @returns {object} The configured `lua` instance
+		*/
+		static setup(lua, options = {}) {
+			if (!lua || !lua.ctx || typeof lua.doStringSync !== "function") throw new Error("LuaModuleLoader.setup() requires a valid Wasmoon Lua instance");
+			const existingState = _vmState.get(lua);
+			const hasExplicitSearchPaths = options.searchPaths !== void 0 && options.searchPaths !== null;
+			const searchPaths = hasExplicitSearchPaths ? LuaModuleLoader.parseSearchPathsInput(options.searchPaths) : existingState && Array.isArray(existingState.searchPaths) ? existingState.searchPaths : LuaModuleLoader.getSearchPaths();
+			const configuredPackagePath = LuaModuleLoader.formatPackagePath(searchPaths);
+			_vmState.set(lua, {
+				initialized: true,
+				searchPaths,
+				configuredPackagePath,
+				options
+			});
+			const ctx = lua.ctx;
+			ctx.__ro_resolve_module = (modname, searchPath, isAsync) => {
+				return LuaModuleLoader.resolveModuleSync(lua, modname, searchPath, { asyncMode: Boolean(isAsync) });
+			};
+			ctx.__ro_fetch_module_async = (modname, searchPath) => {
+				const syncCheck = LuaModuleLoader.resolveModuleSync(lua, modname, searchPath, { asyncMode: true });
+				if (syncCheck.found || syncCheck.needsAsync === false) return null;
+				return LuaModuleLoader.fetchModuleAsync(lua, modname, searchPath, options).then(() => true);
+			};
+			ctx.__ro_resolve_file = (filename, searchPath, isAsync) => {
+				return LuaModuleLoader.resolveFileSync(lua, filename, searchPath, { asyncMode: Boolean(isAsync) });
+			};
+			ctx.__ro_fetch_file_async = (filename, searchPath) => {
+				const syncCheck = LuaModuleLoader.resolveFileSync(lua, filename, searchPath, { asyncMode: true });
+				if (syncCheck.found || syncCheck.needsAsync === false) return null;
+				return LuaModuleLoader.fetchModuleAsync(lua, filename, searchPath, {
+					...options,
+					isFile: true
+				}).then(() => true);
+			};
+			ctx.__ro_on_require_cached = (modname) => {
+				LuaModuleLoader.onRequireCached(lua, modname);
+			};
+			ctx.__ro_on_require_start = (modname) => {
+				LuaModuleLoader.onRequireStart(lua, modname);
+			};
+			ctx.__ro_on_require_untracked = () => {
+				LuaModuleLoader.markUntrackedDependency(lua);
+			};
+			ctx.__ro_on_require_end = (modname, succeeded) => {
+				LuaModuleLoader.onRequireEnd(lua, modname, Boolean(succeeded));
+			};
+			if (!existingState || !existingState.initialized || hasExplicitSearchPaths) {
+				ctx.__ro_initial_package_path = configuredPackagePath;
+				lua.doStringSync(`
+				package = package or {}
+				package.path = __ro_initial_package_path
+				__ro_initial_package_path = nil
+			`);
+			}
+			if (!existingState || !existingState.initialized) lua.doStringSync(LUA_BOOTSTRAP_SCRIPT);
+			return lua;
+		}
+		/**
+		* Ensure `LuaModuleLoader.setup(lua)` has been called on the given VM without overwriting
+		* any runtime changes a Lua script may have made to `package.path`.
+		*
+		* @param {object} lua
+		* @param {object} [options={}]
+		*/
+		static ensureSetup(lua, options = {}) {
+			const existingState = _vmState.get(lua);
+			if (!existingState || !existingState.initialized) {
+				LuaModuleLoader.setup(lua, options);
+				return;
+			}
+			if (options.searchPaths !== void 0 && options.searchPaths !== null) {
+				const requestedPath = LuaModuleLoader.formatPackagePath(options.searchPaths);
+				if (existingState.configuredPackagePath !== requestedPath) LuaModuleLoader.setup(lua, options);
+			}
+		}
+		/**
+		* Asynchronously preload and `require(modname)` in a Lua VM, returning the module export.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} modname - Module name to require
+		* @param {object} [options={}]
+		* @returns {Promise<any>}
+		*/
+		static async requireAsync(lua, modname, options = {}) {
+			LuaModuleLoader.ensureSetup(lua, options);
+			const currentPackagePath = LuaModuleLoader.getCurrentPackagePath(lua);
+			await LuaModuleLoader.fetchModuleAsync(lua, modname, currentPackagePath, options);
+			lua.ctx.__ro_req_target = modname;
+			try {
+				return await lua.doString("local m = __ro_req_target; __ro_req_target = nil; return require(m)");
+			} finally {
+				lua.ctx.__ro_req_target = void 0;
+			}
+		}
+		/**
+		* Asynchronously preload a file (and its dependencies) from VFS or URL and execute it in a Lua VM.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string} filename - File path or URL
+		* @param {object} [options={}]
+		* @returns {Promise<any>}
+		*/
+		static async doFileAsync(lua, filename, options = {}) {
+			LuaModuleLoader.ensureSetup(lua, options);
+			const currentPackagePath = LuaModuleLoader.getCurrentPackagePath(lua);
+			const resolved = await LuaModuleLoader.fetchModuleAsync(lua, filename, currentPackagePath, {
+				...options,
+				isFile: true,
+				preloadNested: true
+			});
+			if (!resolved.found) {
+				const err = /* @__PURE__ */ new Error(`Cannot open file '${filename}':${resolved.triedMessage || " file not found"}`);
+				err.code = "LUA_FILE_NOT_FOUND";
+				throw err;
+			}
+			lua.ctx.__ro_dofile_target = resolved.memfsPath;
+			try {
+				return await lua.doString("local f = __ro_dofile_target; __ro_dofile_target = nil; return dofile(f)");
+			} finally {
+				lua.ctx.__ro_dofile_target = void 0;
+			}
+		}
+		/**
+		* Preload a list of files (and all nested `require`/`dofile`/`loadfile` dependencies)
+		* and execute them sequentially in the given Lua VM.
+		* Preserves any runtime modifications made to `package.path` by earlier files in `fileList`.
+		*
+		* @param {object} lua - Wasmoon Lua instance
+		* @param {string[]} fileList - Ordered list of files to preload and execute
+		* @param {object} [options={}]
+		* @returns {Promise<void>}
+		*/
+		static async loadAndExecuteFiles(lua, fileList, options = {}) {
+			LuaModuleLoader.ensureSetup(lua, options);
+			const runtimeOptions = { ...options };
+			delete runtimeOptions.searchPaths;
+			await LuaModuleLoader.preload(lua, fileList, {
+				...runtimeOptions,
+				isFile: true,
+				strict: true
+			});
+			for (const file of fileList) await LuaModuleLoader.doFileAsync(lua, file, runtimeOptions);
+		}
+	};
+}));
 // src/Vendors/liblua5.1.wasm?url
 var liblua5_1_exports = /* @__PURE__ */ __exportAll({ default: () => liblua5_1_default });
 var liblua5_1_default;
@@ -107772,21 +110317,1539 @@ var init_wasmoon_lua5_1 = __esmMin((() => {
 		DictType: exports$2.DictType
 	};
 }));
+// src/DB/Loaders/LuaRuntime.js
+var LuaRuntime_exports = /* @__PURE__ */ __exportAll({
+	HO_AI: () => HO_AI,
+	MER_AI: () => MER_AI,
+	default_HO_AI: () => default_HO_AI,
+	default_MER_AI: () => default_MER_AI,
+	lua: () => lua,
+	startLua: () => startLua
+});
+async function createLuaVMs() {
+	const wasmUrl = (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default;
+	const CLua = (await __vitePreload(async () => {
+		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
+		return { default: __vite_default__ };
+	}, void 0, import.meta.url)).default;
+	return Promise.all([
+		CLua.Lua.create({ customWasmUri: wasmUrl }),
+		CLua.Lua.create({ customWasmUri: wasmUrl }),
+		CLua.Lua.create({ customWasmUri: wasmUrl }),
+		CLua.Lua.create({ customWasmUri: wasmUrl }),
+		CLua.Lua.create({ customWasmUri: wasmUrl })
+	]);
+}
+async function startLua(createVMs = createLuaVMs) {
+	LuaModuleLoader.clearCache();
+	const [l, ha, ma, dha, dma] = await createVMs();
+	lua = LuaModuleLoader.setup(l);
+	HO_AI = ha;
+	MER_AI = ma;
+	default_HO_AI = dha;
+	default_MER_AI = dma;
+}
+var lua, HO_AI, MER_AI, default_HO_AI, default_MER_AI;
+var init_LuaRuntime = __esmMin((() => {
+	init_LuaModuleLoader();
+	init_preload_helper();
+}));
+// src/Core/ResourceCache.js
+/**
+* Convert ArrayBuffer or ArrayBufferView into a standalone ArrayBuffer.
+*
+* @param {ArrayBuffer|ArrayBufferView} data
+* @returns {ArrayBuffer|null}
+*/
+function toArrayBuffer(data) {
+	if (data instanceof ArrayBuffer) return data;
+	if (ArrayBuffer.isView(data)) return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+	return null;
+}
+/**
+* Check whether an error indicates IndexedDB storage quota exhaustion.
+*
+* @param {Error|DOMException} err
+* @returns {boolean}
+*/
+function isQuotaError$1(err) {
+	if (!err) return false;
+	const name = err.name || "";
+	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
+}
+/**
+* Compute optional SHA-256 hex digest ("sha256:...") using Web Crypto API.
+* Returns null if Web Crypto is unavailable (e.g. non-secure HTTP context).
+*
+* @param {ArrayBuffer} buffer
+* @returns {Promise<string|null>}
+*/
+async function computeSha256Hash(buffer) {
+	try {
+		if (typeof crypto === "undefined" || !crypto || !crypto.subtle || typeof crypto.subtle.digest !== "function") return null;
+		const digest = await crypto.subtle.digest("SHA-256", buffer);
+		const bytes = new Uint8Array(digest);
+		let hex = "";
+		for (let i = 0; i < bytes.length; ++i) hex += bytes[i].toString(16).padStart(2, "0");
+		return "sha256:" + hex;
+	} catch (_e) {
+		return null;
+	}
+}
+/**
+* Wrap an IDBRequest in a Promise.
+*
+* @param {IDBRequest} request
+* @returns {Promise<any>}
+*/
+function promisifyRequest$1(request) {
+	return new Promise((resolve, reject) => {
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
+	});
+}
+/**
+* Wait for an IDBTransaction to complete or abort.
+* Captures request errors from bubbling `onerror` without rejecting early,
+* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
+*
+* @param {IDBTransaction} tx
+* @returns {Promise<void>}
+*/
+function awaitTransaction$1(tx) {
+	return new Promise((resolve, reject) => {
+		let capturedError = null;
+		tx.oncomplete = () => resolve();
+		tx.onerror = (event) => {
+			capturedError = event?.target?.error || tx.error || capturedError;
+		};
+		tx.onabort = () => {
+			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
+		};
+	});
+}
+var DB_VERSION, STORE_NAME, PARSED_TABLES_STORE, META_STORE_NAME, TOTAL_SIZE_KEY, DEFAULT_MAX_CACHE_SIZE, TOUCH_THROTTLE_MS$1, BLOCKED_OPEN_TIMEOUT_MS, _db, _openPromise, _disabled, _pendingWrites$1, ResourceCache;
+var init_ResourceCache = __esmMin((() => {
+	DB_VERSION = 3;
+	STORE_NAME = "resources";
+	PARSED_TABLES_STORE = "parsedTables";
+	META_STORE_NAME = "metadata";
+	TOTAL_SIZE_KEY = "resourcesTotalSize";
+	DEFAULT_MAX_CACHE_SIZE = 536870912;
+	TOUCH_THROTTLE_MS$1 = 6e4;
+	BLOCKED_OPEN_TIMEOUT_MS = 3e3;
+	_db = null;
+	_openPromise = null;
+	_disabled = false;
+	_pendingWrites$1 = /* @__PURE__ */ new Map();
+	ResourceCache = class ResourceCache {
+		/**
+		* IndexedDB database name.
+		* @var {string}
+		*/
+		static dbName = "roBrowserResourceCache";
+		/**
+		* IndexedDB schema version.
+		* @var {number}
+		*/
+		static dbVersion = DB_VERSION;
+		/**
+		* Object store name for parsed DB tables.
+		* @var {string}
+		*/
+		static parsedTablesStoreName = PARSED_TABLES_STORE;
+		/**
+		* Soft maximum cache size in bytes before LRU eviction is triggered.
+		* @var {number}
+		*/
+		static maxCacheSize = DEFAULT_MAX_CACHE_SIZE;
+		/**
+		* Revalidation policy:
+		* - 'respect-headers': Trust Cache-Control max-age/immutable freshness before sending conditional requests.
+		* - 'always-validate': Always revalidate via If-None-Match when an ETag is present.
+		* @var {string}
+		*/
+		static revalidationMode = "respect-headers";
+		/**
+		* Whether to compute a SHA-256 hash when initially storing a resource.
+		* Never computed on cache reads.
+		* @var {boolean}
+		*/
+		static computeSha256 = true;
+		/**
+		* Normalize a game resource path for consistent cache lookup while preserving path case
+		* (required for case-sensitive HTTP hosts).
+		*
+		* @param {string} filename
+		* @returns {string}
+		*/
+		static normalizePath(filename) {
+			if (typeof filename !== "string") return "";
+			return filename.trim().replace(/\\/g, "/").replace(/^(\.\/|\/)+/, "").replace(/\/{2,}/g, "/");
+		}
+		/**
+		* Build a cache namespace from the remote client URL and optional version/scope.
+		* Resolves relative asset bases against the active worker/window location so
+		* separate installations on the same origin do not share a namespace.
+		*
+		* @param {string} [remoteClient='']
+		* @param {string|number} [version='']
+		* @param {string} [baseHref]
+		* @returns {string}
+		*/
+		static buildNamespace(remoteClient = "", version = "", baseHref = typeof self !== "undefined" && self.location ? self.location.href : void 0) {
+			let base = typeof remoteClient === "string" ? remoteClient.trim() : "";
+			if (!base) base = "/client/";
+			else if (!base.endsWith("/")) base += "/";
+			if (baseHref && typeof URL !== "undefined") try {
+				base = new URL(base, baseHref).href;
+			} catch (_e) {}
+			const ver = version !== void 0 && version !== null ? String(version).trim() : "";
+			return ver ? `${base}|v=${ver}` : base;
+		}
+		/**
+		* Build the composite primary key for IndexedDB storage.
+		*
+		* @param {string} path
+		* @param {string} namespace
+		* @returns {string}
+		*/
+		static makeKey(path, namespace) {
+			return `${namespace}::${ResourceCache.normalizePath(path)}`;
+		}
+		/**
+		* Parse an HTTP Cache-Control header into structured directives.
+		*
+		* @param {string|null|undefined} header
+		* @returns {{noStore: boolean, noCache: boolean, mustRevalidate: boolean, immutable: boolean, maxAge: number|null}}
+		*/
+		static parseCacheControl(header) {
+			const result = {
+				noStore: false,
+				noCache: false,
+				mustRevalidate: false,
+				immutable: false,
+				maxAge: null
+			};
+			if (!header || typeof header !== "string") return result;
+			const directives = header.toLowerCase().split(",");
+			for (let i = 0; i < directives.length; ++i) {
+				const part = directives[i].trim();
+				if (!part) continue;
+				if (part === "no-store") result.noStore = true;
+				else if (part === "no-cache" || part.startsWith("no-cache=")) result.noCache = true;
+				else if (part === "must-revalidate") result.mustRevalidate = true;
+				else if (part === "immutable") result.immutable = true;
+				else if (part.startsWith("max-age=")) {
+					const raw = part.slice(8).replace(/^"|"$/g, "");
+					const parsed = parseInt(raw, 10);
+					if (!Number.isNaN(parsed) && parsed >= 0) result.maxAge = parsed;
+				}
+			}
+			return result;
+		}
+		/**
+		* Compute the expiration timestamp (ms since epoch) from HTTP headers,
+		* accounting for response age via HTTP `Age` and `Date` headers (RFC 9111).
+		*
+		* On CORS responses (`isCors = true`), browsers expose `Cache-Control` by default
+		* while hiding `Age` and `Date` unless listed in `Access-Control-Expose-Headers`.
+		* When both are absent on a CORS `max-age` response, the response's age is unknown,
+		* so we return `null` rather than granting a fresh full `max-age` window in IndexedDB.
+		*
+		* @param {string|null|undefined} cacheControlHeader
+		* @param {string|null|undefined} expiresHeader
+		* @param {number} [now=Date.now()]
+		* @param {string|number|null|undefined} [ageHeader=null]
+		* @param {string|null|undefined} [dateHeader=null]
+		* @param {boolean} [isCors=false]
+		* @returns {number|null}
+		*/
+		static computeExpiresAt(cacheControlHeader, expiresHeader, now = Date.now(), ageHeader = null, dateHeader = null, isCors = false) {
+			const cc = ResourceCache.parseCacheControl(cacheControlHeader);
+			if (cc.noStore || cc.noCache) return null;
+			let hasValidAge = false;
+			let ageSeconds = 0;
+			if (ageHeader !== null && ageHeader !== void 0 && ageHeader !== "") {
+				const parsedAge = parseInt(String(ageHeader).trim(), 10);
+				if (!Number.isNaN(parsedAge) && parsedAge >= 0) {
+					ageSeconds = parsedAge;
+					hasValidAge = true;
+				}
+			}
+			let dateMs = NaN;
+			if (dateHeader && typeof dateHeader === "string") {
+				dateMs = Date.parse(dateHeader);
+				if (!Number.isNaN(dateMs)) {
+					const apparentAgeSeconds = Math.max(0, (now - dateMs) / 1e3);
+					if (apparentAgeSeconds > ageSeconds) ageSeconds = apparentAgeSeconds;
+				}
+			}
+			if (cc.maxAge !== null) {
+				if (isCors && !hasValidAge && Number.isNaN(dateMs)) return null;
+				return now + Math.max(0, (cc.maxAge - ageSeconds) * 1e3);
+			}
+			if (expiresHeader && typeof expiresHeader === "string") {
+				const parsedExpires = Date.parse(expiresHeader);
+				if (!Number.isNaN(parsedExpires)) {
+					if (!Number.isNaN(dateMs)) {
+						const freshnessLifetimeMs = Math.max(0, parsedExpires - dateMs);
+						return now + Math.max(0, freshnessLifetimeMs - ageSeconds * 1e3);
+					}
+					return parsedExpires;
+				}
+			}
+			return null;
+		}
+		/**
+		* Determine whether a response is allowed to be persisted based on Cache-Control.
+		*
+		* @param {string|null|undefined} cacheControlHeader
+		* @returns {boolean}
+		*/
+		static shouldStore(cacheControlHeader) {
+			return !ResourceCache.parseCacheControl(cacheControlHeader).noStore;
+		}
+		/**
+		* Evaluate a cached entry to decide whether it can be served directly,
+		* should be revalidated via ETag, or must be refetched.
+		*
+		* @param {object|null} entry
+		* @param {number} [now=Date.now()]
+		* @returns {'fresh'|'revalidate'|'stale'|'miss'}
+		*/
+		static evaluateEntry(entry, now = Date.now()) {
+			if (!entry || !entry.data || !(entry.data.byteLength > 0)) return "miss";
+			const hasEtag = typeof entry.etag === "string" && entry.etag.trim().length > 0;
+			if (ResourceCache.revalidationMode === "always-validate") return hasEtag ? "revalidate" : "stale";
+			if (entry.noCache) return hasEtag ? "revalidate" : "stale";
+			if (typeof entry.expiresAt === "number" && now < entry.expiresAt) return "fresh";
+			if (hasEtag) return "revalidate";
+			return "stale";
+		}
+		/**
+		* Check if IndexedDB is available and not disabled after an open error.
+		*
+		* @returns {boolean}
+		*/
+		static isAvailable() {
+			return !_disabled && typeof indexedDB !== "undefined" && indexedDB !== null;
+		}
+		/**
+		* Open (or return the already open) IndexedDB database.
+		* Resolves to null if IndexedDB is unavailable or fails to open.
+		*
+		* @returns {Promise<IDBDatabase|null>}
+		*/
+		static open() {
+			if (!ResourceCache.isAvailable()) return Promise.resolve(null);
+			if (_db) return Promise.resolve(_db);
+			if (_openPromise) return _openPromise;
+			_openPromise = new Promise((resolve) => {
+				let settled = false;
+				let blockedTimer = null;
+				const finish = (db) => {
+					if (settled) return;
+					settled = true;
+					if (blockedTimer) {
+						clearTimeout(blockedTimer);
+						blockedTimer = null;
+					}
+					resolve(db);
+				};
+				let request;
+				try {
+					request = indexedDB.open(ResourceCache.dbName, ResourceCache.dbVersion);
+				} catch (err) {
+					console.warn("[ResourceCache] IndexedDB unavailable:", err?.message || err);
+					_disabled = true;
+					_openPromise = null;
+					finish(null);
+					return;
+				}
+				request.onupgradeneeded = (event) => {
+					const db = event.target.result;
+					let store;
+					if (!db.objectStoreNames.contains(STORE_NAME)) store = db.createObjectStore(STORE_NAME, { keyPath: "key" });
+					else store = event.target.transaction.objectStore(STORE_NAME);
+					if (!store.indexNames.contains("byNamespace")) store.createIndex("byNamespace", "namespace", { unique: false });
+					if (!store.indexNames.contains("byCachedAt")) store.createIndex("byCachedAt", "cachedAt", { unique: false });
+					if (!store.indexNames.contains("byLastAccessed")) store.createIndex("byLastAccessed", "lastAccessed", { unique: false });
+					let parsedStore;
+					if (!db.objectStoreNames.contains(PARSED_TABLES_STORE)) parsedStore = db.createObjectStore(PARSED_TABLES_STORE, { keyPath: "key" });
+					else parsedStore = event.target.transaction.objectStore(PARSED_TABLES_STORE);
+					if (!parsedStore.indexNames.contains("byTableId")) parsedStore.createIndex("byTableId", "tableId", { unique: false });
+					if (!parsedStore.indexNames.contains("byNamespace")) parsedStore.createIndex("byNamespace", "namespace", { unique: false });
+					if (!parsedStore.indexNames.contains("byLastAccessed")) parsedStore.createIndex("byLastAccessed", "lastAccessed", { unique: false });
+					if (!db.objectStoreNames.contains(META_STORE_NAME)) db.createObjectStore(META_STORE_NAME, { keyPath: "key" });
+				};
+				request.onsuccess = (event) => {
+					const openedDb = event.target.result;
+					if (settled) {
+						try {
+							openedDb.close();
+						} catch (_e) {}
+						return;
+					}
+					_db = openedDb;
+					_db.onversionchange = () => {
+						if (_db) {
+							_db.close();
+							_db = null;
+							_openPromise = null;
+						}
+					};
+					_db.onclose = () => {
+						_db = null;
+						_openPromise = null;
+					};
+					finish(_db);
+				};
+				request.onerror = () => {
+					console.warn("[ResourceCache] Failed to open IndexedDB:", request.error?.message || request.error);
+					_disabled = true;
+					_openPromise = null;
+					finish(null);
+				};
+				request.onblocked = () => {
+					console.warn("[ResourceCache] IndexedDB open blocked by another connection");
+					if (!blockedTimer && !settled) blockedTimer = setTimeout(() => {
+						if (!settled) {
+							_openPromise = null;
+							finish(null);
+						}
+					}, BLOCKED_OPEN_TIMEOUT_MS);
+				};
+			});
+			return _openPromise;
+		}
+		/**
+		* Retrieve a cached record by normalized path and namespace.
+		*
+		* @param {string} path
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<object|null>}
+		*/
+		static async get(path, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return null;
+			const key = ResourceCache.makeKey(path, namespace);
+			try {
+				return await promisifyRequest$1(db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key)) || null;
+			} catch (err) {
+				console.warn("[ResourceCache] Read failed for", path, err?.message || err);
+				return null;
+			}
+		}
+		/**
+		* Update lastAccessed timestamp lazily to support LRU eviction without write thrashing.
+		*
+		* @param {object} entry
+		* @param {number} [now=Date.now()]
+		* @returns {Promise<void>}
+		*/
+		static async touch(entry, now = Date.now()) {
+			if (!entry || !entry.key) return;
+			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS$1) return;
+			if (_pendingWrites$1.has(entry.key)) return;
+			const db = await ResourceCache.open();
+			if (!db) return;
+			try {
+				const tx = db.transaction(STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const current = await promisifyRequest$1(store.get(entry.key));
+				if (current && current.cachedAt === entry.cachedAt) store.put({
+					...current,
+					lastAccessed: now
+				});
+				await awaitTransaction$1(tx);
+			} catch (_err) {}
+		}
+		/**
+		* Store a resource and its HTTP metadata in IndexedDB.
+		* Deduplicates concurrent writes for the same key and handles quota errors via LRU eviction.
+		*
+		* @param {string} path
+		* @param {ArrayBuffer|ArrayBufferView} data
+		* @param {object} [metadata={}]
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static set(path, data, metadata = {}, namespace = "/client/") {
+			const normalizedPath = ResourceCache.normalizePath(path);
+			if (!normalizedPath) return Promise.resolve(false);
+			const buffer = toArrayBuffer(data);
+			if (!buffer || buffer.byteLength === 0) return Promise.resolve(false);
+			if (!ResourceCache.shouldStore(metadata.cacheControl)) return Promise.resolve(false);
+			const key = ResourceCache.makeKey(normalizedPath, namespace);
+			const normalizedEtag = typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : null;
+			const existingPending = _pendingWrites$1.get(key);
+			if (existingPending && normalizedEtag && existingPending.etag === normalizedEtag) return existingPending.promise;
+			const writePromise = (async () => {
+				if (existingPending) await existingPending.promise.catch(() => {});
+				const db = await ResourceCache.open();
+				if (!db) return false;
+				const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
+				const cc = ResourceCache.parseCacheControl(metadata.cacheControl);
+				const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(metadata.cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
+				let hash = typeof metadata.hash === "string" ? metadata.hash : null;
+				if (!hash && ResourceCache.computeSha256) hash = await computeSha256Hash(buffer);
+				const record = {
+					key,
+					namespace,
+					path: normalizedPath,
+					data: buffer,
+					etag: normalizedEtag,
+					hash,
+					size: buffer.byteLength,
+					source: metadata.source || "remote",
+					lastModified: metadata.lastModified || null,
+					cacheControl: metadata.cacheControl || null,
+					expiresAt,
+					immutable: cc.immutable,
+					noCache: cc.noCache,
+					mustRevalidate: cc.mustRevalidate,
+					cachedAt: now,
+					lastAccessed: now
+				};
+				try {
+					await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
+					return true;
+				} catch (err) {
+					if (isQuotaError$1(err)) {
+						const targetBytes = Math.max(record.size * 2, 1048576);
+						if (await ResourceCache._evictOldest(db, targetBytes, key) > 0) try {
+							await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
+							return true;
+						} catch (retryErr) {
+							console.warn("[ResourceCache] Quota exceeded even after eviction for", normalizedPath, retryErr?.message || retryErr);
+							return false;
+						}
+						console.warn("[ResourceCache] Quota exceeded for", normalizedPath);
+						return false;
+					}
+					console.warn("[ResourceCache] Write failed for", normalizedPath, err?.message || err);
+					return false;
+				}
+			})();
+			const pendingEntry = {
+				promise: writePromise,
+				etag: normalizedEtag
+			};
+			_pendingWrites$1.set(key, pendingEntry);
+			writePromise.finally(() => {
+				if (_pendingWrites$1.get(key) === pendingEntry) _pendingWrites$1.delete(key);
+			});
+			return writePromise;
+		}
+		/**
+		* Refresh HTTP metadata for an existing cached resource after an HTTP 304 Not Modified response.
+		* Reads, validates, and updates (or deletes on `no-store` with byte accounting) in a single
+		* atomic readwrite transaction so evicted or replaced entries are never resurrected.
+		*
+		* @param {string} path
+		* @param {object} [metadata={}]
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static async refreshMetadata(path, metadata = {}, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const normalizedPath = ResourceCache.normalizePath(path);
+			if (!normalizedPath) return false;
+			const key = ResourceCache.makeKey(normalizedPath, namespace);
+			const expectedEtag = typeof metadata.expectedEtag === "string" && metadata.expectedEtag.trim() ? metadata.expectedEtag.trim() : null;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				let updatedOk = false;
+				const getReq = store.get(key);
+				getReq.onsuccess = () => {
+					const existing = getReq.result;
+					if (!existing) return;
+					if (expectedEtag && existing.etag !== expectedEtag) return;
+					const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
+					const cacheControl = metadata.cacheControl !== void 0 && metadata.cacheControl !== null ? metadata.cacheControl : existing.cacheControl;
+					const cc = ResourceCache.parseCacheControl(cacheControl);
+					if (cc.noStore) {
+						const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
+						store.delete(key);
+						if (metaStore && removedSize > 0) {
+							const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+							metaReq.onsuccess = () => {
+								const meta = metaReq.result;
+								if (meta && typeof meta.totalSize === "number") metaStore.put({
+									key: TOTAL_SIZE_KEY,
+									totalSize: Math.max(0, meta.totalSize - removedSize)
+								});
+							};
+						}
+						return;
+					}
+					const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
+					const updated = {
+						...existing,
+						etag: typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : existing.etag,
+						lastModified: metadata.lastModified || existing.lastModified,
+						cacheControl: cacheControl || null,
+						expiresAt,
+						immutable: cc.immutable,
+						noCache: cc.noCache,
+						mustRevalidate: cc.mustRevalidate,
+						cachedAt: now,
+						lastAccessed: now
+					};
+					store.put(updated);
+					updatedOk = true;
+				};
+				await awaitTransaction$1(tx);
+				return updatedOk;
+			} catch (err) {
+				console.warn("[ResourceCache] Failed to refresh metadata for", normalizedPath, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Delete a single cached resource.
+		*
+		* @param {string} path
+		* @param {string} [namespace='/client/']
+		* @returns {Promise<boolean>}
+		*/
+		static async delete(path, namespace = "/client/") {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const key = ResourceCache.makeKey(path, namespace);
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				const getReq = store.get(key);
+				getReq.onsuccess = () => {
+					const existing = getReq.result;
+					if (!existing) return;
+					const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
+					store.delete(key);
+					if (metaStore && removedSize > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - removedSize)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ResourceCache] Delete failed for", path, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Clear cached resources for a specific namespace, or all namespaces if omitted.
+		*
+		* @param {string|null} [namespace=null]
+		* @returns {Promise<boolean>}
+		*/
+		static async clear(namespace = null) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				if (!namespace) {
+					store.clear();
+					if (metaStore) metaStore.put({
+						key: TOTAL_SIZE_KEY,
+						totalSize: 0
+					});
+					await awaitTransaction$1(tx);
+					return true;
+				}
+				let removedBytes = 0;
+				const index = store.index("byNamespace");
+				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace;
+				const cursorReq = index.openCursor(range);
+				cursorReq.onsuccess = (event) => {
+					const cursor = event.target.result;
+					if (cursor) {
+						const val = cursor.value;
+						removedBytes += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+						cursor.delete();
+						cursor.continue();
+					} else if (metaStore && removedBytes > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - removedBytes)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ResourceCache] Clear failed:", err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Gather cache usage statistics (item count and total size in bytes).
+		*
+		* @param {string|null} [namespace=null]
+		* @returns {Promise<{available: boolean, count: number, totalSize: number, namespace: string|null}>}
+		*/
+		static async getStats(namespace = null) {
+			const db = await ResourceCache.open();
+			if (!db) return {
+				available: false,
+				count: 0,
+				totalSize: 0,
+				namespace
+			};
+			try {
+				const store = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME);
+				const source = namespace ? store.index("byNamespace") : store;
+				const range = namespace && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace || void 0;
+				let count = 0;
+				let totalSize = 0;
+				await new Promise((resolve, reject) => {
+					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							count++;
+							const val = cursor.value;
+							totalSize += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				return {
+					available: true,
+					count,
+					totalSize,
+					namespace
+				};
+			} catch (err) {
+				console.warn("[ResourceCache] getStats failed:", err?.message || err);
+				return {
+					available: false,
+					count: 0,
+					totalSize: 0,
+					namespace
+				};
+			}
+		}
+		/**
+		* Read the shared tracked total byte size from IndexedDB metadata.
+		*
+		* @returns {Promise<number|null>}
+		*/
+		static async getTrackedTotalSize() {
+			const db = await ResourceCache.open();
+			if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return null;
+			try {
+				const meta = await promisifyRequest$1(db.transaction(META_STORE_NAME, "readonly").objectStore(META_STORE_NAME).get(TOTAL_SIZE_KEY));
+				return meta && typeof meta.totalSize === "number" ? meta.totalSize : null;
+			} catch (_err) {
+				return null;
+			}
+		}
+		/**
+		* Close the IndexedDB connection and reset internal state.
+		*/
+		static close() {
+			if (_db) {
+				try {
+					_db.close();
+				} catch (_e) {}
+				_db = null;
+			}
+			_openPromise = null;
+			_disabled = false;
+			_pendingWrites$1.clear();
+		}
+		/**
+		* Atomically look up any existing record, read (or initialize) the shared byte total,
+		* evict least-recently-accessed records if `maxCacheSize` would be exceeded,
+		* write the new record, and persist the updated byte total — all in one readwrite transaction.
+		*
+		* @param {IDBDatabase} db
+		* @param {object} record
+		* @param {number} maxCacheSize
+		* @returns {Promise<void>}
+		*/
+		static async _writeWithAccounting(db, record, maxCacheSize) {
+			const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+			const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+			const store = tx.objectStore(STORE_NAME);
+			const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+			const finishWrite = (currentTotal, prevSize) => {
+				const projected = Math.max(0, currentTotal - prevSize) + record.size;
+				const commitRecord = (finalTotal) => {
+					store.put(record);
+					if (metaStore) metaStore.put({
+						key: TOTAL_SIZE_KEY,
+						totalSize: Math.max(0, finalTotal)
+					});
+				};
+				if (maxCacheSize > 0 && projected > maxCacheSize) {
+					const excess = projected - maxCacheSize;
+					let freed = 0;
+					const evictReq = store.index("byLastAccessed").openCursor();
+					evictReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor && freed < excess) {
+							const val = cursor.value;
+							if (val.key === record.key) {
+								cursor.continue();
+								return;
+							}
+							freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.delete();
+							cursor.continue();
+						} else commitRecord(projected - freed);
+					};
+				} else commitRecord(projected);
+			};
+			const existingReq = store.get(record.key);
+			existingReq.onsuccess = () => {
+				const existing = existingReq.result;
+				const prevSize = existing ? typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0 : 0;
+				if (!metaStore) {
+					finishWrite(prevSize, prevSize);
+					return;
+				}
+				const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+				metaReq.onsuccess = () => {
+					const meta = metaReq.result;
+					if (meta && typeof meta.totalSize === "number") {
+						finishWrite(meta.totalSize, prevSize);
+						return;
+					}
+					let scannedTotal = 0;
+					const scanReq = store.openCursor();
+					scanReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							const val = cursor.value;
+							scannedTotal += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+							cursor.continue();
+						} else finishWrite(scannedTotal, prevSize);
+					};
+				};
+			};
+			await awaitTransaction$1(tx);
+		}
+		/**
+		* Evict least-recently-accessed records until at least targetBytes are freed.
+		*
+		* @param {IDBDatabase} db
+		* @param {number} targetBytes
+		* @param {string|null} [excludeKey=null]
+		* @returns {Promise<number>} number of evicted bytes
+		*/
+		static async _evictOldest(db, targetBytes, excludeKey = null) {
+			let freed = 0;
+			try {
+				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
+				const store = tx.objectStore(STORE_NAME);
+				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
+				const cursorReq = store.index("byLastAccessed").openCursor();
+				cursorReq.onsuccess = (event) => {
+					const cursor = event.target.result;
+					if (cursor && freed < targetBytes) {
+						const val = cursor.value;
+						if (excludeKey && val.key === excludeKey) {
+							cursor.continue();
+							return;
+						}
+						freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
+						cursor.delete();
+						cursor.continue();
+					} else if (metaStore && freed > 0) {
+						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
+						metaReq.onsuccess = () => {
+							const meta = metaReq.result;
+							if (meta && typeof meta.totalSize === "number") metaStore.put({
+								key: TOTAL_SIZE_KEY,
+								totalSize: Math.max(0, meta.totalSize - freed)
+							});
+						};
+					}
+				};
+				await awaitTransaction$1(tx);
+			} catch (_err) {}
+			return freed;
+		}
+	};
+}));
+// src/DB/Loaders/ParsedTableCache.js
+/**
+* Serialize tracked Lua parses per VM instance so concurrent DB startup loads
+* cannot overwrite or drain each other's dependency tracker or Lua globals.
+*
+* @param {object} lua - Wasmoon Lua instance
+* @param {function(): Promise<any>} task
+* @returns {Promise<any>}
+*/
+function runSerializedForLuaVm(lua, task) {
+	if (!lua || typeof lua !== "object" && typeof lua !== "function") return task();
+	const run = (_luaVmQueues.get(lua) || Promise.resolve()).then(task, task);
+	const settled = run.then(() => void 0, () => void 0);
+	_luaVmQueues.set(lua, settled);
+	settled.finally(() => {
+		if (_luaVmQueues.get(lua) === settled) _luaVmQueues.delete(lua);
+	});
+	return run;
+}
+/**
+* Normalize an ArrayBuffer or ArrayBufferView into a Uint8Array view.
+*
+* @param {ArrayBuffer|ArrayBufferView} input
+* @returns {Uint8Array}
+*/
+function toUint8Array(input) {
+	if (input instanceof Uint8Array) return input;
+	if (input instanceof ArrayBuffer) return new Uint8Array(input);
+	if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+	return /* @__PURE__ */ new Uint8Array(0);
+}
+/**
+* Fast non-cryptographic fallback hash (64-bit split FNV-1a + byteLength)
+* used only when Web Crypto `crypto.subtle` is unavailable (e.g. plain HTTP).
+*
+* @param {Uint8Array} bytes
+* @returns {string}
+*/
+function computeFallbackHash(bytes) {
+	let h1 = 0x811c9dc5;
+	let h2 = 16777619;
+	for (let i = 0, len = bytes.length; i < len; ++i) {
+		const b = bytes[i];
+		h1 ^= b;
+		h1 = Math.imul(h1, 16777619) >>> 0;
+		h2 ^= b ^ i & 255;
+		h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+	}
+	return "fnv1a:" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0") + "-" + bytes.length;
+}
+/**
+* Compute SHA-256 hex digest for a single Uint8Array, falling back to FNV-1a.
+*
+* @param {Uint8Array} bytes
+* @returns {Promise<string>}
+*/
+async function hashSingleBuffer(bytes) {
+	try {
+		if (typeof crypto !== "undefined" && crypto && crypto.subtle && typeof crypto.subtle.digest === "function") {
+			const digest = await crypto.subtle.digest("SHA-256", bytes);
+			const out = new Uint8Array(digest);
+			let hex = "";
+			for (let i = 0; i < out.length; ++i) hex += out[i].toString(16).padStart(2, "0");
+			return "sha256:" + hex;
+		}
+	} catch (_err) {}
+	return computeFallbackHash(bytes);
+}
+/**
+* Check whether an error indicates IndexedDB storage quota exhaustion.
+*
+* @param {Error|DOMException} err
+* @returns {boolean}
+*/
+function isQuotaError(err) {
+	if (!err) return false;
+	const name = err.name || "";
+	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
+}
+/**
+* Wrap an IDBRequest in a Promise.
+*
+* @param {IDBRequest} request
+* @returns {Promise<any>}
+*/
+function promisifyRequest(request) {
+	return new Promise((resolve, reject) => {
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
+	});
+}
+/**
+* Wait for an IDBTransaction to complete or abort.
+* Captures request errors from bubbling `onerror` without rejecting early,
+* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
+*
+* @param {IDBTransaction} tx
+* @returns {Promise<void>}
+*/
+function awaitTransaction(tx) {
+	return new Promise((resolve, reject) => {
+		let capturedError = null;
+		tx.oncomplete = () => resolve();
+		tx.onerror = (event) => {
+			capturedError = event?.target?.error || tx.error || capturedError;
+		};
+		tx.onabort = () => {
+			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
+		};
+	});
+}
+var TOUCH_THROTTLE_MS, _pendingWrites, _luaVmQueues, ParsedTableCache;
+var init_ParsedTableCache = __esmMin((() => {
+	init_Configs();
+	init_Client();
+	init_LuaModuleLoader();
+	init_ResourceCache();
+	TOUCH_THROTTLE_MS = 6e4;
+	_pendingWrites = /* @__PURE__ */ new Map();
+	_luaVmQueues = /* @__PURE__ */ new WeakMap();
+	ParsedTableCache = class ParsedTableCache {
+		/**
+		* Whether parsed table caching is enabled.
+		* Also respects `ROConfig.parsedTableCache` (default: true).
+		* @var {boolean}
+		*/
+		static enabled = true;
+		/**
+		* Check if caching is active and IndexedDB is available.
+		*
+		* @returns {boolean}
+		*/
+		static isEnabled() {
+			if (!ParsedTableCache.enabled) return false;
+			if (Configs.get("parsedTableCache", true) === false) return false;
+			return ResourceCache.isAvailable();
+		}
+		/**
+		* Resolve the active namespace from runtime Configs.
+		*
+		* @returns {string}
+		*/
+		static getDefaultNamespace() {
+			return ResourceCache.buildNamespace(Configs.get("remoteClient", ""), Configs.get("cacheVersion", ""));
+		}
+		/**
+		* Normalize a source key (single filename or array of filenames).
+		*
+		* @param {string|string[]} sourceKey
+		* @returns {string}
+		*/
+		static normalizeSourceKey(sourceKey) {
+			if (Array.isArray(sourceKey)) return sourceKey.map((p) => ResourceCache.normalizePath(p).toLowerCase()).join("|");
+			return ResourceCache.normalizePath(sourceKey).toLowerCase();
+		}
+		/**
+		* Build the primary IndexedDB key for a parsed table entry.
+		* Overwriting the same key when file content changes prevents orphaned stale entries.
+		*
+		* @param {string} tableId
+		* @param {string} namespace
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @returns {string}
+		*/
+		static makeKey(tableId, namespace, sourceKey, charpage = "default") {
+			return `${tableId}::${namespace}::${ParsedTableCache.normalizeSourceKey(sourceKey)}::${charpage ? String(charpage).toLowerCase() : "default"}`;
+		}
+		/**
+		* Compute a deterministic content hash for one or more raw file buffers.
+		*
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} buffers
+		* @returns {Promise<string>}
+		*/
+		static async computeBytesHash(buffers) {
+			const list = Array.isArray(buffers) ? buffers : [buffers];
+			const parts = new Array(list.length);
+			for (let i = 0; i < list.length; ++i) parts[i] = await hashSingleBuffer(toUint8Array(list[i]));
+			return parts.join("+");
+		}
+		/**
+		* Retrieve a cached parsed table record.
+		*
+		* @param {string} tableId
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @param {string} [namespace]
+		* @returns {Promise<object|null>}
+		*/
+		static async get(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
+			const db = await ResourceCache.open();
+			if (!db) return null;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return null;
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
+			try {
+				return await promisifyRequest(db.transaction(storeName, "readonly").objectStore(storeName).get(key)) || null;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Read failed for", tableId, err?.message || err);
+				return null;
+			}
+		}
+		/**
+		* Store a parsed table payload with its source content hash and parser version.
+		*
+		* @param {object} options
+		* @param {string} options.tableId
+		* @param {string|string[]} options.sourceKey
+		* @param {string} [options.charpage='default']
+		* @param {string} options.hash
+		* @param {any} options.payload
+		* @param {number} [options.parserVersion=1]
+		* @param {string} [options.namespace]
+		* @param {Array<{path: string, hash: string}>} [options.dependencies=[]]
+		* @returns {Promise<boolean>}
+		*/
+		static set({ tableId, sourceKey, charpage = "default", hash, payload, parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), dependencies = [] }) {
+			if (!tableId || !hash || payload === void 0) return Promise.resolve(false);
+			const normalizedSource = ParsedTableCache.normalizeSourceKey(sourceKey);
+			const cp = charpage ? String(charpage).toLowerCase() : "default";
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, cp);
+			const existingPending = _pendingWrites.get(key);
+			if (existingPending && existingPending.hash === hash) return existingPending.promise;
+			const writePromise = (async () => {
+				if (existingPending) await existingPending.promise.catch(() => {});
+				const db = await ResourceCache.open();
+				if (!db) return false;
+				const storeName = ResourceCache.parsedTablesStoreName;
+				if (!db.objectStoreNames.contains(storeName)) return false;
+				const now = Date.now();
+				const record = {
+					key,
+					tableId,
+					namespace,
+					sourceKey: normalizedSource,
+					charpage: cp,
+					parserVersion,
+					hash,
+					dependencies: Array.isArray(dependencies) ? dependencies : [],
+					cachedAt: now,
+					lastAccessed: now,
+					payload
+				};
+				try {
+					await ParsedTableCache._putRecord(db, storeName, record);
+					return true;
+				} catch (err) {
+					if (isQuotaError(err)) {
+						if (await ParsedTableCache._evictOldest(db, storeName, 5) > 0) try {
+							await ParsedTableCache._putRecord(db, storeName, record);
+							return true;
+						} catch (retryErr) {
+							console.warn("[ParsedTableCache] Quota exceeded even after eviction for", tableId, retryErr?.message || retryErr);
+							return false;
+						}
+						console.warn("[ParsedTableCache] Quota exceeded for", tableId);
+						return false;
+					}
+					console.warn("[ParsedTableCache] Write failed for", tableId, err?.message || err);
+					return false;
+				}
+			})();
+			const pendingEntry = {
+				promise: writePromise,
+				hash
+			};
+			_pendingWrites.set(key, pendingEntry);
+			writePromise.finally(() => {
+				if (_pendingWrites.get(key) === pendingEntry) _pendingWrites.delete(key);
+			});
+			return writePromise;
+		}
+		/**
+		* Declarative cache-or-parse helper designed for any DB table loader.
+		*
+		* @param {object} options
+		* @param {string} options.tableId - Logical table identifier (e.g. 'itemInfo')
+		* @param {string|string[]} options.sourceKey - Source file path(s)
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers - Raw file bytes
+		* @param {string} [options.charpage='default'] - Encoding used while parsing
+		* @param {number} [options.parserVersion=1] - Bump when parser output schema changes
+		* @param {string} [options.namespace] - Cache namespace (defaults to remoteClient + cacheVersion)
+		* @param {function(): Promise<any>|any} options.parse - Parser callback invoked on cache miss
+		* @param {function(any): boolean} [options.shouldCache] - Optional predicate; returning false skips caching and removes any stale entry
+		* @param {function(): Promise<Array<{path: string, hash: string}>>|Array<{path: string, hash: string}>} [options.getDependencies] - Optional resolver returning tracked dependency hashes after parse
+		* @param {function(Array<{path: string, hash: string}>): Promise<boolean>|boolean} [options.validateDependencies] - Optional validator checked before serving a cached entry that has dependencies
+		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
+		*/
+		static async getOrParse({ tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache, getDependencies, validateDependencies }) {
+			if (!ParsedTableCache.isEnabled()) return {
+				data: await parse(),
+				fromCache: false,
+				hash: null
+			};
+			let hash = null;
+			try {
+				hash = await ParsedTableCache.computeBytesHash(buffers);
+				const cached = await ParsedTableCache.get(tableId, sourceKey, charpage, namespace);
+				if (cached && cached.hash === hash && cached.parserVersion === parserVersion && cached.payload !== void 0) {
+					let depsValid = true;
+					if (Array.isArray(cached.dependencies) && cached.dependencies.length > 0) {
+						if (typeof validateDependencies !== "function") depsValid = false;
+						else depsValid = Boolean(await validateDependencies(cached.dependencies));
+					}
+					if (depsValid) {
+						ParsedTableCache._touch(cached);
+						return {
+							data: cached.payload,
+							fromCache: true,
+							hash
+						};
+					}
+				}
+			} catch (err) {
+				console.warn("[ParsedTableCache] Lookup failed, falling back to parser:", err?.message || err);
+			}
+			const data = await parse();
+			if (!(typeof shouldCache === "function" ? !!shouldCache(data) : true)) ParsedTableCache.delete(tableId, sourceKey, charpage, namespace);
+			else if (hash && data !== null && data !== void 0) {
+				let dependencies = [];
+				if (typeof getDependencies === "function") try {
+					const resolvedDeps = await getDependencies();
+					if (Array.isArray(resolvedDeps)) dependencies = resolvedDeps;
+				} catch (_err) {
+					dependencies = [];
+				}
+				ParsedTableCache.set({
+					tableId,
+					sourceKey,
+					charpage,
+					hash,
+					payload: data,
+					parserVersion,
+					namespace,
+					dependencies
+				});
+			}
+			return {
+				data,
+				fromCache: false,
+				hash
+			};
+		}
+		/**
+		* Load raw bytes for a tracked Lua dependency path (VFS or remote URL).
+		*
+		* @param {string} depPath
+		* @returns {Promise<Uint8Array|null>}
+		*/
+		static async loadLuaDependencyBytes(depPath) {
+			if (!depPath) return null;
+			if (LuaModuleLoader.isRemoteUrl(depPath)) try {
+				return await LuaModuleLoader.loadCandidateData(depPath);
+			} catch (_err) {
+				return null;
+			}
+			return new Promise((resolve) => {
+				Client.loadFile(depPath, (file) => {
+					if (!file) {
+						resolve(null);
+						return;
+					}
+					const bytes = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
+					resolve(bytes && bytes.byteLength > 0 ? bytes : null);
+				}, () => resolve(null));
+			});
+		}
+		/**
+		* Build a fingerprint of the active LuaModuleLoader search configuration.
+		*
+		* @returns {string}
+		*/
+		static getLuaSearchConfigFingerprint() {
+			const paths = LuaModuleLoader.getSearchPaths();
+			const remoteBase = Configs.get("luaRemoteBaseUrl", "") || "";
+			return `${paths.join(";")}|${remoteBase}`;
+		}
+		static runSerializedForLuaVm(lua, task) {
+			return runSerializedForLuaVm(lua, task);
+		}
+		/**
+		* Convenience wrapper around `getOrParse` for Lua `.lub`/`.lua` table loaders.
+		* Automatically tracks resolved and missing Lua module/file lookups via `LuaModuleLoader`
+		* during `parse()`, and revalidates search configuration, candidate priority order,
+		* and winning-file hashes on subsequent cache lookups.
+		*
+		* @param {object} options
+		* @param {object} options.lua - Wasmoon Lua instance
+		* @param {string} options.tableId
+		* @param {string|string[]} options.sourceKey
+		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers
+		* @param {string} [options.charpage='default']
+		* @param {number} [options.parserVersion=1]
+		* @param {string} [options.namespace]
+		* @param {function(): Promise<any>|any} options.parse
+		* @param {function(any): boolean} [options.shouldCache]
+		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
+		*/
+		static async getOrParseLua({ lua, tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache }) {
+			let trackedDependencies = [];
+			let hasUntrackedDeps = false;
+			return ParsedTableCache.getOrParse({
+				tableId,
+				sourceKey,
+				buffers,
+				charpage,
+				parserVersion,
+				namespace,
+				shouldCache: (data) => {
+					if (hasUntrackedDeps) return false;
+					return typeof shouldCache === "function" ? !!shouldCache(data) : true;
+				},
+				getDependencies: () => trackedDependencies,
+				validateDependencies: async (deps) => {
+					const currentSearchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
+					for (let i = 0; i < deps.length; ++i) {
+						const dep = deps[i];
+						if (!dep || !dep.target) return false;
+						if (dep.searchConfig !== void 0 && dep.searchConfig !== currentSearchConfig) return false;
+						const searchPathOverride = dep.searchPath ?? void 0;
+						const candidates = dep.kind === "file" ? LuaModuleLoader.resolveFileCandidates(dep.target, searchPathOverride) : LuaModuleLoader.resolveCandidates(dep.target, searchPathOverride);
+						let currentWinner = null;
+						let currentBytes = null;
+						for (let c = 0; c < candidates.length; ++c) {
+							const bytes = await ParsedTableCache.loadLuaDependencyBytes(candidates[c]);
+							if (bytes) {
+								currentWinner = candidates[c];
+								currentBytes = bytes;
+								break;
+							}
+						}
+						if (currentWinner !== dep.resolvedPath) return false;
+						if (currentWinner !== null) {
+							if (!dep.hash || !currentBytes) return false;
+							if (await ParsedTableCache.computeBytesHash(currentBytes) !== dep.hash) return false;
+						}
+					}
+					return true;
+				},
+				parse: () => runSerializedForLuaVm(lua, async () => {
+					const searchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
+					hasUntrackedDeps = false;
+					LuaModuleLoader.startDependencyTracking(lua);
+					try {
+						return await parse();
+					} finally {
+						const { lookups, untracked } = LuaModuleLoader.stopDependencyTracking(lua);
+						hasUntrackedDeps = untracked;
+						if (!untracked && lookups.length > 0) {
+							const recorded = [];
+							for (let i = 0; i < lookups.length; ++i) {
+								const dep = lookups[i];
+								const depHash = dep.resolvedPath && dep.bytes ? await ParsedTableCache.computeBytesHash(dep.bytes) : null;
+								recorded.push({
+									kind: dep.kind || "module",
+									target: dep.target,
+									searchPath: dep.searchPath ?? null,
+									resolvedPath: dep.resolvedPath || null,
+									hash: depHash,
+									searchConfig
+								});
+							}
+							trackedDependencies = recorded;
+						} else trackedDependencies = [];
+					}
+				})
+			});
+		}
+		/**
+		* Wait for all in-flight background writes to complete (useful for tests/diagnostics).
+		*
+		* @returns {Promise<void>}
+		*/
+		static async flush() {
+			if (_pendingWrites.size === 0) return;
+			await Promise.allSettled(Array.from(_pendingWrites.values(), (entry) => entry.promise));
+		}
+		/**
+		* Delete a single cached parsed table entry.
+		*
+		* @param {string} tableId
+		* @param {string|string[]} sourceKey
+		* @param {string} [charpage='default']
+		* @param {string} [namespace]
+		* @returns {Promise<boolean>}
+		*/
+		static async delete(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return false;
+			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				tx.objectStore(storeName).delete(key);
+				await awaitTransaction(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Delete failed for", tableId, err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Clear cached parsed tables for a specific tableId, or all parsed tables if omitted.
+		* Never touches the raw `resources` store.
+		*
+		* @param {string|null} [tableId=null]
+		* @returns {Promise<boolean>}
+		*/
+		static async clear(tableId = null) {
+			const db = await ResourceCache.open();
+			if (!db) return false;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return false;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const store = tx.objectStore(storeName);
+				if (!tableId) {
+					store.clear();
+					await awaitTransaction(tx);
+					return true;
+				}
+				const index = store.index("byTableId");
+				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId;
+				await new Promise((resolve, reject) => {
+					const cursorReq = index.openCursor(range);
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							cursor.delete();
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				await awaitTransaction(tx);
+				return true;
+			} catch (err) {
+				console.warn("[ParsedTableCache] Clear failed:", err?.message || err);
+				return false;
+			}
+		}
+		/**
+		* Retrieve parsed table cache statistics.
+		*
+		* @param {string|null} [tableId=null]
+		* @returns {Promise<{available: boolean, count: number, tableId: string|null}>}
+		*/
+		static async getStats(tableId = null) {
+			const db = await ResourceCache.open();
+			if (!db) return {
+				available: false,
+				count: 0,
+				tableId
+			};
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return {
+				available: false,
+				count: 0,
+				tableId
+			};
+			try {
+				const store = db.transaction(storeName, "readonly").objectStore(storeName);
+				const source = tableId ? store.index("byTableId") : store;
+				const range = tableId && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId || void 0;
+				let count = 0;
+				await new Promise((resolve, reject) => {
+					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor) {
+							count++;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
+				});
+				return {
+					available: true,
+					count,
+					tableId
+				};
+			} catch (err) {
+				console.warn("[ParsedTableCache] getStats failed:", err?.message || err);
+				return {
+					available: false,
+					count: 0,
+					tableId
+				};
+			}
+		}
+		/**
+		* Lazily update lastAccessed timestamp for LRU eviction.
+		*
+		* @param {object} entry
+		* @param {number} [now=Date.now()]
+		* @returns {Promise<void>}
+		*/
+		static async _touch(entry, now = Date.now()) {
+			if (!entry || !entry.key) return;
+			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS) return;
+			if (_pendingWrites.has(entry.key)) return;
+			const db = await ResourceCache.open();
+			if (!db) return;
+			const storeName = ResourceCache.parsedTablesStoreName;
+			if (!db.objectStoreNames.contains(storeName)) return;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const store = tx.objectStore(storeName);
+				const current = await promisifyRequest(store.get(entry.key));
+				if (current && current.hash === entry.hash) store.put({
+					...current,
+					lastAccessed: now
+				});
+				await awaitTransaction(tx);
+			} catch (_err) {}
+		}
+		static async _putRecord(db, storeName, record) {
+			const tx = db.transaction(storeName, "readwrite");
+			tx.objectStore(storeName).put(record);
+			await awaitTransaction(tx);
+		}
+		static async _evictOldest(db, storeName, maxEntries) {
+			let evicted = 0;
+			try {
+				const tx = db.transaction(storeName, "readwrite");
+				const index = tx.objectStore(storeName).index("byLastAccessed");
+				await new Promise((resolve, reject) => {
+					const cursorReq = index.openCursor();
+					cursorReq.onsuccess = (event) => {
+						const cursor = event.target.result;
+						if (cursor && evicted < maxEntries) {
+							cursor.delete();
+							evicted++;
+							cursor.continue();
+						} else resolve();
+					};
+					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Eviction cursor failed"));
+				});
+				await awaitTransaction(tx);
+			} catch (_err) {}
+			return evicted;
+		}
+	};
+}));
 // src/DB/Effects/MapSkyData.js
 function fetchFile$7(path) {
 	return new Promise((resolve) => {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
-}
-async function createVm$11() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
 }
 /**
 * Read the dump made by the lua above
@@ -107794,13 +111857,13 @@ async function createVm$11() {
 * @param {string} text
 * @returns {Object<string, object>}
 */
-function parseDump$1(text) {
-	const out = {};
+function parseSkyData(text) {
+	const result = {};
 	for (const line of text.split("\n")) {
 		if (!line) continue;
-		const [name, exists, color, fog, star, clouds, old] = line.split("|");
-		out[name.toLowerCase()] = {
-			exists: exists === "1",
+		const [name, exist, color, fog, star, clouds, old] = line.split("|");
+		result[name.toLowerCase()] = {
+			exists: exist === "1",
 			backgroundColor: color.split(",").map(Number),
 			backgroundFog: fog === "1",
 			stars: star === "1",
@@ -107813,31 +111876,93 @@ function parseDump$1(text) {
 			oldClouds: old ? old.split(",").map(Number).filter((id) => id !== -1) : []
 		};
 	}
+	return result;
+}
+/**
+* JS translation of the .lub accessors (IsExistMapSkyData, GetBackgroundColor,
+* IsBackGroundFog, IsDrawStar, GetCloudTypeNum/GetCloudInfo,
+* GetOldCloudTypeNum/GetOldCloudInfo), reading a plain MapSkyData-shaped table.
+*
+* Used as fallback when mapskydata.lub is missing or fails to run — the built-in
+* table in WeatherEffect.js is the same data converted from the official file.
+*
+* Note: the official GetCloudInfo returns Alpha_Dec_Time_Extra in the
+* fadeInRange slot (kRO bug). Reading the table directly we use the correct
+* Alpha_Inc_Time_Extra, matching what SkySim consumes.
+*
+* @param {Object<string, object>} table
+* @returns {Object<string, object>} same shape as parseSkyData()
+*/
+function readSkyTable(table) {
+	const out = {};
+	for (const [name, data] of Object.entries(table)) {
+		if (!data || typeof data !== "object") continue;
+		const bg = Array.isArray(data.BG_Color) ? data.BG_Color : [
+			0,
+			0,
+			0
+		];
+		const clouds = (data.Cloud_Effect || []).map((c) => ({
+			count: Number(c.Num) || 0,
+			range: Number(c.CullDist) || 0,
+			red: Number(c.Color && c.Color[0]) || 0,
+			green: Number(c.Color && c.Color[1]) || 0,
+			blue: Number(c.Color && c.Color[2]) || 0,
+			scaleBase: Number(c.Size) || 0,
+			scaleRange: Number(c.Size_Extra) || 0,
+			scaleAmplitude: Number(c.Expand_Rate) || 0,
+			fadeInBase: Number(c.Alpha_Inc_Time) || 0,
+			fadeInRange: Number(c.Alpha_Inc_Time_Extra) || 0,
+			fadeInStep: Number(c.Alpha_Inc_Speed) || 0,
+			fadeOutBase: Number(c.Alpha_Dec_Time) || 0,
+			fadeOutRange: Number(c.Alpha_Dec_Time_Extra) || 0,
+			fadeOutStep: Number(c.Alpha_Dec_Speed) || 0,
+			height: Number(c.Height) || 0,
+			heightRange: Number(c.Height_Extra) || 0,
+			renderFlag: Number(c.Render_Flag) || 0
+		}));
+		out[name.toLowerCase()] = {
+			exists: true,
+			backgroundColor: bg.map(Number),
+			backgroundFog: Boolean(data.BG_Fog),
+			stars: Boolean(data.Star_Effect),
+			clouds,
+			oldClouds: (data.Old_Cloud_Effect || []).map(Number).filter((id) => !Number.isNaN(id))
+		};
+	}
 	return out;
 }
 /**
 * Load the sky table
 *
 * @param {string} luaPath - DB.LUA_PATH
-* @param {object} [vm] - lua engine, a new one by default
 */
-async function load$9(luaPath, vm) {
+async function load$9(luaPath) {
 	const path = luaPath + "mapskydata/mapskydata.lub";
 	const data = await fetchFile$7(path);
-	if (!data) return false;
-	vm = vm || await createVm$11();
-	vm.mountFile(path, data);
-	try {
-		await vm.doFile(path);
-		let text = await vm.doString(DUMP$1);
-		if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
-		Object.assign(skies, parseDump$1(String(text)));
+	if (!data) {
+		Object.assign(skies, readSkyTable(Weather.sky));
 		loaded$2 = true;
-	} catch (error) {
-		console.warn("[MapSkyData] ", error);
-	} finally {
-		vm.unmountFile(path);
+		return true;
 	}
+	await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+		lua.mountFile(path, data);
+		try {
+			await lua.doFile(path);
+			let text = await lua.doString(SERIALIZE_SKY_TABLE);
+			if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
+			Object.assign(skies, parseSkyData(String(text)));
+			loaded$2 = true;
+		} catch (error) {
+			console.warn("[MapSkyData] lua failed, using built-in table: ", error);
+			Object.assign(skies, readSkyTable(Weather.sky));
+			loaded$2 = true;
+		} finally {
+			try {
+				lua.unmountFile(path);
+			} catch (_err) {}
+		}
+	});
 	return loaded$2;
 }
 /**
@@ -107858,10 +111983,12 @@ function get$3(mapname) {
 function names$1() {
 	return Object.keys(skies);
 }
-var skies, loaded$2, CLOUD_FIELDS, DUMP$1, MapSkyData_default;
+var skies, loaded$2, CLOUD_FIELDS, SERIALIZE_SKY_TABLE, MapSkyData_default;
 var init_MapSkyData = __esmMin((() => {
 	init_Client();
-	init_preload_helper();
+	init_WeatherEffect();
+	init_LuaRuntime();
+	init_ParsedTableCache();
 	skies = {};
 	loaded$2 = false;
 	CLOUD_FIELDS = [
@@ -107883,36 +112010,44 @@ var init_MapSkyData = __esmMin((() => {
 		"heightRange",
 		"renderFlag"
 	];
-	DUMP$1 = `
-local lines = {}
-local function b(v) if v then return 1 end return 0 end
-for name in pairs(MapSkyData) do
-	local exists = IsExistMapSkyData(name)
-	local r, g, bl = GetBackgroundColor(name)
-	local fog = IsBackGroundFog(name)
-	local star = IsDrawStar(name)
-	local clouds = {}
-	for i = 1, (GetCloudTypeNum(name) or 0) do
-		local v = { GetCloudInfo(name, i) }
-		for k = 1, 17 do
-			if type(v[k]) == 'boolean' then v[k] = b(v[k]) end
-			v[k] = tostring(v[k] or 0)
+	SERIALIZE_SKY_TABLE = `
+	local lines = {}
+	local function boolCheck(v) if v then return 1 end return 0 end
+	local function call(fn, ...)
+		if type(fn) ~= 'function' then return nil end
+		local results = { pcall(fn, ...) }
+		if not results[1] then return nil end
+		return unpack(results, 2, 18)
+	end
+	if type(IsExistMapSkyData) ~= 'function' or type(GetBackgroundColor) ~= 'function' or type(IsBackGroundFog) ~= 'function' or type(IsDrawStar) ~= 'function' or type(GetCloudTypeNum) ~= 'function' or type(GetCloudInfo) ~= 'function' or type(GetOldCloudInfo) ~= 'function' or type(GetOldCloudTypeNum) ~= 'function' then
+		error('mapskydata api missing')
+	end
+	for name in pairs(MapSkyData) do
+		local exists = call(IsExistMapSkyData, name)
+		local red, green, blue = call(GetBackgroundColor, name)
+		local fog = call(IsBackGroundFog, name)
+		local star = call(IsDrawStar, name)
+		local clouds = {}
+		for i = 1, (call(GetCloudTypeNum, name) or 0) do
+			local cloudInfo = { call(GetCloudInfo, name, i) }
+			for k = 1, 17 do
+				if type(cloudInfo[k]) == 'boolean' then cloudInfo[k] = boolCheck(cloudInfo[k]) end
+				cloudInfo[k] = tostring(cloudInfo[k] or 0)
+			end
+			clouds[#clouds + 1] = table.concat(cloudInfo, ',', 1, 17)
 		end
-		clouds[#clouds + 1] = table.concat(v, ',', 1, 17)
+		local old = {}
+		for i = 1, (call(GetOldCloudTypeNum, name) or 0) do
+			old[#old + 1] = tostring(call(GetOldCloudInfo, name, i) or -1)
+		end
+		lines[#lines + 1] = table.concat({ name, 1, tostring(red or 0) .. ',' .. tostring(green or 0) .. ',' .. tostring(blue or 0), boolCheck(fog), boolCheck(star), table.concat(clouds, ';'), table.concat(old, ',') }, '|')
 	end
-	local old = {}
-	for i = 1, (GetOldCloudTypeNum(name) or 0) do
-		old[#old + 1] = tostring(GetOldCloudInfo(name, i) or -1)
-	end
-	lines[#lines + 1] = table.concat({ name, b(exists), tostring(r or 0) .. ',' .. tostring(g or 0) .. ',' .. tostring(bl or 0),
-		b(fog), b(star), table.concat(clouds, ';'), table.concat(old, ',') }, '|')
-end
-return table.concat(lines, '\\n')
+	return table.concat(lines, '\\n')
 `;
 	MapSkyData_default = {
 		load: load$9,
 		get: get$3,
-		parseDump: parseDump$1,
+		parseSkyData,
 		names: names$1
 	};
 }));
@@ -107923,26 +112058,27 @@ function fetchFile$6(path) {
 	});
 }
 /**
-* Run one lua file in the shared VM
+* Run one lua buffer in the shared VM
 *
 * @returns {Promise<boolean>} whether it ran
 */
-async function runFile$1(vm, path) {
-	const data = await fetchFile$6(path);
+async function runBuffer$1(path, data) {
 	if (!data) return false;
-	vm.mountFile(path, data);
+	lua.mountFile(path, data);
 	try {
-		await vm.doFile(path);
+		await lua.doFile(path);
 		return true;
 	} catch (error) {
 		console.warn(`[RobeLayer] ${path}: `, error);
 		return false;
 	} finally {
-		vm.unmountFile(path);
+		try {
+			lua.unmountFile(path);
+		} catch (_err) {}
 	}
 }
 function getFunction(vm, name) {
-	const value = vm.global.get(name);
+	const value = lua.global.get(name);
 	return typeof value === "function" ? value : null;
 }
 /**
@@ -107951,10 +112087,10 @@ function getFunction(vm, name) {
 * @param {object} vm - wasmoon engine with the files already run
 * @param {boolean} useNew - the `_New_` files loaded
 */
-function bind$2(vm, useNew) {
-	const onTop = getFunction(vm, useNew ? "_New_DrawOnTop" : "DrawOnTop");
-	const isTop = getFunction(vm, "IsTopLayer");
-	const priority = vm.global.get("TB_Layer_Priority");
+function bind$2(useNew) {
+	const onTop = getFunction(lua, useNew ? "_New_DrawOnTop" : "DrawOnTop");
+	const isTop = getFunction(lua, "IsTopLayer");
+	const priority = lua.global.get("TB_Layer_Priority");
 	const isHelm = priority && typeof priority.IsHelmRobe === "function" ? priority.IsHelmRobe : null;
 	state$2.drawOnTop = onTop;
 	state$2.isTopLayer = isTop;
@@ -107962,16 +112098,6 @@ function bind$2(vm, useNew) {
 	state$2.onTopCache.clear();
 	state$2.topCache.clear();
 	state$2.helmCache.clear();
-}
-async function createVm$10() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
 }
 /**
 * Forget the last server's lua: no placement (the caller's own guess) and no robe alpha
@@ -107989,37 +112115,49 @@ function reset$4() {
 * Load the robe layer lua, in the client's order
 *
 * @param {string} luaPath - DB.LUA_PATH
-* @param {object} [vm] - lua engine, a new one by default
+* @param {function} onEnd - callback to invoke when loading is complete
 */
-async function load$8(luaPath, vm) {
+async function load$8(luaPath, onEnd) {
 	reset$4();
-	vm = vm || await createVm$10();
-	for (const file of DATA_FILES) await runFile$1(vm, luaPath + file);
-	const useNew = await runFile$1(vm, luaPath + "spreditinfo/_new_2dlayerdir_f.lub");
-	if (useNew) for (const file of NEW_FILES) await runFile$1(vm, luaPath + file);
-	bind$2(vm, useNew);
-	for (const file of ALPHA_FILES) await runFile$1(vm, luaPath + file);
-	await loadRobeAlpha(vm);
+	const newIndexPath = luaPath + "spreditinfo/_new_2dlayerdir_f.lub";
+	const [dataBuffers, newIndexBuffer, alphaBuffers] = await Promise.all([
+		Promise.all(DATA_FILES.map((file) => fetchFile$6(luaPath + file))),
+		fetchFile$6(newIndexPath),
+		Promise.all(ALPHA_FILES.map((file) => fetchFile$6(luaPath + file)))
+	]);
+	const newBuffers = newIndexBuffer ? await Promise.all(NEW_FILES.map((file) => fetchFile$6(luaPath + file))) : [];
+	await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+		for (let i = 0; i < DATA_FILES.length; i++) await runBuffer$1(luaPath + DATA_FILES[i], dataBuffers[i]);
+		const useNew = await runBuffer$1(newIndexPath, newIndexBuffer);
+		if (useNew) for (let i = 0; i < NEW_FILES.length; i++) await runBuffer$1(luaPath + NEW_FILES[i], newBuffers[i]);
+		bind$2(useNew);
+		for (let i = 0; i < ALPHA_FILES.length; i++) await runBuffer$1(luaPath + ALPHA_FILES[i], alphaBuffers[i]);
+		await readRobeAlpha(onEnd);
+	});
 	return !!state$2.drawOnTop;
+}
+async function readRobeAlpha(onEnd) {
+	state$2.robeAlpha.clear();
+	try {
+		if (!getFunction(lua, "querytransparentiteminfo")) return;
+		await lua.doString("local t = {} for i = 1, 999 do local r, a, b, p = querytransparentiteminfo(i) if not r or r == 0 then break end t[#t + 1] = r .. ',' .. a .. ',' .. b .. ',' .. p end __ROBE_ALPHA = table.concat(t, ' ')");
+		let list = lua.global.get("__ROBE_ALPHA");
+		if (list instanceof Uint8Array) list = new TextDecoder().decode(list);
+		setRobeAlpha(String(list || ""));
+	} catch (error) {
+		console.warn("[RobeLayer] querytransparentiteminfo", error);
+	} finally {
+		if (typeof onEnd === "function") onEnd();
+	}
 }
 /**
 * CSession::LoadRobeAlpha: indexes 1 to 999 until one gives robe 0. Lua gives the four values at once (a JS call
 * of a lua function keeps only the first), so the list is read in lua.
 *
-* @param {object} vm
+* @param {function} onEnd - callback to invoke when loading is complete
 */
-async function loadRobeAlpha(vm) {
-	state$2.robeAlpha.clear();
-	if (!getFunction(vm, "querytransparentiteminfo")) return;
-	try {
-		await vm.doString("local t = {} for i = 1, 999 do local r, a, b, p = querytransparentiteminfo(i) if not r or r == 0 then break end t[#t + 1] = r .. ',' .. a .. ',' .. b .. ',' .. p end __ROBE_ALPHA = table.concat(t, ' ')");
-	} catch (error) {
-		console.warn("[RobeLayer] querytransparentiteminfo", error);
-		return;
-	}
-	let list = vm.global.get("__ROBE_ALPHA");
-	if (list instanceof Uint8Array) list = new TextDecoder().decode(list);
-	setRobeAlpha(String(list || ""));
+async function loadRobeAlpha(onEnd) {
+	return ParsedTableCache.runSerializedForLuaVm(lua, () => readRobeAlpha(onEnd));
 }
 /**
 * @param {string} list "robe,from,to,period" records separated by spaces
@@ -108112,7 +112250,8 @@ function placement(robe, sex, job, action, frame, dead) {
 var DATA_FILES, NEW_FILES, ALPHA_FILES, state$2, RobeLayer_default;
 var init_RobeLayer = __esmMin((() => {
 	init_Client();
-	init_preload_helper();
+	init_LuaRuntime();
+	init_ParsedTableCache();
 	DATA_FILES = [
 		"skillinfoz/jobinheritlist.lub",
 		"datainfo/accessoryid.lub",
@@ -108162,16 +112301,6 @@ function fetchFile$5(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$9() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * Forget the last server's offsets
 */
@@ -108192,26 +112321,29 @@ function setOffsets(list) {
 * Load the lua and read every view it lists, for the eight directions and both sexes
 *
 * @param {string} luaPath - DB.LUA_PATH
-* @param {object} [vm] - lua engine, a new one by default
 * @return {Promise<number>} the offsets read
 */
-async function load$7(luaPath, vm) {
+async function load$7(luaPath) {
 	reset$3();
-	vm = vm || await createVm$9();
-	for (const file of FILES$5) {
-		const data = await fetchFile$5(luaPath + file);
-		if (!data) return 0;
-		vm.mountFile(file, data);
-		try {
-			await vm.doFile(file);
-		} finally {
-			vm.unmountFile(file);
+	const buffers = await Promise.all(FILES$5.map((file) => fetchFile$5(luaPath + file)));
+	if (buffers.some((data) => !data)) return 0;
+	await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+		for (let i = 0; i < FILES$5.length; i++) {
+			const file = FILES$5[i];
+			lua.mountFile(file, buffers[i]);
+			try {
+				await lua.doFile(file);
+			} finally {
+				try {
+					lua.unmountFile(file);
+				} catch (_err) {}
+			}
 		}
-	}
-	await vm.doString("local t, seen = {}, {} for _, e in ipairs(OffsetItemPos.Doram or {}) do local c = e.ClassNum if c and not seen[c] then seen[c] = true for d = 0, 7 do for s = 0, 1 do local x, y = OffsetItemPos_GetOffsetForDoram(c, d, s) t[#t + 1] = c .. ',' .. d .. ',' .. s .. ',' .. (tonumber(x) or 0) .. ',' .. (tonumber(y) or 0) end end end end __DORAM_ITEM_OFFSET = table.concat(t, ' ')");
-	let list = vm.global.get("__DORAM_ITEM_OFFSET");
-	if (list instanceof Uint8Array) list = new TextDecoder().decode(list);
-	setOffsets(String(list || ""));
+		await lua.doString("local t, seen = {}, {} for _, e in ipairs(OffsetItemPos.Doram or {}) do local c = e.ClassNum if c and not seen[c] then seen[c] = true for d = 0, 7 do for s = 0, 1 do local x, y = OffsetItemPos_GetOffsetForDoram(c, d, s) t[#t + 1] = c .. ',' .. d .. ',' .. s .. ',' .. (tonumber(x) or 0) .. ',' .. (tonumber(y) or 0) end end end end __DORAM_ITEM_OFFSET = table.concat(t, ' ')");
+		let list = lua.global.get("__DORAM_ITEM_OFFSET");
+		if (list instanceof Uint8Array) list = new TextDecoder().decode(list);
+		setOffsets(String(list || ""));
+	});
 	return offsets.size;
 }
 /**
@@ -108237,7 +112369,8 @@ function offset(view, direction, sex) {
 var FILES$5, offsets, DoramItemOffset_default;
 var init_DoramItemOffset = __esmMin((() => {
 	init_Client();
-	init_preload_helper();
+	init_LuaRuntime();
+	init_ParsedTableCache();
 	FILES$5 = ["offsetitempos/offsetitempos_f.lub", "offsetitempos/offsetitempos.lub"];
 	offsets = /* @__PURE__ */ new Map();
 	DoramItemOffset_default = {
@@ -108611,16 +112744,6 @@ function fetchFile$4(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$8() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 function parsePairs(text, out) {
 	for (const pair of text.split(",")) {
 		const at = pair.indexOf("=");
@@ -108665,34 +112788,36 @@ function reset$2() {
 * Load the tables
 *
 * @param {string} luaPath - DB.LUA_PATH
-* @param {object} [vm] - lua engine, a new one by default
 */
-async function load$6(luaPath, vm) {
+async function load$6(luaPath) {
 	reset$2();
 	const files = await Promise.all(FILES$4.map((name) => fetchFile$4(luaPath + name)));
 	if (!files[4] || !files[5]) return false;
-	vm = vm || await createVm$8();
-	const mounted = [];
-	try {
-		for (let i = 0; i < FILES$4.length; i++) {
-			if (!files[i]) continue;
-			const path = luaPath + FILES$4[i];
-			vm.mountFile(path, files[i]);
-			mounted.push(path);
-			try {
-				await vm.doFile(path);
-			} catch (error) {
-				console.warn("[ShadowFactor] " + FILES$4[i], error);
+	await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+		const mounted = [];
+		try {
+			for (let i = 0; i < FILES$4.length; i++) {
+				if (!files[i]) continue;
+				const path = luaPath + FILES$4[i];
+				lua.mountFile(path, files[i]);
+				mounted.push(path);
+				try {
+					await lua.doFile(path);
+				} catch (error) {
+					console.warn("[ShadowFactor] " + FILES$4[i], error);
+				}
 			}
+			let text = await lua.doString(DUMP);
+			if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
+			apply$1(parseDump(text));
+		} catch (error) {
+			console.warn("[ShadowFactor] ", error);
+		} finally {
+			for (const path of mounted) try {
+				lua.unmountFile(path);
+			} catch (_err) {}
 		}
-		let text = await vm.doString(DUMP);
-		if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
-		apply$1(parseDump(text));
-	} catch (error) {
-		console.warn("[ShadowFactor] ", error);
-	} finally {
-		mounted.forEach((path) => vm.unmountFile(path));
-	}
+	});
 	return loaded$1;
 }
 /**
@@ -108710,7 +112835,8 @@ var FILES$4, DUMP, factors, radii, loaded$1, ShadowFactor_default;
 var init_ShadowFactor = __esmMin((() => {
 	init_Client();
 	init_ShadowTable();
-	init_preload_helper();
+	init_LuaRuntime();
+	init_ParsedTableCache();
 	FILES$4 = [
 		"datainfo/npcidentity.lub",
 		"datainfo/jobidentity.lub",
@@ -108856,16 +112982,6 @@ function fetchFile$3(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$7() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * CChampionMonsterMgr::AddItem: a job's size (the first one kept, as std::map::insert does)
 *
@@ -108898,10 +113014,9 @@ function reset$1() {
 /**
 * Run the client's file: AddItem and AddEffect as the client registers them, then main()
 *
-* @param {object} [vm] - lua engine, a new one by default
 * @returns {Promise<boolean>} whether a file was read
 */
-async function load$5(vm, files = FILES$3) {
+async function load$5(files = FILES$3) {
 	reset$1();
 	let file = null;
 	let path = null;
@@ -108913,28 +113028,31 @@ async function load$5(vm, files = FILES$3) {
 		}
 	}
 	if (!file) return false;
-	vm = vm || await createVm$7();
-	vm.global.set("AddItem", (job, size) => {
-		if (typeof job !== "number" || typeof size !== "number") return [false, "argument is must number"];
-		addItem$2(job | 0, size);
-		return [true, "good"];
+	await ParsedTableCache.runSerializedForLuaVm(lua, async () => {
+		lua.global.set("AddItem", (job, size) => {
+			if (typeof job !== "number" || typeof size !== "number") return [false, "argument is must number"];
+			addItem$2(job | 0, size);
+			return [true, "good"];
+		});
+		lua.global.set("AddEffect", (job, effect) => {
+			if (typeof job !== "number" || typeof effect !== "number") return [false, "argument is must number"];
+			addEffect(job | 0, effect | 0);
+			return [true, "good"];
+		});
+		lua.mountFile(path, file);
+		try {
+			await lua.doFile(path);
+			await lua.doString("local ok, msg = main() if type(msg) ~= 'string' then error('second return value is not string...') end if not ok then error('error found :' .. msg) end");
+			loaded = true;
+		} catch (error) {
+			console.warn("[MonsterSizeEffect] " + path, error);
+			reset$1();
+		} finally {
+			try {
+				lua.unmountFile(path);
+			} catch (_err) {}
+		}
 	});
-	vm.global.set("AddEffect", (job, effect) => {
-		if (typeof job !== "number" || typeof effect !== "number") return [false, "argument is must number"];
-		addEffect(job | 0, effect | 0);
-		return [true, "good"];
-	});
-	vm.mountFile(path, file);
-	try {
-		await vm.doFile(path);
-		await vm.doString("local ok, msg = main() if type(msg) ~= 'string' then error('second return value is not string...') end if not ok then error('error found :' .. msg) end");
-		loaded = true;
-	} catch (error) {
-		console.warn("[MonsterSizeEffect] " + path, error);
-		reset$1();
-	} finally {
-		vm.unmountFile(path);
-	}
 	return loaded;
 }
 /**
@@ -109002,7 +113120,8 @@ var FILES$3, items, loaded, MonsterSizeEffect_default;
 var init_MonsterSizeEffect = __esmMin((() => {
 	init_Client();
 	init_LuaAliases();
-	init_preload_helper();
+	init_LuaRuntime();
+	init_ParsedTableCache();
 	FILES$3 = getFiles(false);
 	items = /* @__PURE__ */ new Map();
 	loaded = false;
@@ -140869,3182 +144988,6 @@ var init_SkillDelayList = __esmMin((() => {
 	});
 	_list$7 = null;
 }));
-// src/Core/LuaModuleLoader.js
-var DEFAULT_SEARCH_PATHS, OPTIONAL_RUNTIME_PATTERNS, _bufferCache, _inflight, _failureReasons, _vfsGeneration, _remoteGeneration, _lastClientLoadFile, _vmState, _dependencyTrackers, _vmProvenance, _requireStacks, BUILTIN_LUA_MODULES, _config$1, LUA_BOOTSTRAP_SCRIPT, LuaModuleLoader;
-var init_LuaModuleLoader = __esmMin((() => {
-	init_Client();
-	init_Configs();
-	init_MemoryManager();
-	init_CodepageManager();
-	DEFAULT_SEARCH_PATHS = Object.freeze([
-		"./?.lua",
-		"./?.lub",
-		"./?/init.lua",
-		"./?/init.lub",
-		"AI/?.lua",
-		"AI/?.lub",
-		"AI/USER_AI/?.lua",
-		"AI/USER_AI/?.lub",
-		"System/?.lub",
-		"System/?.lua",
-		"SystemEN/?.lub",
-		"SystemEN/?.lua",
-		"data/luafiles514/lua files/?.lub",
-		"data/luafiles514/lua files/?.lua"
-	]);
-	OPTIONAL_RUNTIME_PATTERNS = Object.freeze(["Timeouts", "AggressiveRelogPath"]);
-	_bufferCache = /* @__PURE__ */ new Map();
-	_inflight = /* @__PURE__ */ new Map();
-	_failureReasons = /* @__PURE__ */ new Map();
-	_vfsGeneration = 0;
-	_remoteGeneration = 0;
-	_lastClientLoadFile = Client.loadFile;
-	_vmState = /* @__PURE__ */ new WeakMap();
-	_dependencyTrackers = /* @__PURE__ */ new WeakMap();
-	_vmProvenance = /* @__PURE__ */ new WeakMap();
-	_requireStacks = /* @__PURE__ */ new WeakMap();
-	BUILTIN_LUA_MODULES = /* @__PURE__ */ new Set([
-		"_G",
-		"base",
-		"package",
-		"coroutine",
-		"string",
-		"table",
-		"math",
-		"io",
-		"os",
-		"debug",
-		"bit"
-	]);
-	_config$1 = {
-		searchPaths: [...DEFAULT_SEARCH_PATHS],
-		vfsLoader: null,
-		urlFetcher: null,
-		remoteBaseUrl: ""
-	};
-	LUA_BOOTSTRAP_SCRIPT = `
-do
-	local _raw_loadfile = _G.__ro_orig_loadfile or loadfile
-	local _raw_dofile = _G.__ro_orig_dofile or dofile
-	local _raw_pcall = _G.__ro_orig_pcall or pcall
-	local _raw_xpcall = _G.__ro_orig_xpcall or xpcall
-
-	_G.__ro_orig_loadfile = _raw_loadfile
-	_G.__ro_orig_dofile = _raw_dofile
-	_G.__ro_orig_pcall = _raw_pcall
-	_G.__ro_orig_xpcall = _raw_xpcall
-
-	package = package or {}
-	package.loaded = package.loaded or {}
-	package.preload = package.preload or {}
-	package.loaders = package.loaders or {}
-	package.searchers = package.loaders
-
-	local _sentinel = {}
-
-	local function pack_vararg(...)
-		return { n = select('#', ...), ... }
-	end
-
-	-- Coroutine-safe pcall so yielding a JS Promise inside an async thread works across pcall
-	pcall = function(fn, ...)
-		if coroutine.running() == nil then
-			return _raw_pcall(fn, ...)
-		end
-		if type(fn) ~= 'function' then
-			local mt = getmetatable(fn)
-			if not (mt and mt.__call) then
-				return _raw_pcall(fn, ...)
-			end
-			local callable = fn
-			fn = function(...)
-				return callable(...)
-			end
-		end
-		local ok_co, co = _raw_pcall(coroutine.create, fn)
-		if not ok_co then
-			local native_fn = fn
-			co = coroutine.create(function(...)
-				return native_fn(...)
-			end)
-		end
-		local args = pack_vararg(...)
-		while true do
-			local res = pack_vararg(coroutine.resume(co, unpack(args, 1, args.n)))
-			if not res[1] then
-				return false, res[2]
-			end
-			if coroutine.status(co) == 'dead' then
-				return unpack(res, 1, res.n)
-			end
-			args = pack_vararg(coroutine.yield(unpack(res, 2, res.n)))
-		end
-	end
-
-	xpcall = function(fn, errhandler)
-		if coroutine.running() == nil then
-			return _raw_xpcall(fn, errhandler)
-		end
-		local res = pack_vararg(pcall(fn))
-		if res[1] then
-			return unpack(res, 1, res.n)
-		end
-		if type(errhandler) == 'function' then
-			local ok, transformed = pcall(errhandler, res[2])
-			if ok then
-				return false, transformed
-			end
-			return false, transformed
-		end
-		return false, res[2]
-	end
-
-	-- Searcher 1: package.preload
-	local function preload_searcher(modname)
-		if type(package.preload) ~= 'table' then
-			return "\\n\\t'package.preload' must be a table"
-		end
-		local loader = package.preload[modname]
-		if loader == nil then
-			return "\\n\\tno field package.preload['" .. tostring(modname) .. "']"
-		end
-		return loader
-	end
-
-	-- Searcher 2: roBrowserLegacy VFS / MemoryManager / Remote URL / MEMFS searcher
-	local function vfs_searcher(modname)
-		local is_async = coroutine.running() ~= nil
-		local search_path = type(package.path) == 'string' and package.path or ''
-		local resolved = __ro_resolve_module(modname, search_path, is_async)
-		if (not resolved or not resolved.found) and is_async and (not resolved or resolved.needsAsync ~= false) then
-			local promise = __ro_fetch_module_async(modname, search_path)
-			if promise ~= nil then
-				coroutine.yield(promise)
-			end
-			resolved = __ro_resolve_module(modname, search_path, false)
-		end
-
-		if not resolved or not resolved.found then
-			if resolved and type(resolved.triedMessage) == 'string' and resolved.triedMessage ~= '' then
-				return resolved.triedMessage
-			end
-			return "\\n\\tno file '" .. tostring(modname) .. "'"
-		end
-
-		local chunk, load_err = _raw_loadfile(resolved.memfsPath)
-		if not chunk then
-			error(
-				"error loading module '" ..
-					tostring(modname) ..
-					"' from file '" ..
-					tostring(resolved.candidate or resolved.memfsPath) ..
-					"':\\n\\t" ..
-					tostring(load_err),
-				3
-			)
-		end
-		return chunk
-	end
-
-	-- Install searchers (replacing native filesystem .lua and .so/.dll C loaders on first init)
-	local existing_custom = {}
-	if _G.__ro_loaders_initialized then
-		for i = 3, #package.loaders do
-			if type(package.loaders[i]) == 'function' then
-				table.insert(existing_custom, package.loaders[i])
-			end
-		end
-	end
-	_G.__ro_loaders_initialized = true
-	for i = #package.loaders, 1, -1 do
-		package.loaders[i] = nil
-	end
-	package.loaders[1] = preload_searcher
-	package.loaders[2] = vfs_searcher
-	for i = 1, #existing_custom do
-		package.loaders[i + 2] = existing_custom[i]
-	end
-	package.searchers = package.loaders
-
-	-- Standard Lua 5.1 require() with circular-dependency detection and VFS/async support
-	require = function(modname)
-		if type(modname) ~= 'string' and type(modname) ~= 'number' then
-			error("bad argument #1 to 'require' (string expected, got " .. type(modname) .. ")", 2)
-		end
-		modname = tostring(modname)
-
-		local current = package.loaded[modname]
-		if current == _sentinel then
-			error("loop or previous error loading module '" .. modname .. "'", 2)
-		end
-		if current ~= nil and current ~= false then
-			if type(__ro_on_require_cached) == 'function' then
-				__ro_on_require_cached(modname)
-			end
-			return current
-		end
-
-		local searchers = package.loaders or package.searchers
-		if type(searchers) ~= 'table' then
-			error("'package.loaders' must be a table", 2)
-		end
-
-		if type(__ro_on_require_start) == 'function' then
-			__ro_on_require_start(modname)
-		end
-
-		local errors = {}
-		local loader = nil
-		local matched_searcher = nil
-		for i = 1, #searchers do
-			local searcher = searchers[i]
-			if type(searcher) == 'function' then
-				local ok, res = pcall(function()
-					return searcher(modname)
-				end)
-				if not ok then
-					if type(__ro_on_require_end) == 'function' then
-						__ro_on_require_end(modname, false)
-					end
-					error(res, 2)
-				end
-				if type(res) == 'function' then
-					loader = res
-					matched_searcher = searcher
-					break
-				elseif type(res) == 'string' then
-					table.insert(errors, res)
-				end
-			end
-		end
-
-		if loader == nil then
-			if type(__ro_on_require_end) == 'function' then
-				__ro_on_require_end(modname, false)
-			end
-			error("module '" .. modname .. "' not found:" .. table.concat(errors), 2)
-		end
-
-		if matched_searcher ~= vfs_searcher and type(__ro_on_require_untracked) == 'function' then
-			__ro_on_require_untracked(modname)
-		end
-
-		package.loaded[modname] = _sentinel
-		local ok, result = pcall(function()
-			return loader(modname)
-		end)
-		if not ok then
-			if package.loaded[modname] == _sentinel then
-				package.loaded[modname] = nil
-			end
-			if type(__ro_on_require_end) == 'function' then
-				__ro_on_require_end(modname, false)
-			end
-			error(result, 2)
-		end
-
-		if result ~= nil then
-			package.loaded[modname] = result
-		elseif package.loaded[modname] == nil or package.loaded[modname] == _sentinel then
-			package.loaded[modname] = true
-		end
-
-		if type(__ro_on_require_end) == 'function' then
-			__ro_on_require_end(modname, true)
-		end
-
-		return package.loaded[modname]
-	end
-
-	-- VFS-aware loadfile()
-	loadfile = function(filename)
-		if filename == nil then
-			return _raw_loadfile()
-		end
-		filename = tostring(filename)
-		local is_async = coroutine.running() ~= nil
-		local search_path = type(package.path) == 'string' and package.path or ''
-		local resolved = __ro_resolve_file(filename, search_path, is_async)
-		if (not resolved or not resolved.found) and is_async and (not resolved or resolved.needsAsync ~= false) then
-			local promise = __ro_fetch_file_async(filename, search_path)
-			if promise ~= nil then
-				coroutine.yield(promise)
-			end
-			resolved = __ro_resolve_file(filename, search_path, false)
-		end
-		if resolved and resolved.found then
-			return _raw_loadfile(resolved.memfsPath)
-		end
-		return _raw_loadfile(filename)
-	end
-
-	-- VFS-aware dofile()
-	dofile = function(filename)
-		local chunk, err = loadfile(filename)
-		if not chunk then
-			error(err, 2)
-		end
-		return chunk()
-	end
-end
-`;
-	LuaModuleLoader = class LuaModuleLoader {
-		/**
-		* Default search path templates.
-		*
-		* @type {ReadonlyArray<string>}
-		*/
-		static DEFAULT_SEARCH_PATHS = DEFAULT_SEARCH_PATHS;
-		/**
-		* Configure global module resolution behavior.
-		*
-		* @param {object} [options={}]
-		* @param {string|string[]} [options.searchPaths] - Replace global search paths
-		* @param {string|string[]} [options.prependSearchPaths] - Prepend search paths to existing list
-		* @param {string|string[]} [options.appendSearchPaths] - Append search paths to existing list
-		* @param {Function|null} [options.vfsLoader] - Custom VFS loader `(filename) => Promise<Uint8Array|ArrayBuffer|string>`
-		* @param {Function|null} [options.urlFetcher] - Custom URL fetcher `(url) => Promise<Uint8Array|ArrayBuffer|string>`
-		* @param {string} [options.remoteBaseUrl] - Optional remote base URL for fallback HTTP resolution
-		*/
-		static configure(options = {}) {
-			if (options.searchPaths !== void 0) _config$1.searchPaths = LuaModuleLoader.parseSearchPathsInput(options.searchPaths);
-			if (options.prependSearchPaths !== void 0) {
-				const prepended = LuaModuleLoader.parseSearchPathsInput(options.prependSearchPaths);
-				_config$1.searchPaths = LuaModuleLoader.dedupeArray([...prepended, ..._config$1.searchPaths]);
-			}
-			if (options.appendSearchPaths !== void 0) {
-				const appended = LuaModuleLoader.parseSearchPathsInput(options.appendSearchPaths);
-				_config$1.searchPaths = LuaModuleLoader.dedupeArray([..._config$1.searchPaths, ...appended]);
-			}
-			if (options.vfsLoader !== void 0) {
-				_config$1.vfsLoader = options.vfsLoader;
-				_vfsGeneration++;
-				for (const key of _failureReasons.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
-				for (const key of _inflight.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
-			}
-			if (options.urlFetcher !== void 0) {
-				_config$1.urlFetcher = options.urlFetcher;
-				_remoteGeneration++;
-				for (const key of _failureReasons.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
-				for (const key of _inflight.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
-			}
-			if (options.remoteBaseUrl !== void 0) {
-				_config$1.remoteBaseUrl = options.remoteBaseUrl || "";
-				_remoteGeneration++;
-				for (const key of _failureReasons.keys()) if (LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
-			}
-		}
-		/**
-		* Reset global configuration to defaults.
-		*/
-		static resetConfig() {
-			_config$1.searchPaths = [...DEFAULT_SEARCH_PATHS];
-			_config$1.vfsLoader = null;
-			_config$1.urlFetcher = null;
-			_config$1.remoteBaseUrl = "";
-			_vfsGeneration++;
-			_remoteGeneration++;
-			_inflight.clear();
-			_failureReasons.clear();
-		}
-		/**
-		* Start recording resolved Lua module/file dependencies for a VM.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		*/
-		static startDependencyTracking(lua) {
-			if (!lua || typeof lua !== "object") return;
-			_dependencyTrackers.set(lua, {
-				lookups: /* @__PURE__ */ new Map(),
-				untracked: false
-			});
-		}
-		/**
-		* Mark the active dependency tracker and any in-progress require frames as having
-		* an unprovenanced dependency (preventing persistent parsed-table caching).
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		*/
-		static markUntrackedDependency(lua) {
-			if (!lua || typeof lua !== "object") return;
-			const tracker = _dependencyTrackers.get(lua);
-			if (tracker) tracker.untracked = true;
-			const stack = _requireStacks.get(lua);
-			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].untracked = true;
-		}
-		/**
-		* Record a resolved (or missing) Lua module/file lookup outcome into any active
-		* dependency tracker and in-progress `require()` provenance frames.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {object} lookup
-		* @param {'module'|'file'} [lookup.kind='module']
-		* @param {string} lookup.target - Original requested module name or filename
-		* @param {string|null} [lookup.searchPath=null] - Active Lua `package.path` when resolved
-		* @param {string|null} [lookup.resolvedPath=null] - Winning candidate path/URL, or null if not found
-		* @param {Uint8Array|ArrayBuffer|null} [lookup.bytes=null] - Raw bytes of the winning candidate
-		*/
-		static recordLookup(lua, lookup) {
-			if (!lua || !lookup || !lookup.target) return;
-			const tracker = _dependencyTrackers.get(lua);
-			const stack = _requireStacks.get(lua);
-			if (!tracker && (!stack || stack.length === 0)) return;
-			const kind = lookup.kind === "file" ? "file" : "module";
-			const searchPath = lookup.searchPath ?? null;
-			const resolvedPath = lookup.resolvedPath || null;
-			const bytes = lookup.bytes ? LuaModuleLoader.toLocalUint8Array(lookup.bytes) : null;
-			const key = `${kind}::${lookup.target}::${searchPath === null ? "<default>" : searchPath}`;
-			const entry = {
-				kind,
-				target: lookup.target,
-				searchPath,
-				resolvedPath,
-				bytes: bytes && bytes.byteLength > 0 ? bytes : null
-			};
-			if (tracker) tracker.lookups.set(key, entry);
-			if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
-		}
-		/**
-		* Called at the Lua `require()` boundary when a module is returned from `package.loaded`.
-		* Propagates the module's recorded provenance (including transitive lookups) into the
-		* active tracker and any enclosing `require()` frames, or marks untracked if provenance
-		* is unavailable for a non-builtin module.
-		*
-		* @param {object} lua
-		* @param {string|Uint8Array} modname
-		*/
-		static onRequireCached(lua, modname) {
-			const decoded = LuaModuleLoader.decodeLuaString(modname);
-			if (!decoded || BUILTIN_LUA_MODULES.has(decoded)) return;
-			const provenanceMap = _vmProvenance.get(lua);
-			const prov = provenanceMap ? provenanceMap.get(decoded) : null;
-			if (!prov) {
-				LuaModuleLoader.markUntrackedDependency(lua);
-				return;
-			}
-			const tracker = _dependencyTrackers.get(lua);
-			const stack = _requireStacks.get(lua);
-			if (prov.untracked) LuaModuleLoader.markUntrackedDependency(lua);
-			for (const [key, entry] of prov.lookups.entries()) {
-				if (tracker) tracker.lookups.set(key, entry);
-				if (stack) for (let i = 0; i < stack.length; ++i) stack[i].lookups.set(key, entry);
-			}
-		}
-		/**
-		* Called at the start of a new `require(modname)` load in Lua.
-		*
-		* @param {object} lua
-		* @param {string|Uint8Array} modname
-		*/
-		static onRequireStart(lua, modname) {
-			if (!lua || typeof lua !== "object") return;
-			const decoded = LuaModuleLoader.decodeLuaString(modname);
-			let stack = _requireStacks.get(lua);
-			if (!stack) {
-				stack = [];
-				_requireStacks.set(lua, stack);
-			}
-			stack.push({
-				modname: decoded,
-				lookups: /* @__PURE__ */ new Map(),
-				untracked: false
-			});
-		}
-		/**
-		* Called at the end of a `require(modname)` load in Lua.
-		*
-		* @param {object} lua
-		* @param {string|Uint8Array} modname
-		* @param {boolean} succeeded
-		*/
-		static onRequireEnd(lua, modname, succeeded) {
-			if (!lua || typeof lua !== "object") return;
-			const stack = _requireStacks.get(lua);
-			if (!stack || stack.length === 0) return;
-			const decoded = LuaModuleLoader.decodeLuaString(modname);
-			let matchIdx = stack.length - 1;
-			if (decoded) while (matchIdx >= 0 && stack[matchIdx].modname !== decoded) matchIdx--;
-			if (matchIdx < 0) return;
-			const frame = stack[matchIdx];
-			stack.length = matchIdx;
-			if (succeeded && frame && frame.modname) {
-				let provenanceMap = _vmProvenance.get(lua);
-				if (!provenanceMap) {
-					provenanceMap = /* @__PURE__ */ new Map();
-					_vmProvenance.set(lua, provenanceMap);
-				}
-				provenanceMap.set(frame.modname, {
-					lookups: frame.lookups,
-					untracked: frame.untracked
-				});
-			}
-		}
-		/**
-		* Record a resolved dependency path and its raw bytes if tracking is active for `lua`.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} candidate - Resolved module/file path or URL
-		* @param {Uint8Array|ArrayBuffer|null} data - Raw file bytes
-		*/
-		static recordDependency(lua, candidate, data) {
-			if (!lua || !candidate) return;
-			LuaModuleLoader.recordLookup(lua, {
-				kind: "file",
-				target: candidate,
-				searchPath: null,
-				resolvedPath: candidate,
-				bytes: data
-			});
-		}
-		/**
-		* Stop recording dependencies for `lua` and return `{ lookups, untracked }`.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @returns {{ lookups: Array<{kind: 'module'|'file', target: string, searchPath: string|null, resolvedPath: string|null, bytes: Uint8Array|null}>, untracked: boolean }}
-		*/
-		static stopDependencyTracking(lua) {
-			if (!lua || typeof lua !== "object") return {
-				lookups: [],
-				untracked: false
-			};
-			const tracker = _dependencyTrackers.get(lua);
-			_dependencyTrackers.delete(lua);
-			if (!tracker) return {
-				lookups: [],
-				untracked: false
-			};
-			return {
-				lookups: Array.from(tracker.lookups.entries()).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(([, entry]) => entry),
-				untracked: tracker.untracked
-			};
-		}
-		/**
-		* Read bytes for a synchronously resolved candidate and record its lookup outcome when tracking is active.
-		*
-		* @param {object} lua
-		* @param {{ kind: 'module'|'file', target: string, searchPath?: string|null, candidate?: string, memfsPath?: string }} info
-		*/
-		static _trackSyncResolution(lua, info) {
-			const stack = _requireStacks.get(lua);
-			if (!lua || !info || !info.target || !_dependencyTrackers.has(lua) && (!stack || stack.length === 0)) return;
-			let bytes = info.candidate ? _bufferCache.get(info.candidate) || null : null;
-			if (!bytes && info.candidate && lua?.luaApi?.module?.FS && info.memfsPath) try {
-				bytes = lua.luaApi.module.FS.readFile(info.memfsPath);
-			} catch (_err) {
-				bytes = null;
-			}
-			LuaModuleLoader.recordLookup(lua, {
-				kind: info.kind,
-				target: info.target,
-				searchPath: info.searchPath ?? null,
-				resolvedPath: info.candidate || null,
-				bytes
-			});
-		}
-		/**
-		* Clear internal module buffer, in-flight, and negative-lookup caches.
-		* Increments the VFS and remote cache generation tokens so any pending in-flight requests
-		* from a previous client/archive or remote session cannot repopulate the cache.
-		*/
-		static clearCache() {
-			_vfsGeneration++;
-			_remoteGeneration++;
-			_bufferCache.clear();
-			_inflight.clear();
-			_failureReasons.clear();
-			_lastClientLoadFile = Client.loadFile;
-		}
-		/**
-		* Invalidate negative lookup cache and drop stale in-flight VFS requests
-		* if `Client.loadFile` reference has changed. Increments `_vfsGeneration` so
-		* an older in-flight VFS request's late failure cannot repopulate negative cache entries.
-		*/
-		static syncClientLoaderState() {
-			if (Client.loadFile !== _lastClientLoadFile) {
-				_lastClientLoadFile = Client.loadFile;
-				_vfsGeneration++;
-				for (const key of _failureReasons.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _failureReasons.delete(key);
-				for (const key of _inflight.keys()) if (!LuaModuleLoader.isRemoteUrl(key)) _inflight.delete(key);
-			}
-		}
-		static toLocalUint8Array(input) {
-			if (input instanceof Uint8Array) return input;
-			if (ArrayBuffer.isView(input)) {
-				const view = new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
-				const copy = new Uint8Array(view.length);
-				copy.set(view);
-				return copy;
-			}
-			if (input instanceof ArrayBuffer || Object.prototype.toString.call(input) === "[object ArrayBuffer]" || input && typeof input === "object" && typeof input.byteLength === "number" && typeof input.slice === "function") {
-				const view = new Uint8Array(input);
-				const copy = new Uint8Array(view.length);
-				copy.set(view);
-				return copy;
-			}
-			return null;
-		}
-		/**
-		* Decode a string value passed from Wasmoon Lua into JavaScript.
-		* In roBrowserLegacy's custom Wasmoon build, non-empty Lua strings arrive in JS callbacks
-		* as `Uint8Array` views into Wasm memory (`HEAPU8`).
-		*
-		* @param {Uint8Array|ArrayBuffer|string|number|null|undefined} value
-		* @returns {string}
-		*/
-		static decodeLuaString(value) {
-			if (typeof value === "string") return value;
-			if (value === null || value === void 0) return "";
-			const bytes = LuaModuleLoader.toLocalUint8Array(value);
-			if (bytes) return CodepageManager.decode(bytes, "utf-8");
-			return String(value);
-		}
-		/**
-		* Convert raw file content (`Uint8Array`, `ArrayBuffer`, view, or `string`) to a `Uint8Array`.
-		* Strips a 3-byte UTF-8 BOM (`0xEF 0xBB 0xBF`) if present on text scripts while preserving
-		* binary `.lub` bytecode (`\x1bLua...`) and non-UTF-8 (EUC-KR / Windows-1252) byte sequences.
-		*
-		* @param {Uint8Array|ArrayBuffer|ArrayBufferView|string} data
-		* @returns {Uint8Array}
-		*/
-		static normalizeBuffer(data) {
-			let bytes = LuaModuleLoader.toLocalUint8Array(data);
-			if (bytes) bytes = new Uint8Array(bytes);
-			else if (typeof data === "string") bytes = CodepageManager.encode(data, "utf-8");
-			else throw new Error(`Unsupported Lua module data type: ${typeof data}`);
-			if (bytes.length >= 3 && bytes[0] === 239 && bytes[1] === 187 && bytes[2] === 191) return bytes.subarray(3);
-			return bytes;
-		}
-		/**
-		* Check whether a buffer contains compiled Lua 5.1 binary bytecode (`\x1bLua`).
-		*
-		* @param {Uint8Array} bytes
-		* @returns {boolean}
-		*/
-		static isBinaryLub(bytes) {
-			const buf = LuaModuleLoader.toLocalUint8Array(bytes);
-			return Boolean(buf && buf.length >= 4 && buf[0] === 27 && buf[1] === 76 && buf[2] === 117 && buf[3] === 97);
-		}
-		/**
-		* Check if a target string is an HTTP(S) URL.
-		*
-		* @param {string} target
-		* @returns {boolean}
-		*/
-		static isRemoteUrl(target) {
-			return typeof target === "string" && /^https?:\/\//i.test(target.trim());
-		}
-		/**
-		* Deduplicate an array while preserving order.
-		*
-		* @template T
-		* @param {T[]} items
-		* @returns {T[]}
-		*/
-		static dedupeArray(items) {
-			const seen = /* @__PURE__ */ new Set();
-			const out = [];
-			for (const item of items) if (item && !seen.has(item)) {
-				seen.add(item);
-				out.push(item);
-			}
-			return out;
-		}
-		/**
-		* Parse search paths from a semicolon-delimited string or string array.
-		*
-		* @param {string|string[]} input
-		* @returns {string[]}
-		*/
-		static parseSearchPathsInput(input) {
-			if (!input) return [];
-			if (Array.isArray(input)) {
-				const expanded = [];
-				for (const entry of input) if (typeof entry === "string") for (const part of entry.split(";")) {
-					const trimmed = part.trim();
-					if (trimmed) expanded.push(trimmed);
-				}
-				return LuaModuleLoader.dedupeArray(expanded);
-			}
-			if (typeof input === "string") return LuaModuleLoader.dedupeArray(input.split(";").map((part) => part.trim()).filter(Boolean));
-			return [];
-		}
-		/**
-		* Format an array of search path templates into a Lua `package.path` string.
-		*
-		* @param {string[]} searchPaths
-		* @returns {string}
-		*/
-		static formatPackagePath(searchPaths) {
-			return LuaModuleLoader.parseSearchPathsInput(searchPaths).join(";");
-		}
-		/**
-		* When `usingEnglishProject` is enabled, prefer `SystemEN/` search templates
-		* ahead of `System/` while preserving the relative order of all other entries.
-		*
-		* @param {string[]} searchPaths
-		* @returns {string[]}
-		*/
-		static prioritizeEnglishProjectPaths(searchPaths) {
-			if (!Configs.get("usingEnglishProject", false)) return searchPaths;
-			if (searchPaths.findIndex((p) => /^System\//i.test(p)) === -1) return searchPaths;
-			const systemEnPaths = [];
-			const remaining = [];
-			for (let i = 0; i < searchPaths.length; i++) {
-				const entry = searchPaths[i];
-				if (/^SystemEN\//i.test(entry)) systemEnPaths.push(entry);
-				else remaining.push(entry);
-			}
-			if (systemEnPaths.length === 0) return searchPaths;
-			const insertIdx = remaining.findIndex((p) => /^System\//i.test(p));
-			remaining.splice(insertIdx, 0, ...systemEnPaths);
-			return remaining;
-		}
-		/**
-		* Resolve effective search paths for a Lua VM.
-		* Distinguishes an omitted `overrideSearchPaths` (`undefined`/`null`) from an
-		* explicitly empty path (`''` or `[]`), which returns `[]` to disable path-template lookups.
-		*
-		* @param {object} [lua] - Wasmoon Lua instance
-		* @param {string|string[]|null} [overrideSearchPaths] - Explicit search paths override
-		* @returns {string[]}
-		*/
-		static getSearchPaths(lua = null, overrideSearchPaths = void 0) {
-			if (overrideSearchPaths !== void 0 && overrideSearchPaths !== null) return LuaModuleLoader.parseSearchPathsInput(overrideSearchPaths);
-			const configPaths = Configs.get("luaSearchPaths", null);
-			const fromConfigs = configPaths ? LuaModuleLoader.parseSearchPathsInput(configPaths) : [];
-			if (lua && _vmState.has(lua)) {
-				const state = _vmState.get(lua);
-				if (state && Array.isArray(state.searchPaths)) return LuaModuleLoader.dedupeArray([...fromConfigs, ...LuaModuleLoader.prioritizeEnglishProjectPaths(state.searchPaths)]);
-			}
-			const basePaths = LuaModuleLoader.prioritizeEnglishProjectPaths([..._config$1.searchPaths]);
-			if (fromConfigs.length > 0) return LuaModuleLoader.dedupeArray([...fromConfigs, ...basePaths]);
-			return basePaths;
-		}
-		/**
-		* Read the live `package.path` from a Lua VM (or format an explicit override if provided).
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string|string[]} [overrideSearchPaths]
-		* @returns {string}
-		*/
-		static getCurrentPackagePath(lua, overrideSearchPaths = void 0) {
-			if (overrideSearchPaths !== void 0 && overrideSearchPaths !== null) return LuaModuleLoader.formatPackagePath(overrideSearchPaths);
-			if (lua && typeof lua.doStringSync === "function") {
-				const raw = lua.doStringSync("return (type(package) == \"table\" and type(package.path) == \"string\") and package.path or \"\"");
-				return LuaModuleLoader.decodeLuaString(raw);
-			}
-			return LuaModuleLoader.formatPackagePath(LuaModuleLoader.getSearchPaths(lua));
-		}
-		/**
-		* Normalize a VFS path (converting backslashes to forward slashes, collapsing duplicate
-		* slashes, and stripping leading `./` or `/`).
-		*
-		* @param {string} rawPath
-		* @returns {string}
-		*/
-		static normalizeVfsPath(rawPath) {
-			if (typeof rawPath !== "string") return "";
-			const trimmed = rawPath.trim();
-			if (!trimmed) return "";
-			if (LuaModuleLoader.isRemoteUrl(trimmed)) return trimmed;
-			return trimmed.replace(/\\/g, "/").replace(/\/+/g, "/").replace(/^(?:\.\/)+/, "").replace(/^\/+/, "");
-		}
-		/**
-		* Convert a canonical candidate path or remote URL into an Emscripten `MEMFS` path.
-		* Always returns an absolute POSIX path starting with `/`.
-		*
-		* @param {string} candidate
-		* @returns {string}
-		*/
-		static toMemfsPath(candidate) {
-			if (LuaModuleLoader.isRemoteUrl(candidate)) return `/__remote__/${candidate.trim().replace(/^https?:\/\//i, (match) => `${match.slice(0, -3).toLowerCase()}/`).replace(/[?#*:<>|"\\]/g, "_").replace(/\/+/g, "/")}`;
-			return `/${LuaModuleLoader.normalizeVfsPath(candidate)}`;
-		}
-		/**
-		* Translate a Lua module identifier (e.g., `"module.submodule"`, `"AI\\Const.lua"`,
-		* `"./AI/Util"`, or `"https://example.com/script.lua"`) into an ordered list of
-		* candidate VFS paths and/or remote URLs according to configured search paths.
-		*
-		* @param {string} modname - Module name passed to `require()`
-		* @param {string|string[]} [searchPaths] - Search path templates (`package.path`)
-		* @param {object} [lua] - Optional Lua VM instance for VM-scoped default search paths
-		* @returns {string[]} Ordered list of unique candidate paths/URLs
-		*/
-		static resolveCandidates(modname, searchPaths = void 0, lua = null) {
-			const raw = LuaModuleLoader.decodeLuaString(modname).trim();
-			if (!raw) return [];
-			const candidates = [];
-			if (LuaModuleLoader.isRemoteUrl(raw)) {
-				candidates.push(raw);
-				const withoutQuery = raw.split(/[?#]/)[0];
-				if (!/\.(lua|lub)$/i.test(withoutQuery) && raw === withoutQuery) {
-					candidates.push(`${raw}.lua`);
-					candidates.push(`${raw}.lub`);
-				}
-				return LuaModuleLoader.dedupeArray(candidates);
-			}
-			const templates = LuaModuleLoader.getSearchPaths(lua, searchPaths);
-			if (templates.length === 0) return [];
-			const normalized = LuaModuleLoader.normalizeVfsPath(raw);
-			if (!normalized) return [];
-			const extMatch = normalized.match(/\.(lua|lub)$/i);
-			const hasExplicitExt = Boolean(extMatch);
-			const explicitExt = hasExplicitExt ? extMatch[0].toLowerCase() : null;
-			const baseWithoutExt = hasExplicitExt ? normalized.slice(0, -extMatch[0].length) : normalized;
-			const dottedAsSlash = baseWithoutExt.replace(/\./g, "/").replace(/\/+/g, "/");
-			if (hasExplicitExt) {
-				candidates.push(normalized);
-				if (dottedAsSlash !== baseWithoutExt) candidates.push(`${dottedAsSlash}${explicitExt}`);
-				for (const tpl of templates) if (tpl.toLowerCase().endsWith(explicitExt)) {
-					candidates.push(LuaModuleLoader.applyTemplate(tpl, baseWithoutExt));
-					if (dottedAsSlash !== baseWithoutExt) candidates.push(LuaModuleLoader.applyTemplate(tpl, dottedAsSlash));
-				}
-			}
-			for (const tpl of templates) {
-				candidates.push(LuaModuleLoader.applyTemplate(tpl, dottedAsSlash));
-				if (baseWithoutExt !== dottedAsSlash && baseWithoutExt.includes("/")) candidates.push(LuaModuleLoader.applyTemplate(tpl, baseWithoutExt));
-			}
-			const remoteBase = _config$1.remoteBaseUrl || Configs.get("luaRemoteBaseUrl", "");
-			if (remoteBase && LuaModuleLoader.isRemoteUrl(remoteBase)) {
-				const baseClean = remoteBase.replace(/\/+$/, "");
-				if (hasExplicitExt) candidates.push(`${baseClean}/${normalized}`);
-				else {
-					candidates.push(`${baseClean}/${dottedAsSlash}.lua`);
-					candidates.push(`${baseClean}/${dottedAsSlash}.lub`);
-				}
-			}
-			return LuaModuleLoader.dedupeArray(candidates);
-		}
-		/**
-		* Resolve candidate paths for direct file operations (`loadfile` / `dofile`).
-		* Prioritizes the exact normalized file path before falling back to search paths.
-		*
-		* @param {string} filename
-		* @param {string|string[]} [searchPaths]
-		* @param {object} [lua]
-		* @returns {string[]}
-		*/
-		static resolveFileCandidates(filename, searchPaths = void 0, lua = null) {
-			const raw = LuaModuleLoader.decodeLuaString(filename).trim();
-			if (!raw) return [];
-			if (LuaModuleLoader.isRemoteUrl(raw)) return [raw];
-			const normalized = LuaModuleLoader.normalizeVfsPath(raw);
-			const candidates = [normalized];
-			if (!/\.(lua|lub)$/i.test(normalized)) {
-				candidates.push(`${normalized}.lua`);
-				candidates.push(`${normalized}.lub`);
-			}
-			const moduleCandidates = LuaModuleLoader.resolveCandidates(normalized, searchPaths, lua);
-			return LuaModuleLoader.dedupeArray([...candidates, ...moduleCandidates]);
-		}
-		/**
-		* Apply a single Lua `package.path` template (e.g. `"AI/?.lua"` or `"https://host/?.lua"`)
-		* to a normalized module path.
-		*
-		* @param {string} template
-		* @param {string} modPath
-		* @returns {string}
-		*/
-		static applyTemplate(template, modPath) {
-			const replaced = template.replace(/\?/g, modPath);
-			if (LuaModuleLoader.isRemoteUrl(replaced)) return replaced.replace(/^(https?:\/\/)(.*)$/i, (_, proto, rest) => `${proto}${rest.replace(/\/+/g, "/")}`);
-			return LuaModuleLoader.normalizeVfsPath(replaced);
-		}
-		/**
-		* Check if a file exists at `memfsPath` inside a Wasmoon Lua VM's Emscripten `MEMFS`.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} memfsPath
-		* @returns {boolean}
-		*/
-		static hasMemfsFile(lua, memfsPath) {
-			const fs = lua && lua.luaApi && lua.luaApi.module && lua.luaApi.module.FS;
-			if (!fs || !memfsPath) return false;
-			try {
-				const stat = fs.stat(memfsPath);
-				return Boolean(stat && fs.isFile(stat.mode));
-			} catch (_err) {
-				return false;
-			}
-		}
-		/**
-		* Mount a `Uint8Array` buffer into a Wasmoon Lua VM's Emscripten `MEMFS`,
-		* creating parent directories as needed.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} memfsPath - Target path in MEMFS
-		* @param {Uint8Array|ArrayBuffer|string} data - Raw file content
-		* @returns {string} Normalized MEMFS path
-		*/
-		static mountBuffer(lua, memfsPath, data) {
-			const fs = lua && lua.luaApi && lua.luaApi.module && lua.luaApi.module.FS;
-			if (!fs) throw new Error("Invalid Wasmoon Lua instance: missing Emscripten FS");
-			const bytes = LuaModuleLoader.normalizeBuffer(data);
-			const cleanPath = "/" + memfsPath.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "").replace(/^\/+/, "");
-			const lastSlash = cleanPath.lastIndexOf("/");
-			if (lastSlash > 0) {
-				const dirSegments = cleanPath.slice(1, lastSlash).split("/").filter(Boolean);
-				let currentDir = "";
-				for (const segment of dirSegments) {
-					currentDir += `/${segment}`;
-					try {
-						fs.mkdir(currentDir);
-					} catch (_err) {}
-				}
-			}
-			fs.writeFile(cleanPath, bytes);
-			const normalizedCandidate = LuaModuleLoader.normalizeVfsPath(cleanPath);
-			if (normalizedCandidate) _failureReasons.delete(normalizedCandidate);
-			return cleanPath;
-		}
-		/**
-		* Register a module/file buffer directly in the shared cache (and optionally mount into a VM).
-		*
-		* @param {string} candidatePath - VFS path or URL
-		* @param {Uint8Array|ArrayBuffer|string} data - Module content (`.lua` source or `.lub` bytecode)
-		* @param {object} [lua] - Optional Lua VM to immediately mount into
-		* @returns {Uint8Array}
-		*/
-		static registerModuleBuffer(candidatePath, data, lua = null) {
-			const canonical = LuaModuleLoader.isRemoteUrl(candidatePath) ? candidatePath.trim() : LuaModuleLoader.normalizeVfsPath(candidatePath);
-			const bytes = LuaModuleLoader.normalizeBuffer(data);
-			_bufferCache.set(canonical, bytes);
-			_failureReasons.delete(canonical);
-			if (lua) {
-				const memfsPath = LuaModuleLoader.toMemfsPath(canonical);
-				LuaModuleLoader.mountBuffer(lua, memfsPath, bytes);
-			}
-			return bytes;
-		}
-		/**
-		* Check whether a candidate has already been probed and confirmed missing
-		* in the current archive generation.
-		*
-		* @param {object|null} lua - Wasmoon Lua instance
-		* @param {string} candidate - Canonical candidate path or URL
-		* @returns {boolean}
-		*/
-		static isKnownMissing(lua, candidate) {
-			LuaModuleLoader.syncClientLoaderState();
-			if (LuaModuleLoader.isRemoteUrl(candidate)) return false;
-			if (!_failureReasons.has(candidate)) return false;
-			const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
-			if (lua && LuaModuleLoader.hasMemfsFile(lua, memfsPath) || _bufferCache.has(candidate)) {
-				_failureReasons.delete(candidate);
-				return false;
-			}
-			if (MemoryManager.exist(candidate) && MemoryManager.get(candidate) !== null && MemoryManager.get(candidate) !== void 0) {
-				_failureReasons.delete(candidate);
-				return false;
-			}
-			return true;
-		}
-		/**
-		* Attempt to resolve a single candidate synchronously from:
-		* 1. The Lua VM's Emscripten `MEMFS`
-		* 2. `LuaModuleLoader`'s shared `_bufferCache`
-		* 3. `MemoryManager` (if already loaded into roBrowserLegacy's asset memory cache)
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} candidate - Candidate VFS path or remote URL
-		* @returns {{ found: boolean, memfsPath?: string, candidate: string, source?: string }}
-		*/
-		static resolveCandidateSync(lua, candidate) {
-			const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
-			if (LuaModuleLoader.hasMemfsFile(lua, memfsPath)) return {
-				found: true,
-				memfsPath,
-				candidate,
-				source: "memfs"
-			};
-			if (!LuaModuleLoader.isRemoteUrl(candidate)) {
-				const relDotPath = `./${candidate}`;
-				if (LuaModuleLoader.hasMemfsFile(lua, relDotPath)) return {
-					found: true,
-					memfsPath: relDotPath,
-					candidate,
-					source: "memfs"
-				};
-			}
-			if (_bufferCache.has(candidate)) {
-				const cachedBytes = _bufferCache.get(candidate);
-				return {
-					found: true,
-					memfsPath: LuaModuleLoader.mountBuffer(lua, memfsPath, cachedBytes),
-					candidate,
-					source: "cache"
-				};
-			}
-			if (!LuaModuleLoader.isRemoteUrl(candidate) && MemoryManager.exist(candidate)) {
-				const memData = MemoryManager.get(candidate);
-				if (memData !== null && memData !== void 0) {
-					const bytes = LuaModuleLoader.normalizeBuffer(memData);
-					_bufferCache.set(candidate, bytes);
-					_failureReasons.delete(candidate);
-					return {
-						found: true,
-						memfsPath: LuaModuleLoader.mountBuffer(lua, memfsPath, bytes),
-						candidate,
-						source: "memory"
-					};
-				}
-			}
-			return {
-				found: false,
-				candidate
-			};
-		}
-		/**
-		* Format a standard Lua `package.loaders` diagnostic message for a list of tried candidates.
-		*
-		* @param {string[]} candidates
-		* @returns {string}
-		*/
-		static formatTriedMessage(candidates) {
-			if (!candidates || candidates.length === 0) return "\n	no file ''";
-			return candidates.map((candidate) => {
-				const reason = _failureReasons.get(candidate);
-				if (reason && LuaModuleLoader.isRemoteUrl(candidate)) return `\n\tno file '${candidate}' (${reason})`;
-				return `\n\tno file '${candidate}'`;
-			}).join("");
-		}
-		/**
-		* Synchronously resolve a module name across all configured candidate paths.
-		* When `options.asyncMode` is `true`, stops at the first uncached candidate that
-		* has not yet been checked asynchronously so a lower-priority cached candidate
-		* never overrides a higher-priority uncached `package.path` entry.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string|Uint8Array} modname - Module name
-		* @param {string|Uint8Array} [searchPathStr] - Current `package.path` from Lua
-		* @param {object} [options={}]
-		* @param {boolean} [options.asyncMode=false] - Whether caller can yield to fetch unchecked candidates
-		* @returns {{ found: boolean, needsAsync?: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }}
-		*/
-		static resolveModuleSync(lua, modname, searchPathStr = void 0, options = {}) {
-			const decodedMod = LuaModuleLoader.decodeLuaString(modname);
-			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
-			const candidates = LuaModuleLoader.resolveCandidates(decodedMod, decodedSearch, lua);
-			const asyncMode = Boolean(options && options.asyncMode);
-			for (const candidate of candidates) {
-				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
-				if (res.found) {
-					LuaModuleLoader._trackSyncResolution(lua, {
-						kind: "module",
-						target: decodedMod,
-						searchPath: decodedSearch,
-						candidate: res.candidate,
-						memfsPath: res.memfsPath
-					});
-					return {
-						found: true,
-						needsAsync: false,
-						memfsPath: res.memfsPath,
-						candidate: res.candidate,
-						source: res.source,
-						candidates
-					};
-				}
-				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
-					found: false,
-					needsAsync: true,
-					candidates,
-					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
-				};
-			}
-			LuaModuleLoader._trackSyncResolution(lua, {
-				kind: "module",
-				target: decodedMod,
-				searchPath: decodedSearch,
-				candidate: null
-			});
-			return {
-				found: false,
-				needsAsync: false,
-				candidates,
-				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
-			};
-		}
-		/**
-		* Synchronously resolve a direct file path (`loadfile` / `dofile`).
-		* When `options.asyncMode` is `true`, stops at the first uncached candidate that
-		* has not yet been checked asynchronously.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string|Uint8Array} filename - File path or URL
-		* @param {string|Uint8Array} [searchPathStr] - Current `package.path` from Lua
-		* @param {object} [options={}]
-		* @param {boolean} [options.asyncMode=false] - Whether caller can yield to fetch unchecked candidates
-		* @returns {{ found: boolean, needsAsync?: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }}
-		*/
-		static resolveFileSync(lua, filename, searchPathStr = void 0, options = {}) {
-			const decodedFile = LuaModuleLoader.decodeLuaString(filename);
-			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
-			const candidates = LuaModuleLoader.resolveFileCandidates(decodedFile, decodedSearch, lua);
-			const asyncMode = Boolean(options && options.asyncMode);
-			for (const candidate of candidates) {
-				const res = LuaModuleLoader.resolveCandidateSync(lua, candidate);
-				if (res.found) {
-					LuaModuleLoader._trackSyncResolution(lua, {
-						kind: "file",
-						target: decodedFile,
-						searchPath: decodedSearch,
-						candidate: res.candidate,
-						memfsPath: res.memfsPath
-					});
-					return {
-						found: true,
-						needsAsync: false,
-						memfsPath: res.memfsPath,
-						candidate: res.candidate,
-						source: res.source,
-						candidates
-					};
-				}
-				if (asyncMode && !LuaModuleLoader.isKnownMissing(lua, candidate)) return {
-					found: false,
-					needsAsync: true,
-					candidates,
-					triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
-				};
-			}
-			LuaModuleLoader._trackSyncResolution(lua, {
-				kind: "file",
-				target: decodedFile,
-				searchPath: decodedSearch,
-				candidate: null
-			});
-			return {
-				found: false,
-				needsAsync: false,
-				candidates,
-				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
-			};
-		}
-		/**
-		* Load a VFS candidate asynchronously through `Client.loadFile` (or configured `vfsLoader`).
-		*
-		* @param {string} candidate - Normalized VFS path
-		* @param {object} [options={}]
-		* @returns {Promise<Uint8Array>}
-		*/
-		static loadVfsCandidate(candidate, options = {}) {
-			LuaModuleLoader.syncClientLoaderState();
-			if (_bufferCache.has(candidate)) return Promise.resolve(_bufferCache.get(candidate));
-			if (_inflight.has(candidate)) return _inflight.get(candidate);
-			if (!options.vfsLoader && LuaModuleLoader.isKnownMissing(null, candidate)) return Promise.reject(new Error(_failureReasons.get(candidate)));
-			const vfsLoader = options.vfsLoader || _config$1.vfsLoader;
-			const generation = _vfsGeneration;
-			const promise = new Promise((resolve, reject) => {
-				if (typeof vfsLoader === "function") {
-					Promise.resolve().then(() => vfsLoader(candidate)).then((data) => {
-						if (data === null || data === void 0) throw new Error(`VFS file not found: ${candidate}`);
-						const bytes = LuaModuleLoader.normalizeBuffer(data);
-						if (_vfsGeneration === generation) {
-							_bufferCache.set(candidate, bytes);
-							_failureReasons.delete(candidate);
-						}
-						resolve(bytes);
-					}).catch((err) => {
-						const msg = err && err.message || String(err || "VFS load failed");
-						if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
-						reject(new Error(msg));
-					});
-					return;
-				}
-				if (MemoryManager.exist(candidate)) {
-					const existing = MemoryManager.get(candidate);
-					if (existing !== null && existing !== void 0) {
-						const bytes = LuaModuleLoader.normalizeBuffer(existing);
-						if (_vfsGeneration === generation) {
-							_bufferCache.set(candidate, bytes);
-							_failureReasons.delete(candidate);
-						}
-						resolve(bytes);
-						return;
-					}
-				}
-				let settled = false;
-				const onSuccess = (data) => {
-					if (settled) return;
-					settled = true;
-					try {
-						if (_vfsGeneration !== generation) MemoryManager.remove(null, candidate);
-						if (data === null || data === void 0) {
-							const msg = `Empty VFS response for "${candidate}"`;
-							if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
-							reject(new Error(msg));
-							return;
-						}
-						const bytes = LuaModuleLoader.normalizeBuffer(data);
-						if (_vfsGeneration === generation) {
-							_bufferCache.set(candidate, bytes);
-							_failureReasons.delete(candidate);
-						}
-						resolve(bytes);
-					} catch (err) {
-						const msg = err && err.message || String(err);
-						if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
-						reject(err);
-					}
-				};
-				const onError = (err) => {
-					if (settled) return;
-					settled = true;
-					const msg = err && err.message || String(err || `File not found in VFS: ${candidate}`);
-					if (_vfsGeneration === generation) _failureReasons.set(candidate, msg);
-					reject(new Error(msg));
-				};
-				try {
-					Client.loadFile(candidate, onSuccess, onError);
-				} catch (err) {
-					onError(err);
-				}
-			}).finally(() => {
-				if (_inflight.get(candidate) === promise) _inflight.delete(candidate);
-			});
-			_inflight.set(candidate, promise);
-			return promise;
-		}
-		/**
-		* Fetch a remote HTTP(S) URL candidate asynchronously using `fetch` (or configured `urlFetcher`).
-		* Validates HTTP status and rejects HTML error pages (e.g. SPA fallback index.html).
-		*
-		* @param {string} url - Remote HTTP(S) URL
-		* @param {object} [options={}]
-		* @returns {Promise<Uint8Array>}
-		*/
-		static fetchUrlCandidate(url, options = {}) {
-			if (_bufferCache.has(url)) return Promise.resolve(_bufferCache.get(url));
-			if (_inflight.has(url)) return _inflight.get(url);
-			const urlFetcher = options.urlFetcher || _config$1.urlFetcher;
-			const generation = _remoteGeneration;
-			const promise = Promise.resolve().then(async () => {
-				let rawData;
-				if (typeof urlFetcher === "function") {
-					rawData = await urlFetcher(url);
-					if (rawData === null || rawData === void 0) throw new Error(`Empty response from URL: ${url}`);
-				} else {
-					if (typeof fetch !== "function") throw new Error(`Global fetch is not available to load URL: ${url}`);
-					const response = await fetch(url, {
-						method: "GET",
-						headers: { Accept: "application/octet-stream, text/plain, */*" }
-					});
-					if (!response || !response.ok) {
-						const status = response ? `${response.status} ${response.statusText}`.trim() : "Network error";
-						throw new Error(`HTTP ${status}`);
-					}
-					rawData = await response.arrayBuffer();
-				}
-				const bytes = LuaModuleLoader.normalizeBuffer(rawData);
-				if (!LuaModuleLoader.isBinaryLub(bytes) && bytes.length > 0) {
-					const preview = CodepageManager.decode(bytes.subarray(0, Math.min(bytes.length, 256)), "utf-8").trimStart().toLowerCase();
-					if (preview.startsWith("<!doctype html") || preview.startsWith("<html")) throw new Error("Server returned HTML page instead of Lua/LUB module");
-				}
-				if (_remoteGeneration === generation) {
-					_bufferCache.set(url, bytes);
-					_failureReasons.delete(url);
-				}
-				return bytes;
-			}).catch((err) => {
-				const msg = err && err.message || String(err || "Remote fetch failed");
-				if (_remoteGeneration === generation) _failureReasons.set(url, msg);
-				throw new Error(msg);
-			}).finally(() => {
-				if (_inflight.get(url) === promise) _inflight.delete(url);
-			});
-			_inflight.set(url, promise);
-			return promise;
-		}
-		/**
-		* Load a single candidate from either a remote URL or VFS.
-		*
-		* @param {string} candidate
-		* @param {object} [options={}]
-		* @returns {Promise<Uint8Array>}
-		*/
-		static loadCandidateData(candidate, options = {}) {
-			if (LuaModuleLoader.isRemoteUrl(candidate)) return LuaModuleLoader.fetchUrlCandidate(candidate, options);
-			return LuaModuleLoader.loadVfsCandidate(candidate, options);
-		}
-		/**
-		* Asynchronously resolve and mount a module (or direct file) across its candidate list
-		* in strict search-path order (checking each candidate synchronously first, then asynchronously
-		* before advancing to the next candidate), and recursively preload any static dependencies
-		* discovered in `.lua` source text.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string|Uint8Array} target - Module name or file path
-		* @param {string|Uint8Array} [searchPathStr] - Lua `package.path` string
-		* @param {object} [options={}]
-		* @param {boolean} [options.isFile=false] - Whether `target` is a direct file (`loadfile`/`dofile`)
-		* @param {boolean} [options.preloadNested=true] - Whether to recursively preload static dependencies
-		* @param {Set<string>} [options.visited] - Internal cycle-prevention set for nested preloading
-		* @returns {Promise<{ found: boolean, memfsPath?: string, candidate?: string, source?: string, candidates: string[], triedMessage?: string }>}
-		*/
-		static async fetchModuleAsync(lua, target, searchPathStr = void 0, options = {}) {
-			const decodedTarget = LuaModuleLoader.decodeLuaString(target);
-			const decodedSearch = searchPathStr === void 0 || searchPathStr === null ? void 0 : LuaModuleLoader.decodeLuaString(searchPathStr);
-			const isFile = Boolean(options.isFile);
-			const preloadNested = options.preloadNested !== false;
-			const visited = options.visited || /* @__PURE__ */ new Set();
-			const candidates = isFile ? LuaModuleLoader.resolveFileCandidates(decodedTarget, decodedSearch, lua) : LuaModuleLoader.resolveCandidates(decodedTarget, decodedSearch, lua);
-			for (const candidate of candidates) {
-				const syncRes = LuaModuleLoader.resolveCandidateSync(lua, candidate);
-				if (syncRes.found) {
-					LuaModuleLoader._trackSyncResolution(lua, {
-						kind: isFile ? "file" : "module",
-						target: decodedTarget,
-						searchPath: decodedSearch,
-						candidate: syncRes.candidate,
-						memfsPath: syncRes.memfsPath
-					});
-					if (preloadNested && !visited.has(candidate)) {
-						visited.add(candidate);
-						let cachedBytes = _bufferCache.get(candidate);
-						if (!cachedBytes && lua?.luaApi?.module?.FS && syncRes.memfsPath) try {
-							cachedBytes = lua.luaApi.module.FS.readFile(syncRes.memfsPath);
-						} catch (_err) {
-							cachedBytes = null;
-						}
-						if (cachedBytes && !LuaModuleLoader.isBinaryLub(cachedBytes)) await LuaModuleLoader.preloadDependenciesFromBuffer(lua, cachedBytes, decodedSearch, {
-							...options,
-							visited
-						});
-					}
-					return {
-						found: true,
-						memfsPath: syncRes.memfsPath,
-						candidate: syncRes.candidate,
-						source: syncRes.source,
-						candidates
-					};
-				}
-				if (!options.vfsLoader && !LuaModuleLoader.isRemoteUrl(candidate) && LuaModuleLoader.isKnownMissing(lua, candidate)) continue;
-				try {
-					const bytes = await LuaModuleLoader.loadCandidateData(candidate, options);
-					const memfsPath = LuaModuleLoader.toMemfsPath(candidate);
-					const mountedPath = LuaModuleLoader.mountBuffer(lua, memfsPath, bytes);
-					LuaModuleLoader.recordLookup(lua, {
-						kind: isFile ? "file" : "module",
-						target: decodedTarget,
-						searchPath: decodedSearch,
-						resolvedPath: candidate,
-						bytes
-					});
-					if (Configs.get("debugAI", false)) console.log(`[LuaModuleLoader] Loaded "${candidate}" -> "${mountedPath}"`);
-					if (preloadNested && !visited.has(candidate)) {
-						visited.add(candidate);
-						if (!LuaModuleLoader.isBinaryLub(bytes)) await LuaModuleLoader.preloadDependenciesFromBuffer(lua, bytes, decodedSearch, {
-							...options,
-							visited
-						});
-					}
-					return {
-						found: true,
-						memfsPath: mountedPath,
-						candidate,
-						source: LuaModuleLoader.isRemoteUrl(candidate) ? "remote" : "vfs",
-						candidates
-					};
-				} catch (_err) {}
-			}
-			LuaModuleLoader.recordLookup(lua, {
-				kind: isFile ? "file" : "module",
-				target: decodedTarget,
-				searchPath: decodedSearch,
-				resolvedPath: null,
-				bytes: null
-			});
-			return {
-				found: false,
-				candidates,
-				triedMessage: LuaModuleLoader.formatTriedMessage(candidates)
-			};
-		}
-		/**
-		* Strip Lua block and single-line comments and extract static `require`, `dofile`,
-		* and `loadfile` string targets from Lua source code.
-		*
-		* @param {string} sourceText - Lua source code
-		* @returns {Array<{ type: 'require'|'dofile'|'loadfile', target: string }>}
-		*/
-		static extractDependencies(sourceText) {
-			if (typeof sourceText !== "string" || !sourceText) return [];
-			const withoutComments = sourceText.replace(/--\[(=*)\[[\s\S]*?\]\1\]/g, "").replace(/--[^\r\n]*/g, "");
-			const dependencies = [];
-			const seen = /* @__PURE__ */ new Set();
-			const addDep = (fnType, rawTarget) => {
-				const target = (rawTarget || "").trim();
-				if (!target) return;
-				if (OPTIONAL_RUNTIME_PATTERNS.some((opt) => target.includes(opt))) return;
-				const key = `${fnType}:${target}`;
-				if (!seen.has(key)) {
-					seen.add(key);
-					dependencies.push({
-						type: fnType,
-						target
-					});
-				}
-			};
-			const directPattern = /\b(require|dofile|loadfile)\s*(?:\(\s*(['"])([^'"\r\n]+)\2\s*\)|(['"])([^'"\r\n]+)\4|\(\s*\[\[([^\]]+)\]\s*\]\s*\)|\[\[([^\]]+)\]\])/g;
-			let match;
-			while ((match = directPattern.exec(withoutComments)) !== null) addDep(match[1], match[3] || match[5] || match[6] || match[7]);
-			const pcallPattern = /\bpcall\s*\(\s*(require|dofile|loadfile)\s*,\s*(['"])([^'"\r\n]+)\2\s*\)/g;
-			while ((match = pcallPattern.exec(withoutComments)) !== null) addDep(match[1], match[3]);
-			return dependencies;
-		}
-		/**
-		* Recursively preload static dependencies discovered inside a `.lua` buffer.
-		* Missing optional/conditional dependencies do not reject preloading so that
-		* runtime `pcall(require, ...)` or conditional branches behave identically to standard Lua.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {Uint8Array} bytes - Raw `.lua` file buffer
-		* @param {string} [searchPathStr] - Lua `package.path` string
-		* @param {object} [options={}]
-		* @returns {Promise<void>}
-		*/
-		static async preloadDependenciesFromBuffer(lua, bytes, searchPathStr = void 0, options = {}) {
-			if (!bytes || LuaModuleLoader.isBinaryLub(bytes)) return;
-			const sourceText = CodepageManager.decode(bytes, "utf-8");
-			const deps = LuaModuleLoader.extractDependencies(sourceText);
-			if (deps.length === 0) return;
-			await Promise.all(deps.map((dep) => LuaModuleLoader.fetchModuleAsync(lua, dep.target, searchPathStr, {
-				...options,
-				isFile: dep.type === "dofile" || dep.type === "loadfile",
-				preloadNested: true
-			}).catch(() => null)));
-		}
-		/**
-		* Preload all static `require`, `dofile`, and `loadfile` dependencies referenced in a Lua script string.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} luaCode - Lua source code string
-		* @param {object} [options={}]
-		* @returns {Promise<void>}
-		*/
-		static async preloadFromCode(lua, luaCode, options = {}) {
-			LuaModuleLoader.ensureSetup(lua, options);
-			const searchPathStr = LuaModuleLoader.getCurrentPackagePath(lua, options.searchPaths);
-			const bytes = LuaModuleLoader.normalizeBuffer(luaCode);
-			await LuaModuleLoader.preloadDependenciesFromBuffer(lua, bytes, searchPathStr, {
-				...options,
-				visited: /* @__PURE__ */ new Set()
-			});
-		}
-		/**
-		* Preload one or more module names or file paths (and their nested dependencies) into a Lua VM.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string|string[]} targets - Module name(s) or file path(s)
-		* @param {object} [options={}]
-		* @param {boolean} [options.isFile=false] - Treat targets as file paths
-		* @param {boolean} [options.strict=false] - Throw if any top-level target cannot be resolved
-		* @returns {Promise<Array<object>>}
-		*/
-		static async preload(lua, targets, options = {}) {
-			LuaModuleLoader.ensureSetup(lua, options);
-			const list = Array.isArray(targets) ? targets : [targets];
-			const searchPathStr = LuaModuleLoader.getCurrentPackagePath(lua, options.searchPaths);
-			const visited = /* @__PURE__ */ new Set();
-			const results = [];
-			for (const target of list) {
-				const res = await LuaModuleLoader.fetchModuleAsync(lua, target, searchPathStr, {
-					...options,
-					visited
-				});
-				if (!res.found && options.strict) {
-					const err = /* @__PURE__ */ new Error(`Failed to preload Lua resource "${target}":${res.triedMessage || ""}`);
-					err.code = "LUA_FILE_NOT_FOUND";
-					throw err;
-				}
-				results.push(res);
-			}
-			return results;
-		}
-		/**
-		* Set up a Wasmoon `Lua` instance with `LuaModuleLoader`'s `require()`, `package.loaders`,
-		* `package.searchers`, `package.path`, `loadfile()`, and `dofile()` pipeline.
-		*
-		* Safe and idempotent to call multiple times on the same VM (updates search paths if provided).
-		*
-		* @param {object} lua - Wasmoon `Lua` instance
-		* @param {object} [options={}]
-		* @param {string|string[]} [options.searchPaths] - VM-specific search paths
-		* @returns {object} The configured `lua` instance
-		*/
-		static setup(lua, options = {}) {
-			if (!lua || !lua.ctx || typeof lua.doStringSync !== "function") throw new Error("LuaModuleLoader.setup() requires a valid Wasmoon Lua instance");
-			const existingState = _vmState.get(lua);
-			const hasExplicitSearchPaths = options.searchPaths !== void 0 && options.searchPaths !== null;
-			const searchPaths = hasExplicitSearchPaths ? LuaModuleLoader.parseSearchPathsInput(options.searchPaths) : existingState && Array.isArray(existingState.searchPaths) ? existingState.searchPaths : LuaModuleLoader.getSearchPaths();
-			const configuredPackagePath = LuaModuleLoader.formatPackagePath(searchPaths);
-			_vmState.set(lua, {
-				initialized: true,
-				searchPaths,
-				configuredPackagePath,
-				options
-			});
-			const ctx = lua.ctx;
-			ctx.__ro_resolve_module = (modname, searchPath, isAsync) => {
-				return LuaModuleLoader.resolveModuleSync(lua, modname, searchPath, { asyncMode: Boolean(isAsync) });
-			};
-			ctx.__ro_fetch_module_async = (modname, searchPath) => {
-				const syncCheck = LuaModuleLoader.resolveModuleSync(lua, modname, searchPath, { asyncMode: true });
-				if (syncCheck.found || syncCheck.needsAsync === false) return null;
-				return LuaModuleLoader.fetchModuleAsync(lua, modname, searchPath, options).then(() => true);
-			};
-			ctx.__ro_resolve_file = (filename, searchPath, isAsync) => {
-				return LuaModuleLoader.resolveFileSync(lua, filename, searchPath, { asyncMode: Boolean(isAsync) });
-			};
-			ctx.__ro_fetch_file_async = (filename, searchPath) => {
-				const syncCheck = LuaModuleLoader.resolveFileSync(lua, filename, searchPath, { asyncMode: true });
-				if (syncCheck.found || syncCheck.needsAsync === false) return null;
-				return LuaModuleLoader.fetchModuleAsync(lua, filename, searchPath, {
-					...options,
-					isFile: true
-				}).then(() => true);
-			};
-			ctx.__ro_on_require_cached = (modname) => {
-				LuaModuleLoader.onRequireCached(lua, modname);
-			};
-			ctx.__ro_on_require_start = (modname) => {
-				LuaModuleLoader.onRequireStart(lua, modname);
-			};
-			ctx.__ro_on_require_untracked = () => {
-				LuaModuleLoader.markUntrackedDependency(lua);
-			};
-			ctx.__ro_on_require_end = (modname, succeeded) => {
-				LuaModuleLoader.onRequireEnd(lua, modname, Boolean(succeeded));
-			};
-			if (!existingState || !existingState.initialized || hasExplicitSearchPaths) {
-				ctx.__ro_initial_package_path = configuredPackagePath;
-				lua.doStringSync(`
-				package = package or {}
-				package.path = __ro_initial_package_path
-				__ro_initial_package_path = nil
-			`);
-			}
-			if (!existingState || !existingState.initialized) lua.doStringSync(LUA_BOOTSTRAP_SCRIPT);
-			return lua;
-		}
-		/**
-		* Ensure `LuaModuleLoader.setup(lua)` has been called on the given VM without overwriting
-		* any runtime changes a Lua script may have made to `package.path`.
-		*
-		* @param {object} lua
-		* @param {object} [options={}]
-		*/
-		static ensureSetup(lua, options = {}) {
-			const existingState = _vmState.get(lua);
-			if (!existingState || !existingState.initialized) {
-				LuaModuleLoader.setup(lua, options);
-				return;
-			}
-			if (options.searchPaths !== void 0 && options.searchPaths !== null) {
-				const requestedPath = LuaModuleLoader.formatPackagePath(options.searchPaths);
-				if (existingState.configuredPackagePath !== requestedPath) LuaModuleLoader.setup(lua, options);
-			}
-		}
-		/**
-		* Asynchronously preload and `require(modname)` in a Lua VM, returning the module export.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} modname - Module name to require
-		* @param {object} [options={}]
-		* @returns {Promise<any>}
-		*/
-		static async requireAsync(lua, modname, options = {}) {
-			LuaModuleLoader.ensureSetup(lua, options);
-			const currentPackagePath = LuaModuleLoader.getCurrentPackagePath(lua);
-			await LuaModuleLoader.fetchModuleAsync(lua, modname, currentPackagePath, options);
-			lua.ctx.__ro_req_target = modname;
-			try {
-				return await lua.doString("local m = __ro_req_target; __ro_req_target = nil; return require(m)");
-			} finally {
-				lua.ctx.__ro_req_target = void 0;
-			}
-		}
-		/**
-		* Asynchronously preload a file (and its dependencies) from VFS or URL and execute it in a Lua VM.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string} filename - File path or URL
-		* @param {object} [options={}]
-		* @returns {Promise<any>}
-		*/
-		static async doFileAsync(lua, filename, options = {}) {
-			LuaModuleLoader.ensureSetup(lua, options);
-			const currentPackagePath = LuaModuleLoader.getCurrentPackagePath(lua);
-			const resolved = await LuaModuleLoader.fetchModuleAsync(lua, filename, currentPackagePath, {
-				...options,
-				isFile: true,
-				preloadNested: true
-			});
-			if (!resolved.found) {
-				const err = /* @__PURE__ */ new Error(`Cannot open file '${filename}':${resolved.triedMessage || " file not found"}`);
-				err.code = "LUA_FILE_NOT_FOUND";
-				throw err;
-			}
-			lua.ctx.__ro_dofile_target = resolved.memfsPath;
-			try {
-				return await lua.doString("local f = __ro_dofile_target; __ro_dofile_target = nil; return dofile(f)");
-			} finally {
-				lua.ctx.__ro_dofile_target = void 0;
-			}
-		}
-		/**
-		* Preload a list of files (and all nested `require`/`dofile`/`loadfile` dependencies)
-		* and execute them sequentially in the given Lua VM.
-		* Preserves any runtime modifications made to `package.path` by earlier files in `fileList`.
-		*
-		* @param {object} lua - Wasmoon Lua instance
-		* @param {string[]} fileList - Ordered list of files to preload and execute
-		* @param {object} [options={}]
-		* @returns {Promise<void>}
-		*/
-		static async loadAndExecuteFiles(lua, fileList, options = {}) {
-			LuaModuleLoader.ensureSetup(lua, options);
-			const runtimeOptions = { ...options };
-			delete runtimeOptions.searchPaths;
-			await LuaModuleLoader.preload(lua, fileList, {
-				...runtimeOptions,
-				isFile: true,
-				strict: true
-			});
-			for (const file of fileList) await LuaModuleLoader.doFileAsync(lua, file, runtimeOptions);
-		}
-	};
-}));
-// src/DB/Loaders/LuaRuntime.js
-var LuaRuntime_exports = /* @__PURE__ */ __exportAll({
-	HO_AI: () => HO_AI,
-	MER_AI: () => MER_AI,
-	default_HO_AI: () => default_HO_AI,
-	default_MER_AI: () => default_MER_AI,
-	lua: () => lua,
-	startLua: () => startLua
-});
-async function createLuaVMs() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	const CLua = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return Promise.all([
-		CLua.Lua.create({ customWasmUri: wasmUrl }),
-		CLua.Lua.create({ customWasmUri: wasmUrl }),
-		CLua.Lua.create({ customWasmUri: wasmUrl }),
-		CLua.Lua.create({ customWasmUri: wasmUrl }),
-		CLua.Lua.create({ customWasmUri: wasmUrl })
-	]);
-}
-async function startLua(createVMs = createLuaVMs) {
-	LuaModuleLoader.clearCache();
-	const [l, ha, ma, dha, dma] = await createVMs();
-	lua = LuaModuleLoader.setup(l);
-	HO_AI = ha;
-	MER_AI = ma;
-	default_HO_AI = dha;
-	default_MER_AI = dma;
-}
-var lua, HO_AI, MER_AI, default_HO_AI, default_MER_AI;
-var init_LuaRuntime = __esmMin((() => {
-	init_LuaModuleLoader();
-	init_preload_helper();
-}));
-// src/Core/ResourceCache.js
-/**
-* Convert ArrayBuffer or ArrayBufferView into a standalone ArrayBuffer.
-*
-* @param {ArrayBuffer|ArrayBufferView} data
-* @returns {ArrayBuffer|null}
-*/
-function toArrayBuffer(data) {
-	if (data instanceof ArrayBuffer) return data;
-	if (ArrayBuffer.isView(data)) return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
-	return null;
-}
-/**
-* Check whether an error indicates IndexedDB storage quota exhaustion.
-*
-* @param {Error|DOMException} err
-* @returns {boolean}
-*/
-function isQuotaError$1(err) {
-	if (!err) return false;
-	const name = err.name || "";
-	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
-}
-/**
-* Compute optional SHA-256 hex digest ("sha256:...") using Web Crypto API.
-* Returns null if Web Crypto is unavailable (e.g. non-secure HTTP context).
-*
-* @param {ArrayBuffer} buffer
-* @returns {Promise<string|null>}
-*/
-async function computeSha256Hash(buffer) {
-	try {
-		if (typeof crypto === "undefined" || !crypto || !crypto.subtle || typeof crypto.subtle.digest !== "function") return null;
-		const digest = await crypto.subtle.digest("SHA-256", buffer);
-		const bytes = new Uint8Array(digest);
-		let hex = "";
-		for (let i = 0; i < bytes.length; ++i) hex += bytes[i].toString(16).padStart(2, "0");
-		return "sha256:" + hex;
-	} catch (_e) {
-		return null;
-	}
-}
-/**
-* Wrap an IDBRequest in a Promise.
-*
-* @param {IDBRequest} request
-* @returns {Promise<any>}
-*/
-function promisifyRequest$1(request) {
-	return new Promise((resolve, reject) => {
-		request.onsuccess = () => resolve(request.result);
-		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
-	});
-}
-/**
-* Wait for an IDBTransaction to complete or abort.
-* Captures request errors from bubbling `onerror` without rejecting early,
-* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
-*
-* @param {IDBTransaction} tx
-* @returns {Promise<void>}
-*/
-function awaitTransaction$1(tx) {
-	return new Promise((resolve, reject) => {
-		let capturedError = null;
-		tx.oncomplete = () => resolve();
-		tx.onerror = (event) => {
-			capturedError = event?.target?.error || tx.error || capturedError;
-		};
-		tx.onabort = () => {
-			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
-		};
-	});
-}
-var DB_VERSION, STORE_NAME, PARSED_TABLES_STORE, META_STORE_NAME, TOTAL_SIZE_KEY, DEFAULT_MAX_CACHE_SIZE, TOUCH_THROTTLE_MS$1, BLOCKED_OPEN_TIMEOUT_MS, _db, _openPromise, _disabled, _pendingWrites$1, ResourceCache;
-var init_ResourceCache = __esmMin((() => {
-	DB_VERSION = 3;
-	STORE_NAME = "resources";
-	PARSED_TABLES_STORE = "parsedTables";
-	META_STORE_NAME = "metadata";
-	TOTAL_SIZE_KEY = "resourcesTotalSize";
-	DEFAULT_MAX_CACHE_SIZE = 536870912;
-	TOUCH_THROTTLE_MS$1 = 6e4;
-	BLOCKED_OPEN_TIMEOUT_MS = 3e3;
-	_db = null;
-	_openPromise = null;
-	_disabled = false;
-	_pendingWrites$1 = /* @__PURE__ */ new Map();
-	ResourceCache = class ResourceCache {
-		/**
-		* IndexedDB database name.
-		* @var {string}
-		*/
-		static dbName = "roBrowserResourceCache";
-		/**
-		* IndexedDB schema version.
-		* @var {number}
-		*/
-		static dbVersion = DB_VERSION;
-		/**
-		* Object store name for parsed DB tables.
-		* @var {string}
-		*/
-		static parsedTablesStoreName = PARSED_TABLES_STORE;
-		/**
-		* Soft maximum cache size in bytes before LRU eviction is triggered.
-		* @var {number}
-		*/
-		static maxCacheSize = DEFAULT_MAX_CACHE_SIZE;
-		/**
-		* Revalidation policy:
-		* - 'respect-headers': Trust Cache-Control max-age/immutable freshness before sending conditional requests.
-		* - 'always-validate': Always revalidate via If-None-Match when an ETag is present.
-		* @var {string}
-		*/
-		static revalidationMode = "respect-headers";
-		/**
-		* Whether to compute a SHA-256 hash when initially storing a resource.
-		* Never computed on cache reads.
-		* @var {boolean}
-		*/
-		static computeSha256 = true;
-		/**
-		* Normalize a game resource path for consistent cache lookup while preserving path case
-		* (required for case-sensitive HTTP hosts).
-		*
-		* @param {string} filename
-		* @returns {string}
-		*/
-		static normalizePath(filename) {
-			if (typeof filename !== "string") return "";
-			return filename.trim().replace(/\\/g, "/").replace(/^(\.\/|\/)+/, "").replace(/\/{2,}/g, "/");
-		}
-		/**
-		* Build a cache namespace from the remote client URL and optional version/scope.
-		* Resolves relative asset bases against the active worker/window location so
-		* separate installations on the same origin do not share a namespace.
-		*
-		* @param {string} [remoteClient='']
-		* @param {string|number} [version='']
-		* @param {string} [baseHref]
-		* @returns {string}
-		*/
-		static buildNamespace(remoteClient = "", version = "", baseHref = typeof self !== "undefined" && self.location ? self.location.href : void 0) {
-			let base = typeof remoteClient === "string" ? remoteClient.trim() : "";
-			if (!base) base = "/client/";
-			else if (!base.endsWith("/")) base += "/";
-			if (baseHref && typeof URL !== "undefined") try {
-				base = new URL(base, baseHref).href;
-			} catch (_e) {}
-			const ver = version !== void 0 && version !== null ? String(version).trim() : "";
-			return ver ? `${base}|v=${ver}` : base;
-		}
-		/**
-		* Build the composite primary key for IndexedDB storage.
-		*
-		* @param {string} path
-		* @param {string} namespace
-		* @returns {string}
-		*/
-		static makeKey(path, namespace) {
-			return `${namespace}::${ResourceCache.normalizePath(path)}`;
-		}
-		/**
-		* Parse an HTTP Cache-Control header into structured directives.
-		*
-		* @param {string|null|undefined} header
-		* @returns {{noStore: boolean, noCache: boolean, mustRevalidate: boolean, immutable: boolean, maxAge: number|null}}
-		*/
-		static parseCacheControl(header) {
-			const result = {
-				noStore: false,
-				noCache: false,
-				mustRevalidate: false,
-				immutable: false,
-				maxAge: null
-			};
-			if (!header || typeof header !== "string") return result;
-			const directives = header.toLowerCase().split(",");
-			for (let i = 0; i < directives.length; ++i) {
-				const part = directives[i].trim();
-				if (!part) continue;
-				if (part === "no-store") result.noStore = true;
-				else if (part === "no-cache" || part.startsWith("no-cache=")) result.noCache = true;
-				else if (part === "must-revalidate") result.mustRevalidate = true;
-				else if (part === "immutable") result.immutable = true;
-				else if (part.startsWith("max-age=")) {
-					const raw = part.slice(8).replace(/^"|"$/g, "");
-					const parsed = parseInt(raw, 10);
-					if (!Number.isNaN(parsed) && parsed >= 0) result.maxAge = parsed;
-				}
-			}
-			return result;
-		}
-		/**
-		* Compute the expiration timestamp (ms since epoch) from HTTP headers,
-		* accounting for response age via HTTP `Age` and `Date` headers (RFC 9111).
-		*
-		* On CORS responses (`isCors = true`), browsers expose `Cache-Control` by default
-		* while hiding `Age` and `Date` unless listed in `Access-Control-Expose-Headers`.
-		* When both are absent on a CORS `max-age` response, the response's age is unknown,
-		* so we return `null` rather than granting a fresh full `max-age` window in IndexedDB.
-		*
-		* @param {string|null|undefined} cacheControlHeader
-		* @param {string|null|undefined} expiresHeader
-		* @param {number} [now=Date.now()]
-		* @param {string|number|null|undefined} [ageHeader=null]
-		* @param {string|null|undefined} [dateHeader=null]
-		* @param {boolean} [isCors=false]
-		* @returns {number|null}
-		*/
-		static computeExpiresAt(cacheControlHeader, expiresHeader, now = Date.now(), ageHeader = null, dateHeader = null, isCors = false) {
-			const cc = ResourceCache.parseCacheControl(cacheControlHeader);
-			if (cc.noStore || cc.noCache) return null;
-			let hasValidAge = false;
-			let ageSeconds = 0;
-			if (ageHeader !== null && ageHeader !== void 0 && ageHeader !== "") {
-				const parsedAge = parseInt(String(ageHeader).trim(), 10);
-				if (!Number.isNaN(parsedAge) && parsedAge >= 0) {
-					ageSeconds = parsedAge;
-					hasValidAge = true;
-				}
-			}
-			let dateMs = NaN;
-			if (dateHeader && typeof dateHeader === "string") {
-				dateMs = Date.parse(dateHeader);
-				if (!Number.isNaN(dateMs)) {
-					const apparentAgeSeconds = Math.max(0, (now - dateMs) / 1e3);
-					if (apparentAgeSeconds > ageSeconds) ageSeconds = apparentAgeSeconds;
-				}
-			}
-			if (cc.maxAge !== null) {
-				if (isCors && !hasValidAge && Number.isNaN(dateMs)) return null;
-				return now + Math.max(0, (cc.maxAge - ageSeconds) * 1e3);
-			}
-			if (expiresHeader && typeof expiresHeader === "string") {
-				const parsedExpires = Date.parse(expiresHeader);
-				if (!Number.isNaN(parsedExpires)) {
-					if (!Number.isNaN(dateMs)) {
-						const freshnessLifetimeMs = Math.max(0, parsedExpires - dateMs);
-						return now + Math.max(0, freshnessLifetimeMs - ageSeconds * 1e3);
-					}
-					return parsedExpires;
-				}
-			}
-			return null;
-		}
-		/**
-		* Determine whether a response is allowed to be persisted based on Cache-Control.
-		*
-		* @param {string|null|undefined} cacheControlHeader
-		* @returns {boolean}
-		*/
-		static shouldStore(cacheControlHeader) {
-			return !ResourceCache.parseCacheControl(cacheControlHeader).noStore;
-		}
-		/**
-		* Evaluate a cached entry to decide whether it can be served directly,
-		* should be revalidated via ETag, or must be refetched.
-		*
-		* @param {object|null} entry
-		* @param {number} [now=Date.now()]
-		* @returns {'fresh'|'revalidate'|'stale'|'miss'}
-		*/
-		static evaluateEntry(entry, now = Date.now()) {
-			if (!entry || !entry.data || !(entry.data.byteLength > 0)) return "miss";
-			const hasEtag = typeof entry.etag === "string" && entry.etag.trim().length > 0;
-			if (ResourceCache.revalidationMode === "always-validate") return hasEtag ? "revalidate" : "stale";
-			if (entry.noCache) return hasEtag ? "revalidate" : "stale";
-			if (typeof entry.expiresAt === "number" && now < entry.expiresAt) return "fresh";
-			if (hasEtag) return "revalidate";
-			return "stale";
-		}
-		/**
-		* Check if IndexedDB is available and not disabled after an open error.
-		*
-		* @returns {boolean}
-		*/
-		static isAvailable() {
-			return !_disabled && typeof indexedDB !== "undefined" && indexedDB !== null;
-		}
-		/**
-		* Open (or return the already open) IndexedDB database.
-		* Resolves to null if IndexedDB is unavailable or fails to open.
-		*
-		* @returns {Promise<IDBDatabase|null>}
-		*/
-		static open() {
-			if (!ResourceCache.isAvailable()) return Promise.resolve(null);
-			if (_db) return Promise.resolve(_db);
-			if (_openPromise) return _openPromise;
-			_openPromise = new Promise((resolve) => {
-				let settled = false;
-				let blockedTimer = null;
-				const finish = (db) => {
-					if (settled) return;
-					settled = true;
-					if (blockedTimer) {
-						clearTimeout(blockedTimer);
-						blockedTimer = null;
-					}
-					resolve(db);
-				};
-				let request;
-				try {
-					request = indexedDB.open(ResourceCache.dbName, ResourceCache.dbVersion);
-				} catch (err) {
-					console.warn("[ResourceCache] IndexedDB unavailable:", err?.message || err);
-					_disabled = true;
-					_openPromise = null;
-					finish(null);
-					return;
-				}
-				request.onupgradeneeded = (event) => {
-					const db = event.target.result;
-					let store;
-					if (!db.objectStoreNames.contains(STORE_NAME)) store = db.createObjectStore(STORE_NAME, { keyPath: "key" });
-					else store = event.target.transaction.objectStore(STORE_NAME);
-					if (!store.indexNames.contains("byNamespace")) store.createIndex("byNamespace", "namespace", { unique: false });
-					if (!store.indexNames.contains("byCachedAt")) store.createIndex("byCachedAt", "cachedAt", { unique: false });
-					if (!store.indexNames.contains("byLastAccessed")) store.createIndex("byLastAccessed", "lastAccessed", { unique: false });
-					let parsedStore;
-					if (!db.objectStoreNames.contains(PARSED_TABLES_STORE)) parsedStore = db.createObjectStore(PARSED_TABLES_STORE, { keyPath: "key" });
-					else parsedStore = event.target.transaction.objectStore(PARSED_TABLES_STORE);
-					if (!parsedStore.indexNames.contains("byTableId")) parsedStore.createIndex("byTableId", "tableId", { unique: false });
-					if (!parsedStore.indexNames.contains("byNamespace")) parsedStore.createIndex("byNamespace", "namespace", { unique: false });
-					if (!parsedStore.indexNames.contains("byLastAccessed")) parsedStore.createIndex("byLastAccessed", "lastAccessed", { unique: false });
-					if (!db.objectStoreNames.contains(META_STORE_NAME)) db.createObjectStore(META_STORE_NAME, { keyPath: "key" });
-				};
-				request.onsuccess = (event) => {
-					const openedDb = event.target.result;
-					if (settled) {
-						try {
-							openedDb.close();
-						} catch (_e) {}
-						return;
-					}
-					_db = openedDb;
-					_db.onversionchange = () => {
-						if (_db) {
-							_db.close();
-							_db = null;
-							_openPromise = null;
-						}
-					};
-					_db.onclose = () => {
-						_db = null;
-						_openPromise = null;
-					};
-					finish(_db);
-				};
-				request.onerror = () => {
-					console.warn("[ResourceCache] Failed to open IndexedDB:", request.error?.message || request.error);
-					_disabled = true;
-					_openPromise = null;
-					finish(null);
-				};
-				request.onblocked = () => {
-					console.warn("[ResourceCache] IndexedDB open blocked by another connection");
-					if (!blockedTimer && !settled) blockedTimer = setTimeout(() => {
-						if (!settled) {
-							_openPromise = null;
-							finish(null);
-						}
-					}, BLOCKED_OPEN_TIMEOUT_MS);
-				};
-			});
-			return _openPromise;
-		}
-		/**
-		* Retrieve a cached record by normalized path and namespace.
-		*
-		* @param {string} path
-		* @param {string} [namespace='/client/']
-		* @returns {Promise<object|null>}
-		*/
-		static async get(path, namespace = "/client/") {
-			const db = await ResourceCache.open();
-			if (!db) return null;
-			const key = ResourceCache.makeKey(path, namespace);
-			try {
-				return await promisifyRequest$1(db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key)) || null;
-			} catch (err) {
-				console.warn("[ResourceCache] Read failed for", path, err?.message || err);
-				return null;
-			}
-		}
-		/**
-		* Update lastAccessed timestamp lazily to support LRU eviction without write thrashing.
-		*
-		* @param {object} entry
-		* @param {number} [now=Date.now()]
-		* @returns {Promise<void>}
-		*/
-		static async touch(entry, now = Date.now()) {
-			if (!entry || !entry.key) return;
-			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS$1) return;
-			if (_pendingWrites$1.has(entry.key)) return;
-			const db = await ResourceCache.open();
-			if (!db) return;
-			try {
-				const tx = db.transaction(STORE_NAME, "readwrite");
-				const store = tx.objectStore(STORE_NAME);
-				const current = await promisifyRequest$1(store.get(entry.key));
-				if (current && current.cachedAt === entry.cachedAt) store.put({
-					...current,
-					lastAccessed: now
-				});
-				await awaitTransaction$1(tx);
-			} catch (_err) {}
-		}
-		/**
-		* Store a resource and its HTTP metadata in IndexedDB.
-		* Deduplicates concurrent writes for the same key and handles quota errors via LRU eviction.
-		*
-		* @param {string} path
-		* @param {ArrayBuffer|ArrayBufferView} data
-		* @param {object} [metadata={}]
-		* @param {string} [namespace='/client/']
-		* @returns {Promise<boolean>}
-		*/
-		static set(path, data, metadata = {}, namespace = "/client/") {
-			const normalizedPath = ResourceCache.normalizePath(path);
-			if (!normalizedPath) return Promise.resolve(false);
-			const buffer = toArrayBuffer(data);
-			if (!buffer || buffer.byteLength === 0) return Promise.resolve(false);
-			if (!ResourceCache.shouldStore(metadata.cacheControl)) return Promise.resolve(false);
-			const key = ResourceCache.makeKey(normalizedPath, namespace);
-			const normalizedEtag = typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : null;
-			const existingPending = _pendingWrites$1.get(key);
-			if (existingPending && normalizedEtag && existingPending.etag === normalizedEtag) return existingPending.promise;
-			const writePromise = (async () => {
-				if (existingPending) await existingPending.promise.catch(() => {});
-				const db = await ResourceCache.open();
-				if (!db) return false;
-				const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
-				const cc = ResourceCache.parseCacheControl(metadata.cacheControl);
-				const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(metadata.cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
-				let hash = typeof metadata.hash === "string" ? metadata.hash : null;
-				if (!hash && ResourceCache.computeSha256) hash = await computeSha256Hash(buffer);
-				const record = {
-					key,
-					namespace,
-					path: normalizedPath,
-					data: buffer,
-					etag: normalizedEtag,
-					hash,
-					size: buffer.byteLength,
-					source: metadata.source || "remote",
-					lastModified: metadata.lastModified || null,
-					cacheControl: metadata.cacheControl || null,
-					expiresAt,
-					immutable: cc.immutable,
-					noCache: cc.noCache,
-					mustRevalidate: cc.mustRevalidate,
-					cachedAt: now,
-					lastAccessed: now
-				};
-				try {
-					await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
-					return true;
-				} catch (err) {
-					if (isQuotaError$1(err)) {
-						const targetBytes = Math.max(record.size * 2, 1048576);
-						if (await ResourceCache._evictOldest(db, targetBytes, key) > 0) try {
-							await ResourceCache._writeWithAccounting(db, record, ResourceCache.maxCacheSize);
-							return true;
-						} catch (retryErr) {
-							console.warn("[ResourceCache] Quota exceeded even after eviction for", normalizedPath, retryErr?.message || retryErr);
-							return false;
-						}
-						console.warn("[ResourceCache] Quota exceeded for", normalizedPath);
-						return false;
-					}
-					console.warn("[ResourceCache] Write failed for", normalizedPath, err?.message || err);
-					return false;
-				}
-			})();
-			const pendingEntry = {
-				promise: writePromise,
-				etag: normalizedEtag
-			};
-			_pendingWrites$1.set(key, pendingEntry);
-			writePromise.finally(() => {
-				if (_pendingWrites$1.get(key) === pendingEntry) _pendingWrites$1.delete(key);
-			});
-			return writePromise;
-		}
-		/**
-		* Refresh HTTP metadata for an existing cached resource after an HTTP 304 Not Modified response.
-		* Reads, validates, and updates (or deletes on `no-store` with byte accounting) in a single
-		* atomic readwrite transaction so evicted or replaced entries are never resurrected.
-		*
-		* @param {string} path
-		* @param {object} [metadata={}]
-		* @param {string} [namespace='/client/']
-		* @returns {Promise<boolean>}
-		*/
-		static async refreshMetadata(path, metadata = {}, namespace = "/client/") {
-			const db = await ResourceCache.open();
-			if (!db) return false;
-			const normalizedPath = ResourceCache.normalizePath(path);
-			if (!normalizedPath) return false;
-			const key = ResourceCache.makeKey(normalizedPath, namespace);
-			const expectedEtag = typeof metadata.expectedEtag === "string" && metadata.expectedEtag.trim() ? metadata.expectedEtag.trim() : null;
-			try {
-				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
-				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
-				const store = tx.objectStore(STORE_NAME);
-				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
-				let updatedOk = false;
-				const getReq = store.get(key);
-				getReq.onsuccess = () => {
-					const existing = getReq.result;
-					if (!existing) return;
-					if (expectedEtag && existing.etag !== expectedEtag) return;
-					const now = typeof metadata.cachedAt === "number" ? metadata.cachedAt : Date.now();
-					const cacheControl = metadata.cacheControl !== void 0 && metadata.cacheControl !== null ? metadata.cacheControl : existing.cacheControl;
-					const cc = ResourceCache.parseCacheControl(cacheControl);
-					if (cc.noStore) {
-						const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
-						store.delete(key);
-						if (metaStore && removedSize > 0) {
-							const metaReq = metaStore.get(TOTAL_SIZE_KEY);
-							metaReq.onsuccess = () => {
-								const meta = metaReq.result;
-								if (meta && typeof meta.totalSize === "number") metaStore.put({
-									key: TOTAL_SIZE_KEY,
-									totalSize: Math.max(0, meta.totalSize - removedSize)
-								});
-							};
-						}
-						return;
-					}
-					const expiresAt = typeof metadata.expiresAt === "number" ? metadata.expiresAt : ResourceCache.computeExpiresAt(cacheControl, metadata.expires, now, metadata.age, metadata.date, Boolean(metadata.isCors));
-					const updated = {
-						...existing,
-						etag: typeof metadata.etag === "string" && metadata.etag.trim() ? metadata.etag.trim() : existing.etag,
-						lastModified: metadata.lastModified || existing.lastModified,
-						cacheControl: cacheControl || null,
-						expiresAt,
-						immutable: cc.immutable,
-						noCache: cc.noCache,
-						mustRevalidate: cc.mustRevalidate,
-						cachedAt: now,
-						lastAccessed: now
-					};
-					store.put(updated);
-					updatedOk = true;
-				};
-				await awaitTransaction$1(tx);
-				return updatedOk;
-			} catch (err) {
-				console.warn("[ResourceCache] Failed to refresh metadata for", normalizedPath, err?.message || err);
-				return false;
-			}
-		}
-		/**
-		* Delete a single cached resource.
-		*
-		* @param {string} path
-		* @param {string} [namespace='/client/']
-		* @returns {Promise<boolean>}
-		*/
-		static async delete(path, namespace = "/client/") {
-			const db = await ResourceCache.open();
-			if (!db) return false;
-			const key = ResourceCache.makeKey(path, namespace);
-			try {
-				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
-				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
-				const store = tx.objectStore(STORE_NAME);
-				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
-				const getReq = store.get(key);
-				getReq.onsuccess = () => {
-					const existing = getReq.result;
-					if (!existing) return;
-					const removedSize = typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0;
-					store.delete(key);
-					if (metaStore && removedSize > 0) {
-						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
-						metaReq.onsuccess = () => {
-							const meta = metaReq.result;
-							if (meta && typeof meta.totalSize === "number") metaStore.put({
-								key: TOTAL_SIZE_KEY,
-								totalSize: Math.max(0, meta.totalSize - removedSize)
-							});
-						};
-					}
-				};
-				await awaitTransaction$1(tx);
-				return true;
-			} catch (err) {
-				console.warn("[ResourceCache] Delete failed for", path, err?.message || err);
-				return false;
-			}
-		}
-		/**
-		* Clear cached resources for a specific namespace, or all namespaces if omitted.
-		*
-		* @param {string|null} [namespace=null]
-		* @returns {Promise<boolean>}
-		*/
-		static async clear(namespace = null) {
-			const db = await ResourceCache.open();
-			if (!db) return false;
-			try {
-				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
-				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
-				const store = tx.objectStore(STORE_NAME);
-				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
-				if (!namespace) {
-					store.clear();
-					if (metaStore) metaStore.put({
-						key: TOTAL_SIZE_KEY,
-						totalSize: 0
-					});
-					await awaitTransaction$1(tx);
-					return true;
-				}
-				let removedBytes = 0;
-				const index = store.index("byNamespace");
-				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace;
-				const cursorReq = index.openCursor(range);
-				cursorReq.onsuccess = (event) => {
-					const cursor = event.target.result;
-					if (cursor) {
-						const val = cursor.value;
-						removedBytes += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
-						cursor.delete();
-						cursor.continue();
-					} else if (metaStore && removedBytes > 0) {
-						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
-						metaReq.onsuccess = () => {
-							const meta = metaReq.result;
-							if (meta && typeof meta.totalSize === "number") metaStore.put({
-								key: TOTAL_SIZE_KEY,
-								totalSize: Math.max(0, meta.totalSize - removedBytes)
-							});
-						};
-					}
-				};
-				await awaitTransaction$1(tx);
-				return true;
-			} catch (err) {
-				console.warn("[ResourceCache] Clear failed:", err?.message || err);
-				return false;
-			}
-		}
-		/**
-		* Gather cache usage statistics (item count and total size in bytes).
-		*
-		* @param {string|null} [namespace=null]
-		* @returns {Promise<{available: boolean, count: number, totalSize: number, namespace: string|null}>}
-		*/
-		static async getStats(namespace = null) {
-			const db = await ResourceCache.open();
-			if (!db) return {
-				available: false,
-				count: 0,
-				totalSize: 0,
-				namespace
-			};
-			try {
-				const store = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME);
-				const source = namespace ? store.index("byNamespace") : store;
-				const range = namespace && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(namespace) : namespace || void 0;
-				let count = 0;
-				let totalSize = 0;
-				await new Promise((resolve, reject) => {
-					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
-					cursorReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor) {
-							count++;
-							const val = cursor.value;
-							totalSize += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
-							cursor.continue();
-						} else resolve();
-					};
-					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
-				});
-				return {
-					available: true,
-					count,
-					totalSize,
-					namespace
-				};
-			} catch (err) {
-				console.warn("[ResourceCache] getStats failed:", err?.message || err);
-				return {
-					available: false,
-					count: 0,
-					totalSize: 0,
-					namespace
-				};
-			}
-		}
-		/**
-		* Read the shared tracked total byte size from IndexedDB metadata.
-		*
-		* @returns {Promise<number|null>}
-		*/
-		static async getTrackedTotalSize() {
-			const db = await ResourceCache.open();
-			if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return null;
-			try {
-				const meta = await promisifyRequest$1(db.transaction(META_STORE_NAME, "readonly").objectStore(META_STORE_NAME).get(TOTAL_SIZE_KEY));
-				return meta && typeof meta.totalSize === "number" ? meta.totalSize : null;
-			} catch (_err) {
-				return null;
-			}
-		}
-		/**
-		* Close the IndexedDB connection and reset internal state.
-		*/
-		static close() {
-			if (_db) {
-				try {
-					_db.close();
-				} catch (_e) {}
-				_db = null;
-			}
-			_openPromise = null;
-			_disabled = false;
-			_pendingWrites$1.clear();
-		}
-		/**
-		* Atomically look up any existing record, read (or initialize) the shared byte total,
-		* evict least-recently-accessed records if `maxCacheSize` would be exceeded,
-		* write the new record, and persist the updated byte total — all in one readwrite transaction.
-		*
-		* @param {IDBDatabase} db
-		* @param {object} record
-		* @param {number} maxCacheSize
-		* @returns {Promise<void>}
-		*/
-		static async _writeWithAccounting(db, record, maxCacheSize) {
-			const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
-			const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
-			const store = tx.objectStore(STORE_NAME);
-			const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
-			const finishWrite = (currentTotal, prevSize) => {
-				const projected = Math.max(0, currentTotal - prevSize) + record.size;
-				const commitRecord = (finalTotal) => {
-					store.put(record);
-					if (metaStore) metaStore.put({
-						key: TOTAL_SIZE_KEY,
-						totalSize: Math.max(0, finalTotal)
-					});
-				};
-				if (maxCacheSize > 0 && projected > maxCacheSize) {
-					const excess = projected - maxCacheSize;
-					let freed = 0;
-					const evictReq = store.index("byLastAccessed").openCursor();
-					evictReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor && freed < excess) {
-							const val = cursor.value;
-							if (val.key === record.key) {
-								cursor.continue();
-								return;
-							}
-							freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
-							cursor.delete();
-							cursor.continue();
-						} else commitRecord(projected - freed);
-					};
-				} else commitRecord(projected);
-			};
-			const existingReq = store.get(record.key);
-			existingReq.onsuccess = () => {
-				const existing = existingReq.result;
-				const prevSize = existing ? typeof existing.size === "number" ? existing.size : existing.data?.byteLength || 0 : 0;
-				if (!metaStore) {
-					finishWrite(prevSize, prevSize);
-					return;
-				}
-				const metaReq = metaStore.get(TOTAL_SIZE_KEY);
-				metaReq.onsuccess = () => {
-					const meta = metaReq.result;
-					if (meta && typeof meta.totalSize === "number") {
-						finishWrite(meta.totalSize, prevSize);
-						return;
-					}
-					let scannedTotal = 0;
-					const scanReq = store.openCursor();
-					scanReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor) {
-							const val = cursor.value;
-							scannedTotal += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
-							cursor.continue();
-						} else finishWrite(scannedTotal, prevSize);
-					};
-				};
-			};
-			await awaitTransaction$1(tx);
-		}
-		/**
-		* Evict least-recently-accessed records until at least targetBytes are freed.
-		*
-		* @param {IDBDatabase} db
-		* @param {number} targetBytes
-		* @param {string|null} [excludeKey=null]
-		* @returns {Promise<number>} number of evicted bytes
-		*/
-		static async _evictOldest(db, targetBytes, excludeKey = null) {
-			let freed = 0;
-			try {
-				const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
-				const tx = db.transaction(hasMeta ? [STORE_NAME, META_STORE_NAME] : STORE_NAME, "readwrite");
-				const store = tx.objectStore(STORE_NAME);
-				const metaStore = hasMeta ? tx.objectStore(META_STORE_NAME) : null;
-				const cursorReq = store.index("byLastAccessed").openCursor();
-				cursorReq.onsuccess = (event) => {
-					const cursor = event.target.result;
-					if (cursor && freed < targetBytes) {
-						const val = cursor.value;
-						if (excludeKey && val.key === excludeKey) {
-							cursor.continue();
-							return;
-						}
-						freed += typeof val.size === "number" ? val.size : val.data?.byteLength || 0;
-						cursor.delete();
-						cursor.continue();
-					} else if (metaStore && freed > 0) {
-						const metaReq = metaStore.get(TOTAL_SIZE_KEY);
-						metaReq.onsuccess = () => {
-							const meta = metaReq.result;
-							if (meta && typeof meta.totalSize === "number") metaStore.put({
-								key: TOTAL_SIZE_KEY,
-								totalSize: Math.max(0, meta.totalSize - freed)
-							});
-						};
-					}
-				};
-				await awaitTransaction$1(tx);
-			} catch (_err) {}
-			return freed;
-		}
-	};
-}));
-// src/DB/Loaders/ParsedTableCache.js
-/**
-* Serialize tracked Lua parses per VM instance so concurrent DB startup loads
-* cannot overwrite or drain each other's dependency tracker or Lua globals.
-*
-* @param {object} lua - Wasmoon Lua instance
-* @param {function(): Promise<any>} task
-* @returns {Promise<any>}
-*/
-function runSerializedForLuaVm(lua, task) {
-	if (!lua || typeof lua !== "object" && typeof lua !== "function") return task();
-	const run = (_luaVmQueues.get(lua) || Promise.resolve()).then(task, task);
-	const settled = run.then(() => void 0, () => void 0);
-	_luaVmQueues.set(lua, settled);
-	settled.finally(() => {
-		if (_luaVmQueues.get(lua) === settled) _luaVmQueues.delete(lua);
-	});
-	return run;
-}
-/**
-* Normalize an ArrayBuffer or ArrayBufferView into a Uint8Array view.
-*
-* @param {ArrayBuffer|ArrayBufferView} input
-* @returns {Uint8Array}
-*/
-function toUint8Array(input) {
-	if (input instanceof Uint8Array) return input;
-	if (input instanceof ArrayBuffer) return new Uint8Array(input);
-	if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
-	return /* @__PURE__ */ new Uint8Array(0);
-}
-/**
-* Fast non-cryptographic fallback hash (64-bit split FNV-1a + byteLength)
-* used only when Web Crypto `crypto.subtle` is unavailable (e.g. plain HTTP).
-*
-* @param {Uint8Array} bytes
-* @returns {string}
-*/
-function computeFallbackHash(bytes) {
-	let h1 = 0x811c9dc5;
-	let h2 = 16777619;
-	for (let i = 0, len = bytes.length; i < len; ++i) {
-		const b = bytes[i];
-		h1 ^= b;
-		h1 = Math.imul(h1, 16777619) >>> 0;
-		h2 ^= b ^ i & 255;
-		h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
-	}
-	return "fnv1a:" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0") + "-" + bytes.length;
-}
-/**
-* Compute SHA-256 hex digest for a single Uint8Array, falling back to FNV-1a.
-*
-* @param {Uint8Array} bytes
-* @returns {Promise<string>}
-*/
-async function hashSingleBuffer(bytes) {
-	try {
-		if (typeof crypto !== "undefined" && crypto && crypto.subtle && typeof crypto.subtle.digest === "function") {
-			const digest = await crypto.subtle.digest("SHA-256", bytes);
-			const out = new Uint8Array(digest);
-			let hex = "";
-			for (let i = 0; i < out.length; ++i) hex += out[i].toString(16).padStart(2, "0");
-			return "sha256:" + hex;
-		}
-	} catch (_err) {}
-	return computeFallbackHash(bytes);
-}
-/**
-* Check whether an error indicates IndexedDB storage quota exhaustion.
-*
-* @param {Error|DOMException} err
-* @returns {boolean}
-*/
-function isQuotaError(err) {
-	if (!err) return false;
-	const name = err.name || "";
-	return name === "QuotaExceededError" || name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
-}
-/**
-* Wrap an IDBRequest in a Promise.
-*
-* @param {IDBRequest} request
-* @returns {Promise<any>}
-*/
-function promisifyRequest(request) {
-	return new Promise((resolve, reject) => {
-		request.onsuccess = () => resolve(request.result);
-		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("IndexedDB request failed"));
-	});
-}
-/**
-* Wait for an IDBTransaction to complete or abort.
-* Captures request errors from bubbling `onerror` without rejecting early,
-* so IndexedDB can abort the transaction and expose `tx.error` (e.g. QuotaExceededError).
-*
-* @param {IDBTransaction} tx
-* @returns {Promise<void>}
-*/
-function awaitTransaction(tx) {
-	return new Promise((resolve, reject) => {
-		let capturedError = null;
-		tx.oncomplete = () => resolve();
-		tx.onerror = (event) => {
-			capturedError = event?.target?.error || tx.error || capturedError;
-		};
-		tx.onabort = () => {
-			reject(tx.error || capturedError || /* @__PURE__ */ new Error("IndexedDB transaction aborted"));
-		};
-	});
-}
-var TOUCH_THROTTLE_MS, _pendingWrites, _luaVmQueues, ParsedTableCache;
-var init_ParsedTableCache = __esmMin((() => {
-	init_Configs();
-	init_Client();
-	init_LuaModuleLoader();
-	init_ResourceCache();
-	TOUCH_THROTTLE_MS = 6e4;
-	_pendingWrites = /* @__PURE__ */ new Map();
-	_luaVmQueues = /* @__PURE__ */ new WeakMap();
-	ParsedTableCache = class ParsedTableCache {
-		/**
-		* Whether parsed table caching is enabled.
-		* Also respects `ROConfig.parsedTableCache` (default: true).
-		* @var {boolean}
-		*/
-		static enabled = true;
-		/**
-		* Check if caching is active and IndexedDB is available.
-		*
-		* @returns {boolean}
-		*/
-		static isEnabled() {
-			if (!ParsedTableCache.enabled) return false;
-			if (Configs.get("parsedTableCache", true) === false) return false;
-			return ResourceCache.isAvailable();
-		}
-		/**
-		* Resolve the active namespace from runtime Configs.
-		*
-		* @returns {string}
-		*/
-		static getDefaultNamespace() {
-			return ResourceCache.buildNamespace(Configs.get("remoteClient", ""), Configs.get("cacheVersion", ""));
-		}
-		/**
-		* Normalize a source key (single filename or array of filenames).
-		*
-		* @param {string|string[]} sourceKey
-		* @returns {string}
-		*/
-		static normalizeSourceKey(sourceKey) {
-			if (Array.isArray(sourceKey)) return sourceKey.map((p) => ResourceCache.normalizePath(p).toLowerCase()).join("|");
-			return ResourceCache.normalizePath(sourceKey).toLowerCase();
-		}
-		/**
-		* Build the primary IndexedDB key for a parsed table entry.
-		* Overwriting the same key when file content changes prevents orphaned stale entries.
-		*
-		* @param {string} tableId
-		* @param {string} namespace
-		* @param {string|string[]} sourceKey
-		* @param {string} [charpage='default']
-		* @returns {string}
-		*/
-		static makeKey(tableId, namespace, sourceKey, charpage = "default") {
-			return `${tableId}::${namespace}::${ParsedTableCache.normalizeSourceKey(sourceKey)}::${charpage ? String(charpage).toLowerCase() : "default"}`;
-		}
-		/**
-		* Compute a deterministic content hash for one or more raw file buffers.
-		*
-		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} buffers
-		* @returns {Promise<string>}
-		*/
-		static async computeBytesHash(buffers) {
-			const list = Array.isArray(buffers) ? buffers : [buffers];
-			const parts = new Array(list.length);
-			for (let i = 0; i < list.length; ++i) parts[i] = await hashSingleBuffer(toUint8Array(list[i]));
-			return parts.join("+");
-		}
-		/**
-		* Retrieve a cached parsed table record.
-		*
-		* @param {string} tableId
-		* @param {string|string[]} sourceKey
-		* @param {string} [charpage='default']
-		* @param {string} [namespace]
-		* @returns {Promise<object|null>}
-		*/
-		static async get(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
-			const db = await ResourceCache.open();
-			if (!db) return null;
-			const storeName = ResourceCache.parsedTablesStoreName;
-			if (!db.objectStoreNames.contains(storeName)) return null;
-			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
-			try {
-				return await promisifyRequest(db.transaction(storeName, "readonly").objectStore(storeName).get(key)) || null;
-			} catch (err) {
-				console.warn("[ParsedTableCache] Read failed for", tableId, err?.message || err);
-				return null;
-			}
-		}
-		/**
-		* Store a parsed table payload with its source content hash and parser version.
-		*
-		* @param {object} options
-		* @param {string} options.tableId
-		* @param {string|string[]} options.sourceKey
-		* @param {string} [options.charpage='default']
-		* @param {string} options.hash
-		* @param {any} options.payload
-		* @param {number} [options.parserVersion=1]
-		* @param {string} [options.namespace]
-		* @param {Array<{path: string, hash: string}>} [options.dependencies=[]]
-		* @returns {Promise<boolean>}
-		*/
-		static set({ tableId, sourceKey, charpage = "default", hash, payload, parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), dependencies = [] }) {
-			if (!tableId || !hash || payload === void 0) return Promise.resolve(false);
-			const normalizedSource = ParsedTableCache.normalizeSourceKey(sourceKey);
-			const cp = charpage ? String(charpage).toLowerCase() : "default";
-			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, cp);
-			const existingPending = _pendingWrites.get(key);
-			if (existingPending && existingPending.hash === hash) return existingPending.promise;
-			const writePromise = (async () => {
-				if (existingPending) await existingPending.promise.catch(() => {});
-				const db = await ResourceCache.open();
-				if (!db) return false;
-				const storeName = ResourceCache.parsedTablesStoreName;
-				if (!db.objectStoreNames.contains(storeName)) return false;
-				const now = Date.now();
-				const record = {
-					key,
-					tableId,
-					namespace,
-					sourceKey: normalizedSource,
-					charpage: cp,
-					parserVersion,
-					hash,
-					dependencies: Array.isArray(dependencies) ? dependencies : [],
-					cachedAt: now,
-					lastAccessed: now,
-					payload
-				};
-				try {
-					await ParsedTableCache._putRecord(db, storeName, record);
-					return true;
-				} catch (err) {
-					if (isQuotaError(err)) {
-						if (await ParsedTableCache._evictOldest(db, storeName, 5) > 0) try {
-							await ParsedTableCache._putRecord(db, storeName, record);
-							return true;
-						} catch (retryErr) {
-							console.warn("[ParsedTableCache] Quota exceeded even after eviction for", tableId, retryErr?.message || retryErr);
-							return false;
-						}
-						console.warn("[ParsedTableCache] Quota exceeded for", tableId);
-						return false;
-					}
-					console.warn("[ParsedTableCache] Write failed for", tableId, err?.message || err);
-					return false;
-				}
-			})();
-			const pendingEntry = {
-				promise: writePromise,
-				hash
-			};
-			_pendingWrites.set(key, pendingEntry);
-			writePromise.finally(() => {
-				if (_pendingWrites.get(key) === pendingEntry) _pendingWrites.delete(key);
-			});
-			return writePromise;
-		}
-		/**
-		* Declarative cache-or-parse helper designed for any DB table loader.
-		*
-		* @param {object} options
-		* @param {string} options.tableId - Logical table identifier (e.g. 'itemInfo')
-		* @param {string|string[]} options.sourceKey - Source file path(s)
-		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers - Raw file bytes
-		* @param {string} [options.charpage='default'] - Encoding used while parsing
-		* @param {number} [options.parserVersion=1] - Bump when parser output schema changes
-		* @param {string} [options.namespace] - Cache namespace (defaults to remoteClient + cacheVersion)
-		* @param {function(): Promise<any>|any} options.parse - Parser callback invoked on cache miss
-		* @param {function(any): boolean} [options.shouldCache] - Optional predicate; returning false skips caching and removes any stale entry
-		* @param {function(): Promise<Array<{path: string, hash: string}>>|Array<{path: string, hash: string}>} [options.getDependencies] - Optional resolver returning tracked dependency hashes after parse
-		* @param {function(Array<{path: string, hash: string}>): Promise<boolean>|boolean} [options.validateDependencies] - Optional validator checked before serving a cached entry that has dependencies
-		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
-		*/
-		static async getOrParse({ tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache, getDependencies, validateDependencies }) {
-			if (!ParsedTableCache.isEnabled()) return {
-				data: await parse(),
-				fromCache: false,
-				hash: null
-			};
-			let hash = null;
-			try {
-				hash = await ParsedTableCache.computeBytesHash(buffers);
-				const cached = await ParsedTableCache.get(tableId, sourceKey, charpage, namespace);
-				if (cached && cached.hash === hash && cached.parserVersion === parserVersion && cached.payload !== void 0) {
-					let depsValid = true;
-					if (Array.isArray(cached.dependencies) && cached.dependencies.length > 0) {
-						if (typeof validateDependencies !== "function") depsValid = false;
-						else depsValid = Boolean(await validateDependencies(cached.dependencies));
-					}
-					if (depsValid) {
-						ParsedTableCache._touch(cached);
-						return {
-							data: cached.payload,
-							fromCache: true,
-							hash
-						};
-					}
-				}
-			} catch (err) {
-				console.warn("[ParsedTableCache] Lookup failed, falling back to parser:", err?.message || err);
-			}
-			const data = await parse();
-			if (!(typeof shouldCache === "function" ? !!shouldCache(data) : true)) ParsedTableCache.delete(tableId, sourceKey, charpage, namespace);
-			else if (hash && data !== null && data !== void 0) {
-				let dependencies = [];
-				if (typeof getDependencies === "function") try {
-					const resolvedDeps = await getDependencies();
-					if (Array.isArray(resolvedDeps)) dependencies = resolvedDeps;
-				} catch (_err) {
-					dependencies = [];
-				}
-				ParsedTableCache.set({
-					tableId,
-					sourceKey,
-					charpage,
-					hash,
-					payload: data,
-					parserVersion,
-					namespace,
-					dependencies
-				});
-			}
-			return {
-				data,
-				fromCache: false,
-				hash
-			};
-		}
-		/**
-		* Load raw bytes for a tracked Lua dependency path (VFS or remote URL).
-		*
-		* @param {string} depPath
-		* @returns {Promise<Uint8Array|null>}
-		*/
-		static async loadLuaDependencyBytes(depPath) {
-			if (!depPath) return null;
-			if (LuaModuleLoader.isRemoteUrl(depPath)) try {
-				return await LuaModuleLoader.loadCandidateData(depPath);
-			} catch (_err) {
-				return null;
-			}
-			return new Promise((resolve) => {
-				Client.loadFile(depPath, (file) => {
-					if (!file) {
-						resolve(null);
-						return;
-					}
-					const bytes = file instanceof ArrayBuffer ? new Uint8Array(file) : file;
-					resolve(bytes && bytes.byteLength > 0 ? bytes : null);
-				}, () => resolve(null));
-			});
-		}
-		/**
-		* Build a fingerprint of the active LuaModuleLoader search configuration.
-		*
-		* @returns {string}
-		*/
-		static getLuaSearchConfigFingerprint() {
-			const paths = LuaModuleLoader.getSearchPaths();
-			const remoteBase = Configs.get("luaRemoteBaseUrl", "") || "";
-			return `${paths.join(";")}|${remoteBase}`;
-		}
-		static runSerializedForLuaVm(lua, task) {
-			return runSerializedForLuaVm(lua, task);
-		}
-		/**
-		* Convenience wrapper around `getOrParse` for Lua `.lub`/`.lua` table loaders.
-		* Automatically tracks resolved and missing Lua module/file lookups via `LuaModuleLoader`
-		* during `parse()`, and revalidates search configuration, candidate priority order,
-		* and winning-file hashes on subsequent cache lookups.
-		*
-		* @param {object} options
-		* @param {object} options.lua - Wasmoon Lua instance
-		* @param {string} options.tableId
-		* @param {string|string[]} options.sourceKey
-		* @param {ArrayBuffer|ArrayBufferView|Array<ArrayBuffer|ArrayBufferView>} options.buffers
-		* @param {string} [options.charpage='default']
-		* @param {number} [options.parserVersion=1]
-		* @param {string} [options.namespace]
-		* @param {function(): Promise<any>|any} options.parse
-		* @param {function(any): boolean} [options.shouldCache]
-		* @returns {Promise<{data: any, fromCache: boolean, hash: string|null}>}
-		*/
-		static async getOrParseLua({ lua, tableId, sourceKey, buffers, charpage = "default", parserVersion = 1, namespace = ParsedTableCache.getDefaultNamespace(), parse, shouldCache }) {
-			let trackedDependencies = [];
-			let hasUntrackedDeps = false;
-			return ParsedTableCache.getOrParse({
-				tableId,
-				sourceKey,
-				buffers,
-				charpage,
-				parserVersion,
-				namespace,
-				shouldCache: (data) => {
-					if (hasUntrackedDeps) return false;
-					return typeof shouldCache === "function" ? !!shouldCache(data) : true;
-				},
-				getDependencies: () => trackedDependencies,
-				validateDependencies: async (deps) => {
-					const currentSearchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
-					for (let i = 0; i < deps.length; ++i) {
-						const dep = deps[i];
-						if (!dep || !dep.target) return false;
-						if (dep.searchConfig !== void 0 && dep.searchConfig !== currentSearchConfig) return false;
-						const searchPathOverride = dep.searchPath ?? void 0;
-						const candidates = dep.kind === "file" ? LuaModuleLoader.resolveFileCandidates(dep.target, searchPathOverride) : LuaModuleLoader.resolveCandidates(dep.target, searchPathOverride);
-						let currentWinner = null;
-						let currentBytes = null;
-						for (let c = 0; c < candidates.length; ++c) {
-							const bytes = await ParsedTableCache.loadLuaDependencyBytes(candidates[c]);
-							if (bytes) {
-								currentWinner = candidates[c];
-								currentBytes = bytes;
-								break;
-							}
-						}
-						if (currentWinner !== dep.resolvedPath) return false;
-						if (currentWinner !== null) {
-							if (!dep.hash || !currentBytes) return false;
-							if (await ParsedTableCache.computeBytesHash(currentBytes) !== dep.hash) return false;
-						}
-					}
-					return true;
-				},
-				parse: () => runSerializedForLuaVm(lua, async () => {
-					const searchConfig = ParsedTableCache.getLuaSearchConfigFingerprint();
-					hasUntrackedDeps = false;
-					LuaModuleLoader.startDependencyTracking(lua);
-					try {
-						return await parse();
-					} finally {
-						const { lookups, untracked } = LuaModuleLoader.stopDependencyTracking(lua);
-						hasUntrackedDeps = untracked;
-						if (!untracked && lookups.length > 0) {
-							const recorded = [];
-							for (let i = 0; i < lookups.length; ++i) {
-								const dep = lookups[i];
-								const depHash = dep.resolvedPath && dep.bytes ? await ParsedTableCache.computeBytesHash(dep.bytes) : null;
-								recorded.push({
-									kind: dep.kind || "module",
-									target: dep.target,
-									searchPath: dep.searchPath ?? null,
-									resolvedPath: dep.resolvedPath || null,
-									hash: depHash,
-									searchConfig
-								});
-							}
-							trackedDependencies = recorded;
-						} else trackedDependencies = [];
-					}
-				})
-			});
-		}
-		/**
-		* Wait for all in-flight background writes to complete (useful for tests/diagnostics).
-		*
-		* @returns {Promise<void>}
-		*/
-		static async flush() {
-			if (_pendingWrites.size === 0) return;
-			await Promise.allSettled(Array.from(_pendingWrites.values(), (entry) => entry.promise));
-		}
-		/**
-		* Delete a single cached parsed table entry.
-		*
-		* @param {string} tableId
-		* @param {string|string[]} sourceKey
-		* @param {string} [charpage='default']
-		* @param {string} [namespace]
-		* @returns {Promise<boolean>}
-		*/
-		static async delete(tableId, sourceKey, charpage = "default", namespace = ParsedTableCache.getDefaultNamespace()) {
-			const db = await ResourceCache.open();
-			if (!db) return false;
-			const storeName = ResourceCache.parsedTablesStoreName;
-			if (!db.objectStoreNames.contains(storeName)) return false;
-			const key = ParsedTableCache.makeKey(tableId, namespace, sourceKey, charpage);
-			try {
-				const tx = db.transaction(storeName, "readwrite");
-				tx.objectStore(storeName).delete(key);
-				await awaitTransaction(tx);
-				return true;
-			} catch (err) {
-				console.warn("[ParsedTableCache] Delete failed for", tableId, err?.message || err);
-				return false;
-			}
-		}
-		/**
-		* Clear cached parsed tables for a specific tableId, or all parsed tables if omitted.
-		* Never touches the raw `resources` store.
-		*
-		* @param {string|null} [tableId=null]
-		* @returns {Promise<boolean>}
-		*/
-		static async clear(tableId = null) {
-			const db = await ResourceCache.open();
-			if (!db) return false;
-			const storeName = ResourceCache.parsedTablesStoreName;
-			if (!db.objectStoreNames.contains(storeName)) return false;
-			try {
-				const tx = db.transaction(storeName, "readwrite");
-				const store = tx.objectStore(storeName);
-				if (!tableId) {
-					store.clear();
-					await awaitTransaction(tx);
-					return true;
-				}
-				const index = store.index("byTableId");
-				const range = typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId;
-				await new Promise((resolve, reject) => {
-					const cursorReq = index.openCursor(range);
-					cursorReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor) {
-							cursor.delete();
-							cursor.continue();
-						} else resolve();
-					};
-					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
-				});
-				await awaitTransaction(tx);
-				return true;
-			} catch (err) {
-				console.warn("[ParsedTableCache] Clear failed:", err?.message || err);
-				return false;
-			}
-		}
-		/**
-		* Retrieve parsed table cache statistics.
-		*
-		* @param {string|null} [tableId=null]
-		* @returns {Promise<{available: boolean, count: number, tableId: string|null}>}
-		*/
-		static async getStats(tableId = null) {
-			const db = await ResourceCache.open();
-			if (!db) return {
-				available: false,
-				count: 0,
-				tableId
-			};
-			const storeName = ResourceCache.parsedTablesStoreName;
-			if (!db.objectStoreNames.contains(storeName)) return {
-				available: false,
-				count: 0,
-				tableId
-			};
-			try {
-				const store = db.transaction(storeName, "readonly").objectStore(storeName);
-				const source = tableId ? store.index("byTableId") : store;
-				const range = tableId && typeof IDBKeyRange !== "undefined" && IDBKeyRange.only ? IDBKeyRange.only(tableId) : tableId || void 0;
-				let count = 0;
-				await new Promise((resolve, reject) => {
-					const cursorReq = range !== void 0 ? source.openCursor(range) : source.openCursor();
-					cursorReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor) {
-							count++;
-							cursor.continue();
-						} else resolve();
-					};
-					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Cursor failed"));
-				});
-				return {
-					available: true,
-					count,
-					tableId
-				};
-			} catch (err) {
-				console.warn("[ParsedTableCache] getStats failed:", err?.message || err);
-				return {
-					available: false,
-					count: 0,
-					tableId
-				};
-			}
-		}
-		/**
-		* Lazily update lastAccessed timestamp for LRU eviction.
-		*
-		* @param {object} entry
-		* @param {number} [now=Date.now()]
-		* @returns {Promise<void>}
-		*/
-		static async _touch(entry, now = Date.now()) {
-			if (!entry || !entry.key) return;
-			if (typeof entry.lastAccessed === "number" && now - entry.lastAccessed < TOUCH_THROTTLE_MS) return;
-			if (_pendingWrites.has(entry.key)) return;
-			const db = await ResourceCache.open();
-			if (!db) return;
-			const storeName = ResourceCache.parsedTablesStoreName;
-			if (!db.objectStoreNames.contains(storeName)) return;
-			try {
-				const tx = db.transaction(storeName, "readwrite");
-				const store = tx.objectStore(storeName);
-				const current = await promisifyRequest(store.get(entry.key));
-				if (current && current.hash === entry.hash) store.put({
-					...current,
-					lastAccessed: now
-				});
-				await awaitTransaction(tx);
-			} catch (_err) {}
-		}
-		static async _putRecord(db, storeName, record) {
-			const tx = db.transaction(storeName, "readwrite");
-			tx.objectStore(storeName).put(record);
-			await awaitTransaction(tx);
-		}
-		static async _evictOldest(db, storeName, maxEntries) {
-			let evicted = 0;
-			try {
-				const tx = db.transaction(storeName, "readwrite");
-				const index = tx.objectStore(storeName).index("byLastAccessed");
-				await new Promise((resolve, reject) => {
-					const cursorReq = index.openCursor();
-					cursorReq.onsuccess = (event) => {
-						const cursor = event.target.result;
-						if (cursor && evicted < maxEntries) {
-							cursor.delete();
-							evicted++;
-							cursor.continue();
-						} else resolve();
-					};
-					cursorReq.onerror = () => reject(cursorReq.error || /* @__PURE__ */ new Error("Eviction cursor failed"));
-				});
-				await awaitTransaction(tx);
-			} catch (_err) {}
-			return evicted;
-		}
-	};
-}));
 // src/DB/Skills/SkillTreeView.js
 function duplicateEntry$6(origin) {
 	const value = SkillTreeView[origin];
@@ -148540,14 +149483,14 @@ function RenderCanvas3D(isBlendModeOne) {
 	}
 	_offset[0] = this.offset[0] / 175 * this.xSize;
 	_offset[1] = this.offset[1] / 175 * this.ySize - .5;
-	_size$8[0] = this.size[0] / 175 * this.xSize;
-	_size$8[1] = this.size[1] / 175 * this.ySize;
+	_size$9[0] = this.size[0] / 175 * this.xSize;
+	_size$9[1] = this.size[1] / 175 * this.ySize;
 	_litColor[0] = this.color[0] * this.light[0];
 	_litColor[1] = this.color[1] * this.light[1];
 	_litColor[2] = this.color[2] * this.light[2];
 	_litColor[3] = this.color[3];
 	gl.uniform4fv(uniform.uSpriteRendererColor, _litColor);
-	gl.uniform2fv(uniform.uSpriteRendererSize, _size$8);
+	gl.uniform2fv(uniform.uSpriteRendererSize, _size$9);
 	gl.uniform2fv(uniform.uSpriteRendererOffset, _offset);
 	gl.uniform1i(uniform.uIsRGBA, this.sprite ? this.sprite.type : 1);
 	if (_groupId !== _lastGroupId || _texture$6 !== this.image.texture) {
@@ -148778,7 +149721,7 @@ function syncAfterBatch() {
 	_texture$6 = null;
 	_groupId++;
 }
-var mat4$24, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$39, _buffer$22, _ctx$6, _gl$4, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$6, _usepal, _pos$9, _matrix$7, _size$8, _offset, SpriteRenderer;
+var mat4$24, MAX_COLORS_PER_PALETTE, RenderCanvas2D, _program$39, _buffer$22, _ctx$6, _gl$4, _groupId, _lastGroupId, _shadow, _unlit, _litColor, _angle, _depth, _disableDepthCorrection, _depthMask, _depthTest, _blendOne, _texture$6, _usepal, _pos$9, _matrix$7, _size$9, _offset, SpriteRenderer;
 var init_SpriteRenderer = __esmMin((() => {
 	init_WebGL();
 	init_gl_matrix();
@@ -148802,21 +149745,21 @@ var init_SpriteRenderer = __esmMin((() => {
 			const frame = this.sprite;
 			const width = frame.width;
 			const height = frame.height;
-			_size$8.set(this.size);
-			if (_size$8[0] < 0) {
+			_size$9.set(this.size);
+			if (_size$9[0] < 0) {
 				scale_x *= -1;
-				_size$8[0] *= -1;
+				_size$9[0] *= -1;
 			}
-			if (_size$8[1] < 0) {
+			if (_size$9[1] < 0) {
 				scale_y *= -1;
-				_size$8[1] *= -1;
+				_size$9[1] *= -1;
 			}
 			const canvas = getFrameCanvas(_cache, frame, pal, this.color);
 			_ctx$6.save();
 			_ctx$6.translate(_x | 0, _y | 0);
 			_ctx$6.rotate(this.angle / 180 * Math.PI);
 			_ctx$6.scale(scale_x, scale_y);
-			_ctx$6.drawImage(canvas, 0, 0, width, height, -_size$8[0] >> 1, -_size$8[1] >> 1, _size$8[0] | 0, _size$8[1] | 0);
+			_ctx$6.drawImage(canvas, 0, 0, width, height, -_size$9[0] >> 1, -_size$9[1] >> 1, _size$9[0] | 0, _size$9[1] | 0);
 			_ctx$6.restore();
 		};
 	})();
@@ -148843,7 +149786,7 @@ var init_SpriteRenderer = __esmMin((() => {
 	_usepal = null;
 	_pos$9 = /* @__PURE__ */ new Int16Array(2);
 	_matrix$7 = /* @__PURE__ */ new Float32Array(16);
-	_size$8 = /* @__PURE__ */ new Float32Array(2);
+	_size$9 = /* @__PURE__ */ new Float32Array(2);
 	_offset = /* @__PURE__ */ new Float32Array(2);
 	SpriteRenderer = class {
 		static get gl() {
@@ -225509,7 +226452,7 @@ function message$5(id) {
 * @param {number} itemId
 * @return {string}
 */
-function itemName$2(itemId) {
+function itemName$3(itemId) {
 	const info = DB.getItemInfo(itemId);
 	if (!info || info === DB.getItemInfo(-1)) return "";
 	return info.identifiedDisplayName || "";
@@ -225657,7 +226600,7 @@ var init_PrivateAirship = __esmMin((() => {
 		let row = 0;
 		for (let i = 0; i < items.length; i++) {
 			const itemId = items[i];
-			const name = itemName$2(itemId);
+			const name = itemName$3(itemId);
 			if (!name) continue;
 			row++;
 			const button = document.createElement("div");
@@ -226503,11 +227446,11 @@ function objectName(state) {
 function mobGrade(mob, getMessage) {
 	const count = mobCount(mob);
 	if (count <= 0) return "";
-	let message = MSI$21.NUM1 + 4;
-	if (count > 99) message = MSI$21.NUM1;
-	else if (count > 49) message = MSI$21.NUM1 + 1;
-	else if (count >= 20) message = MSI$21.NUM1 + 2;
-	else if (count >= 5) message = MSI$21.NUM1 + 3;
+	let message = MSI$22.NUM1 + 4;
+	if (count > 99) message = MSI$22.NUM1;
+	else if (count > 49) message = MSI$22.NUM1 + 1;
+	else if (count >= 20) message = MSI$22.NUM1 + 2;
+	else if (count >= 5) message = MSI$22.NUM1 + 3;
 	return " (" + getMessage(message) + ")";
 }
 /**
@@ -226571,11 +227514,11 @@ function mobAttributeLines(mob, getMessage) {
 	const attributes = mob.y;
 	const property = attributes >>> 16 & 255;
 	const element = property % 10;
-	const lines = [{ text: formatNumber$1(getMessage(ELEMENT_MESSAGE[element] || MSI$21.PROPERTY0), Math.floor(property / 20)) }, { text: getMessage(RACE_MESSAGE[attributes & 255] || MSI$21.RACE0) }];
+	const lines = [{ text: formatNumber$1(getMessage(ELEMENT_MESSAGE[element] || MSI$22.PROPERTY0), Math.floor(property / 20)) }, { text: getMessage(RACE_MESSAGE[attributes & 255] || MSI$22.RACE0) }];
 	const size = attributes & 65280;
-	lines.push({ text: getMessage(size === 256 ? MSI$21.SCALE1 : size === 512 ? MSI$21.SCALE1 + 1 : MSI$21.SCALE1 + 2) });
+	lines.push({ text: getMessage(size === 256 ? MSI$22.SCALE1 : size === 512 ? MSI$22.SCALE1 + 1 : MSI$22.SCALE1 + 2) });
 	if (mob.type === 301) lines.push({
-		text: getMessage(MSI$21.BOSS),
+		text: getMessage(MSI$22.BOSS),
 		boss: true
 	});
 	return lines;
@@ -226687,7 +227630,7 @@ function routeTexts(route) {
 	return {
 		destinationTitle: title(shown.map),
 		destinationText: cellText(shown, " "),
-		routeText: hasCell ? "[" + getMessage(MSI$21.DESTINATION) + "] -> " + cellText(target, " ") : "[" + getMessage(MSI$21.DESTINATION) + "] " + target.map,
+		routeText: hasCell ? "[" + getMessage(MSI$22.DESTINATION) + "] -> " + cellText(target, " ") : "[" + getMessage(MSI$22.DESTINATION) + "] " + target.map,
 		selectedNodeText: cellText(shown, " ") + "...",
 		subDestinationText: hasCell ? ">." + cellText(target, " ") : ">." + target.map
 	};
@@ -226804,7 +227747,7 @@ function arrivalCell(target) {
 function isAtCell(position, cell) {
 	return !!cell && Math.abs(position.x - cell.x) <= 1 && Math.abs(position.y - cell.y) <= 1;
 }
-var TARGET$3, SEARCH, MSI$21, ROUTE_RESULT, MAP_ONLY_CELL, ROUTE_SCALE, ELEMENT_MESSAGE, RACE_MESSAGE;
+var TARGET$3, SEARCH, MSI$22, ROUTE_RESULT, MAP_ONLY_CELL, ROUTE_SCALE, ELEMENT_MESSAGE, RACE_MESSAGE;
 var init_NavigationWindowModel = __esmMin((() => {
 	TARGET$3 = {
 		CELL: 0,
@@ -226818,7 +227761,7 @@ var init_NavigationWindowModel = __esmMin((() => {
 		NPC: 2,
 		MOB: 3
 	};
-	MSI$21 = {
+	MSI$22 = {
 		NAVI: 2221,
 		BOSS: 2230,
 		GOEXIT: 2239,
@@ -226849,26 +227792,26 @@ var init_NavigationWindowModel = __esmMin((() => {
 	MAP_ONLY_CELL = 1e3;
 	ROUTE_SCALE = 2.078125;
 	ELEMENT_MESSAGE = {
-		1: MSI$21.PROPERTY1,
-		2: MSI$21.PROPERTY1 + 1,
-		3: MSI$21.PROPERTY1 + 2,
-		4: MSI$21.PROPERTY1 + 3,
-		5: MSI$21.PROPERTY1 + 4,
-		6: MSI$21.PROPERTY1 + 5,
-		7: MSI$21.PROPERTY1 + 6,
-		8: MSI$21.PROPERTY1 + 7,
-		9: MSI$21.PROPERTY1 + 8
+		1: MSI$22.PROPERTY1,
+		2: MSI$22.PROPERTY1 + 1,
+		3: MSI$22.PROPERTY1 + 2,
+		4: MSI$22.PROPERTY1 + 3,
+		5: MSI$22.PROPERTY1 + 4,
+		6: MSI$22.PROPERTY1 + 5,
+		7: MSI$22.PROPERTY1 + 6,
+		8: MSI$22.PROPERTY1 + 7,
+		9: MSI$22.PROPERTY1 + 8
 	};
 	RACE_MESSAGE = {
-		1: MSI$21.RACE1,
-		2: MSI$21.RACE1 + 1,
-		3: MSI$21.RACE1 + 2,
-		4: MSI$21.RACE1 + 3,
-		5: MSI$21.RACE1 + 4,
-		6: MSI$21.RACE1 + 5,
-		7: MSI$21.RACE1 + 6,
-		8: MSI$21.RACE1 + 7,
-		9: MSI$21.RACE1 + 8
+		1: MSI$22.RACE1,
+		2: MSI$22.RACE1 + 1,
+		3: MSI$22.RACE1 + 2,
+		4: MSI$22.RACE1 + 3,
+		5: MSI$22.RACE1 + 4,
+		6: MSI$22.RACE1 + 5,
+		7: MSI$22.RACE1 + 6,
+		8: MSI$22.RACE1 + 7,
+		9: MSI$22.RACE1 + 8
 	};
 }));
 // src/UI/Components/Navigation/Navigation.js
@@ -227462,7 +228405,7 @@ function renderSearchView() {
 	const root = Navigation.getRoot && Navigation.getRoot();
 	if (!root) return;
 	const summary = root.querySelector(".summary");
-	summary.textContent = _searchText ? formatNumber$1(getWindowMessage(MSI$21.SEARCH_02, "Search result[%d]"), _paths.length) : getWindowMessage(MSI$21.SEARCH_01, "Search result");
+	summary.textContent = _searchText ? formatNumber$1(getWindowMessage(MSI$22.SEARCH_02, "Search result[%d]"), _paths.length) : getWindowMessage(MSI$22.SEARCH_01, "Search result");
 	fillNaviList(root.querySelector(".road-list"), routeGroupRows(_paths, _states), _selectedPath, (index) => {
 		selectRoute(index);
 	});
@@ -227648,10 +228591,10 @@ function initSearchType(root) {
 	const label = combo.querySelector(".combo-label");
 	const list = combo.querySelector(".combo-list");
 	const options = [
-		MSI$21.ALL,
-		MSI$21.MAP,
-		MSI$21.NPC,
-		MSI$21.MOB
+		MSI$22.ALL,
+		MSI$22.MAP,
+		MSI$22.NPC,
+		MSI$22.MOB
 	].map((id) => getWindowMessage(id));
 	list.textContent = "";
 	options.forEach((text, index) => {
@@ -228041,10 +228984,10 @@ function setSearchType(type) {
 	const root = Navigation.getRoot && Navigation.getRoot();
 	const label = root && root.querySelector(".search-type .combo-label");
 	if (label) label.textContent = getWindowMessage([
-		MSI$21.ALL,
-		MSI$21.MAP,
-		MSI$21.NPC,
-		MSI$21.MOB
+		MSI$22.ALL,
+		MSI$22.MAP,
+		MSI$22.NPC,
+		MSI$22.MOB
 	][type]) || "";
 }
 var PRIVATE_AIRSHIP_PACKETVER, Navigation, TRANSPARENT_PIXEL, NAV_WINDOW_WIDTH, NAV_WINDOW_HEIGHT, NAV_MINIMIZED_WIDTH, NAV_MINIMIZED_HEIGHT, NAV_CLAMP_MINIMIZED_WIDTH, DISPLAY, MSI_WINDOW, NAVI_ICON_FILES, _spritePreviewCache, SPRITE_BOX, SPRITE_INTERVAL, SPRITE_ORIGIN_X, SPRITE_ORIGIN_Y, SPRITE_2D_LIFT, _map, _ctx$3, _path, _pathUpdateLock, _pathFindingWorker, _mapData, _targetData, _finalTargetData, _pendingSameMapResult, _replayTarget, _selectedRoadIconIndex, _documentClickHandler, _isMinimized, _loadingMapName, _navigationFootstepOwnerAID, _navigationFootstepEffectID, _navigationFootstepKey, _navigationFootstepMap, _navigationFootstepMarkers, _lastPublishedNavigationRouteKey, _currentSegmentRequestKey, _pendingSegmentRequestKey, _navigationBacktrackRecalculateTick, _navigationBacktrackRecalculateThrottle, _displayMode, _searchType$1, _searchText, _naviInfos, _naviInfosKey, _states, _paths, _selectedPath, _selectedPathNode, _currentState, _routeCtx, _closePrompt, _allowServices, _interfaceImages, _previewMapImage, _previewMapName, WALK_NAV_LINK_TYPES, SERVICE_NAV_LINK_TYPES, Navigation_default;
@@ -228183,7 +229126,7 @@ var init_Navigation = __esmMin((() => {
 		routeCanvas.height = NAV_WINDOW_HEIGHT;
 		_routeCtx = routeCanvas.getContext("2d");
 		root.querySelector(".route-view").appendChild(routeCanvas);
-		const title = getWindowMessage(MSI$21.NAVI, "Navigation");
+		const title = getWindowMessage(MSI$22.NAVI, "Navigation");
 		root.querySelector(".titlebar .title").textContent = title;
 		root.querySelector(".mini-title").textContent = title;
 		const bind = (selector, handler, tip) => {
@@ -228895,7 +229838,7 @@ var init_Navigation = __esmMin((() => {
 	Navigation.onClose = function onClose() {
 		if (_finalTargetData && _displayMode === DISPLAY.ROUTE) {
 			if (_closePrompt) return;
-			_closePrompt = UIManager.showPromptBox(getWindowMessage(MSI$21.GOEXIT, "Do you want to end navigation?"), "ok", "cancel", () => {
+			_closePrompt = UIManager.showPromptBox(getWindowMessage(MSI$22.GOEXIT, "Do you want to end navigation?"), "ok", "cancel", () => {
 				_closePrompt = null;
 				this.resetNavigationState({ keepSearch: true });
 				_displayMode = DISPLAY.SEARCH;
@@ -229751,7 +230694,7 @@ function onWorldMapMouseOver(e) {
 	const section = e.target.closest(".section");
 	if (!section || section === _hoveredSection) return;
 	_hoveredSection = section;
-	showTooltip$1(section);
+	showTooltip$2(section);
 	const mapView = section.closest(".map-view");
 	if (mapView) renderWorldMapServiceOverlay({
 		mapView,
@@ -229778,7 +230721,7 @@ function onWorldMapMouseOut(e) {
 * Show tooltip
 * @param {*} section
 */
-function showTooltip$1(section) {
+function showTooltip$2(section) {
 	const tooltip = WorldMap.getRoot().querySelector("#map-tooltip");
 	if (!tooltip) return;
 	const displayName = section.getAttribute("data-displayname") || "";
@@ -229971,7 +230914,7 @@ function onShowLVL() {
 		if (!WorldMap.showLVLMode) worldmapEl.classList.remove("show-lvls");
 		else worldmapEl.classList.add("show-lvls");
 	}
-	if (_hoveredSection) showTooltip$1(_hoveredSection);
+	if (_hoveredSection) showTooltip$2(_hoveredSection);
 }
 /**
 * Stop event propagation
@@ -233656,7 +234599,7 @@ function resetButton(element) {
 	element.replaceWith(copy);
 	return copy;
 }
-var MSI$20, AgencyRegister, _controls$1, _position$6, AgencyRegister_default;
+var MSI$21, AgencyRegister, _controls$1, _position$6, AgencyRegister_default;
 var init_AgencyRegister = __esmMin((() => {
 	init_SessionStorage();
 	init_UIManager();
@@ -233669,7 +234612,7 @@ var init_AgencyRegister = __esmMin((() => {
 	init_AgencyRegister$2();
 	init_AgencyCommon();
 	init_AgencyRegister$1();
-	MSI$20 = {
+	MSI$21 = {
 		LEVEL: 408,
 		JOB: 504,
 		REGISTER_ADVENTURER_AGENCY: 3356,
@@ -233691,14 +234634,14 @@ var init_AgencyRegister = __esmMin((() => {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyRegister");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_register.bmp`);
-		root.querySelector(".title").textContent = message$4(MSI$20.REGISTER_ADVENTURER_AGENCY);
+		root.querySelector(".title").textContent = message$4(MSI$21.REGISTER_ADVENTURER_AGENCY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		root.querySelector(".leaderLabel").textContent = message$4(MSI$20.PARTY_MASTER);
-		root.querySelector(".levelLabel").textContent = message$4(MSI$20.LEVEL);
-		root.querySelector(".purposeLabel").textContent = message$4(MSI$20.ADVEN_PURPOSE);
-		root.querySelector(".jobLabel").textContent = message$4(MSI$20.JOB);
-		root.querySelector(".memoLabel").textContent = message$4(MSI$20.ADVEN_MEMO);
+		root.querySelector(".leaderLabel").textContent = message$4(MSI$21.PARTY_MASTER);
+		root.querySelector(".levelLabel").textContent = message$4(MSI$21.LEVEL);
+		root.querySelector(".purposeLabel").textContent = message$4(MSI$21.ADVEN_PURPOSE);
+		root.querySelector(".jobLabel").textContent = message$4(MSI$21.JOB);
+		root.querySelector(".memoLabel").textContent = message$4(MSI$21.ADVEN_MEMO);
 		fillWarning(root.querySelector(".warning"));
 		root.querySelectorAll("input").forEach((input) => {
 			input.addEventListener("mousedown", (event) => event.stopPropagation());
@@ -233744,7 +234687,7 @@ var init_AgencyRegister = __esmMin((() => {
 		_controls$1.types.select(0);
 		_controls$1.roles.forEach((role) => role.setSelected(true));
 		const registered = AgencyService.registered;
-		this.button = basicButton(resetButton(root.querySelector(".register")), message$4(registered ? MSI$20.ADVEN_REWRITE : MSI$20.ADVEN_REGISTER), null, () => this.submit());
+		this.button = basicButton(resetButton(root.querySelector(".register")), message$4(registered ? MSI$21.ADVEN_REWRITE : MSI$21.ADVEN_REGISTER), null, () => this.submit());
 		if (info) {
 			_controls$1.roles.forEach((role, index) => role.setSelected(info[ROLES[index].key]));
 			root.querySelector(".minimum").value = String(info.minimumLevel);
@@ -233761,7 +234704,7 @@ var init_AgencyRegister = __esmMin((() => {
 	AgencyRegister.submit = function submit() {
 		const root = this.getRoot();
 		if (!(SessionStorage_default.hasParty && SessionStorage_default.isPartyLeader)) {
-			ChatBox_default.addText(message$4(MSI$20.NOT_PARTYMASTER_CANNOT_REGISTER_ADVENTURER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+			ChatBox_default.addText(message$4(MSI$21.NOT_PARTYMASTER_CANNOT_REGISTER_ADVENTURER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			this.remove();
 			return;
 		}
@@ -233771,7 +234714,7 @@ var init_AgencyRegister = __esmMin((() => {
 		if (!isDigits(minimum.value)) minimum.value = low;
 		if (!isDigits(maximum.value)) maximum.value = high;
 		if (Number(minimum.value) > Number(maximum.value)) {
-			ChatBox_default.addText(message$4(MSI$20.CHECK_LEVEL_BEFORE_REGISTER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+			ChatBox_default.addText(message$4(MSI$21.CHECK_LEVEL_BEFORE_REGISTER_AGENCY), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			return;
 		}
 		const info = {
@@ -233787,10 +234730,10 @@ var init_AgencyRegister = __esmMin((() => {
 		};
 		AgencyService.requestRegistration(info).then((done) => {
 			if (!done) {
-				ChatBox_default.addText(message$4(MSI$20.ADVENTURER_AGENCY_REGIST_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(message$4(MSI$21.ADVENTURER_AGENCY_REGIST_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			}
-			ChatBox_default.addText(message$4(MSI$20.ADVENTURER_AGENCY_REGIST_SUCCESSED), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
+			ChatBox_default.addText(message$4(MSI$21.ADVENTURER_AGENCY_REGIST_SUCCESSED), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
 			const board = UIManager.getComponent("AdventurerAgency");
 			if (board.__active) board.refresh();
 			else board.open();
@@ -233831,7 +234774,7 @@ var init_AgencyApply$1 = __esmMin((() => {
 	AgencyApply_default$1 = "/*\r\n * UIApplyForPartyWnd: 220x190 on bg_agency_register, drawn by Paint.\r\n */\r\n#AgencyApply {\r\n	width: 220px;\r\n	height: 190px;\r\n}\r\n\r\n#AgencyApply .leaderLabel,\r\n#AgencyApply .leader {\r\n	top: 25px;\r\n}\r\n#AgencyApply .levelLabel,\r\n#AgencyApply .levels {\r\n	top: 49px;\r\n}\r\n#AgencyApply .purposeLabel,\r\n#AgencyApply .purpose {\r\n	top: 73px;\r\n}\r\n#AgencyApply .jobLabel {\r\n	top: 97px;\r\n}\r\n#AgencyApply .memoLabel,\r\n#AgencyApply .memo {\r\n	top: 121px;\r\n}\r\n#AgencyApply .leaderLabel,\r\n#AgencyApply .levelLabel,\r\n#AgencyApply .purposeLabel,\r\n#AgencyApply .jobLabel,\r\n#AgencyApply .memoLabel {\r\n	left: 10px;\r\n	width: 48px;\r\n}\r\n#AgencyApply .leader {\r\n	left: 60px;\r\n	width: 119px;\r\n}\r\n#AgencyApply .levels,\r\n#AgencyApply .purpose,\r\n#AgencyApply .memo {\r\n	left: 60px;\r\n	width: 156px;\r\n}\r\n#AgencyApply .role {\r\n	top: 95px;\r\n}\r\n#AgencyApply .role[data-role='0'] {\r\n	left: 60px;\r\n}\r\n#AgencyApply .role[data-role='1'] {\r\n	left: 78px;\r\n}\r\n#AgencyApply .role[data-role='2'] {\r\n	left: 96px;\r\n}\r\n#AgencyApply .role[data-role='3'] {\r\n	left: 114px;\r\n}\r\n\r\n#AgencyApply .basic {\r\n	top: 165px;\r\n}\r\n#AgencyApply .whisper {\r\n	left: 51px;\r\n}\r\n#AgencyApply .join {\r\n	left: 108px;\r\n}\r\n#AgencyApply .closebutton {\r\n	left: 173px;\r\n}\r\n";
 }));
 // src/UI/Components/AdventurerAgency/AgencyApply.js
-var MSI$19, AgencyApply, _info, _position$5, AgencyApply_default;
+var MSI$20, AgencyApply, _info, _position$5, AgencyApply_default;
 var init_AgencyApply = __esmMin((() => {
 	init_SessionStorage();
 	init_UIManager();
@@ -233847,7 +234790,7 @@ var init_AgencyApply = __esmMin((() => {
 	init_AgencyApply$2();
 	init_AgencyCommon();
 	init_AgencyApply$1();
-	MSI$19 = {
+	MSI$20 = {
 		YOU_ARE_ALREADY_IN_PARTY: 79,
 		LEVEL: 408,
 		JOB: 504,
@@ -233869,23 +234812,23 @@ var init_AgencyApply = __esmMin((() => {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyApply");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_register.bmp`);
-		root.querySelector(".title").textContent = message$4(MSI$19.ADVEN_JOIN_PARTY);
+		root.querySelector(".title").textContent = message$4(MSI$20.ADVEN_JOIN_PARTY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		root.querySelector(".leaderLabel").textContent = message$4(MSI$19.PARTY_MASTER);
-		root.querySelector(".levelLabel").textContent = message$4(MSI$19.LEVEL);
-		root.querySelector(".purposeLabel").textContent = message$4(MSI$19.ADVEN_PURPOSE);
-		root.querySelector(".jobLabel").textContent = message$4(MSI$19.JOB);
-		root.querySelector(".memoLabel").textContent = message$4(MSI$19.ADVEN_MEMO);
+		root.querySelector(".leaderLabel").textContent = message$4(MSI$20.PARTY_MASTER);
+		root.querySelector(".levelLabel").textContent = message$4(MSI$20.LEVEL);
+		root.querySelector(".purposeLabel").textContent = message$4(MSI$20.ADVEN_PURPOSE);
+		root.querySelector(".jobLabel").textContent = message$4(MSI$20.JOB);
+		root.querySelector(".memoLabel").textContent = message$4(MSI$20.ADVEN_MEMO);
 		fillWarning(root.querySelector(".warning"));
 		root.querySelectorAll(".role").forEach((element, index) => {
 			element.dataset.tooltip = message$4(ROLES[index].msg);
 		});
-		basicButton(root.querySelector(".whisper"), message$4(MSI$19.CHAT_WITH_PARTYMASTER), null, () => {
+		basicButton(root.querySelector(".whisper"), message$4(MSI$20.CHAT_WITH_PARTYMASTER), null, () => {
 			if (_info) WhisperBox.show(_info.characterName);
 		});
-		basicButton(root.querySelector(".join"), message$4(MSI$19.ASK_JOIN), null, () => this.join());
-		basicButton(root.querySelector(".closebutton"), message$4(MSI$19.CLOSE), null, () => this.remove());
+		basicButton(root.querySelector(".join"), message$4(MSI$20.ASK_JOIN), null, () => this.join());
+		basicButton(root.querySelector(".closebutton"), message$4(MSI$20.CLOSE), null, () => this.remove());
 		tooltips(frame, root.querySelector(".overlay"));
 	};
 	/**
@@ -233932,15 +234875,15 @@ var init_AgencyApply = __esmMin((() => {
 		AgencyService.requestInfo(_info.accountId).then((info) => {
 			if (info === void 0) return;
 			if (info === null) {
-				error(MSI$19.NO_PARTY_FOUND);
+				error(MSI$20.NO_PARTY_FOUND);
 				this.remove();
 				return;
 			}
 			UIManager.getComponent("AdventurerAgency").updateListing(info);
 			if (this.__active) this.setInfo(info);
 			const level = SessionStorage_default.Entity && SessionStorage_default.Entity.clevel || 1;
-			if (info.minimumLevel > level || info.maximumLevel < level) error(MSI$19.CANNOT_APPLY_LEVEL);
-			else if (SessionStorage_default.hasParty) error(MSI$19.YOU_ARE_ALREADY_IN_PARTY);
+			if (info.minimumLevel > level || info.maximumLevel < level) error(MSI$20.CANNOT_APPLY_LEVEL);
+			else if (SessionStorage_default.hasParty) error(MSI$20.YOU_ARE_ALREADY_IN_PARTY);
 			else {
 				const pkt = new PACKET.CZ.PARTY_REQ_MASTER_TO_JOIN();
 				pkt.CID = info.characterId;
@@ -234076,7 +235019,7 @@ function fillRow(row, info) {
 	text("note", info.memo);
 	row.repaint();
 }
-var MSI$18, WIDTH$15, HEIGHT$22, ROWS$3, AdventurerAgency, _page$3, _totalPages, _searching$1, _filter, _rows$2, _own, _controls, _position$4, AdventurerAgency_default;
+var MSI$19, WIDTH$15, HEIGHT$22, ROWS$3, AdventurerAgency, _page$3, _totalPages, _searching$1, _filter, _rows$2, _own, _controls, _position$4, AdventurerAgency_default;
 var init_AdventurerAgency = __esmMin((() => {
 	init_SessionStorage();
 	init_Renderer();
@@ -234093,7 +235036,7 @@ var init_AdventurerAgency = __esmMin((() => {
 	init_AdventurerAgency$2();
 	init_AgencyCommon();
 	init_AdventurerAgency$1();
-	MSI$18 = {
+	MSI$19 = {
 		PARTY_RECRUIT_ERROR: 2047,
 		CLOSE: 3045,
 		ADVEN_SEARCH: 3366,
@@ -234121,7 +235064,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AdventurerAgency");
 		paintImage(frame, `${AGENCY_PATH}bg_agencylist.bmp`);
-		root.querySelector(".title").textContent = message$4(MSI$18.ADVENTURER_AGENCY_LIST);
+		root.querySelector(".title").textContent = message$4(MSI$19.ADVENTURER_AGENCY_LIST);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
 		root.querySelectorAll("input").forEach((input) => {
@@ -234132,14 +235075,14 @@ var init_AdventurerAgency = __esmMin((() => {
 				if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) this.search(false);
 			});
 		});
-		root.querySelector(".memo").placeholder = message$4(MSI$18.INPUT_SEARCH_TEXT);
+		root.querySelector(".memo").placeholder = message$4(MSI$19.INPUT_SEARCH_TEXT);
 		const roles = ROLES.map((role, index) => jobSlot(root.querySelector(`.role[data-role="${index}"]`), role, false));
 		const types = comboBox(root.querySelector(".types"), () => {});
 		const search = root.querySelector(".search");
-		search.querySelector(".label").textContent = message$4(MSI$18.ADVEN_SEARCH);
+		search.querySelector(".label").textContent = message$4(MSI$19.ADVEN_SEARCH);
 		bitmapButton$1(search, agencyImages("btn_search"), () => this.search(false));
 		const reset = root.querySelector(".reset");
-		reset.querySelector(".label").textContent = message$4(MSI$18.ADVEN_RESET);
+		reset.querySelector(".label").textContent = message$4(MSI$19.ADVEN_RESET);
 		bitmapButton$1(reset, agencyImages("btn_initialize", "btn_initialize"), () => this.resetSearch());
 		const refresh = bitmapButton$1(root.querySelector(".refresh"), agencyImages("btn_refresh"), () => {
 			_page$3 = 1;
@@ -234180,9 +235123,9 @@ var init_AdventurerAgency = __esmMin((() => {
 			down: `${AGENCY_PATH}btn_recruiting_press.bmp`,
 			disabled: `${AGENCY_PATH}btn_recruiting_disable.bmp`
 		}, () => _own, (info) => this.openRegister(info));
-		basicButton(root.querySelector(".closebutton"), message$4(MSI$18.CLOSE), 42, () => this.remove());
+		basicButton(root.querySelector(".closebutton"), message$4(MSI$19.CLOSE), 42, () => this.remove());
 		const stopElement = root.querySelector(".stop");
-		const stop = basicButton(stopElement, message$4(MSI$18.STOP_RECRUITING_PARTY), null, () => this.stopRecruiting());
+		const stop = basicButton(stopElement, message$4(MSI$19.STOP_RECRUITING_PARTY), null, () => this.stopRecruiting());
 		stopElement.style.right = `57px`;
 		tooltips(frame, root.querySelector(".overlay"));
 		_controls = {
@@ -234366,7 +235309,7 @@ var init_AdventurerAgency = __esmMin((() => {
 			show(stopElement, registered);
 			stop.setDisabled(!registered);
 		} else {
-			recruitElement.dataset.tooltip = message$4(MSI$18.PARTY_RECRUIT_ERROR);
+			recruitElement.dataset.tooltip = message$4(MSI$19.PARTY_RECRUIT_ERROR);
 			show(ownElement, false);
 			show(recruitElement, true);
 			recruit.setDisabled(true);
@@ -234415,10 +235358,10 @@ var init_AdventurerAgency = __esmMin((() => {
 		if (!AgencyService.registered) return;
 		AgencyService.requestStop(SessionStorage_default.AID).then((done) => {
 			if (!done) {
-				ChatBox_default.addText(message$4(MSI$18.ADVENTURER_AGENCY_RECRUIT_STOP_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(message$4(MSI$19.ADVENTURER_AGENCY_RECRUIT_STOP_FAILED), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			}
-			ChatBox_default.addText(message$4(MSI$18.ADVENTURER_AGENCY_RECRUIT_STOP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
+			ChatBox_default.addText(message$4(MSI$19.ADVENTURER_AGENCY_RECRUIT_STOP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, "#64FFFF");
 			if (this.__active) {
 				_controls.stop.setDisabled(true);
 				this.refresh();
@@ -236267,7 +237210,7 @@ function msg$5([name, id], defaultText) {
 * @return {string}
 */
 function formatDelay(ms) {
-	return formatDecimal(ms / 1e3, 3, true) + msg$5(MSI$17.SECOND, " sec");
+	return formatDecimal(ms / 1e3, 3, true) + msg$5(MSI$18.SECOND, " sec");
 }
 /**
 * The skill's name: the first line of its description, as the client takes it
@@ -236279,7 +237222,7 @@ function formatDelay(ms) {
 function skillTitle(skillId) {
 	return (String(DB.getSkillDescription(skillId) || "").split(/\r?\n/)[0] || "").replace(/\^[0-9a-fA-F]{6}/g, "").trim() || DB.getSkillName(skillId) || "";
 }
-var MSI$17, LIST_TOP, ROW_HEIGHT$2, SkillDelayInfo, SkillDelayInfo_default;
+var MSI$18, LIST_TOP, ROW_HEIGHT$3, SkillDelayInfo, SkillDelayInfo_default;
 var init_SkillDelayInfo = __esmMin((() => {
 	init_DBManager();
 	init_SkillConst();
@@ -236293,14 +237236,14 @@ var init_SkillDelayInfo = __esmMin((() => {
 	init_Elements();
 	init_SkillDelayInfo$2();
 	init_SkillDelayInfo$1();
-	MSI$17 = {
+	MSI$18 = {
 		SECOND: ["MSI_SECOND", 1808],
 		DISABLE_FIXEDCASTING_REDUCTION: ["MSI_SKILL_DELAY_FLAG_DISABLE_FIXEDCASTING_REDUCTION", 4329],
 		NOREDUCT: ["MSI_SKILL_DELAY_FLAG_NOREDUCT", 4330],
 		SO_EL_ACTION: ["MSI_SKILL_DELAY_INFO_SO_EL_ACTION", 4335]
 	};
 	LIST_TOP = 104;
-	ROW_HEIGHT$2 = 22;
+	ROW_HEIGHT$3 = 22;
 	SkillDelayInfo = new GUIComponent("SkillDelayInfo", SkillDelayInfo_default$1);
 	SkillDelayInfo.render = () => SkillDelayInfo_default$2;
 	/**
@@ -236352,16 +237295,16 @@ var init_SkillDelayInfo = __esmMin((() => {
 			list.appendChild(el);
 		});
 		const lines = [];
-		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$5(MSI$17.DISABLE_FIXEDCASTING_REDUCTION, ""));
+		if (flag & SKILL_DELAY_FLAG.DISABLE_FIXEDCASTING_REDUCTION) lines.push(msg$5(MSI$18.DISABLE_FIXEDCASTING_REDUCTION, ""));
 		if (flag & SKILL_DELAY_FLAG.NOREDUCT) {
 			if (lines.length) lines.push("");
-			lines.push(msg$5(MSI$17.NOREDUCT, ""));
+			lines.push(msg$5(MSI$18.NOREDUCT, ""));
 		}
 		if (skillId === SkillConst_default.SO_EL_ACTION) {
-			const text = msg$5(MSI$17.SO_EL_ACTION, "");
+			const text = msg$5(MSI$18.SO_EL_ACTION, "");
 			if (text) lines.push(text);
 		}
-		const listBottom = LIST_TOP + rows.length * ROW_HEIGHT$2;
+		const listBottom = LIST_TOP + rows.length * ROW_HEIGHT$3;
 		const description = root.querySelector(".description");
 		const body = root.querySelector("#SkillDelayInfo");
 		if (!lines.length) {
@@ -241433,7 +242376,7 @@ function keyLabel(text, place) {
 	}
 	return label;
 }
-var MSI$16, WIDTH$14, HEIGHT$21, SKINS, KEY_BITMAPS, message$3, HotkeyGuide, _entries$2, _bitmaps$5, HotkeyGuide_default;
+var MSI$17, WIDTH$14, HEIGHT$21, SKINS, KEY_BITMAPS, message$3, HotkeyGuide, _entries$2, _bitmaps$5, HotkeyGuide_default;
 var init_HotkeyGuide = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -241447,7 +242390,7 @@ var init_HotkeyGuide = __esmMin((() => {
 	init_Elements();
 	init_HotkeyGuide$2();
 	init_HotkeyGuide$1();
-	MSI$16 = {
+	MSI$17 = {
 		OPTION: 3129,
 		CLOSE: 3045,
 		ZOOM_IN: 3132,
@@ -241514,8 +242457,8 @@ var init_HotkeyGuide = __esmMin((() => {
 			const text = message$3(Number(element.dataset.msg));
 			if (text) element.textContent = text;
 		});
-		root.querySelector(".caption.option").textContent = `${message$3(MSI$16.OPTION)} / ${message$3(MSI$16.CLOSE)}`;
-		root.querySelector(".caption.zoom").textContent = `${message$3(MSI$16.ZOOM_IN)} / ${message$3(MSI$16.ZOOM_OUT)}`;
+		root.querySelector(".caption.option").textContent = `${message$3(MSI$17.OPTION)} / ${message$3(MSI$17.CLOSE)}`;
+		root.querySelector(".caption.zoom").textContent = `${message$3(MSI$17.ZOOM_IN)} / ${message$3(MSI$17.ZOOM_OUT)}`;
 		const entries = root.querySelector(".entries");
 		ENTRIES.forEach(([id], index) => {
 			const left = Math.floor(index / 6) * 246;
@@ -248248,7 +249191,7 @@ function gauge(parent, x, y, width, height, colors, value, maximum, label) {
 	el.addEventListener("mouseleave", hideButtonTooltip);
 	return el;
 }
-var MSI$15, COLOR$10, GAUGE_DEFAULT, GAUGE_BLUE, LIST$1, TV_LINE_HEIGHT, _bitmaps$4, AchievementComponent, Achievement, Achievement_default;
+var MSI$16, COLOR$10, GAUGE_DEFAULT, GAUGE_BLUE, LIST$1, TV_LINE_HEIGHT, _bitmaps$4, AchievementComponent, Achievement, Achievement_default;
 var init_Achievement$1 = __esmMin((() => {
 	init_GUIComponent();
 	init_UIManager();
@@ -248269,7 +249212,7 @@ var init_Achievement$1 = __esmMin((() => {
 	init_AchScrollBar();
 	init_Achievement$3();
 	init_Achievement$2();
-	MSI$15 = {
+	MSI$16 = {
 		RECENT_ACHIEVEMENT: 2651,
 		TAB_TOTAL: 2679,
 		FAIL_ADD_ACHIEVEMENT_TRACING: 2680,
@@ -248479,8 +249422,8 @@ var init_Achievement$1 = __esmMin((() => {
 			bitmap(upper, "achievement_re/bg_upper.bmp", 0, 0);
 			if (!isTotal) {
 				bitmap(upper, "achievement_re/upper_trophy.bmp", 575, 3);
-				text$3(upper, 169, 11, DB.getMessage(MSI$15.THE_WHOLE));
-				text$3(upper, 169, 26, DB.getMessage(MSI$15.INCOMPLETE));
+				text$3(upper, 169, 11, DB.getMessage(MSI$16.THE_WHOLE));
+				text$3(upper, 169, 26, DB.getMessage(MSI$16.INCOMPLETE));
 				text$3(upper, 614, 15, this.tabLabel(this.group, this.sub), {
 					size: 11,
 					color: COLOR$10.UPPER
@@ -248527,7 +249470,7 @@ var init_Achievement$1 = __esmMin((() => {
 				align: "center",
 				width: 15
 			});
-			gauge(upper, 47, 24, 84, 10, GAUGE_DEFAULT, current, next, DB.getMessage(MSI$15.NEXT_GRADE));
+			gauge(upper, 47, 24, 84, 10, GAUGE_DEFAULT, current, next, DB.getMessage(MSI$16.NEXT_GRADE));
 		}
 		/** UIAchTab::Label; the upper bar shows the total's name on the summary */
 		tabLabel(group, sub) {
@@ -248717,7 +249660,7 @@ var init_Achievement$1 = __esmMin((() => {
 		toggleTracking(id) {
 			const result = toggleTracked(id, this.getTable(), this.records());
 			const Tracing = UIManager.components.AchievementTracing;
-			if (result === "full") ChatBox_default.addText(DB.getMessage(MSI$15.FAIL_ADD_ACHIEVEMENT_TRACING), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, COLOR$10.TRACING_FULL);
+			if (result === "full") ChatBox_default.addText(DB.getMessage(MSI$16.FAIL_ADD_ACHIEVEMENT_TRACING), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG, COLOR$10.TRACING_FULL);
 			else if (Tracing) {
 				if (hasTracked()) Tracing.open();
 				else Tracing.remove();
@@ -248926,7 +249869,7 @@ var init_Achievement$1 = __esmMin((() => {
 				total: table.achievementCount(index, -1)
 			});
 			const all = counts(0);
-			text$3(summary, 82, 27, DB.getMessage(MSI$15.TAB_TOTAL), {
+			text$3(summary, 82, 27, DB.getMessage(MSI$16.TAB_TOTAL), {
 				bold: true,
 				color: COLOR$10.TEXT
 			});
@@ -248951,7 +249894,7 @@ var init_Achievement$1 = __esmMin((() => {
 				});
 				gauge(summary, column * 304 + 43, row + 123, 254, 10, GAUGE_BLUE, count.completed, count.total);
 			}
-			text$3(summary, 9, 292, DB.getMessage(MSI$15.RECENT_ACHIEVEMENT), {
+			text$3(summary, 9, 292, DB.getMessage(MSI$16.RECENT_ACHIEVEMENT), {
 				bold: true,
 				color: COLOR$10.RECENT
 			});
@@ -249481,903 +250424,6 @@ var init_Reputation = __esmMin((() => {
 	Network.hookPacket(PACKET.ZC.REPUTE_INFO, onReputeInfo);
 	Network.hookPacket(PACKET.ZC_REPUTE_OPEN, onReputeOpen);
 	Reputation_default = UIManager.addComponent(Reputation);
-}));
-// src/DB/Effects/WeatherEffect.js
-function toRgbArray(color) {
-	const arr = Array.isArray(color) ? color : color && typeof color === "object" ? Object.values(color) : null;
-	if (!arr || arr.length < 3) return [
-		255,
-		255,
-		255
-	];
-	return [
-		Number(arr[0]) || 0,
-		Number(arr[1]) || 0,
-		Number(arr[2]) || 0
-	];
-}
-function toList(value) {
-	if (Array.isArray(value)) return value;
-	if (value && typeof value === "object") return Object.keys(value).sort((a, b) => Number(a) - Number(b)).map((k) => value[k]);
-	return [];
-}
-/**
-* Build a Cloud_Effect layer object with the shared MapSkyData defaults.
-*
-* @param {object} params
-* @returns {object}
-*/
-function makeCloudLayer(params) {
-	return {
-		Num: Number(params.Num) || 0,
-		CullDist: params.CullDist !== void 0 ? Number(params.CullDist) : 130,
-		Color: toRgbArray(params.Color),
-		Size: Number(params.Size) || 0,
-		Size_Extra: Number(params.Size_Extra) || 0,
-		Expand_Rate: params.Expand_Rate !== void 0 ? Number(params.Expand_Rate) : .05,
-		Alpha_Inc_Time: params.Alpha_Inc_Time !== void 0 ? Number(params.Alpha_Inc_Time) : 80,
-		Alpha_Inc_Time_Extra: params.Alpha_Inc_Time_Extra !== void 0 ? Number(params.Alpha_Inc_Time_Extra) : 50,
-		Alpha_Inc_Speed: params.Alpha_Inc_Speed !== void 0 ? Number(params.Alpha_Inc_Speed) : 1,
-		Alpha_Dec_Time: params.Alpha_Dec_Time !== void 0 ? Number(params.Alpha_Dec_Time) : 300,
-		Alpha_Dec_Time_Extra: params.Alpha_Dec_Time_Extra !== void 0 ? Number(params.Alpha_Dec_Time_Extra) : 200,
-		Alpha_Dec_Speed: params.Alpha_Dec_Speed !== void 0 ? Number(params.Alpha_Dec_Speed) : .5,
-		Height: Number(params.Height) || 0,
-		Height_Extra: params.Height_Extra !== void 0 ? Number(params.Height_Extra) : 0
-	};
-}
-/**
-* Build the recurring 2-layer dark-night cloud configuration.
-*
-* @param {number[]} color1
-* @param {number} height1
-* @param {number} height2
-* @returns {Array<object>}
-*/
-function darkNightClouds(color1 = [
-	24,
-	16,
-	43
-], height1 = 50, height2 = 50) {
-	return [makeCloudLayer({
-		Num: 400,
-		CullDist: 400,
-		Color: color1,
-		Size: 20,
-		Size_Extra: 20,
-		Height: height1
-	}), makeCloudLayer({
-		Num: 200,
-		CullDist: 400,
-		Color: [
-			13,
-			22,
-			35
-		],
-		Size: 25,
-		Size_Extra: 20,
-		Height: height2
-	})];
-}
-/**
-* Build the recurring 1-layer white daytime cloud configuration.
-*
-* @param {number} height
-* @returns {Array<object>}
-*/
-function whiteSkyClouds(height) {
-	return [makeCloudLayer({
-		Num: 500,
-		CullDist: 200,
-		Color: [
-			255,
-			255,
-			255
-		],
-		Size: 20,
-		Size_Extra: 20,
-		Height: height,
-		Height_Extra: 10
-	})];
-}
-function normalizeSkyEntry(rawEntry) {
-	if (!rawEntry || typeof rawEntry !== "object") return null;
-	const entry = {};
-	if (rawEntry.BG_Color !== void 0) entry.BG_Color = toRgbArray(rawEntry.BG_Color);
-	if (rawEntry.Star_Effect !== void 0) entry.Star_Effect = Boolean(rawEntry.Star_Effect);
-	if (rawEntry.BG_Fog !== void 0) entry.BG_Fog = Boolean(rawEntry.BG_Fog);
-	if (rawEntry.Old_Cloud_Effect !== void 0) entry.Old_Cloud_Effect = toList(rawEntry.Old_Cloud_Effect).map((v) => Number(v)).filter((v) => !Number.isNaN(v));
-	if (rawEntry.Cloud_Effect !== void 0) entry.Cloud_Effect = toList(rawEntry.Cloud_Effect).filter((layer) => layer && typeof layer === "object").map((layer) => makeCloudLayer(layer));
-	return entry;
-}
-/**
-* Reset Weather.sky in-place to the built-in defaults (single source of truth).
-*/
-function resetMapSkyData() {
-	for (const key of Object.keys(Weather.sky)) delete Weather.sky[key];
-	for (const [key, entry] of Object.entries(DEFAULT_SKY)) Weather.sky[key] = normalizeSkyEntry(entry);
-}
-/**
-* Merge parsed Lua MapSkyData entries into Weather.sky in-place (adding or replacing keys),
-* so every module importing WeatherEffect.js shares the same single source of truth.
-*
-* @param {object|null} luaTable
-*/
-function mergeMapSkyData(luaTable) {
-	if (!luaTable || typeof luaTable !== "object") return;
-	for (const [rawKey, rawEntry] of Object.entries(luaTable)) {
-		const mapKey = String(rawKey).trim().replace(/\.gat$/i, ".rsw").toLowerCase();
-		if (!mapKey) continue;
-		const normalized = normalizeSkyEntry(rawEntry);
-		if (normalized) Weather.sky[mapKey] = normalized;
-	}
-}
-var WEATHER_EFFECT, DEFAULT_SKY, Weather;
-var init_WeatherEffect = __esmMin((() => {
-	WEATHER_EFFECT = {
-		CLOUD: 0,
-		CLOUD2: 1,
-		CLOUD3: 2,
-		CLOUD4: 3,
-		CLOUD5: 4,
-		CLOUD6: 5,
-		CLOUD7: 7,
-		CLOUD8: 8,
-		STARS: 9,
-		CLOUD10: 10,
-		CN_METEOR: 11,
-		HAMMER_OF_GOD: 15
-	};
-	DEFAULT_SKY = {
-		"uknw_ruin2.rsw": {
-			BG_Color: [
-				140,
-				60,
-				50
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: [makeCloudLayer({
-				Num: 400,
-				CullDist: 400,
-				Color: [
-					150,
-					90,
-					60
-				],
-				Size: 30,
-				Size_Extra: 30,
-				Height: 80
-			}), makeCloudLayer({
-				Num: 200,
-				CullDist: 400,
-				Color: [
-					160,
-					100,
-					90
-				],
-				Size: 30,
-				Size_Extra: 30,
-				Height: 50
-			})]
-		},
-		"ch1_sf02.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds([
-				24,
-				16,
-				42
-			])
-		},
-		"uknw_ruin.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"1@ch1a.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: [makeCloudLayer({
-				Num: 400,
-				CullDist: 400,
-				Color: [
-					24,
-					16,
-					43
-				],
-				Size: 20,
-				Size_Extra: 20,
-				Height: 80,
-				Height_Extra: 10
-			})]
-		},
-		"ygg_edge.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: whiteSkyClouds(270)
-		},
-		"moc_akhet.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"jor_crk_p.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"jor_crk.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"t_garden.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: true,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"bl_depth1.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds([
-				24,
-				16,
-				43
-			], 80, 90)
-		},
-		"bl_depth2.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"1@twas.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"1@twbs.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"hero_tra.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: whiteSkyClouds(40)
-		},
-		"herosria.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"hero_ent3.rsw": {
-			BG_Color: [
-				7,
-				7,
-				24
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: darkNightClouds()
-		},
-		"hero_out1.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: whiteSkyClouds(40)
-		},
-		"hero_lb.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: whiteSkyClouds(40)
-		},
-		"1@exhn.rsw": {
-			BG_Color: [
-				18,
-				18,
-				30
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: [makeCloudLayer({
-				Num: 1e3,
-				CullDist: 400,
-				Color: [
-					30,
-					30,
-					80
-				],
-				Size: 20,
-				Size_Extra: 20,
-				Height: 100
-			})]
-		},
-		"1@exds.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: whiteSkyClouds(40)
-		},
-		"2@exds.rsw": {
-			BG_Color: [
-				18,
-				18,
-				30
-			],
-			Star_Effect: false,
-			BG_Fog: true,
-			Cloud_Effect: [makeCloudLayer({
-				Num: 400,
-				CullDist: 400,
-				Color: [
-					60,
-					60,
-					75
-				],
-				Size: 20,
-				Size_Extra: 20,
-				Height: 50
-			}), makeCloudLayer({
-				Num: 200,
-				CullDist: 400,
-				Color: [
-					80,
-					80,
-					95
-				],
-				Size: 25,
-				Size_Extra: 20,
-				Height: 50
-			})]
-		},
-		"yuno.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"valkyrie.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"rwc01.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"himinn.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"airplane.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [4]
-		},
-		"airplane_01.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [4]
-		},
-		"sch_gld.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"bat_fild02.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"gld2_ald.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"que_qsch01.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qsch02.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qsch03.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qsch04.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qsch05.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qaru01.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qaru02.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qaru03.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qaru04.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"que_qaru05.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"bat_b01.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"bat_b02.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"bat_b03.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"bat_b04.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"bat_b05.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"2009rwc_03.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"2009rwc_07.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"air_evt.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"1@pdb.rsw": {
-			BG_Color: [
-				153,
-				204,
-				255
-			],
-			Old_Cloud_Effect: [2]
-		},
-		"gonryun.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"gon_dun02.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"ra_temsky.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"que_temsky.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"sky1.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"defence02.rsw": { BG_Color: [
-			102,
-			153,
-			204
-		] },
-		"1@def02.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"1@dth1.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"1@colo.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"1@air1.rsw": {
-			BG_Color: [
-				102,
-				153,
-				204
-			],
-			Old_Cloud_Effect: [1]
-		},
-		"thana_boss.rsw": {
-			BG_Color: [
-				224,
-				213,
-				194
-			],
-			Old_Cloud_Effect: [5]
-		},
-		"1@tnm2.rsw": {
-			BG_Color: [
-				224,
-				213,
-				194
-			],
-			Old_Cloud_Effect: [5]
-		},
-		"8@thts.rsw": {
-			BG_Color: [
-				224,
-				213,
-				194
-			],
-			Old_Cloud_Effect: [5]
-		},
-		"1@mist.rsw": {
-			BG_Color: [
-				41,
-				0,
-				134
-			],
-			Star_Effect: true
-		},
-		"bif_dun01.rsw": {
-			BG_Color: [
-				41,
-				0,
-				134
-			],
-			Star_Effect: true
-		},
-		"bif_fild01.rsw": {
-			BG_Color: [
-				15,
-				58,
-				147
-			],
-			Star_Effect: true
-		},
-		"1@dth3.rsw": {
-			BG_Color: [
-				15,
-				15,
-				98
-			],
-			Old_Cloud_Effect: [1],
-			Star_Effect: true
-		},
-		"1@air2.rsw": {
-			BG_Color: [
-				15,
-				15,
-				98
-			],
-			Old_Cloud_Effect: [1],
-			Star_Effect: true
-		},
-		"ecl_fild01.rsw": {
-			BG_Color: [
-				6,
-				21,
-				35
-			],
-			Star_Effect: true
-		},
-		"dali.rsw": {
-			BG_Color: [
-				6,
-				21,
-				35
-			],
-			Star_Effect: true
-		},
-		"dali02.rsw": {
-			BG_Color: [
-				6,
-				21,
-				35
-			],
-			Star_Effect: true
-		},
-		"1@infi.rsw": {
-			BG_Color: [
-				6,
-				21,
-				35
-			],
-			Star_Effect: true
-		},
-		"bif_fild02.rsw": {
-			BG_Color: [
-				19,
-				0,
-				59
-			],
-			Star_Effect: true
-		},
-		"1@dth2.rsw": {
-			BG_Color: [
-				255,
-				170,
-				70
-			],
-			Old_Cloud_Effect: [1],
-			Star_Effect: true
-		},
-		"5@tower.rsw": {
-			BG_Color: [
-				51,
-				0,
-				51
-			],
-			Old_Cloud_Effect: [8]
-		},
-		"t_crack.rsw": {
-			BG_Color: [
-				23,
-				42,
-				72
-			],
-			Old_Cloud_Effect: [11],
-			Star_Effect: true
-		},
-		"1@eom.rsw": {
-			BG_Color: [
-				25,
-				10,
-				8
-			],
-			Old_Cloud_Effect: [10]
-		},
-		"1@sthd.rsw": {
-			BG_Color: [
-				25,
-				10,
-				8
-			],
-			Old_Cloud_Effect: [10]
-		},
-		"gef_fild07.rsw": { Old_Cloud_Effect: [0] },
-		"mjolnir_01.rsw": { Old_Cloud_Effect: [0] },
-		"einbroch.rsw": { Old_Cloud_Effect: [3] },
-		"moc_fild22.rsw": { Old_Cloud_Effect: [5] },
-		"moc_fild22b.rsw": { Old_Cloud_Effect: [5] },
-		"d_mond03.rsw": { Star_Effect: true },
-		"first_sp.rsw": { Old_Cloud_Effect: [15] },
-		"6@tower.rsw": { Old_Cloud_Effect: [7] }
-	};
-	Weather = {
-		sky: {},
-		effects: {}
-	};
-	resetMapSkyData();
-	Weather.effects["xmas.rsw"] = { weather: "snow" };
-	Weather.effects["comodo.rsw"] = { weather: "fireworks" };
 }));
 // src/Renderer/Effects/SnowWeather.js
 /**
@@ -252651,26 +252697,26 @@ function detailRows(queue) {
 	let level;
 	switch (queue.limitType) {
 		case LEVEL_LIMIT.MAX:
-			level = format$1(MSI$14.LEVELDOWN_D, queue.limitValue);
+			level = format$1(MSI$15.LEVELDOWN_D, queue.limitValue);
 			break;
 		case LEVEL_LIMIT.MIN:
-			level = format$1(MSI$14.LEVELUP_D, queue.limitValue);
+			level = format$1(MSI$15.LEVELUP_D, queue.limitValue);
 			break;
 		case LEVEL_LIMIT.RANGE:
-			level = format$1(MSI$14.LEVEL_D_D, queue.limitValue, queue.limitValueEnd);
+			level = format$1(MSI$15.LEVEL_D_D, queue.limitValue, queue.limitValueEnd);
 			break;
-		default: level = DB.getMessage(MSI$14.LIMITLESS);
+		default: level = DB.getMessage(MSI$15.LIMITLESS);
 	}
 	return [
 		queue.displayName,
 		queue.victory,
-		format$1(MSI$14.D_VS_D, queue.alliance, queue.enemy),
+		format$1(MSI$15.D_VS_D, queue.alliance, queue.enemy),
 		level,
 		queue.rewardWin,
 		queue.rewardDraw,
 		queue.rewardLose
 	].map((value, index) => ({
-		label: DB.getMessage(MSI$14.DP_TITLE + index),
+		label: DB.getMessage(MSI$15.DP_TITLE + index),
 		value
 	}));
 }
@@ -252684,18 +252730,18 @@ function detailRows(queue) {
 * @return {number} a message id, or 0 to ask whether to apply
 */
 function applyError(type, queue, state) {
-	if (state.battlefieldMap) return MSI$14.MSG_NOT_JOINMAP;
-	if (state.applyDelay) return MSI$14.MSG_WAIT_1MM;
+	if (state.battlefieldMap) return MSI$15.MSG_NOT_JOINMAP;
+	if (state.applyDelay) return MSI$15.MSG_WAIT_1MM;
 	switch (type) {
 		case APPLY_TYPE.PARTY:
-			if (!state.party.count) return MSI$14.MSG_PLZ_PALTYJOIN;
-			if (!state.party.leader) return MSI$14.MSG_NOT_PALTYBOSS;
-			if (queue.alliance < state.party.online) return MSI$14.MSG_OVER_PARTYMEMBER;
+			if (!state.party.count) return MSI$15.MSG_PLZ_PALTYJOIN;
+			if (!state.party.leader) return MSI$15.MSG_NOT_PALTYBOSS;
+			if (queue.alliance < state.party.online) return MSI$15.MSG_OVER_PARTYMEMBER;
 			return 0;
 		case APPLY_TYPE.GUILD:
-			if (state.guild.id < 1) return MSI$14.MSG_PLZ_GUILDJOIN;
-			if (!state.guild.master) return MSI$14.MSG_NOT_GUILDBOSS;
-			if (queue.alliance < state.guild.online) return MSI$14.MSG_OVER_GUILDMEMBER;
+			if (state.guild.id < 1) return MSI$15.MSG_PLZ_GUILDJOIN;
+			if (!state.guild.master) return MSI$15.MSG_NOT_GUILDBOSS;
+			if (queue.alliance < state.guild.online) return MSI$15.MSG_OVER_GUILDMEMBER;
 			return 0;
 		default: return 0;
 	}
@@ -252758,12 +252804,12 @@ async function readLuaList(filename) {
 	}
 	return table;
 }
-var MSI$14, APPLY_TYPE, LEVEL_LIMIT, queueState, _list$5;
+var MSI$15, APPLY_TYPE, LEVEL_LIMIT, queueState, _list$5;
 var init_EntryQueueData = __esmMin((() => {
 	init_DBManager();
 	init_TextWrap();
 	init_preload_helper();
-	MSI$14 = Object.freeze({
+	MSI$15 = Object.freeze({
 		MSG_REQUEST_JOINWAIT: 2099,
 		MSG_FULL: 2100,
 		MSG_UNKNOWN_NAME: 2101,
@@ -252939,7 +252985,7 @@ var init_EntryQueueHelp = __esmMin((() => {
 	EntryQueueHelp.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$14.HELP10);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$15.HELP10);
 		root.querySelector(".close-button").addEventListener("click", () => this.remove());
 	};
 	EntryQueueHelp.toggle = function toggle() {
@@ -252950,7 +252996,7 @@ var init_EntryQueueHelp = __esmMin((() => {
 		this._host.style.left = "0px";
 		this._host.style.top = "0px";
 		const texts = [];
-		for (let i = 0; i < 9; ++i) texts.push(DB.getMessage(MSI$14.HELP1 + i));
+		for (let i = 0; i < 9; ++i) texts.push(DB.getMessage(MSI$15.HELP1 + i));
 		setViewerText(this.getRoot().querySelector(".viewer"), texts);
 	};
 	EntryQueueHelp.onKeyDown = function onKeyDown(event) {
@@ -253004,7 +253050,7 @@ var init_EntryQueueStandby = __esmMin((() => {
 	EntryQueueStandby.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$14.STATE_JOINWAIT);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$15.STATE_JOINWAIT);
 		root.querySelector(".cancel").addEventListener("click", () => this.onCancel());
 		root.querySelector(".close-button").addEventListener("click", () => this.remove());
 	};
@@ -253023,9 +253069,9 @@ var init_EntryQueueStandby = __esmMin((() => {
 	EntryQueueStandby.setInfo = function setInfo(name, waiting, ranking) {
 		if (!this.__active) return;
 		setViewerText(this.getRoot().querySelector(".viewer"), [
-			format$1(MSI$14.NAME_S, name),
-			format$1(MSI$14.MEMBER_D, waiting),
-			format$1(MSI$14.MYRANK_D, ranking)
+			format$1(MSI$15.NAME_S, name),
+			format$1(MSI$15.MEMBER_D, waiting),
+			format$1(MSI$15.MYRANK_D, ranking)
 		]);
 	};
 	/**
@@ -253107,8 +253153,8 @@ var init_EntryQueue$1 = __esmMin((() => {
 	EntryQueue.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$14.LIST);
-		root.querySelector(".caption").textContent = DB.getMessage(MSI$14.LIST2);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$15.LIST);
+		root.querySelector(".caption").textContent = DB.getMessage(MSI$15.LIST2);
 		root.querySelector(".list").addEventListener("mousedown", (event) => {
 			const row = event.target.closest(".row");
 			if (row && event.button === 0) this.select(Number(row.dataset.index));
@@ -253195,9 +253241,9 @@ var init_EntryQueue$1 = __esmMin((() => {
 			return;
 		}
 		const question = {
-			[APPLY_TYPE.INDIVIDUAL]: MSI$14.DOYOU_SINGLE,
-			[APPLY_TYPE.PARTY]: MSI$14.DOYOU_PALTY,
-			[APPLY_TYPE.GUILD]: MSI$14.DOYOU_GUILD
+			[APPLY_TYPE.INDIVIDUAL]: MSI$15.DOYOU_SINGLE,
+			[APPLY_TYPE.PARTY]: MSI$15.DOYOU_PALTY,
+			[APPLY_TYPE.GUILD]: MSI$15.DOYOU_GUILD
 		}[type];
 		UIManager.showPromptBox(`${queue.displayName} ${DB.getMessage(question)}`, "ok", "cancel", () => this.onApply(type, queue.name), () => {});
 	};
@@ -253571,7 +253617,7 @@ function drawResultSelection() {
 		row.classList.toggle("selected", Number(row.dataset.index) === _selectedResult);
 	});
 }
-var MSI$13, WIDTH$13, HEIGHT$20, TITLE_WRAP, TipBox, _preferences$31, _startupChecked, _bitmaps$3, _bitmapsGeneration, _root$15, _searching, _previousEnabled, _nextEnabled, _tagEnabled, _tagState, _selectedResult, _frame$1, _animations$1, _dots, _buildTime, _frameTime, MAX_TAGS, TipBox_default;
+var MSI$14, WIDTH$13, HEIGHT$20, TITLE_WRAP, TipBox, _preferences$31, _startupChecked, _bitmaps$3, _bitmapsGeneration, _root$15, _searching, _previousEnabled, _nextEnabled, _tagEnabled, _tagState, _selectedResult, _frame$1, _animations$1, _dots, _buildTime, _frameTime, MAX_TAGS, TipBox_default;
 var init_TipBox = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -253586,7 +253632,7 @@ var init_TipBox = __esmMin((() => {
 	init_Elements();
 	init_TipBox$2();
 	init_TipBox$1();
-	MSI$13 = {
+	MSI$14 = {
 		TIPBOX: [3238, "Tip Box"],
 		ENTER_THE_SEARCH_WORD: [3253, "Please enter a search word."],
 		TIPBOX_START_OPEN: [3939, "Open the Tip Box at start-up"],
@@ -253618,12 +253664,12 @@ var init_TipBox = __esmMin((() => {
 		_root$15 = this.getRoot();
 		const q = (selector) => _root$15.querySelector(selector);
 		this.draggable(q(".titlebar"));
-		q(".titlebar .title").textContent = msg$4(MSI$13.TIPBOX);
+		q(".titlebar .title").textContent = msg$4(MSI$14.TIPBOX);
 		q(".titlebar .close").addEventListener("click", () => this.close());
-		q(".close-button span").textContent = msg$4(MSI$13.BOOK_CLOSE);
+		q(".close-button span").textContent = msg$4(MSI$14.BOOK_CLOSE);
 		q(".close-button").addEventListener("click", () => this.close());
 		const search = q(".search");
-		search.placeholder = msg$4(MSI$13.ENTER_THE_SEARCH_WORD);
+		search.placeholder = msg$4(MSI$14.ENTER_THE_SEARCH_WORD);
 		search.addEventListener("keydown", (event) => {
 			event.stopPropagation();
 			if (event.isComposing || event.keyCode === 229) return;
@@ -253651,7 +253697,7 @@ var init_TipBox = __esmMin((() => {
 		});
 		tag.addEventListener("mouseup", () => setTagState("mouseon"));
 		tag.addEventListener("click", () => this.catchTipTag());
-		q(".startup .label").textContent = msg$4(MSI$13.TIPBOX_START_OPEN);
+		q(".startup .label").textContent = msg$4(MSI$14.TIPBOX_START_OPEN);
 		q(".startup").addEventListener("click", () => {
 			_preferences$31.showAtStartup = !_preferences$31.showAtStartup;
 			_preferences$31.save();
@@ -253679,7 +253725,7 @@ var init_TipBox = __esmMin((() => {
 		const focused = focusedElement();
 		if (!(focused && (focused.isContentEditable || focused.tagName === "INPUT" || focused.tagName === "TEXTAREA"))) {
 			const ChatBox = UIManager.getComponent("ChatBox");
-			ChatBox.addText(msg$4(MSI$13.TIPTAG_FOCUS_WARNING), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+			ChatBox.addText(msg$4(MSI$14.TIPTAG_FOCUS_WARNING), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
 			return;
 		}
 		if (!focused.matches(".input-chatbox, .input-whisper")) return;
@@ -255969,32 +256015,22 @@ function entriesOf(type) {
 function loadFile$4(path) {
 	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
 }
-async function createVm$6() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * GetEquipJob for every item of the Weapon and Armor tabs, once: the code is
 * read as an int, nil (an item it does not list) being 0
 *
 * @return {Promise<Map<number, number>>} item id -> job code
 */
-async function readJobCodes(vm, files, tables) {
+async function readJobCodes(files, tables) {
 	for (let i = 0; i < JOB_LIST_FILES.length; i++) {
-		vm.mountFile(JOB_LIST_FILES[i], files[i]);
-		await vm.doFile(JOB_LIST_FILES[i]);
-		vm.unmountFile(JOB_LIST_FILES[i]);
+		lua.mountFile(JOB_LIST_FILES[i], files[i]);
+		await lua.doFile(JOB_LIST_FILES[i]);
+		lua.unmountFile(JOB_LIST_FILES[i]);
 	}
 	const ids = /* @__PURE__ */ new Set();
 	for (const menus of [tables.itemEntries, tables.equipmentEntries]) menus.forEach((rows) => rows.forEach((entry, id) => ids.add(id)));
 	const list = Array.from(ids);
-	const values = luaString$3(await vm.doString(`
+	const values = luaString$3(await lua.doString(`
 		local ids, out = { ${list.join(",")} }, {}
 		for i, id in ipairs(ids) do
 			out[i] = tonumber((GetEquipJob(id))) or 0
@@ -256020,7 +256056,7 @@ var init_AdventureGuideManager = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
 	init_JobCodeForItem();
-	init_preload_helper();
+	init_LuaRuntime();
 	GUIDE = Object.freeze({
 		INTRO: 0,
 		EPISODE: 1,
@@ -256172,38 +256208,37 @@ var init_AdventureGuideManager = __esmMin((() => {
 	/**
 	* CAdventureGuideMgr::Create: once per client data
 	*
-	* @param {{charset?: ?string, vm?: object, jobVm?: object}} [options] - the player's codepage for
+	* @param {{charset?: ?string:}} [options] - the player's codepage for
 	*  the text; the Lua states, for tests
 	* @return {Promise<boolean>} whether there is a guide
 	*/
-	AdventureGuideManager.load = function load({ charset = null, vm = null, jobVm = null } = {}) {
+	AdventureGuideManager.load = function load({ charset = null } = {}) {
 		if (!this._loading) {
 			this.textCharset = charset;
-			this._loading = this._run(vm, jobVm).then((ok) => this.loaded = ok, (error) => {
+			this._loading = this._run().then((ok) => this.loaded = ok, (error) => {
 				console.error("[AdventureGuide] load error", error);
 				return this.loaded = false;
 			});
 		}
 		return this._loading;
 	};
-	AdventureGuideManager._run = async function run(vm, jobVm) {
+	AdventureGuideManager._run = async function run() {
 		const names = GUIDE_FILES.concat(JOB_LIST_FILES);
 		const loaded = await Promise.all(names.map((name) => loadFile$4(GUIDE_FOLDER + name)));
 		const files = loaded.slice(0, GUIDE_FILES.length);
 		const jobFiles = loaded.slice(GUIDE_FILES.length);
 		if (files.some((file) => !file)) return false;
-		vm = vm || await createVm$6();
 		this.tables = newTables$1();
-		for (const name in luaFunctions$1) vm.global.set(name, luaFunctions$1[name]);
+		for (const name in luaFunctions$1) lua.global.set(name, luaFunctions$1[name]);
 		const mounted = [];
 		try {
 			for (let i = 0; i < GUIDE_FILES.length; i++) {
 				const path = GUIDE_FILES[i];
-				vm.mountFile(path, files[i]);
+				lua.mountFile(path, files[i]);
 				mounted.push(path);
-				await vm.doFile(path);
+				await lua.doFile(path);
 			}
-			const message = await vm.doString(`
+			const message = await lua.doString(`
 			local ok, message = main()
 			if not ok then
 				return tostring(message)
@@ -256216,10 +256251,10 @@ var init_AdventureGuideManager = __esmMin((() => {
 				return false;
 			}
 		} finally {
-			mounted.forEach((path) => vm.unmountFile(path));
+			mounted.forEach((path) => lua.unmountFile(path));
 		}
 		this.tables.episodes.sort((a, b) => a.minLevel - b.minLevel);
-		if (jobFiles.every(Boolean)) this.tables.jobCodes = await readJobCodes(jobVm || await createVm$6(), jobFiles, this.tables);
+		if (jobFiles.every(Boolean)) this.tables.jobCodes = await readJobCodes(jobFiles, this.tables);
 		return true;
 	};
 	/**
@@ -257030,9 +257065,9 @@ function bindItemRow(row, data) {
 		color: flag ? COLOR$9.POSSIBLE : COLOR$9.IMPOSSIBLE
 	});
 	setViewerLines(options, [
-		status(data.entry.firstFlag, MSI$12.REFINING_POSSIBLE, MSI$12.REFINING_IMPOSSIBLE),
-		status(data.entry.secondFlag, MSI$12.ENCHANT_POSSIBLE, MSI$12.ENCHANT_IMPOSSIBLE),
-		status(data.entry.thirdFlag, MSI$12.GRADE_ENCHANT_POSSIBLE, MSI$12.GRADE_ENCHANT_IMPOSSIBLE)
+		status(data.entry.firstFlag, MSI$13.REFINING_POSSIBLE, MSI$13.REFINING_IMPOSSIBLE),
+		status(data.entry.secondFlag, MSI$13.ENCHANT_POSSIBLE, MSI$13.ENCHANT_IMPOSSIBLE),
+		status(data.entry.thirdFlag, MSI$13.GRADE_ENCHANT_POSSIBLE, MSI$13.GRADE_ENCHANT_IMPOSSIBLE)
 	]);
 	setViewerLines(description, itemDescriptionLines(it.identifiedDescriptionName).map((text) => ({ text })));
 	setViewerLines(sources, data.entry.values.map((text) => ({ text })));
@@ -257096,7 +257131,7 @@ function searchNavigation(target, quest) {
 	const found = Navigation_default.searchFor(text, SEARCH.ALL);
 	if (!found && quest) {
 		requestNavigation(target);
-		ChatBox_default.addText(msg$3(MSI$12.CANNOT_MOVE_INDOOR_MAP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG);
+		ChatBox_default.addText(msg$3(MSI$13.CANNOT_MOVE_INDOOR_MAP), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.PUBLIC_LOG);
 		return;
 	}
 	if (!found) return;
@@ -257315,7 +257350,7 @@ function markQuest(questId) {
 	const row = _lists$3.quest.rows().find((other) => other._questId === questId);
 	if (row) row.querySelector(".stamp").classList.add("shown");
 }
-var MSI$12, WIDTH$12, HEIGHT$19, QUEST_STATUS_PACKETVER, QUEST_STATE, PAGE_OF_TYPE, COLOR$9, AdventureGuide, _completedQuests, _statusRequests, _questsOf, _bitmaps$2, _viewerObserver, _root$14, _tabs$2, _selectedTab, _tabScroll, _lists$3, _targets, _tabImages, AdventureGuide_default;
+var MSI$13, WIDTH$12, HEIGHT$19, QUEST_STATUS_PACKETVER, QUEST_STATE, PAGE_OF_TYPE, COLOR$9, AdventureGuide, _completedQuests, _statusRequests, _questsOf, _bitmaps$2, _viewerObserver, _root$14, _tabs$2, _selectedTab, _tabScroll, _lists$3, _targets, _tabImages, AdventureGuide_default;
 var init_AdventureGuide = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -257340,7 +257375,7 @@ var init_AdventureGuide = __esmMin((() => {
 	init_Elements();
 	init_AdventureGuide$2();
 	init_AdventureGuide$1();
-	MSI$12 = {
+	MSI$13 = {
 		ADVENTURE_GUIDE: [4053, "Adventure Guide"],
 		REFINING_POSSIBLE: [4034, "Refineable"],
 		REFINING_IMPOSSIBLE: [4035, "Cannot be refined"],
@@ -257428,7 +257463,7 @@ var init_AdventureGuide = __esmMin((() => {
 		const height = Renderer.height || window.innerHeight;
 		this._host.style.left = `${Math.trunc((width - WIDTH$12) / 2)}px`;
 		this._host.style.top = `${Math.trunc((height - HEIGHT$19) / 2)}px`;
-		q(".titlebar .title").textContent = msg$3(MSI$12.ADVENTURE_GUIDE);
+		q(".titlebar .title").textContent = msg$3(MSI$13.ADVENTURE_GUIDE);
 		_root$14.querySelectorAll(".page .list").forEach((list) => list.innerHTML = "");
 		_root$14.querySelectorAll(".guide-scroll").forEach((bar) => bar.remove());
 		_lists$3 = {};
@@ -260625,7 +260660,7 @@ function hideHoverOverlay() {
 	const overlay = root.querySelector(".overlay");
 	if (overlay) overlay.style.display = "none";
 }
-function showItemInfo(item) {
+function showItemInfo$1(item) {
 	if (!item) return false;
 	if (ItemInfo_default.uid === item.ITID) {
 		ItemInfo_default.remove();
@@ -261486,7 +261521,7 @@ function onIconInfo(event) {
 	event.preventDefault();
 	event.stopImmediatePropagation();
 	const context = resolveItemContext(event.currentTarget);
-	if (context && context.item) showItemInfo(context.item);
+	if (context && context.item) showItemInfo$1(context.item);
 }
 function onActionSelect(event) {
 	const action = event.currentTarget.dataset.action;
@@ -263484,16 +263519,6 @@ function luaNumber(value) {
 function loadFile$3(path) {
 	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
 }
-async function createVm$5() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /** GetPetRelationship (PetStatus.cpp:19-33) */
 function petRelationship(intimacy) {
 	if (intimacy <= 100) return 0;
@@ -263561,7 +263586,7 @@ var init_EquipmentPropertiesManager = __esmMin((() => {
 	init_CodepageManager();
 	init_PropertyModel();
 	init_JobTables();
-	init_preload_helper();
+	init_LuaRuntime();
 	LUA_FOLDER$1 = "data/luafiles514/lua files/";
 	LUA_FILES = [
 		"EquipmentProperties/EquipmentProperties.lub",
@@ -264603,14 +264628,13 @@ end
 	/**
 	* InitializeLua, once: true when the equipment properties can be shown
 	*
-	* @param {{vm?: object}} [options] - a Lua state, for tests
 	* @return {Promise<boolean>}
 	*/
-	EquipmentPropertiesManager.load = function load({ vm = null } = {}) {
+	EquipmentPropertiesManager.load = function load() {
 		this._syncArchive();
 		if (!this._loading) {
 			const generation = this._generation;
-			this._loading = this._load(vm, generation).then((ok) => {
+			this._loading = this._load(generation).then((ok) => {
 				if (generation !== this._generation) return this.load();
 				this.loaded = ok;
 				this.available = ok;
@@ -264633,7 +264657,6 @@ end
 	EquipmentPropertiesManager._syncArchive = function _syncArchive() {
 		if (this._generation === DB.generation) return;
 		this._generation = DB.generation;
-		this._closeLua();
 		this.loaded = false;
 		this.available = true;
 		this._loading = null;
@@ -264647,14 +264670,6 @@ end
 		this._store = createStore();
 		this._dirty = false;
 	};
-	EquipmentPropertiesManager._closeLua = function _closeLua() {
-		if (this._lua) {
-			try {
-				this._lua.global.close();
-			} catch (_error) {}
-			this._lua = null;
-		}
-	};
 	/** loaded, for the current archive */
 	EquipmentPropertiesManager._isLoaded = function _isLoaded() {
 		this._syncArchive();
@@ -264665,15 +264680,14 @@ end
 		this._syncArchive();
 		return this.available;
 	};
-	EquipmentPropertiesManager._load = async function _load(vm, generation) {
+	EquipmentPropertiesManager._load = async function _load(generation) {
 		const files = [];
 		for (const path of LUA_FILES) {
 			const data = await loadFile$3(LUA_FOLDER$1 + path);
 			if (!data) return false;
 			files.push(data);
 		}
-		const lua = vm || await createVm$5();
-		this._registerFunctions(lua);
+		this._registerFunctions();
 		for (let i = 0; i < files.length; ++i) {
 			const name = `equipmentproperties_${i}.lub`;
 			lua.mountFile(name, files[i]);
@@ -264683,12 +264697,8 @@ end
 				lua.unmountFile(name);
 			}
 		}
-		if (generation !== this._generation) {
-			lua.global.close();
-			return false;
-		}
+		if (generation !== this._generation) return false;
 		lua.doStringSync(LUA_HELPERS);
-		this._lua = lua;
 		const names = Object.values(STAT_VARIABLES).map((name) => `'${name}'`);
 		const tables = this._parse(lua.doStringSync(`return __eqp_tables({${names.join(",")}})`));
 		this._readTables(tables);
@@ -264715,7 +264725,7 @@ end
 		}
 	};
 	/** The 107 property functions and the getters */
-	EquipmentPropertiesManager._registerFunctions = function _registerFunctions(lua) {
+	EquipmentPropertiesManager._registerFunctions = function _registerFunctions() {
 		for (const [name, count, valuePosition, indexPosition, keyPosition] of PROPERTY_FUNCTIONS) lua.global.set(name, (...args) => {
 			this._applyProperty(name, args, count, valuePosition, indexPosition, keyPosition);
 		});
@@ -264831,7 +264841,7 @@ end
 	/** Item[id] as LoadItems keeps it, or null when it is no table */
 	EquipmentPropertiesManager._itemInfo = function _itemInfo(id) {
 		if (!this._itemCache.has(id)) {
-			const json = this._lua.doStringSync(`return __eqp_item(${id | 0})`);
+			const json = lua.doStringSync(`return __eqp_item(${id | 0})`);
 			let info = null;
 			if (json) {
 				const raw = this._parse(json);
@@ -264865,7 +264875,7 @@ end
 	};
 	EquipmentPropertiesManager._comboInfo = function _comboInfo(id) {
 		if (!this._comboCache.has(id)) {
-			const json = this._lua.doStringSync(`return __eqp_combo(${id})`);
+			const json = lua.doStringSync(`return __eqp_combo(${id})`);
 			let info = null;
 			if (json) {
 				const raw = this._parse(json);
@@ -264883,7 +264893,7 @@ end
 		this._current = current;
 		this._tempValues.clear();
 		try {
-			const error = this._lua.doStringSync(`return __eqp_run(${kind}, ${id})`);
+			const error = lua.doStringSync(`return __eqp_run(${kind}, ${id})`);
 			if (error) console.warn("[EquipmentProperties]", luaText$1(error, this.lookups.charpage()));
 		} finally {
 			this._current = null;
@@ -265221,7 +265231,6 @@ end
 		this.clear();
 		this.loaded = false;
 		this.available = true;
-		this._lua = null;
 		this._loading = null;
 		this._generation = -1;
 		this._window = null;
@@ -269285,38 +269294,28 @@ function fetchFile$2(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$4() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * Run a file, then call its function
 *
 * @return {Promise<boolean>}
 */
-async function runFile(vm, file, entry) {
+async function runFile(file, entry) {
 	const path = DB.LUA_PATH + file;
 	const data = await fetchFile$2(path);
 	if (!data) {
 		console.warn(`[ProbabilityTable] ${path} not found`);
 		return false;
 	}
-	vm.mountFile(path, data);
+	lua.mountFile(path, data);
 	try {
-		await vm.doFile(path);
-		vm.doStringSync(`${entry}()`);
+		await lua.doFile(path);
+		lua.doStringSync(`${entry}()`);
 		return true;
 	} catch (error) {
 		console.warn(`[ProbabilityTable] ${path}: `, error);
 		return false;
 	} finally {
-		vm.unmountFile(path);
+		lua.unmountFile(path);
 	}
 }
 function text$1(value) {
@@ -269369,13 +269368,12 @@ function load$3() {
 	const generation = DB.generation;
 	_generation$6 = generation;
 	const loading = (async () => {
-		const vm = await createVm$4();
 		try {
-			vm.doStringSync(COLLECT);
-			await runFile(vm, PACKAGE_FILE, "main");
-			await runFile(vm, SOLD_FILE, "LoadItemSoldTbl");
-			const calls = text$1(vm.doStringSync("return table.concat(__calls, \"\\1\")"));
-			const sold = text$1(vm.doStringSync("return table.concat(__sold, \",\")"));
+			lua.doStringSync(COLLECT);
+			await runFile(PACKAGE_FILE, "main");
+			await runFile(SOLD_FILE, "LoadItemSoldTbl");
+			const calls = text$1(lua.doStringSync("return table.concat(__calls, \"\\1\")"));
+			const sold = text$1(lua.doStringSync("return table.concat(__sold, \",\")"));
 			if (generation !== _generation$6) return false;
 			_packages = buildPackages(calls.split("").filter(Boolean).map((call) => {
 				const [packageId, group, itemId, probability, ...name] = call.split("");
@@ -269392,7 +269390,6 @@ function load$3() {
 			_paid = paidItems(sold.split(",").filter(Boolean).map(Number), findPackage, selectItems);
 			return true;
 		} finally {
-			vm.global.close();
 			loading.done = true;
 		}
 	})();
@@ -269406,7 +269403,7 @@ var init_ProbabilityTableLua = __esmMin((() => {
 	init_CodepageManager();
 	init_SelectPackageItemTable();
 	init_ProbabilityTableData();
-	init_preload_helper();
+	init_LuaRuntime();
 	PACKAGE_FILE = "ProbabilityInfo/PackageItem.lub";
 	SOLD_FILE = "ProbabilityInfo/SimpleCashShopScript.lub";
 	COLLECT = `
@@ -269485,7 +269482,7 @@ function drawFrame(canvas) {
 	fill(242, 60, 1, 385, LINE);
 	fill(321, 60, 1, 385, LINE);
 }
-var MSI$11, WIDTH$11, HEIGHT$18, ROW_HEIGHT$1, ProbabilityTable, _rows$1, _selected$2, _found, _lastSearch, ProbabilityTable_default;
+var MSI$12, WIDTH$11, HEIGHT$18, ROW_HEIGHT$2, ProbabilityTable, _rows$1, _selected$3, _found, _lastSearch, ProbabilityTable_default;
 var init_ProbabilityTable = __esmMin((() => {
 	init_DBManager();
 	init_Renderer();
@@ -269497,16 +269494,16 @@ var init_ProbabilityTable = __esmMin((() => {
 	init_ProbabilityTableData();
 	init_ProbabilityTable$2();
 	init_ProbabilityTable$1();
-	MSI$11 = { NO_SEARCH_RESULTS: 4114 };
+	MSI$12 = { NO_SEARCH_RESULTS: 4114 };
 	WIDTH$11 = 345;
 	HEIGHT$18 = 455;
-	ROW_HEIGHT$1 = 30;
+	ROW_HEIGHT$2 = 30;
 	ProbabilityTable = new GUIComponent("ProbabilityTable", ProbabilityTable_default$1);
 	ProbabilityTable.render = () => ProbabilityTable_default$2;
 	/** m_itemId */
 	ProbabilityTable.itemId = 0;
 	_rows$1 = [];
-	_selected$2 = -1;
+	_selected$3 = -1;
 	_found = {
 		index: -1,
 		keyword: ""
@@ -269531,11 +269528,11 @@ var init_ProbabilityTable = __esmMin((() => {
 		list.addEventListener("wheel", (event) => {
 			event.preventDefault();
 			event.stopPropagation();
-			list.scrollTop += Math.sign(event.deltaY) * ROW_HEIGHT$1;
+			list.scrollTop += Math.sign(event.deltaY) * ROW_HEIGHT$2;
 		}, { passive: false });
 		q(".rows").addEventListener("mousedown", (event) => {
 			const row = event.target.closest(".row");
-			if (row) _selected$2 = Number(row.dataset.index);
+			if (row) _selected$3 = Number(row.dataset.index);
 		});
 		drawFrame(q(".frame"));
 	};
@@ -269553,7 +269550,7 @@ var init_ProbabilityTable = __esmMin((() => {
 		const search = this.getRoot()?.querySelector(".search");
 		if (search) search.value = "";
 		_rows$1 = [];
-		_selected$2 = -1;
+		_selected$3 = -1;
 		_found = {
 			index: -1,
 			keyword: ""
@@ -269592,7 +269589,7 @@ var init_ProbabilityTable = __esmMin((() => {
 			IsIdentified: true
 		});
 		_rows$1 = packageRows(findPackage(itemId));
-		_selected$2 = -1;
+		_selected$3 = -1;
 		_found = {
 			index: -1,
 			keyword: ""
@@ -269621,16 +269618,16 @@ var init_ProbabilityTable = __esmMin((() => {
 			_lastSearch = keyword;
 			return;
 		}
-		const index = findRow(_rows$1.map((row) => row.name), keyword, _selected$2, _lastSearch);
+		const index = findRow(_rows$1.map((row) => row.name), keyword, _selected$3, _lastSearch);
 		if (index !== -1) {
 			_found = {
 				index,
 				keyword
 			};
 			bindName(index);
-			root.querySelector(".list").scrollTop = index * ROW_HEIGHT$1;
-			_selected$2 = index;
-		} else UIManager.showMessageBox(DB.getMessage(MSI$11.NO_SEARCH_RESULTS), "ok");
+			root.querySelector(".list").scrollTop = index * ROW_HEIGHT$2;
+			_selected$3 = index;
+		} else UIManager.showMessageBox(DB.getMessage(MSI$12.NO_SEARCH_RESULTS), "ok");
 		_lastSearch = keyword;
 	};
 	ProbabilityTable_default = UIManager.addComponent(ProbabilityTable);
@@ -271870,7 +271867,7 @@ function cameraLines(view) {
 * it 20px under the full-screen map, UIMiniMapWnd, when that one is open; it
 * is not the corner minimap, and roBrowser has no such window.)
 */
-function place$3() {
+function place$4() {
 	Object.assign(this._host.style, {
 		left: `${Renderer.width - 200}px`,
 		top: "200px",
@@ -271906,7 +271903,7 @@ var init_ViewCameraInfo = __esmMin((() => {
 	ViewCameraInfo.mouseMode = GUIComponent.MouseMode.CROSS;
 	_frame = 0;
 	ViewCameraInfo.onAppend = function onAppend() {
-		place$3.call(this);
+		place$4.call(this);
 		cancelAnimationFrame(_frame);
 		paint();
 	};
@@ -272797,7 +272794,7 @@ var init_AgencyJoinRequest$1 = __esmMin((() => {
 	AgencyJoinRequest_default$1 = "/*\r\n * UIRequestJoinPartyWnd: 220x160 on bg_agency_admit, controls placed by\r\n * OnCreate.\r\n */\r\n#AgencyJoinRequest {\r\n	width: 220px;\r\n	height: 160px;\r\n}\r\n\r\n/* The job's icon, its name as tooltip, the level centred under it */\r\n#AgencyJoinRequest .job {\r\n	position: absolute;\r\n	left: 12px;\r\n	top: 29px;\r\n	width: 25px;\r\n	height: 25px;\r\n	background-repeat: no-repeat;\r\n}\r\n#AgencyJoinRequest .level {\r\n	top: 56px;\r\n	height: 14px;\r\n	line-height: 14px;\r\n}\r\n\r\n/* UITextViewer: lines 18px apart from (3, 4) */\r\n#AgencyJoinRequest .details,\r\n#AgencyJoinRequest .blockText {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	padding: 2px 3px 0;\r\n	overflow: hidden;\r\n	word-wrap: break-word;\r\n}\r\n#AgencyJoinRequest .details {\r\n	left: 43px;\r\n	top: 30px;\r\n	width: 167px;\r\n	height: 60px;\r\n	line-height: 18px;\r\n}\r\n#AgencyJoinRequest .details.wrapped {\r\n	top: 20px;\r\n}\r\n#AgencyJoinRequest .blockText {\r\n	left: 31px;\r\n	top: 81px;\r\n	width: 182px;\r\n	height: 47px;\r\n	line-height: 15px;\r\n	background: #bcc6d7;\r\n}\r\n\r\n/* UICheckBox: btn_block_on / _off */\r\n#AgencyJoinRequest .block {\r\n	position: absolute;\r\n	left: 7px;\r\n	top: 81px;\r\n	width: 24px;\r\n	height: 47px;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n\r\n#AgencyJoinRequest .basic {\r\n	top: 136px;\r\n}\r\n#AgencyJoinRequest .accept {\r\n	left: 122px;\r\n}\r\n#AgencyJoinRequest .refuse {\r\n	left: 169px;\r\n}\r\n";
 }));
 // src/UI/Components/AdventurerAgency/AgencyJoinRequest.js
-var MSI$10, WIDTH$9, HEIGHT$16, AgencyJoinRequest, _request, _pending$4, _blocked, _block, AgencyJoinRequest_default;
+var MSI$11, WIDTH$9, HEIGHT$16, AgencyJoinRequest, _request, _pending$4, _blocked, _block, AgencyJoinRequest_default;
 var init_AgencyJoinRequest = __esmMin((() => {
 	init_Renderer();
 	init_UIManager();
@@ -272811,7 +272808,7 @@ var init_AgencyJoinRequest = __esmMin((() => {
 	init_AgencyJoinRequest$2();
 	init_AgencyCommon();
 	init_AgencyJoinRequest$1();
-	MSI$10 = {
+	MSI$11 = {
 		REQUEST_PARTY: 3378,
 		ACCEPT: 3489,
 		REFUSE: 3490,
@@ -272830,12 +272827,12 @@ var init_AgencyJoinRequest = __esmMin((() => {
 		const root = this.getRoot();
 		const frame = root.querySelector("#AgencyJoinRequest");
 		paintImage(frame, `${AGENCY_PATH}bg_agency_admit.bmp`);
-		root.querySelector(".title").textContent = message$4(MSI$10.REQUEST_JOIN_PARTY);
+		root.querySelector(".title").textContent = message$4(MSI$11.REQUEST_JOIN_PARTY);
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.answer(false));
 		const blockText = root.querySelector(".blockText");
 		blockText.textContent = "";
-		wrapText(message$4(MSI$10.D0_NOT_RECEIVE_THE_USER_REQUEST_TODAY), 30).forEach((line) => {
+		wrapText(message$4(MSI$11.D0_NOT_RECEIVE_THE_USER_REQUEST_TODAY), 30).forEach((line) => {
 			const div = document.createElement("div");
 			div.textContent = line;
 			blockText.appendChild(div);
@@ -272843,8 +272840,8 @@ var init_AgencyJoinRequest = __esmMin((() => {
 		const block = root.querySelector(".block");
 		block.addEventListener("mousedown", (event) => event.stopPropagation());
 		block.addEventListener("click", () => this.setBlock(!_block));
-		basicButton(root.querySelector(".accept"), message$4(MSI$10.ACCEPT), null, () => this.answer(true));
-		basicButton(root.querySelector(".refuse"), message$4(MSI$10.REFUSE), null, () => this.answer(false));
+		basicButton(root.querySelector(".accept"), message$4(MSI$11.ACCEPT), null, () => this.answer(true));
+		basicButton(root.querySelector(".refuse"), message$4(MSI$11.REFUSE), null, () => this.answer(false));
 		tooltips(frame, root.querySelector(".overlay"));
 	};
 	/**
@@ -272892,7 +272889,7 @@ var init_AgencyJoinRequest = __esmMin((() => {
 		level.style.left = `${25 - Math.floor(textWidth$2(level.textContent) / 2)}px`;
 		const details = root.querySelector(".details");
 		const text = document.createElement("span");
-		text.textContent = message$4(MSI$10.REQUEST_PARTY).replace("%s", request.name);
+		text.textContent = message$4(MSI$11.REQUEST_PARTY).replace("%s", request.name);
 		details.textContent = "";
 		details.appendChild(text);
 		details.classList.toggle("wrapped", text.getClientRects().length === 3);
@@ -274358,7 +274355,7 @@ function plainText$1(html) {
 	template.innerHTML = html;
 	return template.content.textContent;
 }
-var MSI$9, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists$2, _category, _page$2, GuildStorageLog_default;
+var MSI$10, GUILDSTORAGE_LOG, GuildStorageLog, _received, _lists$2, _category, _page$2, GuildStorageLog_default;
 var init_GuildStorageLog = __esmMin((() => {
 	init_DBManager();
 	init_Renderer();
@@ -274371,7 +274368,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	init_Elements();
 	init_GuildStorageLog$2();
 	init_GuildStorageLog$1();
-	MSI$9 = {
+	MSI$10 = {
 		ITEM_IN_OUT: 2542,
 		LOG_FINISH: 2543,
 		UNKNOWN_ERROR: 2571
@@ -274396,7 +274393,7 @@ var init_GuildStorageLog = __esmMin((() => {
 	GuildStorageLog.init = function init() {
 		const root = this.getRoot();
 		this.draggable(root.querySelector(".titlebar"));
-		root.querySelector(".head.inout").textContent = DB.getMessage(MSI$9.ITEM_IN_OUT, "") || "In/Out";
+		root.querySelector(".head.inout").textContent = DB.getMessage(MSI$10.ITEM_IN_OUT, "") || "In/Out";
 		root.querySelectorAll(".tab").forEach((tab) => {
 			tab.addEventListener("mousedown", (event) => {
 				event.stopPropagation();
@@ -274426,11 +274423,11 @@ var init_GuildStorageLog = __esmMin((() => {
 				return;
 			case GUILDSTORAGE_LOG.EMPTY:
 				_received = [];
-				ChatBox_default.addText(DB.getMessage(MSI$9.LOG_FINISH), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(DB.getMessage(MSI$10.LOG_FINISH), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 				return;
 			default:
 				_received = [];
-				ChatBox_default.addText(DB.getMessage(MSI$9.UNKNOWN_ERROR), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				ChatBox_default.addText(DB.getMessage(MSI$10.UNKNOWN_ERROR), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 		}
 	};
 	/**
@@ -306806,7 +306803,7 @@ function cosine$86(degrees) {
 	return g_angleTables[1508 + degrees];
 }
 /** a place the mark is drawn at: the mark itself, then (the Battle Drum's) the trail behind it */
-function place$2() {
+function place$3() {
 	return {
 		alpha: 0,
 		size: 0,
@@ -306875,7 +306872,7 @@ var init_GroundSong = __esmMin((() => {
 			super();
 			this.texture = null;
 			this.look = BLUE$4;
-			this.places = [place$2()];
+			this.places = [place$3()];
 			this.process = 0;
 			this.bob = 0;
 			this.turns = false;
@@ -306899,7 +306896,7 @@ var init_GroundSong = __esmMin((() => {
 			mark.size = song.size;
 			mark.angle = 45;
 			this.bob = toInt16(Math.max(rand$3() % 360, 0));
-			if (song.trail) this.places.push(place$2(), place$2(), place$2());
+			if (song.trail) this.places.push(place$3(), place$3(), place$3());
 		}
 		onProcess() {
 			const master = this.state.master;
@@ -323793,7 +323790,7 @@ function cosine$29(degrees) {
 	return g_angleTables[1508 + degrees];
 }
 /** where the dome stands from the character, and the way round it starts, given the character's angle */
-function place$1(angle) {
+function place$2(angle) {
 	let turn = toInt16(f$49(angle + 180));
 	if (turn >= 360) turn = toInt16(turn - 360);
 	const side = turn + (turn < 270 ? 90 : -270);
@@ -323924,7 +323921,7 @@ var init_HalfSphere = __esmMin((() => {
 				if (ring.round >= 360) ring.round = toInt16(ring.round - 360);
 				if (ring.alpha < 40) ring.alpha = toInt16(ring.alpha + 5);
 			});
-			({turn: this.turn, offset: this.offset} = place$1(master.state.parent.render.angle));
+			({turn: this.turn, offset: this.offset} = place$2(master.state.parent.render.angle));
 			++this.state.stateCnt;
 			return this.state.stateCnt <= this.state.duration;
 		}
@@ -371298,8 +371295,7 @@ function emitterKey(name, table) {
 * @param {() => Promise<object>} createLua a new wasmoon Lua 5.1 engine
 * @param {(path: string) => Promise<Uint8Array|null>} readFile
 */
-async function createEffectToolScript(createLua, readFile) {
-	const lua = await createLua();
+async function createEffectToolScript(readFile) {
 	for (const [name, fn] of Object.entries(EFFECT_TOOL_FUNCTIONS)) lua.global.set(name, fn);
 	const run = async (name) => {
 		const data = await readFile(SCRIPT_DIR + name + ".lub");
@@ -371357,6 +371353,7 @@ var MSG, f32$3, int$1, float, text, mapOrigin, EFFECT_TOOL_FUNCTIONS, SCRIPT_DIR
 var init_EffectTool = __esmMin((() => {
 	init_ClientEffect();
 	init_RagEffectData();
+	init_LuaRuntime();
 	MSG = {
 		INIT: 0,
 		SPAWNDIR1: 1,
@@ -373361,7 +373358,7 @@ function face(point, aboutX, aboutY) {
 	point.z = f$4(f$4(turned * cosine$4(aboutY)) + f$4(x * sine$78(aboutY)));
 }
 /** a drop's start, scaled and turned by the mist's turn */
-function place(point, x, y, z, scale, turn) {
+function place$1(point, x, y, z, scale, turn) {
 	point.x = f$4(scale * x);
 	point.z = f$4(scale * z);
 	point.y = f$4(scale * y);
@@ -373372,7 +373369,7 @@ function place(point, x, y, z, scale, turn) {
 }
 /** a drop starts again below the spot (the client's RespawnRotatedPoint) */
 function restart(point, scale, narrow, turn) {
-	place(point, narrow ? randomBelow$2(NARROW_ACROSS) - NARROW_ACROSS_HALF : randomBelow$2(ACROSS) - ACROSS_HALF, randomBelow$2(BELOW), randomBelow$2(DEPTH) - DEPTH_HALF, scale, turn);
+	place$1(point, narrow ? randomBelow$2(NARROW_ACROSS) - NARROW_ACROSS_HALF : randomBelow$2(ACROSS) - ACROSS_HALF, randomBelow$2(BELOW), randomBelow$2(DEPTH) - DEPTH_HALF, scale, turn);
 }
 /** the angles a group's drops wander on drift a degree a tick toward targets of their own, picked again once reached */
 function drift(angles) {
@@ -373500,13 +373497,13 @@ var init_MapWaterMist = __esmMin((() => {
 				for (let a = 0; a < 4; ++a) angles[a] = randomBelow$2(FULL_TURN);
 				const x = randomBelow$2(ACROSS) - ACROSS_HALF;
 				const z = randomBelow$2(DEPTH) - DEPTH_HALF;
-				place(points[2], x, y, z, scale, turn);
+				place$1(points[2], x, y, z, scale, turn);
 				for (const { point, angleX } of DROPS$1.slice(1)) {
 					const across = randomBelow$2(ACROSS) - ACROSS_HALF;
 					const height = randomBelow$2(BELOW);
 					const depth = randomBelow$2(DEPTH) - DEPTH_HALF;
 					for (let a = angleX; a < angleX + 4; ++a) angles[a] = randomBelow$2(FULL_TURN);
-					place(points[point], across, height, depth, scale, turn);
+					place$1(points[point], across, height, depth, scale, turn);
 				}
 				this.groups.push({
 					turn,
@@ -375143,16 +375140,7 @@ function add(mapEffect) {
 	if (mapEffect.kind === "RAG") mapEffect.maker = makeMaker(mapEffect);
 }
 function effectTool() {
-	if (!_effectTool) _effectTool = createEffectToolScript(async () => {
-		const wasmUrl = (await __vitePreload(async () => {
-			const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-			return { default: __vite_default__ };
-		}, void 0, import.meta.url)).default;
-		return (await __vitePreload(async () => {
-			const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-			return { default: __vite_default__ };
-		}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-	}, (file) => new Promise((resolve) => {
+	if (!_effectTool) _effectTool = createEffectToolScript((file) => new Promise((resolve) => {
 		Client.loadFile(file, resolve, () => resolve(null));
 	}));
 	return _effectTool;
@@ -375388,7 +375376,6 @@ var init_Effects = __esmMin((() => {
 	init_MapBigPortal();
 	init_MapPillar();
 	init_MapMagicWall();
-	init_preload_helper();
 	vec3$2 = gl_matrix_default.vec3;
 	_list$1 = [];
 	_origin = {
@@ -375528,7 +375515,7 @@ var init_EntitySignboard = __esmMin((() => {
 	EntitySignboard_default = UIManager.addComponent(EntitySignboard);
 }));
 // src/Renderer/SignboardManager.js
-var signboards, mat4$13, vec4$7, _matrix$3, _vector, _pos$8, _size$7, SignboardManager;
+var signboards, mat4$13, vec4$7, _matrix$3, _vector, _pos$8, _size$8, SignboardManager;
 var init_SignboardManager = __esmMin((() => {
 	init_gl_matrix();
 	init_Renderer();
@@ -375542,7 +375529,7 @@ var init_SignboardManager = __esmMin((() => {
 	_matrix$3 = mat4$13.create();
 	_vector = vec4$7.create();
 	_pos$8 = /* @__PURE__ */ new Float32Array(4);
-	_size$7 = /* @__PURE__ */ new Float32Array(2);
+	_size$8 = /* @__PURE__ */ new Float32Array(2);
 	SignboardManager = class {
 		/**
 		* Adds a new signboard to the manager.
@@ -375571,8 +375558,8 @@ var init_SignboardManager = __esmMin((() => {
 		}
 		static render(gl, modelView, projection) {
 			if (!signboards.length || !Renderer.width || !Renderer.height) return;
-			_size$7[0] = Renderer.width / 2;
-			_size$7[1] = Renderer.height / 2;
+			_size$8[0] = Renderer.width / 2;
+			_size$8[1] = Renderer.height / 2;
 			signboards.forEach((signboard) => {
 				const ui = signboard.ui.ui[0];
 				_vector[0] = signboard.x + .5;
@@ -375599,8 +375586,8 @@ var init_SignboardManager = __esmMin((() => {
 					return;
 				}
 				const z = 1 / _pos$8[3];
-				_pos$8[0] = _size$7[0] + Math.round(_size$7[0] * (_pos$8[0] * z));
-				_pos$8[1] = _size$7[1] - Math.round(_size$7[1] * (_pos$8[1] * z));
+				_pos$8[0] = _size$8[0] + Math.round(_size$8[0] * (_pos$8[0] * z));
+				_pos$8[1] = _size$8[1] - Math.round(_size$8[1] * (_pos$8[1] * z));
 				if (VerticalFlip.isActive()) _pos$8[1] = Renderer.height - _pos$8[1];
 				const left = _pos$8[0] - signboard.posY | 0;
 				const top = _pos$8[1] | 0;
@@ -375653,14 +375640,15 @@ function init$9(gl, mapname, fog) {
 	}
 	_weatherEffect = 0;
 	_cloudTypes = [];
-	if (!Weather.sky[mapname]) {
+	const entry = Weather.sky[mapname];
+	if (!entry || !entry.skyColor) {
 		_clearColor.splice(0, 4, 0, 0, 0, 1);
 		gl.clearColor(0, 0, 0, 1);
 		_display = false;
 		return;
 	}
-	_color$1 = Weather.sky[mapname].cloudColor;
-	const color = Weather.sky[mapname].skyColor;
+	_color$1 = entry.cloudColor;
+	const color = entry.skyColor;
 	if (_color$1) _display = true;
 	else _display = false;
 	_clearColor.splice(0, 4, color[0], color[1], color[2], color[3]);
@@ -409632,6 +409620,7 @@ function createDBBootstrap(DB, context) {
 			DB.count = 0;
 			DB.index = 0;
 			LuaModuleLoader.clearCache();
+			await startLua();
 			mountPalettes = void 0;
 			if (mountPalettesProbe) mountPalettesProbe.stale = true;
 			else MemoryManager.remove(null, DB.getBodyPalPath(JobId.PIG_CREATOR, 1, 0));
@@ -409647,7 +409636,6 @@ function createDBBootstrap(DB, context) {
 			if (resetLoadedMapNames) resetLoadedMapNames();
 			if (resetClientData) resetClientData();
 			console.log("Loading DB files...");
-			await startLua();
 			DB.index = 0;
 			DB.count = 0;
 			const tracker = createTracker((index, count) => {
@@ -442346,6 +442334,13 @@ var init_ClientFont = __esmMin((() => {
 	init_Client();
 }));
 // src/DB/Loaders/LuaTableLoader.js
+function safeUnmount(instance, path) {
+	try {
+		instance.unmountFile(path);
+	} catch (err) {
+		console.warn(`[LuaTableLoader] Failed to unmount "${path}":`, err);
+	}
+}
 function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 	const userStringDecoder = CodepageManager;
 	const resolveUserCharpage = typeof getUserCharpage === "function" ? getUserCharpage : () => getUserCharpage;
@@ -442359,8 +442354,14 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 		function finish(success) {
 			if (finished) return;
 			finished = true;
-			if (valueMounted) instance.unmountFile(value_table_filename);
-			if (idMounted) instance.unmountFile(id_filename);
+			if (valueMounted) {
+				valueMounted = false;
+				safeUnmount(instance, value_table_filename);
+			}
+			if (idMounted) {
+				idMounted = false;
+				safeUnmount(instance, id_filename);
+			}
 			if (onEnd) onEnd(success);
 		}
 		try {
@@ -442415,12 +442416,12 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 								return table;
 							} finally {
 								if (valueMounted) {
-									instance.unmountFile(value_table_filename);
 									valueMounted = false;
+									safeUnmount(instance, value_table_filename);
 								}
 								if (idMounted) {
-									instance.unmountFile(id_filename);
 									idMounted = false;
+									safeUnmount(instance, id_filename);
 								}
 							}
 						};
@@ -442549,8 +442550,8 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 										`);
 							} finally {
 								if (mounted) {
-									instance.unmountFile(file_path);
 									mounted = false;
+									safeUnmount(instance, file_path);
 								}
 							}
 							return extracted;
@@ -442567,7 +442568,10 @@ function createLuaTableLoaders(getUserCharpage, grfCharpage) {
 						callback.call(null, null);
 					}
 				} finally {
-					if (mounted) instance.unmountFile(file_path);
+					if (mounted) {
+						mounted = false;
+						safeUnmount(instance, file_path);
+					}
 					if (onEnd) onEnd.call(null, success);
 				}
 			}, function() {
@@ -442809,21 +442813,11 @@ function luaFunctions(tables) {
 function loadFile$1(path) {
 	return new Promise((resolve) => Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null)));
 }
-async function createVm$3() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 var CASH_EMOTION_FILES, LUA_FOLDER, NYANGVINE_FRUIT, CashEmotionManager;
 var init_CashEmotionManager = __esmMin((() => {
 	init_Client();
 	init_CodepageManager();
-	init_preload_helper();
+	init_LuaRuntime();
 	CASH_EMOTION_FILES = [
 		"Common.lub",
 		"CashEmotion/CashEmotionClientSetting.lub",
@@ -442881,24 +442875,22 @@ var init_CashEmotionManager = __esmMin((() => {
 	/**
 	* CCashEmotionMgr::LoadScripts, once per client data
 	*
-	* @param {{vm?: object}} [options] - the Lua state, for tests
 	* @return {Promise<boolean>} whether the client has emotion packs
 	*/
-	CashEmotionManager.load = function load({ vm = null } = {}) {
-		if (!this._loading) this._loading = this._run(vm).then((ok) => this.loaded = ok, (error) => {
+	CashEmotionManager.load = function load() {
+		if (!this._loading) this._loading = this._run().then((ok) => this.loaded = ok, (error) => {
 			console.error("[CashEmotion] load error", error);
 			return this.loaded = false;
 		});
 		return this._loading;
 	};
-	CashEmotionManager._run = async function run(vm) {
+	CashEmotionManager._run = async function run() {
 		const files = await Promise.all(CASH_EMOTION_FILES.map((name) => loadFile$1(LUA_FOLDER + name)));
 		if (files.slice(1).some((file) => !file)) return false;
-		vm = vm || await createVm$3();
 		const tables = newTables();
 		const functions = luaFunctions(tables);
-		for (const name in functions) vm.global.set(name, functions[name]);
-		if (!files[0]) await vm.doString(`
+		for (const name in functions) lua.global.set(name, functions[name]);
+		if (!files[0]) await lua.doString(`
 			function enum(t)
 				local r, i = {}, 0
 				for _, v in ipairs(t) do r[v] = i; i = i + 1 end
@@ -442910,14 +442902,14 @@ var init_CashEmotionManager = __esmMin((() => {
 			for (let i = 0; i < files.length; i++) {
 				if (!files[i]) continue;
 				const path = "cashemotion" + i + ".lub";
-				vm.mountFile(path, files[i]);
+				lua.mountFile(path, files[i]);
 				mounted.push(path);
-				await vm.doFile(path);
+				await lua.doFile(path);
 			}
-			this.intendedDelay = luaInt$1(await vm.doString("return getEmotionClientSetting and getEmotionClientSetting(\"IntendedDelay\") or 0"));
-			await vm.doString("main_emotion()");
+			this.intendedDelay = luaInt$1(await lua.doString("return getEmotionClientSetting and getEmotionClientSetting(\"IntendedDelay\") or 0"));
+			await lua.doString("main_emotion()");
 		} finally {
-			mounted.forEach((path) => vm.unmountFile(path));
+			mounted.forEach((path) => lua.unmountFile(path));
 		}
 		this.tables = tables;
 		this.setServerTimeZone(this._serverBias);
@@ -443334,23 +443326,13 @@ async function loadRuneFile(name) {
 	}
 	return null;
 }
-async function createVm$2() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 var RUNE_FILES, REWARD_FILE, INFO_FILE, RUNE_TYPE, GRADE_UPDATE, REWARD_STATE, RuneSystemManager;
 var init_RuneSystemManager = __esmMin((() => {
 	init_Client();
 	init_Configs();
 	init_CodepageManager();
 	init_LuaAliases();
-	init_preload_helper();
+	init_LuaRuntime();
 	RUNE_FILES = [
 		"runeSystem_table",
 		"itemDecom",
@@ -443524,26 +443506,24 @@ var init_RuneSystemManager = __esmMin((() => {
 	/**
 	* CRuneSystemMgr::LoadScripts, once per client data
 	*
-	* @param {{vm?: object}} [options] - the Lua state, for tests
 	* @return {Promise<boolean>} whether the client has the rune tablet tables
 	*/
-	RuneSystemManager.load = function load({ vm = null } = {}) {
-		if (!this._loading) this._loading = this._run(vm).then((ok) => this.loaded = ok, (error) => {
+	RuneSystemManager.load = function load() {
+		if (!this._loading) this._loading = this._run().then((ok) => this.loaded = ok, (error) => {
 			console.error("[RuneSystem] load error", error);
 			return this.loaded = false;
 		});
 		return this._loading;
 	};
-	RuneSystemManager._run = async function run(vm) {
+	RuneSystemManager._run = async function run() {
 		const files = await Promise.all(RUNE_FILES.map(loadRuneFile));
 		if (files.some((file) => !file)) return false;
 		const reward = await loadRuneFile(REWARD_FILE);
 		const info = await loadRuneFile(INFO_FILE);
-		vm = vm || await createVm$2();
 		this.tables = newState();
 		const functions = this.luaFunctions();
-		for (const name in functions) vm.global.set(name, functions[name]);
-		await vm.doString(`
+		for (const name in functions) lua.global.set(name, functions[name]);
+		await lua.doString(`
 		function AddRuneSetReward(...)
 			local n, t = select('#', ...), {}
 			for i = 1, n do t[i] = tostring((select(i, ...))) end
@@ -443554,36 +443534,36 @@ var init_RuneSystemManager = __esmMin((() => {
 		try {
 			for (let i = 0; i < files.length; i++) {
 				const path = "rune_" + RUNE_FILES[i] + ".lub";
-				vm.mountFile(path, files[i]);
+				lua.mountFile(path, files[i]);
 				mounted.push(path);
-				await vm.doFile(path);
+				await lua.doFile(path);
 			}
 			if (reward) {
 				const path = "rune_runeset_reward.lub";
-				vm.mountFile(path, reward);
+				lua.mountFile(path, reward);
 				mounted.push(path);
-				await vm.doFile(path);
+				await lua.doFile(path);
 			}
-			const main = luaString(await vm.doString("local ok, msg = main_rune() return tostring(ok) .. \":\" .. tostring(msg)"));
+			const main = luaString(await lua.doString("local ok, msg = main_rune() return tostring(ok) .. \":\" .. tostring(msg)"));
 			if (!/^true/.test(main)) console.error("[RuneSystem] main_rune", main);
 			if (reward) {
-				const result = luaString(await vm.doString("if not main_runeset_reward then return \"true:none\" end local ok, msg = main_runeset_reward() return tostring(ok) .. \":\" .. tostring(msg)"));
+				const result = luaString(await lua.doString("if not main_runeset_reward then return \"true:none\" end local ok, msg = main_runeset_reward() return tostring(ok) .. \":\" .. tostring(msg)"));
 				if (!/^true/.test(result)) console.error("[RuneSystem] main_runeset_reward", result);
 			}
 			this.tables.tags.sort((a, b) => a.id - b.id);
 			let defaultTag = 0;
 			if (info) {
 				const path = "rune_" + INFO_FILE + ".lub";
-				vm.mountFile(path, info);
+				lua.mountFile(path, info);
 				mounted.push(path);
-				await vm.doString("dofile = function() end");
-				await vm.doFile(path);
-				defaultTag = luaInt(await vm.doString("return GetDefultTag and GetDefultTag() or 0"));
+				await lua.doString("dofile = function() end");
+				await lua.doFile(path);
+				defaultTag = luaInt(await lua.doString("return GetDefultTag and GetDefultTag() or 0"));
 			}
 			this.defaultTag = defaultTag;
 			this.loadDefaultTag();
 		} finally {
-			mounted.forEach((path) => vm.unmountFile(path));
+			mounted.forEach((path) => lua.unmountFile(path));
 		}
 		return this.tables.tags.length > 0;
 	};
@@ -447842,14 +447822,14 @@ var init_EntityOverlay = __esmMin((() => {
 function Init$8() {
 	this.cast = new Cast();
 }
-var vec4$6, _pos$6, _size$6, Cast;
+var vec4$6, _pos$6, _size$7, Cast;
 var init_EntityCast = __esmMin((() => {
 	init_gl_matrix();
 	init_EntityOverlay();
 	init_MouseEventHandler();
 	vec4$6 = gl_matrix_default.vec4;
 	_pos$6 = /* @__PURE__ */ new Float32Array(4);
-	_size$6 = /* @__PURE__ */ new Float32Array(2);
+	_size$7 = /* @__PURE__ */ new Float32Array(2);
 	Cast = class {
 		constructor() {
 			this.tick = 0;
@@ -447953,12 +447933,12 @@ var init_EntityCast = __esmMin((() => {
 			_pos$6[1] = 90 / 35;
 			_pos$6[2] = 0;
 			_pos$6[3] = 1;
-			_size$6[0] = (Mouse.screen.width || window.innerWidth) * .5;
-			_size$6[1] = (Mouse.screen.height || window.innerHeight) * .5;
+			_size$7[0] = (Mouse.screen.width || window.innerWidth) * .5;
+			_size$7[1] = (Mouse.screen.height || window.innerHeight) * .5;
 			vec4$6.transformMat4(_pos$6, _pos$6, matrix);
 			const z = _pos$6[3] === 0 ? 1 : 1 / _pos$6[3];
-			const px = _size$6[0] + Math.round(_size$6[0] * (_pos$6[0] * z));
-			const py = _size$6[1] - Math.round(_size$6[1] * (_pos$6[1] * z));
+			const px = _size$7[0] + Math.round(_size$7[0] * (_pos$6[0] * z));
+			const py = _size$7[1] - Math.round(_size$7[1] * (_pos$6[1] * z));
 			const x = px - canvas.width / 2 | 0;
 			const y = py | 0;
 			if (x !== this._lastX || y !== this._lastY) {
@@ -447978,7 +447958,7 @@ function Init$7() {
 	this.life = new Life();
 	this.life.entity = this;
 }
-var vec4$5, _pos$5, _size$5, Life;
+var vec4$5, _pos$5, _size$6, Life;
 var init_EntityLife = __esmMin((() => {
 	init_gl_matrix();
 	init_JobClassification();
@@ -447986,7 +447966,7 @@ var init_EntityLife = __esmMin((() => {
 	init_MouseEventHandler();
 	vec4$5 = gl_matrix_default.vec4;
 	_pos$5 = /* @__PURE__ */ new Float32Array(4);
-	_size$5 = /* @__PURE__ */ new Float32Array(2);
+	_size$6 = /* @__PURE__ */ new Float32Array(2);
 	Life = class {
 		constructor() {
 			this.hp = -1;
@@ -448105,13 +448085,13 @@ var init_EntityLife = __esmMin((() => {
 			_pos$5[3] = 1;
 			const vw = Mouse.screen.width || window.innerWidth;
 			const rows = Mouse.screen.height || window.innerHeight;
-			_size$5[0] = vw * .5;
-			_size$5[1] = rows * .5;
+			_size$6[0] = vw * .5;
+			_size$6[1] = rows * .5;
 			vec4$5.transformMat4(_pos$5, _pos$5, matrix);
 			const z = _pos$5[3] === 0 ? 1 : 1 / _pos$5[3];
-			const px = Math.trunc(_size$5[0] + _size$5[0] * (_pos$5[0] * z));
-			let py = Math.trunc(_size$5[1] - _size$5[1] * (_pos$5[1] * z));
-			const distanceScale = _size$5[1] / Math.tan(7.5 * Math.PI / 180) * (z / 5 / 7) / (rows * 1.34 / 768);
+			const px = Math.trunc(_size$6[0] + _size$6[0] * (_pos$5[0] * z));
+			let py = Math.trunc(_size$6[1] - _size$6[1] * (_pos$5[1] * z));
+			const distanceScale = _size$6[1] / Math.tan(7.5 * Math.PI / 180) * (z / 5 / 7) / (rows * 1.34 / 768);
 			py = Math.trunc(Math.trunc(rows * 12 / 480) * distanceScale + py);
 			if (window.VerticalFlip && window.VerticalFlip.isActive()) py = rows - py;
 			const x = px - canvas.width / 2 | 0;
@@ -448205,7 +448185,7 @@ function drawCrispOutlinedText(ctx, text, x, y, color, outline) {
 function Init$6() {
 	this.display = new Display();
 }
-var vec4$4, _pos$4, _size$4, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _colorCache, _segmenter, _isUglyShadow, Display;
+var vec4$4, _pos$4, _size$5, dpr, procCanvas, procCtx, CRISP_THRESHOLD, _crispCanvas, _crispCtx, _colorCtx, _colorCache, _segmenter, _isUglyShadow, Display;
 var init_EntityDisplay = __esmMin((() => {
 	init_gl_matrix();
 	init_Map();
@@ -448214,7 +448194,7 @@ var init_EntityDisplay = __esmMin((() => {
 	init_Configs();
 	vec4$4 = gl_matrix_default.vec4;
 	_pos$4 = /* @__PURE__ */ new Float32Array(4);
-	_size$4 = /* @__PURE__ */ new Float32Array(2);
+	_size$5 = /* @__PURE__ */ new Float32Array(2);
 	dpr = window.devicePixelRatio || 1;
 	procCanvas = document.createElement("canvas");
 	procCtx = procCanvas.getContext("2d", { willReadFrequently: true });
@@ -448469,12 +448449,12 @@ var init_EntityDisplay = __esmMin((() => {
 			_pos$4[1] = -.5;
 			_pos$4[2] = 0;
 			_pos$4[3] = 1;
-			_size$4[0] = (Mouse.screen.width || window.innerWidth) * .5;
-			_size$4[1] = (Mouse.screen.height || window.innerHeight) * .5;
+			_size$5[0] = (Mouse.screen.width || window.innerWidth) * .5;
+			_size$5[1] = (Mouse.screen.height || window.innerHeight) * .5;
 			vec4$4.transformMat4(_pos$4, _pos$4, matrix);
 			const z = _pos$4[3] === 0 ? 1 : 1 / _pos$4[3];
-			const px = _size$4[0] + Math.round(_size$4[0] * (_pos$4[0] * z));
-			const py = _size$4[1] - Math.round(_size$4[1] * (_pos$4[1] * z));
+			const px = _size$5[0] + Math.round(_size$5[0] * (_pos$4[0] * z));
+			const py = _size$5[1] - Math.round(_size$5[1] * (_pos$4[1] * z));
 			const cssW = canvas.width / dpr;
 			const cssH = canvas.height / dpr;
 			if (cssW !== this._lastW || cssH !== this._lastH) {
@@ -448514,7 +448494,7 @@ function roundRect(ctx, x, y, width, height, radius) {
 function Init$5() {
 	this.dialog = new Dialog();
 }
-var vec4$3, _pos$3, _size$3, Dialog;
+var vec4$3, _pos$3, _size$4, Dialog;
 var init_EntityDialog = __esmMin((() => {
 	init_gl_matrix();
 	init_Events();
@@ -448522,7 +448502,7 @@ var init_EntityDialog = __esmMin((() => {
 	init_MouseEventHandler();
 	vec4$3 = gl_matrix_default.vec4;
 	_pos$3 = /* @__PURE__ */ new Float32Array(4);
-	_size$3 = /* @__PURE__ */ new Float32Array(2);
+	_size$4 = /* @__PURE__ */ new Float32Array(2);
 	Dialog = class {
 		constructor() {
 			this.text = "";
@@ -448632,12 +448612,12 @@ var init_EntityDialog = __esmMin((() => {
 			_pos$3[1] = 90 / 35;
 			_pos$3[2] = 0;
 			_pos$3[3] = 1;
-			_size$3[0] = (Mouse.screen.width || window.innerWidth) * .5;
-			_size$3[1] = (Mouse.screen.height || window.innerHeight) * .5;
+			_size$4[0] = (Mouse.screen.width || window.innerWidth) * .5;
+			_size$4[1] = (Mouse.screen.height || window.innerHeight) * .5;
 			vec4$3.transformMat4(_pos$3, _pos$3, matrix);
 			const z = _pos$3[3] === 0 ? 1 : 1 / _pos$3[3];
-			const px = _size$3[0] + Math.round(_size$3[0] * (_pos$3[0] * z));
-			const py = _size$3[1] - Math.round(_size$3[1] * (_pos$3[1] * z));
+			const px = _size$4[0] + Math.round(_size$4[0] * (_pos$3[0] * z));
+			const py = _size$4[1] - Math.round(_size$4[1] * (_pos$3[1] * z));
 			const x = px - canvas.width / 2 | 0;
 			const y = py - canvas.height - 2 | 0;
 			if (x !== this._lastX || y !== this._lastY) {
@@ -449950,7 +449930,7 @@ var init_EntityRoom$1 = __esmMin((() => {
 function Init$3() {
 	this.room = new Room(this);
 }
-var vec4$2, _pos$2, _size$2, ROOM_HALF_WIDTH, MAX_NODE_POOL, _nodePool, Room;
+var vec4$2, _pos$2, _size$3, ROOM_HALF_WIDTH, MAX_NODE_POOL, _nodePool, Room;
 var init_EntityRoom = __esmMin((() => {
 	init_gl_matrix();
 	init_Client();
@@ -449959,7 +449939,7 @@ var init_EntityRoom = __esmMin((() => {
 	init_EntityRoom$1();
 	vec4$2 = gl_matrix_default.vec4;
 	_pos$2 = /* @__PURE__ */ new Float32Array(4);
-	_size$2 = /* @__PURE__ */ new Float32Array(2);
+	_size$3 = /* @__PURE__ */ new Float32Array(2);
 	ROOM_HALF_WIDTH = 70;
 	MAX_NODE_POOL = 128;
 	_nodePool = [];
@@ -450094,12 +450074,12 @@ var init_EntityRoom = __esmMin((() => {
 			_pos$2[1] = 120 / 35;
 			_pos$2[2] = 0;
 			_pos$2[3] = 1;
-			_size$2[0] = (Mouse.screen.width || window.innerWidth) * .5;
-			_size$2[1] = (Mouse.screen.height || window.innerHeight) * .5;
+			_size$3[0] = (Mouse.screen.width || window.innerWidth) * .5;
+			_size$3[1] = (Mouse.screen.height || window.innerHeight) * .5;
 			vec4$2.transformMat4(_pos$2, _pos$2, matrix);
 			const z = _pos$2[3] === 0 ? 1 : 1 / _pos$2[3];
-			const px = _size$2[0] + Math.round(_size$2[0] * (_pos$2[0] * z));
-			const py = _size$2[1] - Math.round(_size$2[1] * (_pos$2[1] * z));
+			const px = _size$3[0] + Math.round(_size$3[0] * (_pos$2[0] * z));
+			const py = _size$3[1] - Math.round(_size$3[1] * (_pos$2[1] * z));
 			const x = px - ROOM_HALF_WIDTH | 0;
 			const y = py | 0;
 			if (x !== this._lastX || y !== this._lastY) {
@@ -451238,14 +451218,14 @@ function Init$1() {
 	this.emblem = new Emblem();
 	this.emblem.entity = this;
 }
-var vec4$1, _pos$1, _size$1, Emblem;
+var vec4$1, _pos$1, _size$2, Emblem;
 var init_EntityEmblem = __esmMin((() => {
 	init_gl_matrix();
 	init_EntityOverlay();
 	init_MouseEventHandler();
 	vec4$1 = gl_matrix_default.vec4;
 	_pos$1 = /* @__PURE__ */ new Float32Array(4);
-	_size$1 = /* @__PURE__ */ new Float32Array(2);
+	_size$2 = /* @__PURE__ */ new Float32Array(2);
 	Emblem = class {
 		constructor() {
 			this.emblem = null;
@@ -451312,12 +451292,12 @@ var init_EntityEmblem = __esmMin((() => {
 			_pos$1[1] = 4;
 			_pos$1[2] = 0;
 			_pos$1[3] = 1;
-			_size$1[0] = (Mouse.screen.width || window.innerWidth) * .5;
-			_size$1[1] = (Mouse.screen.height || window.innerHeight) * .5;
+			_size$2[0] = (Mouse.screen.width || window.innerWidth) * .5;
+			_size$2[1] = (Mouse.screen.height || window.innerHeight) * .5;
 			vec4$1.transformMat4(_pos$1, _pos$1, matrix);
 			const z = _pos$1[3] === 0 ? 1 : 1 / _pos$1[3];
-			const px = _size$1[0] + Math.round(_size$1[0] * (_pos$1[0] * z));
-			const py = _size$1[1] - Math.round(_size$1[1] * (_pos$1[1] * z));
+			const px = _size$2[0] + Math.round(_size$2[0] * (_pos$1[0] * z));
+			const py = _size$2[1] - Math.round(_size$2[1] * (_pos$1[1] * z));
 			const x = px - canvas.width / 2 | 0;
 			const y = py | 0;
 			if (x !== this._lastX || y !== this._lastY) {
@@ -456556,7 +456536,7 @@ function showInfo(index) {
 *
 * @param {number} index
 */
-function showTooltip(index) {
+function showTooltip$1(index) {
 	const entry = _entries$1[index];
 	if (!entry.ID || !shownEntry(index)) {
 		hideButtonTooltip();
@@ -456571,7 +456551,7 @@ function showTooltip(index) {
 		text = skillText(SkillInfo[entry.ID].SkillName, level, sp);
 	} else {
 		const item = identifiedItem(InventoryController.list, entry.ID);
-		text = DB.getMessage(MSI$8.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count);
+		text = DB.getMessage(MSI$9.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count);
 	}
 	const rect = QuickSlot._host.getBoundingClientRect();
 	showButtonTooltip(text, rect.left + slotX(index) - 1, rect.top - 17);
@@ -456609,7 +456589,7 @@ function setDelay(index, delay) {
 	};
 	_animations[index] = requestAnimationFrame(step);
 }
-var MSI$8, QuickSlot, _entries$1, _delays, _animations, _shortCutShown, _drag, _available, _preferences$18, QuickSlot_default;
+var MSI$9, QuickSlot, _entries$1, _delays, _animations, _shortCutShown, _drag, _available, _preferences$18, QuickSlot_default;
 var init_QuickSlot = __esmMin((() => {
 	init_DBManager();
 	init_SkillInfo();
@@ -456630,7 +456610,7 @@ var init_QuickSlot = __esmMin((() => {
 	init_QuickSlotLogic();
 	init_QuickSlot$2();
 	init_QuickSlot$1();
-	MSI$8 = {
+	MSI$9 = {
 		EA2: 183,
 		CAN_DROP_ITEM_TO_ITEMWND: 1696
 	};
@@ -456674,7 +456654,7 @@ var init_QuickSlot = __esmMin((() => {
 				showInfo(index);
 			});
 			slot.addEventListener("mousedown", (event) => event.stopImmediatePropagation());
-			slot.addEventListener("mouseenter", () => showTooltip(index));
+			slot.addEventListener("mouseenter", () => showTooltip$1(index));
 			slot.addEventListener("mouseleave", hideButtonTooltip);
 		});
 		ShortCut_default.onUpdateElement = () => this.refresh();
@@ -456794,7 +456774,7 @@ var init_QuickSlot = __esmMin((() => {
 		const entry = _entries$1[drag.slot];
 		if (!entry || entry.ID !== drag.ID || entry.isSkill !== drag.isSkill) return;
 		if (drag.isSkill) change(false, 0, 0, drag.slot);
-		else ChatBox_default.addText(DB.getMessage(MSI$8.CAN_DROP_ITEM_TO_ITEMWND), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+		else ChatBox_default.addText(DB.getMessage(MSI$9.CAN_DROP_ITEM_TO_ITEMWND), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 	};
 	QuickSlot_default = UIManager.addComponent(QuickSlot);
 }));
@@ -463745,7 +463725,7 @@ function plainText(html) {
 	template.innerHTML = html;
 	return template.content.textContent;
 }
-var MSI$7, BUTTON_FACES, SelectPackageItemBox, _box, _tabs$1, _selected$1, _prompt$1, _images$2, SelectPackageItemBox_default;
+var MSI$8, BUTTON_FACES, SelectPackageItemBox, _box, _tabs$1, _selected$2, _prompt$1, _images$2, SelectPackageItemBox_default;
 var init_SelectPackageItemBox = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -463765,7 +463745,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	init_Elements();
 	init_SelectPackageItemBox$2();
 	init_SelectPackageItemBox$1();
-	MSI$7 = {
+	MSI$8 = {
 		CANT_USE_WHEN_OPENED_EXCHANGEWND: 1699,
 		SWAP_EQUIPITEM_FAIL_DEAD: 2999,
 		CLOSE: 3045,
@@ -463785,15 +463765,15 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	SelectPackageItemBox.captureKeyEvents = true;
 	_box = null;
 	_tabs$1 = [];
-	_selected$1 = -1;
+	_selected$2 = -1;
 	_prompt$1 = null;
 	_images$2 = {};
 	SelectPackageItemBox.init = function init() {
 		const root = this.getRoot();
 		this.draggable(root.querySelector(".titlebar"));
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.remove());
-		setupButton(root.querySelector(".button.ok"), DB.getMessage(MSI$7.OK, "OK"), () => this.confirm());
-		setupButton(root.querySelector(".button.cancel"), DB.getMessage(MSI$7.CLOSE, "Close"), () => this.remove());
+		setupButton(root.querySelector(".button.ok"), DB.getMessage(MSI$8.OK, "OK"), () => this.confirm());
+		setupButton(root.querySelector(".button.cancel"), DB.getMessage(MSI$8.CLOSE, "Close"), () => this.remove());
 		root.querySelectorAll(".list").forEach((list) => {
 			list.addEventListener("wheel", (event) => {
 				event.preventDefault();
@@ -463812,7 +463792,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 			event.preventDefault();
 			event.stopPropagation();
 			const row = event.target.closest(".item");
-			if (row) this.showInfo(_tabs$1[_selected$1].items[Number(row.dataset.index)]);
+			if (row) this.showInfo(_tabs$1[_selected$2].items[Number(row.dataset.index)]);
 		});
 	};
 	/**
@@ -463835,7 +463815,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		if (this.__active) this.remove();
 		_box = item;
 		_tabs$1 = SelectPackageItemTable.get(item.ITID);
-		_selected$1 = -1;
+		_selected$2 = -1;
 		this.append();
 		const root = this.getRoot();
 		const it = DB.getItemInfo(item.ITID);
@@ -463866,7 +463846,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 			name.textContent = tab.name;
 			row.appendChild(name);
 			const paint = (hover) => {
-				loadImage$1(`selectpackage/btn_set_${hover || index === _selected$1 ? "press" : "list"}.bmp`, (url) => row.style.backgroundImage = `url(${url})`);
+				loadImage$1(`selectpackage/btn_set_${hover || index === _selected$2 ? "press" : "list"}.bmp`, (url) => row.style.backgroundImage = `url(${url})`);
 			};
 			paint(false);
 			row.addEventListener("mouseenter", () => paint(true));
@@ -463883,8 +463863,8 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	* @param {number} index
 	*/
 	SelectPackageItemBox.select = function select(index) {
-		if (index === _selected$1) return;
-		_selected$1 = index;
+		if (index === _selected$2) return;
+		_selected$2 = index;
 		this.renderTabs();
 		this.getRoot().querySelector(".list.items").scrollTop = 0;
 		this.renderItems();
@@ -463898,7 +463878,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		const list = this.getRoot().querySelector(".list.items");
 		list.textContent = "";
 		this.showName(null);
-		const tab = _tabs$1[_selected$1];
+		const tab = _tabs$1[_selected$2];
 		if (!tab) return;
 		tab.items.forEach((entry, index) => {
 			const item = toItem(entry);
@@ -463938,7 +463918,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	*/
 	SelectPackageItemBox.showName = function showName(row) {
 		const overlay = this.getRoot().querySelector(".overlay");
-		const tab = _tabs$1[_selected$1];
+		const tab = _tabs$1[_selected$2];
 		if (!row || !tab) {
 			overlay.style.display = "none";
 			return;
@@ -463971,10 +463951,10 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	* OnOk: ask, then send the chosen set
 	*/
 	SelectPackageItemBox.confirm = function confirm() {
-		const tab = _tabs$1[_selected$1];
+		const tab = _tabs$1[_selected$2];
 		if (!tab || !_box) return;
 		const box = _box;
-		const text = DB.getMessage(MSI$7.PACKAGEITEM_SELECT).replace("%s", tab.name);
+		const text = DB.getMessage(MSI$8.PACKAGEITEM_SELECT).replace("%s", tab.name);
 		closePrompt();
 		_prompt$1 = UIManager.showPromptBox(text, "ok", "cancel", () => {
 			_prompt$1 = null;
@@ -463993,10 +463973,10 @@ var init_SelectPackageItemBox = __esmMin((() => {
 	SelectPackageItemBox.use = function use(box, group) {
 		const entity = SessionStorage_default.Entity;
 		let message = 0;
-		if (Trade_default.__active) message = MSI$7.CANT_USE_WHEN_OPENED_EXCHANGEWND;
-		else if (entity && entity.action === entity.ACTION.DIE) message = MSI$7.SWAP_EQUIPITEM_FAIL_DEAD;
-		else if (entity && entity.effectState & StatusState_default.EffectState.HIDE) message = MSI$7.PACKAGEITEM_BURROWFAIL;
-		else if (entity && (entity.bodyState === StatusState_default.BodyState.SLEEP || entity.bodyState === StatusState_default.BodyState.STONE)) message = MSI$7.PACKAGEITEM_SLEEPSTONECURSEFAIL;
+		if (Trade_default.__active) message = MSI$8.CANT_USE_WHEN_OPENED_EXCHANGEWND;
+		else if (entity && entity.action === entity.ACTION.DIE) message = MSI$8.SWAP_EQUIPITEM_FAIL_DEAD;
+		else if (entity && entity.effectState & StatusState_default.EffectState.HIDE) message = MSI$8.PACKAGEITEM_BURROWFAIL;
+		else if (entity && (entity.bodyState === StatusState_default.BodyState.SLEEP || entity.bodyState === StatusState_default.BodyState.STONE)) message = MSI$8.PACKAGEITEM_SLEEPSTONECURSEFAIL;
 		if (message) {
 			ChatBox_default.addText(DB.getMessage(message), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
 			return;
@@ -464027,7 +464007,7 @@ var init_SelectPackageItemBox = __esmMin((() => {
 		closePrompt();
 		_box = null;
 		_tabs$1 = [];
-		_selected$1 = -1;
+		_selected$2 = -1;
 		if (this.__loaded) this.showName(null);
 	};
 	SelectPackageItemBox_default = UIManager.addComponent(SelectPackageItemBox);
@@ -478752,7 +478732,7 @@ function localPoint$2(base, event) {
 		y: Math.floor(event.clientY - rect.top)
 	};
 }
-var MSI$6, MERGE_ITEM_ACK, MergeItem, _entries, _columns, _rows, _scrollRow, _size, _bitmaps$1, MergeItem_default;
+var MSI$7, MERGE_ITEM_ACK, MergeItem, _entries, _columns, _rows, _scrollRow, _size$1, _bitmaps$1, MergeItem_default;
 var init_MergeItem = __esmMin((() => {
 	init_DBManager();
 	init_Client();
@@ -478768,7 +478748,7 @@ var init_MergeItem = __esmMin((() => {
 	init_Elements();
 	init_MergeItem$2();
 	init_MergeItem$1();
-	MSI$6 = {
+	MSI$7 = {
 		EA2: 183,
 		SELECT_ITEM_TO_MERGE: 2170,
 		MERGE_ITEM_SUCCESS: 2171,
@@ -478787,7 +478767,7 @@ var init_MergeItem = __esmMin((() => {
 	_columns = 5;
 	_rows = 3;
 	_scrollRow = 0;
-	_size = {
+	_size$1 = {
 		width: 195,
 		height: 155
 	};
@@ -478853,7 +478833,7 @@ var init_MergeItem = __esmMin((() => {
 			this._host.style.left = Math.floor(Renderer.width * .5) + "px";
 			this._host.style.top = Math.floor(Renderer.height * .5) + "px";
 			this._fixPositionOverflow();
-		} else this.resize(_size.width, _size.height);
+		} else this.resize(_size$1.width, _size$1.height);
 	};
 	/**
 	* ID_CANCEL, ID_CLOSE: tell the server and close
@@ -478882,7 +478862,7 @@ var init_MergeItem = __esmMin((() => {
 	MergeItem.requestMerge = function requestMerge() {
 		const indexes = _entries.filter((entry) => entry.checked).map((entry) => entry.index);
 		if (indexes.length < GRID.MIN_SELECTION) {
-			ChatBox_default.addText(DB.getMessage(MSI$6.SELECT_ITEM_TO_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+			ChatBox_default.addText(DB.getMessage(MSI$7.SELECT_ITEM_TO_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 			return false;
 		}
 		const pkt = new PACKET.CZ.REQ_MERGE_ITEM();
@@ -478899,13 +478879,13 @@ var init_MergeItem = __esmMin((() => {
 	MergeItem.onResult = function onResult(pkt) {
 		switch (pkt.result) {
 			case MERGE_ITEM_ACK.SUCCESS:
-				ChatBox_default.addText(DB.getMessage(MSI$6.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
+				ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_SUCCESS), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.ITEM, "#FFFF64");
 				if (this.__active && pkt.count > 0) InventoryController.updateItem(pkt.index, pkt.count);
 				break;
 			case MERGE_ITEM_ACK.FAILED_NOT_MERGE:
-				ChatBox_default.addText(DB.getMessage(MSI$6.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+				ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_FAILED_NOT_MERGE), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 				break;
-			case MERGE_ITEM_ACK.FAILED_MAX_COUNT: ChatBox_default.addText(DB.getMessage(MSI$6.MERGE_ITEM_FAILED_MAX_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
+			case MERGE_ITEM_ACK.FAILED_MAX_COUNT: ChatBox_default.addText(DB.getMessage(MSI$7.MERGE_ITEM_FAILED_MAX_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.ITEM);
 		}
 		if (this.__active) this.remove();
 	};
@@ -478939,7 +478919,7 @@ var init_MergeItem = __esmMin((() => {
 			tooltip.style.display = "none";
 			return;
 		}
-		tooltip.textContent = DB.getMessage(MSI$6.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count || 1);
+		tooltip.textContent = DB.getMessage(MSI$7.EA2).replace("%s", DB.getItemName(item)).replace("%d", item.count || 1);
 		tooltip.style.color = item.IsIdentified ? "white" : "#AAAAAA";
 		tooltip.style.display = "block";
 		const left = Math.max(-3, Math.min(event.clientX, Renderer.width - tooltip.offsetWidth + 3));
@@ -478955,7 +478935,7 @@ var init_MergeItem = __esmMin((() => {
 	*/
 	MergeItem.resize = function resize(width, height) {
 		const fit = fitToGrid(width, height);
-		_size = {
+		_size$1 = {
 			width: fit.width,
 			height: fit.height
 		};
@@ -478978,7 +478958,7 @@ var init_MergeItem = __esmMin((() => {
 			event.preventDefault();
 			const startX = event.clientX;
 			const startY = event.clientY;
-			const start = { ..._size };
+			const start = { ..._size$1 };
 			const onMove = (moveEvent) => {
 				this.resize(start.width + moveEvent.clientX - startX, start.height + moveEvent.clientY - startY);
 			};
@@ -483055,7 +483035,7 @@ function drawText$1(body, x, y, text, markup = true) {
 function drawCentered(body, y, text) {
 	drawText$1(body, Math.trunc((WIDTH$2 - coloredTextWidth(text)) / 2), y, text);
 }
-var MSI$5, MEMORIAL_STATE, WIDTH$2, HEIGHT$2, BODY_TOP, COMMAND_DESTROY, MemorialDungeon, _destroyButton, MemorialDungeon_default;
+var MSI$6, MEMORIAL_STATE, WIDTH$2, HEIGHT$2, BODY_TOP, COMMAND_DESTROY, MemorialDungeon, _destroyButton, MemorialDungeon_default;
 var init_MemorialDungeon$1 = __esmMin((() => {
 	init_DBManager();
 	init_SessionStorage();
@@ -483069,7 +483049,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 	init_Elements();
 	init_MemorialDungeon$3();
 	init_MemorialDungeon$2();
-	MSI$5 = {
+	MSI$6 = {
 		TIME_TYPE2: ["MSI_TIME_TYPE2", 1260],
 		STATE: [
 			["MSI_MEMORIAL_DUN_WAITING", 1337],
@@ -483121,7 +483101,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 		root.querySelector(".titlebar .close").addEventListener("click", () => this.hide());
 		this.draggable(root.querySelector(".titlebar"));
 		_destroyButton = createBasicButton({
-			text: msg$1(MSI$5.DESTROY, "Destroy instance"),
+			text: msg$1(MSI$6.DESTROY, "Destroy instance"),
 			width: 125,
 			onClick: () => {
 				if (SessionStorage_default.isPartyLeader) {
@@ -483221,12 +483201,12 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 		body.textContent = "";
 		_destroyButton.element.style.display = SessionStorage_default.isPartyLeader && state === MEMORIAL_STATE.READY ? "" : "none";
 		const label = `^4169E1[${name}]^000000`;
-		drawCentered(body, 30, msg$1(MSI$5.STATE[state], "%s").replace("%s", label));
-		if (state === MEMORIAL_STATE.WAITING) drawCentered(body, Math.trunc(66.5), msg$1(MSI$5.PRIORITY, "%d").replace("%d", queue));
+		drawCentered(body, 30, msg$1(MSI$6.STATE[state], "%s").replace("%s", label));
+		if (state === MEMORIAL_STATE.WAITING) drawCentered(body, Math.trunc(66.5), msg$1(MSI$6.PRIORITY, "%d").replace("%d", queue));
 		else if (state === MEMORIAL_STATE.READY) {
 			if (enterLimitTime) {
-				const time = formatClientTime(msg$1(MSI$5.TIME_TYPE2, "%m/%d %H:%M"), enterLimitTime);
-				const text = msg$1(MSI$5.NOTIFY, "%s").replace("%s", time);
+				const time = formatClientTime(msg$1(MSI$6.TIME_TYPE2, "%m/%d %H:%M"), enterLimitTime);
+				const text = msg$1(MSI$6.NOTIFY, "%s").replace("%s", time);
 				const lines = wrapPixelText(text, 180);
 				if (lines.length > 1) {
 					let y = Math.trunc((HEIGHT$2 - lines.length * 17 - 72) / 2) + 40;
@@ -483238,8 +483218,8 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 			}
 		} else if (state === MEMORIAL_STATE.IN_PROGRESS) {
 			if (destroyTime) {
-				drawText$1(body, 10, 55, msg$1(MSI$5.NOTIFY2, ""), false);
-				drawCentered(body, 75, `^ff0000${formatClientTime(msg$1(MSI$5.TIME_TYPE2, "%m/%d %H:%M"), destroyTime)}^ffffff`);
+				drawText$1(body, 10, 55, msg$1(MSI$6.NOTIFY2, ""), false);
+				drawCentered(body, 75, `^ff0000${formatClientTime(msg$1(MSI$6.TIME_TYPE2, "%m/%d %H:%M"), destroyTime)}^ffffff`);
 			}
 		}
 	};
@@ -483252,7 +483232,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 function notice$2([name, id]) {
 	ChatBox_default.addText(DB.getClientMessage(name, id, ""), null, ChatBox_default.FILTER.PUBLIC_LOG, "#FFFF64");
 }
-function refresh$1() {
+function refresh$2() {
 	if (MemorialDungeon_default.ensure()) MemorialDungeon_default.refresh();
 }
 /**
@@ -483265,7 +483245,7 @@ function onSubscriptionInfo(pkt) {
 	info.name = pkt.MemorialDungeonName;
 	info.queue = pkt.PriorityOrderNum;
 	info.state = MEMORIAL_STATE.WAITING;
-	refresh$1();
+	refresh$2();
 }
 /**
 * CGameMode::ReceiveMemorialDungeonSubscriptionNotify: a new place in the
@@ -483283,7 +483263,7 @@ function onSubscriptionNotify(pkt) {
 		return;
 	}
 	MemorialDungeon_default.close();
-	notice$2(MSI$4.CANCEL);
+	notice$2(MSI$5.CANCEL);
 }
 /**
 * CGameMode::ReceiveMemorialDungeonInfo: ready to enter until the entry
@@ -483298,7 +483278,7 @@ function onInfo(pkt) {
 	info.enterLimitTime = pkt.EnterTimeOutDate;
 	const previous = info.state;
 	info.state = pkt.EnterTimeOutDate ? MEMORIAL_STATE.READY : MEMORIAL_STATE.IN_PROGRESS;
-	if (info.state !== previous || previous !== MEMORIAL_STATE.IN_PROGRESS || MemorialDungeon_default.windowOpen) refresh$1();
+	if (info.state !== previous || previous !== MEMORIAL_STATE.IN_PROGRESS || MemorialDungeon_default.windowOpen) refresh$2();
 }
 /**
 * CGameMode::ReceiveMemorialDungeonNotify: a new entry deadline, or the end
@@ -483313,13 +483293,13 @@ function onNotify$1(pkt) {
 	info.enterLimitTime = time;
 	info.state = time ? MEMORIAL_STATE.READY : MEMORIAL_STATE.IN_PROGRESS;
 	if (pkt.Type === NOTIFY.NOTIFY) {
-		if (previous !== info.state || time || MemorialDungeon_default.windowOpen) refresh$1();
+		if (previous !== info.state || time || MemorialDungeon_default.windowOpen) refresh$2();
 		return;
 	}
 	MemorialDungeon_default.close();
-	if (pkt.Type === NOTIFY.LIVE_TIMEOUT) notice$2(MSI$4.LIVE_TIME_OUT);
-	else if (pkt.Type === NOTIFY.ENTER_TIMEOUT) notice$2(MSI$4.ENTER_TIME_OUT);
-	else if (pkt.Type === NOTIFY.DESTROY_REQUEST) notice$2(MSI$4.DESTROY_REQUEST);
+	if (pkt.Type === NOTIFY.LIVE_TIMEOUT) notice$2(MSI$5.LIVE_TIME_OUT);
+	else if (pkt.Type === NOTIFY.ENTER_TIMEOUT) notice$2(MSI$5.ENTER_TIME_OUT);
+	else if (pkt.Type === NOTIFY.DESTROY_REQUEST) notice$2(MSI$5.DESTROY_REQUEST);
 }
 /**
 * Initialize
@@ -483330,14 +483310,14 @@ function MemorialDungeonEngine() {
 	Network.hookPacket(PACKET.ZC.MEMORIALDUNGEON_INFO, onInfo);
 	Network.hookPacket(PACKET.ZC.MEMORIALDUNGEON_NOTIFY, onNotify$1);
 }
-var MSI$4, NOTIFY;
+var MSI$5, NOTIFY;
 var init_MemorialDungeon = __esmMin((() => {
 	init_DBManager();
 	init_NetworkManager();
 	init_PacketStructure();
 	init_ChatBox();
 	init_MemorialDungeon$1();
-	MSI$4 = {
+	MSI$5 = {
 		CANCEL: ["MSI_MEMORIAL_DUN_CANCEL", 1345],
 		LIVE_TIME_OUT: ["MSI_MEMORIAL_DUN_LIVE_TIME_OUT", 1346],
 		ENTER_TIME_OUT: ["MSI_MEMORIAL_DUN_ENTER_TIME_OUT", 1347],
@@ -483690,7 +483670,7 @@ var init_NpcStore$2 = __esmMin((() => {
 // src/UI/Components/NpcStore/NpcStore.css?raw
 var NpcStore_default$1;
 var init_NpcStore$1 = __esmMin((() => {
-	NpcStore_default$1 = ":host {\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n\r\n#NpcStore {\r\n	position: absolute;\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n#NpcStore .titlebar {\r\n	width: 100%;\r\n	height: 17px;\r\n	background-color: white;\r\n	background-repeat: repeat-x;\r\n	border-radius: 3px 3px 0px 0px;\r\n	text-shadow: 1px 1px white;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n}\r\n#NpcStore .titlebar .text {\r\n	position: relative;\r\n	top: 2px;\r\n	left: 15px;\r\n	white-space: nowrap;\r\n}\r\n#NpcStore .footer {\r\n	width: 100%;\r\n	height: 27px;\r\n	background-repeat: repeat-x;\r\n	background-color: transparent;\r\n	position: relative;\r\n	border-radius: 0px 0px 3px 3px;\r\n}\r\n#NpcStore .resize {\r\n	position: absolute;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n}\r\n#NpcStore .btn {\r\n	width: 42px;\r\n	height: 20px;\r\n	margin: 0;\r\n}\r\n#NpcStore .selectall {\r\n	display: inline-block;\r\n	vertical-align: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n#NpcStore .ask_quantity {\r\n	padding-top: 7px;\r\n	padding-left: 20px;\r\n}\r\n\r\n/* Rows as UIItemShopWnd::Paint draws them: slot frames from (40, 17), 32px apart */\r\n#NpcStore .container {\r\n	padding-left: 40px;\r\n	border-right: 1px solid #ccc;\r\n	background: white;\r\n	background-repeat: repeat-y;\r\n	padding-right: 2px;\r\n	padding-top: 0;\r\n	padding-bottom: 10px;\r\n}\r\n#NpcStore .content {\r\n	overflow-y: auto;\r\n	overflow-x: hidden;\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat-y;\r\n	background-attachment: local;\r\n}\r\n#NpcStore .content.contentAvailable {\r\n	background-repeat: repeat;\r\n	overflow-y: unset;\r\n}\r\n#NpcStore .content .item {\r\n	display: block;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n}\r\n\r\n#NpcStore .content .item.expanded-barter {\r\n	padding-bottom: 30px !important;\r\n}\r\n\r\n#NpcStore .content .item.selected {\r\n	background-color: #346ae180;\r\n}\r\n#NpcStore .content .item.itemAvailable {\r\n	display: block;\r\n	float: left;\r\n	width: 28px;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#NpcStore .content .item.itemAvailable.selected {\r\n	background-color: transparent;\r\n}\r\n\r\n#NpcStore .content .item .icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 4px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 19px;\r\n	left: 18px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	text-align: left;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#NpcStore .content .item .amount.wide {\r\n	left: 4px;\r\n}\r\n/* Buying stores: \"%d ea.\" ends where \"  100,000,000Z\" (81px) would start before\r\n   width - 18, so the price never runs into it (UIMerchantItemShopWnd::Paint) */\r\n#NpcStore .content .item .amount.amountBuying {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	left: auto;\r\n	font-size: 12px;\r\n	right: calc(100% - 141px);\r\n	line-height: 16px;\r\n	text-align: right;\r\n	text-shadow: -1px -1px white;\r\n	color: red;\r\n}\r\n#NpcStore .content .item .name {\r\n	position: absolute;\r\n	top: 12px;\r\n	left: 36px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	/* DrawShadowedText: a #E0E0E0 copy 1px right and down */\r\n	text-shadow: 1px 1px #e0e0e0;\r\n}\r\n/* Two lines start lineHeight / 2 higher and sit 13px apart (DrawItemNameSegments) */\r\n#NpcStore .content .item .name.wrapped {\r\n	top: 6px;\r\n}\r\n#NpcStore .content .item .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n/* Fixed x whether the scroll bar shows or not: the price ends at 251 and the\r\n   \"Z\" at width - 18 = 262 (rows start at 40, so 211 and 222 into the row) */\r\n#NpcStore .content .item .price {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 211px);\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n}\r\n/* \" 45 Zeny\" ends at width - 18 */\r\n#NpcStore .content .item .price.zeny {\r\n	right: calc(100% - 222px);\r\n}\r\n#NpcStore .content .item .unity {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 222px);\r\n	width: 10px;\r\n	line-height: 16px;\r\n	text-align: right;\r\n}\r\n\r\n/* UIParaItemShopWnd::Paint (markets): slot frames from (30, 17), name at 70, price still at width - 18 */\r\n#NpcStore .InputWindow.market .container {\r\n	padding-left: 30px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .name {\r\n	left: 40px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .price {\r\n	right: calc(100% - 221px);\r\n}\r\n#NpcStore .InputWindow.market .content .item .unity {\r\n	right: calc(100% - 232px);\r\n}\r\n\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .cashuser {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .limitZeny {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .InputWindow,\r\n#NpcStore .OutputWindow,\r\n#NpcStore .AvailableItemsWindow,\r\n#NpcStore .PurchaseResult {\r\n	width: 280px;\r\n	position: absolute;\r\n	z-index: 50;\r\n	pointer-events: auto;\r\n}\r\n#NpcStore .btn.buy,\r\n#NpcStore .btn.sell {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 62px;\r\n}\r\n#NpcStore .btn.ok {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 20px;\r\n}\r\n#NpcStore .btn.cancel {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 15px;\r\n}\r\n\r\n#NpcStore .content .item .nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .nameOverlay {\r\n	display: none;\r\n}\r\n\r\n#NpcStore .content .item .currency_icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 170px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .currency_amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	right: calc(100% - 215px);\r\n	line-height: 16px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n}\r\n#NpcStore .content .item .currency_nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .currency_nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .currency_nameOverlay {\r\n	display: none;\r\n}\r\n\r\n#NpcStore .currency_section {\r\n	display: flex;\r\n	height: 25px;\r\n	position: relative;\r\n	left: 30px;\r\n	width: 200px;\r\n}\r\n#NpcStore .currency_slot {\r\n	width: 24px;\r\n	padding-right: 15px;\r\n}\r\n#NpcStore .expanded_currency_holder {\r\n	height: 27px;\r\n	width: 30px;\r\n	position: relative;\r\n}\r\n#NpcStore .expanded_currency_icon {\r\n	height: 24px;\r\n	width: 24px;\r\n	position: relative;\r\n	left: 5px;\r\n}\r\n#NpcStore .expanded_currency_amount {\r\n	position: relative;\r\n	white-space: nowrap;\r\n	top: -10px;\r\n	left: 15px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n}\r\n#NpcStore .expanded_currency_refinelvl {\r\n	position: relative;\r\n	white-space: nowrap;\r\n	top: -43px;\r\n	left: 12px;\r\n	text-align: left;\r\n	color: white;\r\n	font-weight: 850;\r\n	-webkit-text-stroke: 1px red;\r\n}\r\n#NpcStore .expanded_price {\r\n	position: relative;\r\n	top: -10px;\r\n	left: 215px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	width: 80px;\r\n}\r\n#NpcStore .content .item .expanded_currency_nameOverlay {\r\n	position: relative;\r\n	visibility: hidden;\r\n	opacity: 0;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n	transition:\r\n		opacity 0.2s ease-in-out,\r\n		visibility 0.2s ease-in-out;\r\n	pointer-events: none;\r\n	z-index: 10;\r\n}\r\n#NpcStore .content .item:hover .expanded_currency_nameOverlay {\r\n	visibility: visible;\r\n	opacity: 1;\r\n}\r\n";
+	NpcStore_default$1 = ":host {\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n\r\n#NpcStore {\r\n	position: absolute;\r\n	top: 0px;\r\n	left: 0px;\r\n	width: 100%;\r\n	height: 100%;\r\n}\r\n#NpcStore .titlebar {\r\n	width: 100%;\r\n	height: 17px;\r\n	background-color: white;\r\n	background-repeat: repeat-x;\r\n	border-radius: 3px 3px 0px 0px;\r\n	text-shadow: 1px 1px white;\r\n	font-size: 11px;\r\n	font-weight: bold;\r\n}\r\n#NpcStore .titlebar .text {\r\n	position: relative;\r\n	top: 2px;\r\n	left: 15px;\r\n	white-space: nowrap;\r\n}\r\n#NpcStore .footer {\r\n	width: 100%;\r\n	height: 27px;\r\n	background-repeat: repeat-x;\r\n	background-color: transparent;\r\n	position: relative;\r\n	border-radius: 0px 0px 3px 3px;\r\n}\r\n#NpcStore .resize {\r\n	position: absolute;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	width: 13px;\r\n	height: 13px;\r\n}\r\n#NpcStore .btn {\r\n	width: 42px;\r\n	height: 20px;\r\n	margin: 0;\r\n}\r\n#NpcStore .selectall {\r\n	display: inline-block;\r\n	vertical-align: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n#NpcStore .ask_quantity {\r\n	padding-top: 7px;\r\n	padding-left: 20px;\r\n}\r\n\r\n/* Rows as UIItemShopWnd::Paint draws them: slot frames from (40, 17), 32px apart */\r\n#NpcStore .container {\r\n	padding-left: 40px;\r\n	border-right: 1px solid #ccc;\r\n	background: white;\r\n	background-repeat: repeat-y;\r\n	padding-right: 2px;\r\n	padding-top: 0;\r\n	padding-bottom: 10px;\r\n}\r\n#NpcStore .content {\r\n	overflow-y: auto;\r\n	overflow-x: hidden;\r\n	width: 100%;\r\n	height: 100%;\r\n	min-height: 65px;\r\n	background-color: transparent;\r\n	background-repeat: repeat-y;\r\n	background-attachment: local;\r\n}\r\n#NpcStore .content.contentAvailable {\r\n	background-repeat: repeat;\r\n	overflow-y: unset;\r\n}\r\n#NpcStore .content .item {\r\n	display: block;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n}\r\n\r\n#NpcStore .content .item.selected {\r\n	background-color: #346ae180;\r\n}\r\n#NpcStore .content .item.itemAvailable {\r\n	display: block;\r\n	float: left;\r\n	width: 28px;\r\n	position: relative;\r\n	height: 28px;\r\n	padding-top: 4px;\r\n}\r\n#NpcStore .content .item.itemAvailable.selected {\r\n	background-color: transparent;\r\n}\r\n\r\n#NpcStore .content .item .icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 4px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 19px;\r\n	left: 18px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	text-align: left;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#NpcStore .content .item .amount.wide {\r\n	left: 4px;\r\n}\r\n/* Buying stores: \"%d ea.\" ends where \"  100,000,000Z\" (81px) would start before\r\n   width - 18, so the price never runs into it (UIMerchantItemShopWnd::Paint) */\r\n#NpcStore .content .item .amount.amountBuying {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	left: auto;\r\n	font-size: 12px;\r\n	right: calc(100% - 141px);\r\n	line-height: 16px;\r\n	text-align: right;\r\n	text-shadow: -1px -1px white;\r\n	color: red;\r\n}\r\n#NpcStore .content .item .name {\r\n	position: absolute;\r\n	top: 12px;\r\n	left: 36px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	/* DrawShadowedText: a #E0E0E0 copy 1px right and down */\r\n	text-shadow: 1px 1px #e0e0e0;\r\n}\r\n/* Two lines start lineHeight / 2 higher and sit 13px apart (DrawItemNameSegments) */\r\n#NpcStore .content .item .name.wrapped {\r\n	top: 6px;\r\n}\r\n#NpcStore .content .item .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n/* Fixed x whether the scroll bar shows or not: the price ends at 251 and the\r\n   \"Z\" at width - 18 = 262 (rows start at 40, so 211 and 222 into the row) */\r\n#NpcStore .content .item .price {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 211px);\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n}\r\n/* \" 45 Zeny\" ends at width - 18 */\r\n#NpcStore .content .item .price.zeny {\r\n	right: calc(100% - 222px);\r\n}\r\n#NpcStore .content .item .unity {\r\n	position: absolute;\r\n	top: 12px;\r\n	right: calc(100% - 222px);\r\n	width: 10px;\r\n	line-height: 16px;\r\n	text-align: right;\r\n}\r\n\r\n/* UIParaItemShopWnd::Paint (markets): slot frames from (30, 17), name at 70, price still at width - 18 */\r\n#NpcStore .InputWindow.market .container {\r\n	padding-left: 30px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .name {\r\n	left: 40px;\r\n}\r\n#NpcStore .InputWindow.market .content .item .price {\r\n	right: calc(100% - 221px);\r\n}\r\n#NpcStore .InputWindow.market .content .item .unity {\r\n	right: calc(100% - 232px);\r\n}\r\n\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .cashuser {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .footer .total,\r\n#NpcStore .footer .totalP,\r\n#NpcStore .footer .limitZeny {\r\n	padding-left: 10px;\r\n	padding-top: 8px;\r\n}\r\n#NpcStore .InputWindow,\r\n#NpcStore .OutputWindow,\r\n#NpcStore .AvailableItemsWindow,\r\n#NpcStore .PurchaseResult {\r\n	width: 280px;\r\n	position: absolute;\r\n	z-index: 50;\r\n	pointer-events: auto;\r\n}\r\n#NpcStore .btn.buy,\r\n#NpcStore .btn.sell {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 62px;\r\n}\r\n#NpcStore .btn.ok {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 20px;\r\n}\r\n#NpcStore .btn.cancel {\r\n	position: absolute;\r\n	top: 4px;\r\n	right: 15px;\r\n}\r\n\r\n#NpcStore .content .item .nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .nameOverlay {\r\n	display: none;\r\n}\r\n\r\n#NpcStore .content .item .currency_icon {\r\n	position: absolute;\r\n	top: 4px;\r\n	left: 170px;\r\n	width: 24px;\r\n	height: 24px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#NpcStore .content .item .currency_amount {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	top: 12px;\r\n	right: calc(100% - 215px);\r\n	line-height: 16px;\r\n	text-align: left;\r\n	text-shadow: -1px -1px white;\r\n}\r\n#NpcStore .content .item .currency_nameOverlay {\r\n	position: relative;\r\n	display: none;\r\n	top: -17px;\r\n	left: 0px;\r\n	background-color: rgba(0, 0, 0, 0.6);\r\n	text-shadow: 1px 1px black;\r\n	color: white;\r\n	padding: 5px;\r\n	white-space: nowrap;\r\n	font-size: 0.6rem;\r\n}\r\n#NpcStore .content .item:hover .currency_nameOverlay {\r\n	display: table;\r\n}\r\n#NpcStore .content .item .currency_nameOverlay {\r\n	display: none;\r\n}\r\n";
 }));
 // src/UI/Components/NpcStore/NpcStore.js
 /**
@@ -483771,7 +483751,7 @@ function prettyZeny(val, useStyle) {
 * @param {number} width
 * @return {string} html
 */
-function nameHTML(item, width) {
+function nameHTML$1(item, width) {
 	const lines = itemNameLines(DB.getItemName(item), width);
 	return `<div class="name${lines.length > 1 ? " wrapped" : ""}">` + lines.map((line) => `<div>${_escapeHTML(line)}</div>`).join("") + `</div>`;
 }
@@ -483842,31 +483822,11 @@ function addItem(content, item) {
 		else if ("overchargeprice" in item && item.price !== item.overchargeprice) price += " -> " + prettyZeny(item.overchargeprice);
 		const buyingClass = _type === NpcStore.Type.BUYING_STORE ? " amountBuying" : "";
 		amountText = _type === NpcStore.Type.BUYING_STORE ? " ea." : "";
-		const html = `<div class="item" draggable="${!(_type === NpcStore.Type.BUYING_STORE && content.closest(".InputWindow"))}" data-index="${item.index}"><div class="icon"></div><div class="amount${buyingClass}${wideCount(item.count)}">` + (isFinite(item.count) ? item.count : _type === NpcStore.Type.BUYING_STORE ? 0 : "") + amountText + `</div>` + nameHTML(item, priceRowNameWidth(content, item)) + (zenyUnit(content) ? `<div class="price zeny">${price} Zeny</div>` : `<div class="price">${price}</div><div class="unity">Z</div>`) + `</div>`;
+		const html = `<div class="item" draggable="${!(_type === NpcStore.Type.BUYING_STORE && content.closest(".InputWindow"))}" data-index="${item.index}"><div class="icon"></div><div class="amount${buyingClass}${wideCount(item.count)}">` + (isFinite(item.count) ? item.count : _type === NpcStore.Type.BUYING_STORE ? 0 : "") + amountText + `</div>` + nameHTML$1(item, priceRowNameWidth(content, item)) + (zenyUnit(content) ? `<div class="price zeny">${price} Zeny</div>` : `<div class="price">${price}</div><div class="unity">Z</div>`) + `</div>`;
 		content.insertAdjacentHTML("beforeend", html);
 	} else if (_type === NpcStore.Type.BARTER_MARKET) {
-		const html = `<div class="item" draggable="true" data-index="${item.index}" data-weight="${item.weight}" data-location="${item.location}" data-viewSprite="${item.viewSprite}"><div class="icon"></div><div class="amount${wideCount(item.count)}">${isFinite(item.count) ? item.count : ""}</div>` + nameHTML(item, 100) + `<div class="currency_icon" data-item="${item.currencyITID}"></div><div class="currency_amount">${item.currencyamount}</div><div class="currency_nameOverlay">${_escapeHTML(DB.getItemName(currency_item))} ${item.currencyamount} ea</div></div>`;
+		const html = `<div class="item" draggable="true" data-index="${item.index}" data-weight="${item.weight}" data-location="${item.location}" data-viewSprite="${item.viewSprite}"><div class="icon"></div><div class="amount${wideCount(item.count)}">${isFinite(item.count) ? item.count : ""}</div>` + nameHTML$1(item, 100) + `<div class="currency_icon" data-item="${item.currencyITID}"></div><div class="currency_amount">${item.currencyamount}</div><div class="currency_nameOverlay">${_escapeHTML(DB.getItemName(currency_item))} ${item.currencyamount} ea</div></div>`;
 		content.insertAdjacentHTML("beforeend", html);
-	} else if (_type === NpcStore.Type.BARTER_MARKET_EXTENDED) {
-		let currencySlotsHTML = "";
-		let currencyOverlay = "";
-		if (item.currencyList && item.currencyList.length > 0) for (let i = 0; i < item.currencyList.length; i++) {
-			const currency = item.currencyList[i];
-			const currencyItem = DB.getItemInfo(currency.ITID);
-			currencySlotsHTML += `<div class="currency_slot" data-item="${currency.ITID}"><div class="expanded_currency_holder"><div class="expanded_currency_icon"></div></div><div class="expanded_currency_amount">${currency.amount}</div>` + (currency.refine_level > 0 ? `<div class="expanded_currency_refinelvl">+${currency.refine_level}</div>` : "") + `</div>`;
-			currencyOverlay += `${_escapeHTML(currencyItem.identifiedDisplayName)} ${currency.amount} ea<br>`;
-		}
-		const html = `<div class="item expanded-barter" draggable="true" data-index="${item.index}" data-weight="${item.weight}" data-location="${item.location}" data-viewSprite="${item.viewSprite}"><div class="expanded_currency_holder"><div class="icon"></div></div><div class="amount${wideCount(item.count)}">${isFinite(item.count) ? item.count : ""}</div><div class="name">${_escapeHTML(DB.getItemName(item))}</div><div class="currency_section">${currencySlotsHTML}</div><div class="expanded_price">${item.price}z</div><div class="expanded_currency_nameOverlay">${currencyOverlay}</div></div>`;
-		content.insertAdjacentHTML("beforeend", html);
-		if (item.currencyList && item.currencyList.length > 0) for (let i = 0; i < item.currencyList.length; i++) {
-			const currency = item.currencyList[i];
-			const currencyItem = DB.getItemInfo(currency.ITID);
-			Client.loadFile(DB.INTERFACE_PATH + "item/" + currencyItem.identifiedResourceName + ".bmp", function(data) {
-				content.querySelectorAll(`.currency_slot[data-item="${currency.ITID}"] .expanded_currency_icon`).forEach((icon) => {
-					icon.style.backgroundImage = `url(${data})`;
-				});
-			});
-		}
 	} else {
 		const html = `<div class="item itemAvailable" draggable="true" data-index="${item.index}"><div class="icon"></div><div class="amount${wideCount(item.count)}">${isFinite(item.count) ? item.count : ""}</div><div class="nameOverlay">${_escapeHTML(DB.getItemName(item))}</div></div>`;
 		content.insertAdjacentHTML("beforeend", html);
@@ -483874,11 +483834,6 @@ function addItem(content, item) {
 	Client.loadFile(DB.INTERFACE_PATH + "item/" + (item.IsIdentified ? it.identifiedResourceName : it.unidentifiedResourceName) + ".bmp", function(data) {
 		content.querySelectorAll(`.item[data-index="${item.index}"] .icon`).forEach((icon) => {
 			icon.style.backgroundImage = `url(${data})`;
-		});
-	});
-	Client.loadFile(DB.INTERFACE_PATH + "basic_interface/itemwin_mid.bmp", function(data) {
-		content.querySelectorAll(".expanded_currency_holder").forEach((holder) => {
-			holder.style.backgroundImage = `url(${data})`;
 		});
 	});
 	Client.loadFile(DB.INTERFACE_PATH + "item/" + (item.IsIdentified ? currencyit.identifiedResourceName : currencyit.unidentifiedResourceName) + ".bmp", function(data) {
@@ -483928,8 +483883,9 @@ function onResize(ui) {
 function requestMoveItem(index, fromContent, toContent, isAdding, transferAll = false) {
 	let count;
 	const item = isAdding ? _input[index] : _output[index];
-	const isStackable = !isOneEach(item.type);
-	if (isAdding) count = _type === NpcStore.Type.BUY || _type === NpcStore.Type.VENDING_STORE ? 1 : isFinite(_input[index].count) ? _input[index].count : 1;
+	const barter = _type === NpcStore.Type.BARTER_MARKET || _type === NpcStore.Type.BARTER_MARKET_EXTENDED;
+	const isStackable = !isOneEach(item.type) && !(barter && item.type === 18);
+	if (isAdding) count = _type === NpcStore.Type.BUY || _type === NpcStore.Type.VENDING_STORE || barter ? 1 : isFinite(_input[index].count) ? _input[index].count : 1;
 	else count = _output[index].count;
 	if (_type === NpcStore.Type.VENDING_STORE && !isStackable && isAdding && _output[index].count) {
 		ChatBox_default.addText(DB.getMessage(119), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
@@ -483945,6 +483901,10 @@ function requestMoveItem(index, fromContent, toContent, isAdding, transferAll = 
 	InputBox_default.onSubmitRequest = function(_count) {
 		InputBox_default.remove();
 		if (_count > 0) {
+			if (barter && isAdding && _count > 3e4) {
+				ChatBox_default.addText(DB.getMessage(807), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+				return;
+			}
 			if (_type === NpcStore.Type.BUY && isAdding && _count > 3e4) {
 				_count = MAX_PURCHASE_COUNT;
 				ChatBox_default.addText(DB.getMessage(1704).replace("%d", MAX_PURCHASE_COUNT), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
@@ -484007,7 +483967,7 @@ function onItemInfo(event) {
 */
 function onItemSelected() {
 	let from, to;
-	if ((_type === NpcStore.Type.BUY || _type === NpcStore.Type.CASH_SHOP || _type === NpcStore.Type.VENDING_STORE || _type === NpcStore.Type.BUYING_STORE) && !SessionStorage_default.isTouchDevice) return;
+	if ((_type === NpcStore.Type.BUY || _type === NpcStore.Type.CASH_SHOP || _type === NpcStore.Type.VENDING_STORE || _type === NpcStore.Type.BUYING_STORE || _type === NpcStore.Type.BARTER_MARKET || _type === NpcStore.Type.BARTER_MARKET_EXTENDED) && !SessionStorage_default.isTouchDevice) return;
 	if (_type === NpcStore.Type.SELL && !_preferences$2.select_all && !SessionStorage_default.isTouchDevice) return;
 	const root = NpcStore.getRoot();
 	const input = root.querySelector(".InputWindow");
@@ -484125,56 +484085,30 @@ var init_NpcStore = __esmMin((() => {
 	* Freeze the mouse
 	*/
 	NpcStore.mouseMode = GUIComponent.MouseMode.FREEZE;
-	initialPreferences = {
-		[NpcStore.Type.BARTER_MARKET_EXTENDED]: {
-			inputWindow: {
-				x: 100,
-				y: 100,
-				height: 7,
-				width: 350
-			},
-			outputWindow: {
-				x: 460,
-				y: 100,
-				height: 7,
-				width: 350
-			},
-			AvailableItemsWindow: {
-				x: 390,
-				y: 164,
-				height: 2
-			},
-			PurchaseResult: {
-				x: 390,
-				y: 260,
-				height: 2
-			}
+	initialPreferences = { DEFAULT: {
+		inputWindow: {
+			x: 100,
+			y: 100,
+			height: 7,
+			width: 280
 		},
-		DEFAULT: {
-			inputWindow: {
-				x: 100,
-				y: 100,
-				height: 7,
-				width: 280
-			},
-			outputWindow: {
-				x: 390,
-				y: 260,
-				height: 2,
-				width: 280
-			},
-			AvailableItemsWindow: {
-				x: 390,
-				y: 164,
-				height: 2
-			},
-			PurchaseResult: {
-				x: 390,
-				y: 260,
-				height: 2
-			}
+		outputWindow: {
+			x: 390,
+			y: 260,
+			height: 2,
+			width: 280
+		},
+		AvailableItemsWindow: {
+			x: 390,
+			y: 164,
+			height: 2
+		},
+		PurchaseResult: {
+			x: 390,
+			y: 260,
+			height: 2
 		}
-	};
+	} };
 	_preferences$2 = Preferences.get("NpcStore", {}, 1);
 	if (typeof _preferences$2.select_all === "undefined") _preferences$2.select_all = true;
 	_input = [];
@@ -484491,6 +484425,11 @@ var init_NpcStore = __esmMin((() => {
 			NpcStore.remove();
 			return;
 		}
+		if (_type === NpcStore.Type.BARTER_MARKET || _type === NpcStore.Type.BARTER_MARKET_EXTENDED) {
+			if (output.length) NpcStore.onSubmit(output);
+			NpcStore.remove();
+			return;
+		}
 		if (NpcStore.onSubmit(output) === false) return;
 		const root = NpcStore.getRoot();
 		const outputContent = root.querySelector(".OutputWindow .content");
@@ -484596,7 +484535,7 @@ var init_NpcStore = __esmMin((() => {
 					const additionalWeight = currencyItemWeight * (outputItem.count - originalCount);
 					if (SessionStorage_default.Entity.weight + NpcStore.calculateWeight() + additionalWeight > SessionStorage_default.Entity.max_weight) {
 						ChatBox_default.addText(DB.getMessage(56), ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
-						outputItem.count -= count;
+						outputItem.count = originalCount;
 						return;
 					}
 					outputItem.total_weight = currencyItemWeight * outputItem.count;
@@ -484740,7 +484679,7 @@ var init_VendingConfirm$1 = __esmMin((() => {
 	VendingConfirm_default$1 = "/*\r\n * UIMerchantItemPurchaseMSGWnd: 300x150, drawn by ClearSurface (white),\r\n * DrawTitleBar and DrawButtonBar(2), with three UIStaticText lines.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#VendingConfirm {\r\n	position: relative;\r\n	width: 300px;\r\n	height: 150px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#VendingConfirm .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#VendingConfirm .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#VendingConfirm .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#VendingConfirm .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#VendingConfirm .titlebar .left,\r\n#VendingConfirm .btnbar .left {\r\n	left: 0;\r\n}\r\n#VendingConfirm .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#VendingConfirm .titlebar .right,\r\n#VendingConfirm .btnbar .right {\r\n	right: 0;\r\n}\r\n#VendingConfirm .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title, a UIStaticText at (16, 2) with a white shadow. A UIStaticText's text\r\n   lands 1px lower than in a 15px CSS line box, so each box sits 1px down */\r\n#VendingConfirm .titlebar .title {\r\n	position: absolute;\r\n	left: 16px;\r\n	top: 3px;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* UIStaticText lines at (10, 20), (10, 40) and (10, 60) */\r\n#VendingConfirm .line {\r\n	position: absolute;\r\n	left: 10px;\r\n	width: 200px;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n}\r\n#VendingConfirm .first {\r\n	top: 21px;\r\n}\r\n#VendingConfirm .second {\r\n	top: 41px;\r\n}\r\n#VendingConfirm .third {\r\n	top: 61px;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#VendingConfirm .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#VendingConfirm .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#VendingConfirm .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* buy at (width - 106, height - 24), cancel at (width - 61, height - 24) */\r\n#VendingConfirm .btn {\r\n	position: absolute;\r\n	top: 126px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#VendingConfirm .btn.buy {\r\n	left: 194px;\r\n}\r\n#VendingConfirm .btn.cancel {\r\n	left: 239px;\r\n}\r\n";
 }));
 // src/UI/Components/NpcStore/VendingConfirm.js
-var MSI_SHOP_ITEM_BAY_MAG2, VendingConfirm, _onBuy, VendingConfirm_default;
+var MSI_SHOP_ITEM_BAY_MAG2, VendingConfirm, _onBuy$1, VendingConfirm_default;
 var init_VendingConfirm = __esmMin((() => {
 	init_DBManager();
 	init_Renderer();
@@ -484754,7 +484693,7 @@ var init_VendingConfirm = __esmMin((() => {
 	VendingConfirm = new GUIComponent("VendingConfirm", VendingConfirm_default$1);
 	VendingConfirm.render = () => VendingConfirm_default$2;
 	VendingConfirm.captureKeyEvents = true;
-	_onBuy = null;
+	_onBuy$1 = null;
 	VendingConfirm.init = function init() {
 		const root = this.getRoot();
 		this.draggable(root.querySelector(".titlebar"));
@@ -484770,7 +484709,7 @@ var init_VendingConfirm = __esmMin((() => {
 	*/
 	VendingConfirm.open = function open(total, onBuy) {
 		this.remove();
-		_onBuy = onBuy;
+		_onBuy$1 = onBuy;
 		this.append();
 		Object.assign(this._host.style, {
 			left: Math.floor((Renderer.width - 300) / 2) + "px",
@@ -484783,12 +484722,12 @@ var init_VendingConfirm = __esmMin((() => {
 	* Buy: ID_OK sends the cart, and both buttons close the window
 	*/
 	VendingConfirm.buy = function buy() {
-		const onBuy = _onBuy;
+		const onBuy = _onBuy$1;
 		this.remove();
 		if (onBuy) onBuy();
 	};
 	VendingConfirm.onRemove = function onRemove() {
-		_onBuy = null;
+		_onBuy$1 = null;
 	};
 	VendingConfirm.onKeyDown = function onKeyDown(event) {
 		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
@@ -484799,6 +484738,855 @@ var init_VendingConfirm = __esmMin((() => {
 		return true;
 	};
 	VendingConfirm_default = UIManager.addComponent(VendingConfirm);
+}));
+// src/UI/Components/NpcStore/ExpandedBarterCart.js
+/**
+* Items the window takes one at a time: equipment (IsEquipItemType) or a cash item
+*
+* @param {number} type
+* @return {boolean}
+*/
+function isSingleItem(type) {
+	return isOneEach(type) || type === CASH_POINT_ITEM;
+}
+/**
+* One shop entry from ZC_NPC_EXPANDED_BARTER_MARKET_ITEMINFO.
+* A stock of -1 is unlimited: the list draws the icon without a count.
+*
+* @param {object} item - packet item
+* @return {object}
+*/
+function toEntry(item) {
+	const stock = item.amount > 0x7fffffff ? item.amount - 4294967296 : item.amount;
+	return {
+		id: item.index,
+		ITID: item.ITID,
+		type: item.type,
+		value: stock,
+		unlimited: stock === -1,
+		factor: Math.trunc(item.weight / 10),
+		price: item.price,
+		refine: item.RefiningLevel || 0,
+		viewSprite: item.viewSprite,
+		location: item.location,
+		chunks: (item.currencyList || []).map((currency) => ({
+			ITID: currency.ITID,
+			refine: currency.refine_level || 0,
+			amount: currency.amount,
+			type: currency.type
+		}))
+	};
+}
+var MAX_EXCHANGE_COUNT, MSI$4, CASH_POINT_ITEM, ExpandedBarterCart;
+var init_ExpandedBarterCart = __esmMin((() => {
+	init_NpcStoreDeals();
+	MAX_EXCHANGE_COUNT = 3e4;
+	MSI$4 = {
+		INSUFFICIENT_MONEY: 55,
+		OVER_WEIGHT: 56,
+		EQUIPITEM_OLNY_ONE: 119,
+		LIMIT_BUY_ITEM: 807,
+		BARTERITEM_NAME_COUNT: 3553,
+		EXCHANGED_FAILED: 3554,
+		NO_ITEM_FOR_EXCHANGE: 3556,
+		ITEM_OUT_OF_STOCK: 3557,
+		EXCEED_LIMITED_ITEMNUM: 3568,
+		CANNOT_EXCHANGE_ITEMS: 3665,
+		BUY_ONE_AT_A_TIME: 3569,
+		BARTER_ITEMLIST: 3689,
+		LIMIT_HAVE_ITEM_CNT: 3691,
+		EXCHANGE_ITEM_CNT: 3692,
+		TOTAL_NEED_MONEY: 3699
+	};
+	CASH_POINT_ITEM = 18;
+	ExpandedBarterCart = class {
+		constructor(items = []) {
+			this.items = items.map(toEntry);
+			this.entries = [];
+			this.chunks = [];
+			this.total = 0;
+		}
+		findItem(id) {
+			return this.items.find((item) => item.id === id) || null;
+		}
+		findEntry(id) {
+			return this.entries.find((entry) => entry.id === id) || null;
+		}
+		/** GetValueById: how many of it the cart holds */
+		inCart(id) {
+			const entry = this.findEntry(id);
+			return entry ? entry.value : 0;
+		}
+		/** GetWeightedTotal */
+		weight() {
+			return this.entries.reduce((sum, entry) => sum + entry.value * entry.factor, 0);
+		}
+		recalculateTotal() {
+			this.total = this.entries.reduce((sum, entry) => sum + entry.price * entry.value, 0);
+		}
+		/**
+		* AddEntry: the list loses the stock, the cart and its costs grow
+		*
+		* @param {object} item - a shop entry
+		* @param {number} count
+		*/
+		add(item, count) {
+			const entry = this.findEntry(item.id);
+			if (entry) entry.value += count;
+			else this.entries.push({
+				...item,
+				chunks: item.chunks.map((c) => ({ ...c })),
+				value: count
+			});
+			if (!item.unlimited) item.value = Math.max(0, item.value - count);
+			item.chunks.forEach((chunk) => {
+				const cost = this.chunks.find((c) => c.ITID === chunk.ITID && c.refine === chunk.refine);
+				if (cost) cost.amount += chunk.amount * count;
+				else this.chunks.push({
+					...chunk,
+					amount: chunk.amount * count
+				});
+			});
+			this.recalculateTotal();
+		}
+		/**
+		* RemoveEntry: back from the cart to the list
+		*
+		* @param {number} id
+		* @param {number} count
+		*/
+		remove(id, count) {
+			const entry = this.findEntry(id);
+			if (!entry) return;
+			entry.value -= count;
+			if (entry.value <= 0) this.entries.splice(this.entries.indexOf(entry), 1);
+			const item = this.findItem(id);
+			if (item && !item.unlimited) item.value += count;
+			entry.chunks.forEach((chunk) => {
+				const cost = this.chunks.find((c) => c.ITID === chunk.ITID && c.refine === chunk.refine);
+				if (cost) {
+					cost.amount -= chunk.amount * count;
+					if (cost.amount <= 0) this.chunks.splice(this.chunks.indexOf(cost), 1);
+				}
+			});
+			this.recalculateTotal();
+		}
+		/**
+		* What the count window does with a quantity for the cart
+		* (ITEM_DROP_COUNT_EXPANDED_BARTER_PURCHASE): over 30000 is refused,
+		* otherwise it is clamped to the stock.
+		*
+		* @param {number} id
+		* @param {number} requested
+		* @return {{count: number, message?: {id: number}}}
+		*/
+		purchaseCount(id, requested) {
+			if (requested <= 0) return { count: 0 };
+			if (requested > 3e4) return {
+				count: 0,
+				message: { id: MSI$4.LIMIT_BUY_ITEM }
+			};
+			const item = this.findItem(id);
+			const limit = item ? item.unlimited ? MAX_EXCHANGE_COUNT : item.value : 0;
+			return { count: limit !== 0 ? Math.min(requested, limit) : requested };
+		}
+		/**
+		* ITEM_DROP_COUNT_EXPANDED_BARTER_MARKET: back to the list, at most what the cart holds
+		*
+		* @param {number} id
+		* @param {number} requested
+		* @return {number}
+		*/
+		returnCount(id, requested) {
+			const owned = this.inCart(id);
+			if (requested <= 0 || owned <= 0) return 0;
+			return Math.min(requested, owned);
+		}
+		/**
+		* UIExpandedBarterItemPurchaseWnd UM_DROP: the checks before an item goes in the cart
+		*
+		* @param {number} id - shop entry
+		* @param {number} count
+		* @param {object} player
+		* @param {number} player.zeny
+		* @param {number} player.weight
+		* @param {number} player.maxWeight
+		* @param {function(number, number): ?{count: number}} player.findItem - an inventory stack of
+		*   an item id with at least that refine
+		* @return {{ok: boolean, message?: {id: number, value?: number}}}
+		*/
+		checkDrop(id, count, player) {
+			const item = this.findItem(id);
+			if (!item) return {
+				ok: false,
+				message: { id: MSI$4.EXCHANGED_FAILED }
+			};
+			for (const chunk of item.chunks) {
+				const owned = player.findItem(chunk.ITID, chunk.refine);
+				if (owned && owned.count <= 0) return {
+					ok: false,
+					message: { id: MSI$4.CANNOT_EXCHANGE_ITEMS }
+				};
+			}
+			if (isOneEach(item.type) && this.findEntry(id)) return {
+				ok: false,
+				message: { id: MSI$4.EQUIPITEM_OLNY_ONE }
+			};
+			if (item.type === CASH_POINT_ITEM && this.findEntry(id)) return {
+				ok: false,
+				message: { id: MSI$4.BUY_ONE_AT_A_TIME }
+			};
+			if (count + this.inCart(id) > 3e4) return {
+				ok: false,
+				message: {
+					id: MSI$4.EXCHANGE_ITEM_CNT,
+					value: MAX_EXCHANGE_COUNT
+				}
+			};
+			if (item.factor > 0) {
+				const remaining = Math.trunc(player.maxWeight / 10) - Math.trunc(player.weight / 10) - this.weight();
+				if (Math.trunc(Math.trunc(remaining) / item.factor) < count) return {
+					ok: false,
+					message: { id: MSI$4.OVER_WEIGHT }
+				};
+			}
+			if (count * item.price + this.total > player.zeny) return {
+				ok: false,
+				message: { id: MSI$4.INSUFFICIENT_MONEY }
+			};
+			return { ok: true };
+		}
+		/**
+		* UIExpandedBarterItemPurchaseWnd::Purchase: the checks before the cart is sent.
+		* A failed check closes the shop.
+		*
+		* @param {object} player
+		* @param {number} player.slots - items the inventory holds (equipped and costumes included)
+		* @param {number} player.maxSlots - 100 plus the extra slots
+		* @param {Array<{ITID: number, refine: number, count: number, identified?: boolean}>} player.inventory
+		* @return {?{id: number, value?: number}} the message, or null to buy
+		*/
+		checkPurchase(player) {
+			let slots = player.slots;
+			this.entries.forEach((entry) => {
+				if (isSingleItem(entry.type)) slots += 1;
+			});
+			if (slots > player.maxSlots) return { id: MSI$4.EXCEED_LIMITED_ITEMNUM };
+			if (!this.hasRequiredItems(player.inventory)) return { id: MSI$4.NO_ITEM_FOR_EXCHANGE };
+			const totals = /* @__PURE__ */ new Map();
+			this.entries.forEach((entry) => {
+				totals.set(entry.ITID, (totals.get(entry.ITID) || 0) + entry.value);
+			});
+			for (const [ITID, count] of totals) {
+				const owned = player.inventory.find((item) => item.ITID === ITID);
+				if (count + (owned ? owned.count : 0) > 3e4) return {
+					id: MSI$4.LIMIT_HAVE_ITEM_CNT,
+					value: MAX_EXCHANGE_COUNT
+				};
+			}
+			return null;
+		}
+		/**
+		* HasRequiredItems: every cost is paid from identified stacks of the item
+		* at that refine or higher, each stack used once
+		*
+		* @param {Array<{ITID: number, refine: number, count: number, identified?: boolean}>} inventory
+		* @return {boolean}
+		*/
+		hasRequiredItems(inventory) {
+			const stacks = inventory.filter((item) => item.identified !== false).map((item) => ({ ...item })).sort((a, b) => (a.refine || 0) - (b.refine || 0));
+			return this.chunks.every((chunk) => {
+				let required = chunk.amount;
+				for (const stack of stacks) {
+					if (stack.ITID !== chunk.ITID || stack.count <= 0 || chunk.refine > 0 && stack.refine < chunk.refine) continue;
+					const used = Math.min(stack.count, required);
+					stack.count -= used;
+					required -= used;
+					if (!required) return true;
+				}
+				return false;
+			});
+		}
+	};
+}));
+// src/UI/Components/NpcStore/ExpandedBarter.html?raw
+var ExpandedBarter_default$2;
+var init_ExpandedBarter$2 = __esmMin((() => {
+	ExpandedBarter_default$2 = "<div id=\"ExpandedBarter\">\r\n	<div class=\"win list\">\r\n		<div class=\"body\"></div>\r\n		<div class=\"side left\"><ui-image src=\"basic_interface/itemwin_left.bmp\"></ui-image></div>\r\n		<div class=\"side right\"><ui-image src=\"basic_interface/itemwin_right.bmp\"></ui-image></div>\r\n		<div class=\"titlebar\">\r\n			<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n			<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n			<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n			<ui-text class=\"title\" msg=\"186\">Shop Items</ui-text>\r\n		</div>\r\n		<div class=\"rows\"></div>\r\n		<div class=\"btnbar\">\r\n			<div class=\"piece left\"><ui-image src=\"basic_interface/btnbar_left2.bmp\"></ui-image></div>\r\n			<div class=\"piece mid\"><ui-image src=\"basic_interface/btnbar_mid2.bmp\"></ui-image></div>\r\n			<div class=\"piece right\"><ui-image src=\"basic_interface/btnbar_right2.bmp\"></ui-image></div>\r\n		</div>\r\n		<div class=\"resize\"><ui-image src=\"btn_resize.bmp\"></ui-image></div>\r\n	</div>\r\n\r\n	<div class=\"win cart\">\r\n		<div class=\"body\"></div>\r\n		<div class=\"side left\"><ui-image src=\"basic_interface/itemwin_left.bmp\"></ui-image></div>\r\n		<div class=\"side right\"><ui-image src=\"basic_interface/itemwin_right.bmp\"></ui-image></div>\r\n		<div class=\"titlebar\">\r\n			<div class=\"piece left\"><ui-image src=\"basic_interface/titlebar_left.bmp\"></ui-image></div>\r\n			<div class=\"piece mid\"><ui-image src=\"basic_interface/titlebar_mid.bmp\"></ui-image></div>\r\n			<div class=\"piece right\"><ui-image src=\"basic_interface/titlebar_right.bmp\"></ui-image></div>\r\n			<ui-text class=\"title\" msg=\"3689\">Items you want to exchange</ui-text>\r\n		</div>\r\n		<div class=\"rows\"></div>\r\n		<div class=\"btnbar\">\r\n			<div class=\"piece left\"><ui-image src=\"basic_interface/btnbar_left2.bmp\"></ui-image></div>\r\n			<div class=\"piece mid\"><ui-image src=\"basic_interface/btnbar_mid2.bmp\"></ui-image></div>\r\n			<div class=\"piece right\"><ui-image src=\"basic_interface/btnbar_right2.bmp\"></ui-image></div>\r\n		</div>\r\n		<ui-button class=\"btn buy\" bg=\"btn_buy.bmp\" hover=\"btn_buy_a.bmp\" down=\"btn_buy_b.bmp\"></ui-button>\r\n		<ui-button class=\"btn cancel\" bg=\"btn_cancel.bmp\" hover=\"btn_cancel_a.bmp\" down=\"btn_cancel_b.bmp\"></ui-button>\r\n		<div class=\"resize\"><ui-image src=\"btn_resize.bmp\"></ui-image></div>\r\n	</div>\r\n</div>\r\n";
+}));
+// src/UI/Components/NpcStore/ExpandedBarter.css?raw
+var ExpandedBarter_default$1;
+var init_ExpandedBarter$1 = __esmMin((() => {
+	ExpandedBarter_default$1 = "/*\r\n * UIExpandedBartermarketWnd and UIExpandedBarterItemPurchaseWnd: two 366x366\r\n * frames, rows 64px tall from y 17 (::Paint)\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n	width: 0;\r\n	height: 0;\r\n}\r\n\r\n#ExpandedBarter {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#ExpandedBarter .win {\r\n	position: absolute;\r\n	width: 366px;\r\n	height: 366px;\r\n}\r\n\r\n/* FillRegion(20, 17, width - 40, height - 46) in the skin's list colour */\r\n#ExpandedBarter .body {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 17px;\r\n	right: 20px;\r\n	bottom: 29px;\r\n	background: white;\r\n}\r\n\r\n/* itemwin_left at x 0 and itemwin_right at width - its width, tiled every 8px from y 17 */\r\n#ExpandedBarter .side {\r\n	position: absolute;\r\n	top: 17px;\r\n	bottom: 29px;\r\n	width: 20px;\r\n	background-repeat: repeat-y;\r\n}\r\n#ExpandedBarter .side.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .side.right {\r\n	right: 0;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left, titlebar_mid tiled, titlebar_right */\r\n#ExpandedBarter .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n	cursor: default;\r\n}\r\n#ExpandedBarter .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#ExpandedBarter .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#ExpandedBarter .piece.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .piece.right {\r\n	right: 0;\r\n}\r\n#ExpandedBarter .piece.mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n	background-repeat: repeat-x;\r\n}\r\n#ExpandedBarter .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title at (18, 3), with a white copy at (19, 4) */\r\n#ExpandedBarter .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#ExpandedBarter .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece.mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* UIResizer at (width - 15, height - 15) */\r\n#ExpandedBarter .resize {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n#ExpandedBarter .cart .resize {\r\n	cursor: ns-resize;\r\n}\r\n\r\n/* buy at (width - 105, height - 24), cancel at (width - 60, height - 24) */\r\n#ExpandedBarter .btn {\r\n	position: absolute;\r\n	bottom: 4px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#ExpandedBarter .btn.buy {\r\n	right: 63px;\r\n}\r\n#ExpandedBarter .btn.cancel {\r\n	right: 18px;\r\n}\r\n\r\n/* The rows; the scroll bar sits at width - 15 */\r\n#ExpandedBarter .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 2px;\r\n	height: 320px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#ExpandedBarter .row {\r\n	position: relative;\r\n	height: 64px;\r\n	overflow: hidden;\r\n}\r\n\r\n/* DrawItemSlotFrame: the item at (40, row + 17), its costs at (72 + 42 * i, row + 49) */\r\n#ExpandedBarter .slot {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The row last clicked: palette colour (6, 2) at (72, row + 19), width - 90 by 60 */\r\n#ExpandedBarter .row .selection {\r\n	position: absolute;\r\n	left: 72px;\r\n	top: 2px;\r\n	height: 60px;\r\n	background: #739cef;\r\n	display: none;\r\n	z-index: 1;\r\n}\r\n#ExpandedBarter .row.selected .selection {\r\n	display: block;\r\n}\r\n\r\n#ExpandedBarter .icon {\r\n	position: absolute;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* A sold-out item is drawn grey (DrawItemAndQuantityAuxiliary) */\r\n#ExpandedBarter .row.soldout .icon {\r\n	filter: grayscale(1) opacity(0.6);\r\n}\r\n\r\n/* DrawItemAndQuantity: the count at icon + (14, 15) in 11px with a white outline,\r\n   from the icon's x once it reaches 1000 */\r\n#ExpandedBarter .count {\r\n	position: absolute;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* \"+N\" refine in bold white with a red outline (DrawOutlinedColoredText, 200) */\r\n#ExpandedBarter .refine {\r\n	position: absolute;\r\n	font-weight: bold;\r\n	line-height: 16px;\r\n	color: white;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 #c80000,\r\n		-1px 0 #c80000,\r\n		0 1px #c80000,\r\n		0 -1px #c80000;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawWrappedItemName at (76, row + 29), 100 wide; two lines start 6px higher, 13px apart */\r\n#ExpandedBarter .name {\r\n	position: absolute;\r\n	left: 76px;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #e0e0e0;\r\n	pointer-events: none;\r\n}\r\n#ExpandedBarter .name.wrapped {\r\n	top: 6px;\r\n}\r\n#ExpandedBarter .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n\r\n/* \"%d z\" right-aligned at (width - 20, row + 60) */\r\n#ExpandedBarter .price {\r\n	position: absolute;\r\n	top: 43px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The selection covers the cost frames, not the icons and text (::Paint order) */\r\n#ExpandedBarter .icon,\r\n#ExpandedBarter .count,\r\n#ExpandedBarter .refine,\r\n#ExpandedBarter .name,\r\n#ExpandedBarter .price {\r\n	z-index: 2;\r\n}\r\n";
+}));
+// src/UI/Components/NpcStore/ExpandedBarter.js
+/**
+* List -> cart (UIExpandedBarterItemPurchaseWnd::DragAndDrop): equipment and
+* cash items go in one at a time, anything else asks a quantity
+*
+* @param {number} id
+*/
+function dropOnCart(id) {
+	const item = _cart.findItem(id);
+	if (!item) return;
+	if (isSingleItem(item.type)) {
+		addToCart(id, 1);
+		return;
+	}
+	askCount((requested) => {
+		const { count, message } = _cart.purchaseCount(id, requested);
+		if (message) printMessage(message);
+		if (count > 0) addToCart(id, count);
+	});
+}
+/**
+* Cart -> list (UIExpandedBartermarketWnd::DragAndDrop): one goes back at once,
+* more asks how many
+*
+* @param {number} id
+*/
+function dropOnList(id) {
+	if (_cart.inCart(id) === 1) {
+		_cart.remove(id, 1);
+		refresh$1();
+		return;
+	}
+	askCount((requested) => {
+		const count = _cart.returnCount(id, requested);
+		if (count > 0) {
+			_cart.remove(id, count);
+			refresh$1();
+		}
+	});
+}
+function addToCart(id, count) {
+	const bag = playerItems().inventory;
+	const check = _cart.checkDrop(id, count, {
+		zeny: SessionStorage_default.zeny,
+		weight: SessionStorage_default.Entity.weight,
+		maxWeight: SessionStorage_default.Entity.max_weight,
+		findItem: (ITID, refine) => {
+			return bag.find((item) => item.ITID === ITID && item.refine >= refine) || null;
+		}
+	});
+	if (!check.ok) {
+		printMessage(check.message);
+		return;
+	}
+	_cart.add(_cart.findItem(id), count);
+	refresh$1();
+}
+/**
+* UIItemDropCntWnd, starting at 1
+*
+* @param {function(number)} onCount
+*/
+function askCount(onCount) {
+	InputBox_default.append();
+	InputBox_default.setType("number", false, 1);
+	InputBox_default.onSubmitRequest = function onSubmitRequest(count) {
+		InputBox_default.remove();
+		onCount(Number(count) || 0);
+	};
+}
+/**
+* The player's items for the checks: the bag, and how many slots it uses
+*/
+function playerItems() {
+	const items = (InventoryController.list || []).map((item) => ({
+		ITID: item.ITID,
+		refine: item.RefiningLevel || 0,
+		count: item.count || 1,
+		identified: item.IsIdentified !== 0 && item.IsIdentified !== false
+	}));
+	const label = InventoryController.ui && InventoryController.ui.find ? parseInt(InventoryController.ui.find(".mcnt").text(), 10) : NaN;
+	return {
+		inventory: items,
+		slots: items.length + EquipmentController.getNumber(),
+		maxSlots: label > 100 ? label : 100
+	};
+}
+function printMessage(message) {
+	const text = DB.getMessage(message.id);
+	ChatBox_default.addText("value" in message ? formatMessage(text, [message.value]) : text, ChatBox_default.TYPE.ERROR, ChatBox_default.FILTER.PUBLIC_LOG);
+}
+/**
+* Rows a window shows: (height - 46) / 64
+*
+* @param {string} side
+* @return {number}
+*/
+function rowCount(side) {
+	return Math.floor((_size[side].height - 46) / ROW_HEIGHT$1);
+}
+function place(win, x, y) {
+	win.style.left = `${x}px`;
+	win.style.top = `${y}px`;
+}
+/**
+* The client's places, (200, 200) and (586, 200), kept inside a screen too small
+* to hold them (the client's never is): side by side with up to the client's
+* 20px between them, slid left as far as needed, while the two fit across;
+* otherwise the cart goes under the list, or, when the screen is too short for
+* that too, the two go to opposite corners
+*/
+function placeWindows(root) {
+	const onScreen = (x, y, size) => ({
+		x: Math.max(0, Math.min(x, Renderer.width - size.width)),
+		y: Math.max(0, Math.min(y, Renderer.height - size.height))
+	});
+	let list, cart;
+	const room = Renderer.width - _size.list.width - _size.cart.width;
+	const below = Renderer.height - _size.list.height - _size.cart.height;
+	if (room >= 0) {
+		const cartX = Math.min(586, Renderer.width - _size.cart.width);
+		list = onScreen(Math.min(200, cartX - Math.min(20, room) - _size.list.width), 200, _size.list);
+		cart = onScreen(cartX, 200, _size.cart);
+	} else if (below >= 0) {
+		list = onScreen(200, Math.min(200, below), _size.list);
+		cart = onScreen(list.x, list.y + _size.list.height, _size.cart);
+	} else {
+		list = onScreen(0, 0, _size.list);
+		cart = onScreen(Renderer.width, Renderer.height, _size.cart);
+	}
+	place(root.querySelector(".win.list"), list.x, list.y);
+	place(root.querySelector(".win.cart"), cart.x, cart.y);
+}
+function applySize(side) {
+	const win = ExpandedBarter.getRoot().querySelector(`.win.${side}`);
+	win.style.width = `${_size[side].width}px`;
+	win.style.height = `${_size[side].height}px`;
+	win.querySelector(".rows").style.height = `${_size[side].height - 46}px`;
+}
+/**
+* Redraw both windows (UM_REFRESHITEM)
+*/
+function refresh$1() {
+	if (!_cart) return;
+	const root = ExpandedBarter.getRoot();
+	drawRows(root.querySelector(".win.list .rows"), "list", _cart.items);
+	drawRows(root.querySelector(".win.cart .rows"), "cart", _cart.entries);
+}
+/**
+* ::Paint: one row per entry, and empty frames to fill the window
+*
+* @param {Element} rows
+* @param {string} side
+* @param {Array} entries
+*/
+function drawRows(rows, side, entries) {
+	const width = _size[side].width;
+	const cart = side === "cart";
+	let html = "";
+	entries.forEach((entry, index) => {
+		const classes = ["row"];
+		if (_selected$1[side] === index) classes.push("selected");
+		if (!cart && !entry.unlimited && entry.value === 0) classes.push("soldout");
+		const count = cart ? entry.value : entry.unlimited ? -1 : entry.value;
+		html += `<div class="${classes.join(" ")}" data-id="${entry.id}" draggable="true">`;
+		html += `<div class="selection" style="width:${width - 90}px"></div>`;
+		html += `<div class="slot main" style="left:40px;top:0" data-itid="${entry.ITID}" data-refine="${entry.refine}">`;
+		html += `<div class="icon" data-icon="${entry.ITID}" style="left:4px;top:4px"></div>`;
+		html += countHTML(count, 18, 19);
+		html += "</div>";
+		html += nameHTML(entry);
+		if (entry.refine > 0) html += `<div class="refine" style="left:50px;top:1px">+${entry.refine}</div>`;
+		entry.chunks.forEach((chunk, i) => {
+			const x = 72 + i * 42;
+			const amount = cart ? chunk.amount * entry.value : chunk.amount;
+			html += `<div class="slot cost" style="left:${x}px;top:32px" data-itid="${chunk.ITID}" data-refine="${chunk.refine}">`;
+			html += `<div class="icon" data-icon="${chunk.ITID}" style="left:4px;top:0"></div>`;
+			html += countHTML(amount, 18, 15);
+			html += "</div>";
+			if (chunk.refine > 0) html += `<div class="refine" style="left:${x + 12}px;top:32px">+${chunk.refine}</div>`;
+		});
+		const price = cart ? entry.price * entry.value : entry.price;
+		html += `<div class="price" style="left:0;width:${width - 20}px">${price} z</div>`;
+		html += "</div>";
+	});
+	for (let i = entries.length; i < rowCount(side); i++) {
+		html += "<div class=\"row empty\">";
+		html += "<div class=\"slot\" style=\"left:40px;top:0\"></div>";
+		html += "<div class=\"slot\" style=\"left:72px;top:32px\"></div>";
+		html += "<div class=\"slot\" style=\"left:114px;top:32px\"></div>";
+		html += "</div>";
+	}
+	setRows(rows, html);
+	loadImages(rows);
+}
+/**
+* Replaces the rows but keeps the shared scrollbar they carry: rebuilt on each
+* redraw, it would leave its old timer and wheel listener behind
+*/
+function setRows(rows, html) {
+	const bar = rows.querySelector(":scope > .ro-custom-scrollbar");
+	rows.innerHTML = html;
+	if (bar) {
+		bar.style.top = "0px";
+		rows.appendChild(bar);
+		rows._roScrollbarRestart?.();
+	}
+}
+/**
+* DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
+* or from the icon's x from 1000 on
+*/
+function countHTML(count, left, top) {
+	if (count === -1 || count === 0) return "";
+	return `<div class="count" style="left:${count < 1e3 ? left : 4}px;top:${top}px">${count}</div>`;
+}
+function nameHTML(entry) {
+	const lines = itemNameLines(itemName$2(entry.ITID, entry.refine), 100);
+	return `<div class="name${lines.length > 1 ? " wrapped" : ""}">` + lines.map((line) => `<div>${escapeHtml$4(line)}</div>`).join("") + "</div>";
+}
+function itemName$2(ITID, refine) {
+	return DB.getItemName({
+		ITID,
+		RefiningLevel: refine,
+		IsIdentified: true
+	});
+}
+function loadImages(rows) {
+	Client.loadFile(DB.INTERFACE_PATH + "basic_interface/itemwin_mid.bmp", (data) => {
+		rows.querySelectorAll(".slot").forEach((slot) => {
+			slot.style.backgroundImage = `url(${data})`;
+		});
+	});
+	new Set([...rows.querySelectorAll(".icon")].map((icon) => icon.dataset.icon)).forEach((ITID) => {
+		const it = DB.getItemInfo(Number(ITID));
+		Client.loadFile(DB.INTERFACE_PATH + "item/" + it.identifiedResourceName + ".bmp", (data) => {
+			rows.querySelectorAll(`.icon[data-icon="${ITID}"]`).forEach((icon) => {
+				icon.style.backgroundImage = `url(${data})`;
+			});
+		});
+	});
+}
+function showItemInfo(ITID, refine) {
+	if (ItemInfo_default.uid === ITID) {
+		ItemInfo_default.remove();
+		return;
+	}
+	ItemInfo_default.append();
+	ItemInfo_default.uid = ITID;
+	ItemInfo_default.setItem({
+		ITID,
+		RefiningLevel: refine,
+		IsIdentified: true
+	});
+}
+/**
+* "+N name %d ea" per cost (MSI_BARTERITEM_NAME_COUNT), counted for the whole
+* cart in the purchase window
+*/
+function costLine(chunk, count) {
+	const name = DB.getItemName({
+		ITID: chunk.ITID,
+		IsIdentified: true
+	});
+	return (chunk.refine > 0 ? `+${chunk.refine} ` : "") + formatMessage(DB.getMessage(MSI$4.BARTERITEM_NAME_COUNT, "%s %d ea"), [name, count]);
+}
+function showTooltip(text, x, y) {
+	const box = showButtonTooltip(text, x, y);
+	if (box) {
+		box.style.whiteSpace = "pre";
+		showButtonTooltip(text, x, y);
+	}
+}
+function showCostTooltip(side, id, event) {
+	const entry = side === "cart" ? _cart && _cart.findEntry(id) : _cart && _cart.findItem(id);
+	if (!entry || !entry.chunks.length) return;
+	const text = entry.chunks.map((chunk) => costLine(chunk, side === "cart" ? chunk.amount * entry.value : chunk.amount)).join("\n");
+	const row = event.target.closest(".row");
+	showTooltip(text, event.clientX, row.getBoundingClientRect().top + 1);
+}
+/**
+* The buy button's tooltip: everything the cart costs, at most 30 lines, and the zeny
+*/
+function showBuyTooltip(button) {
+	if (!_cart) return;
+	const lines = _cart.chunks.slice(0, 30).map((chunk) => costLine(chunk, chunk.amount));
+	if (_cart.chunks.length > 30) lines.push("...");
+	if (_cart.total > 0) lines.push(formatMessage(DB.getMessage(MSI$4.TOTAL_NEED_MONEY, "%d"), [_cart.total]));
+	if (!lines.length) return;
+	const rect = button.getBoundingClientRect();
+	showTooltip(lines.join("\n"), rect.left, rect.top - 4 - Math.min(_cart.chunks.length, 30) * 16);
+}
+function makeDraggable(win, handle) {
+	handle.addEventListener("mousedown", (event) => {
+		if (event.button !== 0) return;
+		const dx = win.offsetLeft - event.pageX;
+		const dy = win.offsetTop - event.pageY;
+		const move = (ev) => place(win, ev.pageX + dx, ev.pageY + dy);
+		const up = () => {
+			window.removeEventListener("mousemove", move);
+			window.removeEventListener("mouseup", up, true);
+		};
+		window.addEventListener("mousemove", move);
+		window.addEventListener("mouseup", up, true);
+	});
+	handle.addEventListener("touchstart", (event) => {
+		if (event.touches.length !== 1) return;
+		const dx = win.offsetLeft - event.touches[0].pageX;
+		const dy = win.offsetTop - event.touches[0].pageY;
+		const move = (ev) => {
+			ev.preventDefault();
+			place(win, ev.touches[0].pageX + dx, ev.touches[0].pageY + dy);
+		};
+		const end = () => {
+			handle.removeEventListener("touchmove", move);
+			handle.removeEventListener("touchend", end);
+			handle.removeEventListener("touchcancel", end);
+		};
+		handle.addEventListener("touchmove", move, { passive: false });
+		handle.addEventListener("touchend", end);
+		handle.addEventListener("touchcancel", end);
+	}, { passive: false });
+}
+/**
+* UIResizer: the cart only grows down, the list also sideways
+*/
+function startResize(event, side) {
+	event.preventDefault();
+	event.stopPropagation();
+	const start = {
+		x: event.pageX,
+		y: event.pageY,
+		..._size[side]
+	};
+	const move = (ev) => {
+		let height = Math.min(Math.max(start.height + ev.pageY - start.y, MIN_SIZE), MAX_HEIGHT);
+		height = Math.floor(height / ROW_HEIGHT$1) * ROW_HEIGHT$1;
+		let width = start.width;
+		if (side === "list") width = Math.min(Math.max(start.width + ev.pageX - start.x, MIN_SIZE), MAX_WIDTH);
+		if (width !== _size[side].width || height !== _size[side].height) {
+			_size[side] = {
+				width,
+				height
+			};
+			applySize(side);
+			refresh$1();
+		}
+	};
+	const up = () => {
+		window.removeEventListener("mousemove", move);
+		window.removeEventListener("mouseup", up, true);
+	};
+	window.addEventListener("mousemove", move);
+	window.addEventListener("mouseup", up, true);
+}
+var ExpandedBarter, WINDOW_SIZE, ROW_HEIGHT$1, MIN_SIZE, MAX_HEIGHT, MAX_WIDTH, _cart, _onBuy, _selected$1, _size, ExpandedBarter_default;
+var init_ExpandedBarter = __esmMin((() => {
+	init_DBManager();
+	init_Client();
+	init_SessionStorage();
+	init_KeyEventHandler();
+	init_UIManager();
+	init_GUIComponent();
+	init_Elements();
+	init_ChatBox();
+	init_InputBox();
+	init_ItemInfo();
+	init_Inventory();
+	init_Equipment();
+	init_ButtonTooltip();
+	init_Renderer();
+	init_HtmlHelper();
+	init_NpcStoreRows();
+	init_NpcStoreDeals();
+	init_ExpandedBarterCart();
+	init_ExpandedBarter$2();
+	init_ExpandedBarter$1();
+	ExpandedBarter = new GUIComponent("ExpandedBarter", ExpandedBarter_default$1);
+	ExpandedBarter.render = () => ExpandedBarter_default$2;
+	ExpandedBarter.captureKeyEvents = true;
+	ExpandedBarter.mouseMode = GUIComponent.MouseMode.FREEZE;
+	WINDOW_SIZE = 366;
+	ROW_HEIGHT$1 = 64;
+	MIN_SIZE = 366;
+	MAX_HEIGHT = 549;
+	MAX_WIDTH = 439;
+	_cart = null;
+	_onBuy = null;
+	_selected$1 = {
+		list: 0,
+		cart: 0
+	};
+	_size = {
+		list: {
+			width: WINDOW_SIZE,
+			height: WINDOW_SIZE
+		},
+		cart: {
+			width: WINDOW_SIZE,
+			height: WINDOW_SIZE
+		}
+	};
+	ExpandedBarter.init = function init() {
+		const root = this.getRoot();
+		["list", "cart"].forEach((side) => {
+			const win = root.querySelector(`.win.${side}`);
+			const rows = win.querySelector(".rows");
+			makeDraggable(win, win.querySelector(".titlebar"));
+			win.querySelector(".resize").addEventListener("mousedown", (event) => startResize(event, side));
+			win.addEventListener("mousedown", (event) => {
+				event.stopPropagation();
+				ExpandedBarter.focus();
+			});
+			rows.addEventListener("mousedown", (event) => {
+				const row = event.target.closest(".row[data-id]");
+				if (!row || event.button !== 0) return;
+				_selected$1[side] = [...rows.querySelectorAll(".row[data-id]")].indexOf(row);
+				rows.querySelectorAll(".row").forEach((r) => r.classList.toggle("selected", r === row));
+				if (side === "list" && row.classList.contains("soldout")) {
+					event.preventDefault();
+					printMessage({ id: MSI$4.ITEM_OUT_OF_STOCK });
+				}
+			});
+			rows.addEventListener("contextmenu", (event) => {
+				const target = event.target.closest("[data-itid]");
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				if (target) showItemInfo(Number(target.dataset.itid), Number(target.dataset.refine || 0));
+			});
+			rows.addEventListener("mouseover", (event) => {
+				const icon = event.target.closest(".row[data-id] > .slot.main");
+				if (!icon) {
+					hideButtonTooltip();
+					return;
+				}
+				showCostTooltip(side, Number(icon.parentNode.dataset.id), event);
+			});
+			rows.addEventListener("mouseleave", () => hideButtonTooltip());
+			rows.addEventListener("wheel", (event) => {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				const step = Math.max(1, Math.min(3, rowCount(side) - 1));
+				const top = Math.round(rows.scrollTop / ROW_HEIGHT$1) + (event.deltaY > 0 ? step : -step);
+				rows.scrollTop = Math.max(0, top) * ROW_HEIGHT$1;
+			}, {
+				capture: true,
+				passive: false
+			});
+			rows.addEventListener("dragstart", (event) => {
+				const row = event.target.closest(".row[data-id]");
+				if (!row || side === "list" && row.classList.contains("soldout")) {
+					event.preventDefault();
+					return;
+				}
+				hideButtonTooltip();
+				const icon = row.querySelector(".slot.main .icon");
+				const match = icon && icon.style.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+				if (match) {
+					const img = new Image();
+					img.src = match[1];
+					event.dataTransfer.setDragImage(img, 12, 12);
+				}
+				event.dataTransfer.setData("Text", JSON.stringify(window._OBJ_DRAG_ = {
+					type: "item",
+					from: "ExpandedBarter",
+					side,
+					id: Number(row.dataset.id)
+				}));
+			});
+			rows.addEventListener("dragend", () => {
+				delete window._OBJ_DRAG_;
+			});
+			attachTouchDrag(rows, {
+				itemSelector: ".row[data-id]",
+				getPayload: (row) => side === "list" && row.classList.contains("soldout") ? null : {
+					type: "item",
+					from: "ExpandedBarter",
+					side,
+					id: Number(row.dataset.id)
+				},
+				createGhost: (row) => (row.querySelector(".slot.main .icon") || row).cloneNode(true)
+			});
+			win.addEventListener("dragover", (event) => {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+			});
+			win.addEventListener("drop", (event) => {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				let data;
+				try {
+					data = JSON.parse(event.dataTransfer.getData("Text"));
+				} catch (_e) {
+					return;
+				}
+				if (data.type !== "item" || data.from !== "ExpandedBarter" || data.side === side) return;
+				if (side === "cart") dropOnCart(data.id);
+				else dropOnList(data.id);
+			});
+		});
+		root.querySelector(".btn.buy").addEventListener("click", () => this.buy());
+		root.querySelector(".btn.cancel").addEventListener("click", () => this.remove());
+		const buy = root.querySelector(".btn.buy");
+		buy.addEventListener("mouseenter", () => showBuyTooltip(buy));
+		buy.addEventListener("mouseleave", () => hideButtonTooltip());
+	};
+	/**
+	* Open the shop
+	*
+	* @param {Array} itemList - ZC_NPC_EXPANDED_BARTER_MARKET_ITEMINFO items
+	* @param {function(Array<{ITID: number, index: number, count: number}>)} onBuy
+	*/
+	ExpandedBarter.open = function open(itemList, onBuy) {
+		this.remove();
+		_cart = new ExpandedBarterCart(itemList);
+		_onBuy = onBuy;
+		_selected$1.list = 0;
+		_selected$1.cart = 0;
+		this.append();
+		placeWindows(this.getRoot());
+		["list", "cart"].forEach(applySize);
+		refresh$1();
+	};
+	/**
+	* Buy (ID_OK): the checks of ::Purchase, then the cart is sent and the shop closes.
+	* A failed check closes the shop too.
+	*/
+	ExpandedBarter.buy = function buy() {
+		if (!_cart) return;
+		const message = _cart.checkPurchase(playerItems());
+		if (message) {
+			printMessage(message);
+			this.remove();
+			return;
+		}
+		const list = _cart.entries.map((entry) => ({
+			ITID: entry.ITID,
+			index: entry.id,
+			count: entry.value
+		}));
+		if (_onBuy && list.length) _onBuy(list);
+		this.remove();
+	};
+	ExpandedBarter.onRemove = function onRemove() {
+		hideButtonTooltip();
+		InputBox_default.remove();
+		_cart = null;
+		_onBuy = null;
+		ExpandedBarter.onClose();
+	};
+	/**
+	* Sends the close packet (closing the purchase window sends
+	* MM_NPC_EXPANDED_BARTER_MARKET_CLOSE)
+	*/
+	ExpandedBarter.onClose = function onClose() {};
+	ExpandedBarter.onKeyDown = function onKeyDown(event) {
+		if (event.which === KEYS.ESCAPE || event.key === "Escape") {
+			event.stopImmediatePropagation();
+			if (InputBox_default.__active) {
+				InputBox_default.remove();
+				return false;
+			}
+			this.remove();
+			return false;
+		}
+		return true;
+	};
+	ExpandedBarter_default = UIManager.addComponent(ExpandedBarter);
 }));
 // src/Engine/MapEngine/Store.js
 /**
@@ -484900,19 +485688,20 @@ function onBarterBuyList(pkt) {
 * @param {object} pkt - PACKET.ZC.NPC_EXPANDED_BARTER_MARKET_ITEMINFO
 */
 function onExpandedBarterBuyList(pkt) {
-	NpcStore_default.append();
-	NpcStore_default.setType(NpcStore_default.Type.BARTER_MARKET_EXTENDED);
-	NpcStore_default.setList(pkt.itemList);
-	NpcStore_default.onSubmit = (itemList) => {
+	ExpandedBarter_default.onClose = () => {
+		Network.sendPacket(new PACKET.CZ.NPC_EXPANDED_BARTER_MARKET_CLOSE());
+	};
+	ExpandedBarter_default.open(pkt.itemList, (itemList) => {
 		const _pkt = new PACKET.CZ.NPC_EXPANDED_BARTER_MARKET_PURCHASE();
-		const count = itemList.length;
-		for (let i = 0; i < count; ++i) _pkt.itemList.push({
-			itemId: itemList[i].ITID,
-			shopIndex: itemList[i].index,
-			amount: itemList[i].count
+		itemList.forEach((item) => {
+			_pkt.itemList.push({
+				itemId: item.ITID,
+				shopIndex: item.index,
+				amount: item.count
+			});
 		});
 		Network.sendPacket(_pkt);
-	};
+	});
 }
 /**
 * Print a deal result, cyan on success and red otherwise
@@ -485244,6 +486033,7 @@ var init_Store = __esmMin((() => {
 	init_VendingReport();
 	init_VendingShop();
 	init_VendingConfirm();
+	init_ExpandedBarter();
 	init_ChatBox();
 	init_ItemParamChange();
 	init_NpcStoreDeals();
@@ -486142,16 +486932,6 @@ function fetchFile$1(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm$1() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * Load the lua once for the client's data, again after a server switch reloads it
 *
@@ -486159,14 +486939,9 @@ async function createVm$1() {
 */
 function load$2() {
 	if (_loading$1 && _generation$2 === DB.generation) return _loading$1;
-	if (_vm$1) {
-		_vm$1.global.close();
-		_vm$1 = null;
-	}
 	const generation = DB.generation;
 	_generation$2 = generation;
 	_loading$1 = (async () => {
-		const vm = await createVm$1();
 		for (const file of FILES$1) {
 			const path = DB.LUA_PATH + file;
 			const data = await fetchFile$1(path);
@@ -486174,21 +486949,17 @@ function load$2() {
 				console.warn(`[StylingShop] ${path} not found`);
 				continue;
 			}
-			vm.mountFile(path, data);
+			lua.mountFile(path, data);
 			try {
-				await vm.doFile(path);
+				await lua.doFile(path);
 			} catch (error) {
 				console.warn(`[StylingShop] ${path}: `, error);
 			} finally {
-				vm.unmountFile(path);
+				lua.unmountFile(path);
 			}
 		}
-		if (generation !== _generation$2) {
-			vm.global.close();
-			return false;
-		}
-		_vm$1 = vm;
-		return typeof vm.global.get("StylingShop_GetSizeInTable") === "function";
+		if (generation !== _generation$2) return false;
+		return typeof lua.global.get("StylingShop_GetSizeInTable") === "function";
 	})();
 	return _loading$1;
 }
@@ -486210,10 +486981,10 @@ function jsValue(text) {
 * @returns {Array} its results (lua's nil as null), none if the lua is not there
 */
 function call$1(name, ...args) {
-	if (!_vm$1 || !/^StylingShop_\w+$/.test(name)) return [];
+	if (!lua || !/^StylingShop_\w+$/.test(name)) return [];
 	const code = `local r = {${name}(${args.map(luaValue).join(",")})} local o = {} for i = 1, table.maxn(r) do o[i] = tostring(r[i]) end return table.concat(o, "\\1")`;
 	try {
-		let text = _vm$1.doStringSync(code);
+		let text = lua.doStringSync(code);
 		if (text instanceof Uint8Array) text = new TextDecoder().decode(text);
 		return text ? String(text).split("").map(jsValue) : [];
 	} catch (error) {
@@ -486221,13 +486992,12 @@ function call$1(name, ...args) {
 		return [];
 	}
 }
-var FILES$1, _vm$1, _loading$1, _generation$2, StylingShopLua_default;
+var FILES$1, _loading$1, _generation$2, StylingShopLua_default;
 var init_StylingShopLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
-	init_preload_helper();
+	init_LuaRuntime();
 	FILES$1 = ["stylingshop/stylingshopinfo_f.lub", "stylingshop/stylingshopinfo.lub"];
-	_vm$1 = null;
 	_loading$1 = null;
 	_generation$2 = -1;
 	StylingShopLua_default = {
@@ -487909,16 +488679,6 @@ function fetchFile(path) {
 		Client.loadFile(path, (file) => resolve(file instanceof ArrayBuffer ? new Uint8Array(file) : file), () => resolve(null));
 	});
 }
-async function createVm() {
-	const wasmUrl = (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_liblua5_1(), liblua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default;
-	return (await __vitePreload(async () => {
-		const { default: __vite_default__ } = await Promise.resolve().then(() => (init_wasmoon_lua5_1(), wasmoon_lua5_1_exports));
-		return { default: __vite_default__ };
-	}, void 0, import.meta.url)).default.Lua.create({ customWasmUri: wasmUrl });
-}
 /**
 * Load the lua once for the client's data, again after a server switch reloads it
 *
@@ -487926,14 +488686,9 @@ async function createVm() {
 */
 function load$1() {
 	if (_loading && _generation$1 === DB.generation) return _loading;
-	if (_vm) {
-		_vm.global.close();
-		_vm = null;
-	}
 	const generation = DB.generation;
 	_generation$1 = generation;
 	_loading = (async () => {
-		const vm = await createVm();
 		let ran = 0;
 		for (const file of FILES) {
 			const path = DB.LUA_PATH + file;
@@ -487942,21 +488697,17 @@ function load$1() {
 				console.warn(`[DressRoom] ${path} not found`);
 				continue;
 			}
-			vm.mountFile(path, data);
+			lua.mountFile(path, data);
 			try {
-				await vm.doFile(path);
+				await lua.doFile(path);
 				ran++;
 			} catch (error) {
 				console.warn(`[DressRoom] ${path}: `, error);
 			} finally {
-				vm.unmountFile(path);
+				lua.unmountFile(path);
 			}
 		}
-		if (generation !== _generation$1) {
-			vm.global.close();
-			return false;
-		}
-		_vm = vm;
+		if (generation !== _generation$1) return false;
 		return ran > 0;
 	})();
 	return _loading;
@@ -487969,10 +488720,10 @@ function load$1() {
 * @return {Array<{name: string, value: number}>}
 */
 function readTable(name, job) {
-	if (!_vm || !/^\w+$/.test(name)) return [];
+	if (!lua || !/^\w+$/.test(name)) return [];
 	const code = `local t = ${job === void 0 ? name : `(${name} or {})[${job | 0}]`} local o = {} if type(t) == "table" then for i = 1, table.maxn(t) do local p = t[i] if type(p) ~= "table" or p[1] == nil then break end o[#o + 1] = tostring(p[1]) .. "\\2" .. tostring(p[2] or 0) end end return table.concat(o, "\\1")`;
 	try {
-		const bytes = _vm.doStringSync(code);
+		const bytes = lua.doStringSync(code);
 		const text = bytes instanceof Uint8Array ? CodepageManager.decode(bytes) : String(bytes || "");
 		if (!text) return [];
 		const table = {};
@@ -488000,15 +488751,14 @@ function lists(sex, job) {
 	const doram = DB.isDoram(job);
 	return TABS.map((tab) => filterTabEntries(readTable(tableName(tab.table, sex), tab.byJob ? job : void 0), tab, doram));
 }
-var FILES, _vm, _loading, _generation$1, DressRoomLua_default;
+var FILES, _loading, _generation$1, DressRoomLua_default;
 var init_DressRoomLua = __esmMin((() => {
 	init_Client();
 	init_DBManager();
 	init_CodepageManager();
 	init_DressRoomData();
-	init_preload_helper();
+	init_LuaRuntime();
 	FILES = ["dressroom/dress_f.lub", "dressroom/jobdresslist.lub"];
-	_vm = null;
 	_loading = null;
 	_generation$1 = -1;
 	DressRoomLua_default = {
@@ -490011,7 +490761,7 @@ var init_EntryQueueRequest = __esmMin((() => {
 	EntryQueueRequest.init = function init() {
 		const root = this.getRoot();
 		bindFrame(this, () => this.remove());
-		root.querySelector(".title").textContent = DB.getMessage(MSI$14.REQUEST_JOIN);
+		root.querySelector(".title").textContent = DB.getMessage(MSI$15.REQUEST_JOIN);
 		root.querySelector(".ok").addEventListener("click", () => this.answer(true));
 		root.querySelector(".cancel").addEventListener("click", () => this.answer(false));
 	};
@@ -490021,13 +490771,13 @@ var init_EntryQueueRequest = __esmMin((() => {
 		this._host.style.top = top + "px";
 		const current = queueState.applied;
 		setViewerText(this.getRoot().querySelector(".viewer"), [
-			current ? format$1(MSI$14.START, current.displayName) : "",
-			DB.getMessage(MSI$14.DOYOU_MOVE),
+			current ? format$1(MSI$15.START, current.displayName) : "",
+			DB.getMessage(MSI$15.DOYOU_MOVE),
 			"",
-			DB.getMessage(MSI$14.WARNINGMSG1),
-			DB.getMessage(MSI$14.WARNINGMSG1 + 1),
-			DB.getMessage(MSI$14.WARNINGMSG1 + 2),
-			DB.getMessage(MSI$14.WARNINGMSG1 + 3)
+			DB.getMessage(MSI$15.WARNINGMSG1),
+			DB.getMessage(MSI$15.WARNINGMSG1 + 1),
+			DB.getMessage(MSI$15.WARNINGMSG1 + 2),
+			DB.getMessage(MSI$15.WARNINGMSG1 + 3)
 		]);
 		_start = Date.now();
 		this.tick();
@@ -490043,7 +490793,7 @@ var init_EntryQueueRequest = __esmMin((() => {
 			this.answer(false);
 			return;
 		}
-		this.getRoot().querySelector(".countdown").textContent = format$1(MSI$14.WAITTIME_D, remaining);
+		this.getRoot().querySelector(".countdown").textContent = format$1(MSI$15.WAITTIME_D, remaining);
 	};
 	/**
 	* OK goes to the battle, cancel declines; both close the waiting window too
@@ -490131,7 +490881,7 @@ function onApplyResult(pkt) {
 		setApplied(pkt.name);
 		showStandby();
 		SoundManager.play("se_btg_request.wav");
-		queueNotice(MSI$14.MSG_REQUEST_JOINWAIT, COLOR_QUEUE);
+		queueNotice(MSI$15.MSG_REQUEST_JOINWAIT, COLOR_QUEUE);
 		return;
 	}
 	if (APPLY_ERRORS[pkt.result]) messageBox(APPLY_ERRORS[pkt.result]);
@@ -490163,22 +490913,22 @@ function onStatus(pkt) {
 function onCancelResult(pkt) {
 	switch (pkt.result) {
 		case NOTICE.CANCELLED:
-			messageBox(MSI$14.MSG_CANCEL_JOINWAIT);
+			messageBox(MSI$15.MSG_CANCEL_JOINWAIT);
 			EntryQueueStandby_default.remove();
 			queueState.ready = 0;
 			break;
 		case NOTICE.WRONG_NAME:
-			messageBox(MSI$14.MSG_WRONG_NAME);
+			messageBox(MSI$15.MSG_WRONG_NAME);
 			break;
 		case NOTICE.NOT_RANKED:
-			messageBox(MSI$14.MSG_NOTRANK);
+			messageBox(MSI$15.MSG_NOTRANK);
 			break;
 		case NOTICE.FAIL_CHOICE:
-			messageBox(MSI$14.MSG_FAIL_CHOICE);
+			messageBox(MSI$15.MSG_FAIL_CHOICE);
 			EntryQueueStandby_default.remove();
 			queueState.ready = 0;
 	}
-	queueNotice(MSI$14.MSG_CANCEL_JOIN, COLOR_CANCEL);
+	queueNotice(MSI$15.MSG_CANCEL_JOIN, COLOR_CANCEL);
 	if (!queueState.ready) forgetApplication();
 }
 /**
@@ -490187,8 +490937,8 @@ function onCancelResult(pkt) {
 * @param {object} pkt - PACKET.ZC.REPLY_ACK_ENTRY_QUEUE_ADMISSION
 */
 function onResultNotice(pkt) {
-	if (pkt.result === NOTICE.WRONG_NAME) messageBox(MSI$14.MSG_WRONG_NAME);
-	else if (pkt.result === NOTICE.NOT_RANKED) messageBox(MSI$14.MSG_NOTRANK);
+	if (pkt.result === NOTICE.WRONG_NAME) messageBox(MSI$15.MSG_WRONG_NAME);
+	else if (pkt.result === NOTICE.NOT_RANKED) messageBox(MSI$15.MSG_NOTRANK);
 }
 /**
 * OnReady: the battleground is ready, go now?
@@ -490201,7 +490951,7 @@ function onReady(pkt) {
 		if (EntryQueueRequest_default.__active || queueState.queueName !== pkt.name) return;
 		EntryQueueRequest_default.append();
 		SoundManager.play("se_btg_ready.wav");
-		queueNotice(MSI$14.MSG_DOYOU_JOIN, COLOR_QUEUE);
+		queueNotice(MSI$15.MSG_DOYOU_JOIN, COLOR_QUEUE);
 	});
 }
 /**
@@ -490261,7 +491011,7 @@ function sendCancel() {
 */
 function sendAdmissionReply(accept) {
 	EntryQueueStandby_default.remove();
-	if (accept) ChatBox_default.addText(DB.getMessage(MSI$14.WAIT_PLAYER), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.BATTLEFIELD, COLOR_WAIT);
+	if (accept) ChatBox_default.addText(DB.getMessage(MSI$15.WAIT_PLAYER), ChatBox_default.TYPE.INFO, ChatBox_default.FILTER.BATTLEFIELD, COLOR_WAIT);
 	else queueState.ready = 0;
 	if (!queueState.queueName) return;
 	const pkt = new PACKET.CZ.REPLY_LOBBY_ADMISSION();
@@ -490297,16 +491047,16 @@ var init_EntryQueue = __esmMin((() => {
 	init_EntryQueueData();
 	APPLY_ACCEPT = 1;
 	APPLY_ERRORS = {
-		2: MSI$14.MSG_FULL,
-		3: MSI$14.MSG_UNKNOWN_NAME,
-		4: MSI$14.MSG_UNKNOWN_TYPE,
-		5: MSI$14.MSG_MAXOVER,
-		6: MSI$14.MSG_JOIN_NOTLEVEL,
-		7: MSI$14.MSG_JOIN_OVERLAP,
-		8: MSI$14.MSG_RESTART,
-		9: MSI$14.MSG_JOIN_ONLYBOSS,
-		10: MSI$14.MSG_NOTJOB,
-		15: MSI$14.MSG_BUSY_PARTYMEMBER
+		2: MSI$15.MSG_FULL,
+		3: MSI$15.MSG_UNKNOWN_NAME,
+		4: MSI$15.MSG_UNKNOWN_TYPE,
+		5: MSI$15.MSG_MAXOVER,
+		6: MSI$15.MSG_JOIN_NOTLEVEL,
+		7: MSI$15.MSG_JOIN_OVERLAP,
+		8: MSI$15.MSG_RESTART,
+		9: MSI$15.MSG_JOIN_ONLYBOSS,
+		10: MSI$15.MSG_NOTJOB,
+		15: MSI$15.MSG_BUSY_PARTYMEMBER
 	};
 	NOTICE = {
 		CANCELLED: 1,
