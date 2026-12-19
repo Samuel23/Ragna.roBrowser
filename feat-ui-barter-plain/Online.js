@@ -485961,7 +485961,7 @@ function drawRows$1(rows, side, entries) {
 		const count = cart ? entry.value : entry.unlimited ? -1 : entry.value;
 		html += `<div class="${classes.join(" ")}" data-id="${entry.id}" draggable="true">`;
 		html += `<div class="selection" style="width:${width - 90}px"></div>`;
-		html += `<div class="slot main" style="left:40px;top:0" data-itid="${entry.ITID}" data-refine="${entry.refine}">`;
+		html += `<div class="slot main" style="left:40px;top:0" data-itid="${entry.ITID}" data-refine="${entry.refine}" data-location="${entry.location || 0}" data-sprite="${entry.viewSprite || 0}">`;
 		html += `<div class="icon" data-icon="${entry.ITID}" style="left:4px;top:4px"></div>`;
 		html += countHTML$1(count, 18, 19);
 		html += "</div>";
@@ -486037,7 +486037,7 @@ function loadImages$1(rows) {
 		});
 	});
 }
-function showItemInfo$1(ITID, refine) {
+function showItemInfo$1(ITID, refine, extra = {}) {
 	if (ItemInfo_default.uid === ITID) {
 		ItemInfo_default.remove();
 		return;
@@ -486047,7 +486047,8 @@ function showItemInfo$1(ITID, refine) {
 	ItemInfo_default.setItem({
 		ITID,
 		RefiningLevel: refine,
-		IsIdentified: true
+		IsIdentified: true,
+		...extra
 	});
 }
 /**
@@ -486222,7 +486223,13 @@ var init_ExpandedBarter = __esmMin((() => {
 				const target = event.target.closest("[data-itid]");
 				event.preventDefault();
 				event.stopImmediatePropagation();
-				if (target) showItemInfo$1(Number(target.dataset.itid), Number(target.dataset.refine || 0));
+				if (target) {
+					const extra = "location" in target.dataset ? {
+						location: Number(target.dataset.location),
+						wItemSpriteNumber: Number(target.dataset.sprite)
+					} : {};
+					showItemInfo$1(Number(target.dataset.itid), Number(target.dataset.refine || 0), extra);
+				}
 			});
 			rows.addEventListener("mouseover", (event) => {
 				const icon = event.target.closest(".row[data-id] > .slot.main");
@@ -486356,6 +486363,10 @@ var init_ExpandedBarter = __esmMin((() => {
 			if (InputBox_default.__active) {
 				InputBox_default.remove();
 				return false;
+			}
+			if (ItemInfo_default.__active) {
+				ItemInfo_default.onKeyDown(event);
+				if (!ItemInfo_default.__active) return false;
 			}
 			this.remove();
 			return false;
@@ -486843,7 +486854,7 @@ function loadImages(rows) {
 		});
 	});
 }
-function showItemInfo(ITID) {
+function showItemInfo(ITID, extra = {}) {
 	if (ItemInfo_default.uid === ITID) {
 		ItemInfo_default.remove();
 		return;
@@ -486852,7 +486863,8 @@ function showItemInfo(ITID) {
 	ItemInfo_default.uid = ITID;
 	ItemInfo_default.setItem({
 		ITID,
-		IsIdentified: true
+		IsIdentified: true,
+		...extra
 	});
 }
 /** "name %d ea" (MSI_BARTERITEM_NAME_COUNT) */
@@ -487028,7 +487040,11 @@ var init_Barter = __esmMin((() => {
 				const row = event.target.closest(".row[data-id]");
 				const entry = row && findEntry(side, Number(row.dataset.id));
 				if (!entry) return;
-				showItemInfo(columnAt(row, event) === 0 ? entry.ITID : entry.currency);
+				if (columnAt(row, event) === 0) showItemInfo(entry.ITID, {
+					location: entry.location,
+					wItemSpriteNumber: entry.viewSprite
+				});
+				else showItemInfo(entry.currency);
 			});
 			rows.addEventListener("mousemove", (event) => {
 				const row = event.target.closest(".row[data-id]");
@@ -487192,6 +487208,10 @@ var init_Barter = __esmMin((() => {
 			if (InputBox_default.__active) {
 				InputBox_default.remove();
 				return false;
+			}
+			if (ItemInfo_default.__active) {
+				ItemInfo_default.onKeyDown(event);
+				if (!ItemInfo_default.__active) return false;
 			}
 			this.remove();
 			return false;
