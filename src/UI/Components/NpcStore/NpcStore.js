@@ -61,12 +61,6 @@ NpcStore.mouseMode = GUIComponent.MouseMode.FREEZE;
  * @let {initialPreferences}
  */
 const initialPreferences = {
-	[NpcStore.Type.BARTER_MARKET_EXTENDED]: {
-		inputWindow: { x: 100, y: 100, height: 7, width: 350 },
-		outputWindow: { x: 100 + 350 + 10, y: 100, height: 7, width: 350 },
-		AvailableItemsWindow: { x: 100 + 280 + 10, y: 100 + 4 * 32 - 2 * 32, height: 2 },
-		PurchaseResult: { x: 100 + 280 + 10, y: 100 + 7 * 32 - 2 * 32, height: 2 }
-	},
 	DEFAULT: {
 		inputWindow: { x: 100, y: 100, height: 7, width: 280 },
 		outputWindow: { x: 100 + 280 + 10, y: 100 + 7 * 32 - 2 * 32, height: 2, width: 280 },
@@ -593,6 +587,16 @@ NpcStore.submit = function submit() {
 		return;
 	}
 
+	// Barters send a cart that isn't empty, then close at once: the close packet follows
+	// the purchase (MM_RELEASE_QUEST)
+	if (_type === NpcStore.Type.BARTER_MARKET || _type === NpcStore.Type.BARTER_MARKET_EXTENDED) {
+		if (output.length) {
+			NpcStore.onSubmit(output);
+		}
+		NpcStore.remove();
+		return;
+	}
+
 	// onSubmit returns false to keep the windows and the cart (a check failed)
 	if (NpcStore.onSubmit(output) === false) {
 		return;
@@ -848,62 +852,6 @@ function addItem(content, item) {
 			`<div class="currency_nameOverlay">${_escapeHTML(DB.getItemName(currency_item))} ${item.currencyamount} ea</div>` +
 			`</div>`;
 		content.insertAdjacentHTML('beforeend', html);
-	} else if (_type === NpcStore.Type.BARTER_MARKET_EXTENDED) {
-		let currencySlotsHTML = '';
-		let currencyOverlay = '';
-		if (item.currencyList && item.currencyList.length > 0) {
-			for (let i = 0; i < item.currencyList.length; i++) {
-				const currency = item.currencyList[i];
-				const currencyItem = DB.getItemInfo(currency.ITID);
-
-				currencySlotsHTML +=
-					`<div class="currency_slot" data-item="${currency.ITID}">` +
-					`<div class="expanded_currency_holder">` +
-					`<div class="expanded_currency_icon"></div>` +
-					`</div>` +
-					`<div class="expanded_currency_amount">${currency.amount}</div>` +
-					(currency.refine_level > 0
-						? `<div class="expanded_currency_refinelvl">+${currency.refine_level}</div>`
-						: '') +
-					`</div>`;
-
-				currencyOverlay += `${_escapeHTML(currencyItem.identifiedDisplayName)} ${currency.amount} ea<br>`;
-			}
-		}
-		const html =
-			`<div class="item expanded-barter" draggable="true" data-index="${item.index}"` +
-			` data-weight="${item.weight}"` +
-			` data-location="${item.location}"` +
-			` data-viewSprite="${item.viewSprite}">` +
-			`<div class="expanded_currency_holder">` +
-			`<div class="icon"></div>` +
-			`</div>` +
-			`<div class="amount${wideCount(item.count)}">${isFinite(item.count) ? item.count : ''}</div>` +
-			`<div class="name">${_escapeHTML(DB.getItemName(item))}</div>` +
-			`<div class="currency_section">${currencySlotsHTML}</div>` +
-			`<div class="expanded_price">${item.price}z</div>` +
-			`<div class="expanded_currency_nameOverlay">${currencyOverlay}</div>` +
-			`</div>`;
-		content.insertAdjacentHTML('beforeend', html);
-
-		if (item.currencyList && item.currencyList.length > 0) {
-			for (let i = 0; i < item.currencyList.length; i++) {
-				const currency = item.currencyList[i];
-				const currencyItem = DB.getItemInfo(currency.ITID);
-
-				Client.loadFile(
-					DB.INTERFACE_PATH + 'item/' + currencyItem.identifiedResourceName + '.bmp',
-					function (data) {
-						const icons = content.querySelectorAll(
-							`.currency_slot[data-item="${currency.ITID}"] .expanded_currency_icon`
-						);
-						icons.forEach(icon => {
-							icon.style.backgroundImage = `url(${data})`;
-						});
-					}
-				);
-			}
-		}
 	} else {
 		const html =
 			`<div class="item itemAvailable" draggable="true" data-index="${item.index}">` +
@@ -926,12 +874,6 @@ function addItem(content, item) {
 			});
 		}
 	);
-
-	Client.loadFile(DB.INTERFACE_PATH + 'basic_interface/itemwin_mid.bmp', function (data) {
-		content.querySelectorAll('.expanded_currency_holder').forEach(holder => {
-			holder.style.backgroundImage = `url(${data})`;
-		});
-	});
 
 	Client.loadFile(
 		DB.INTERFACE_PATH +
@@ -1088,7 +1030,7 @@ const transferItem = (function () {
 
 				if (expectedWeight > Session.Entity.max_weight) {
 					ChatBox.addText(DB.getMessage(56), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
-					outputItem.count -= count;
+					outputItem.count = originalCount;
 					return;
 				}
 
@@ -1161,12 +1103,14 @@ const transferItem = (function () {
 function requestMoveItem(index, fromContent, toContent, isAdding, transferAll = false) {
 	let count;
 	const item = isAdding ? _input[index] : _output[index];
-	const isStackable = !isOneEach(item.type);
+	const barter = _type === NpcStore.Type.BARTER_MARKET || _type === NpcStore.Type.BARTER_MARKET_EXTENDED;
+	// A barter also takes a cash item (type 18) one at a time
+	const isStackable = !isOneEach(item.type) && !(barter && item.type === 18);
 
 	if (isAdding) {
-		// The buy list and a vendor's list drag one: the quantity window starts at 1
+		// The buy list, a vendor's list and a barter drag one: the quantity window starts at 1
 		count =
-			_type === NpcStore.Type.BUY || _type === NpcStore.Type.VENDING_STORE
+			_type === NpcStore.Type.BUY || _type === NpcStore.Type.VENDING_STORE || barter
 				? 1
 				: isFinite(_input[index].count)
 					? _input[index].count
@@ -1193,6 +1137,11 @@ function requestMoveItem(index, fromContent, toContent, isAdding, transferAll = 
 	InputBox.onSubmitRequest = function (_count) {
 		InputBox.remove();
 		if (_count > 0) {
+			// A barter refuses more than 30000 at once (MSI_LIMIT_BUY_ITEM)
+			if (barter && isAdding && _count > MAX_PURCHASE_COUNT) {
+				ChatBox.addText(DB.getMessage(807), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+				return;
+			}
 			// UIItemDropCntWnd caps a purchase at 30000 before the cart sees it
 			if (_type === NpcStore.Type.BUY && isAdding && _count > MAX_PURCHASE_COUNT) {
 				_count = MAX_PURCHASE_COUNT;
@@ -1310,7 +1259,9 @@ function onItemSelected() {
 		(_type === NpcStore.Type.BUY ||
 			_type === NpcStore.Type.CASH_SHOP ||
 			_type === NpcStore.Type.VENDING_STORE ||
-			_type === NpcStore.Type.BUYING_STORE) &&
+			_type === NpcStore.Type.BUYING_STORE ||
+			_type === NpcStore.Type.BARTER_MARKET ||
+			_type === NpcStore.Type.BARTER_MARKET_EXTENDED) &&
 		!Session.isTouchDevice
 	) {
 		return;
