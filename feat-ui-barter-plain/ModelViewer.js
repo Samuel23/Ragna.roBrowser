@@ -485251,6 +485251,7 @@ function showItemInfo$1(ITID, refine, extra = {}) {
 		ItemInfo_default.remove();
 		return;
 	}
+	if (ItemInfo_default.__active) ItemInfo_default.remove();
 	ItemInfo_default.append();
 	ItemInfo_default.uid = ITID;
 	ItemInfo_default.setItem({
@@ -486068,6 +486069,7 @@ function showItemInfo(ITID, extra = {}) {
 		ItemInfo_default.remove();
 		return;
 	}
+	if (ItemInfo_default.__active) ItemInfo_default.remove();
 	ItemInfo_default.append();
 	ItemInfo_default.uid = ITID;
 	ItemInfo_default.setItem({
