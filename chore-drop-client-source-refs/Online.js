@@ -87661,7 +87661,7 @@ var init_VerticalFlip = __esmMin((() => {
 }));
 // src/Renderer/Map/Altitude.js
 /**
-* Möller-Trumbore, both sides (IntersectRayTriangle); only hits in front of the origin count
+* Möller-Trumbore, both sides; only hits in front of the origin count
 *
 * @return {boolean}
 */
@@ -87844,7 +87844,7 @@ var init_Altitude = __esmMin((() => {
 		/**
 		* The cell the ray hits first, as the client picks it:
 		* each cell is two triangles over its corner heights, split from its top right to its bottom left corner,
-		* tested both sides (IntersectRayTriangle). The cells are walked along the ray, so the first hit is the
+		* tested both sides. The cells are walked along the ray, so the first hit is the
 		* nearest.
 		*
 		* @param {vec3} origin ray origin, world units
@@ -112272,7 +112272,7 @@ function isHelmRobe(robe) {
 	return call$2(state$2.isHelmRobe, state$2.helmCache, robe, [robe], false);
 }
 /**
-* Where the robe goes this frame, as the client's SpriteLayerRenderer puts it
+* Where the robe goes this frame, as the client's sprite layering puts it
 *
 * @returns {string|null} 'none', 'first', 'afterBody', 'last', or null without the lua
 */
@@ -113092,7 +113092,7 @@ async function load$5(files = FILES$3) {
 	return loaded;
 }
 /**
-* IsChampion
+* Whether the job is listed (a champion monster)
 *
 * @param {number} job
 * @returns {boolean}
@@ -147339,7 +147339,7 @@ var init_SelectPackageItemTable = __esmMin((() => {
 		},
 		/**
 		* @param {number} itemId
-		* @return {PackageTab[]}
+		* @return {PackageBoxTab[]}
 		*/
 		get(itemId) {
 			return _packages$1.get(itemId) || [];
@@ -163696,7 +163696,7 @@ function searchStoreItemSize(second) {
 	return 88 + idSize + 1 + 4 + 2 + 1 + idSize * 4 + options + (second ? 1 : 0);
 }
 /**
-* The tag and rune of 0x0bce, 0x0bd0, 0x0bd2 and 0x0bd6 (RuneItemPacket, RuneSetEquipPacket)
+* The tag and rune of 0x0bce, 0x0bd0, 0x0bd2 and 0x0bd6
 *
 * @param {number} id - packet id
 * @param {string} name
@@ -163718,7 +163718,7 @@ function runeRequest(id, name) {
 	return Packet;
 }
 /**
-* The list header the client reads (RuneListPacket): a byte, the tag, the
+* The list header the client reads: a byte, the tag, the
 * count; the count is taken from the length when the two disagree
 *
 * @param {object} fp
@@ -214109,7 +214109,7 @@ var init_History = __esmMin((() => {
 }));
 // src/DB/TipBox/TipBoxManager.js
 /**
-* TipBoxEntry
+* An empty tip
 *
 * @return {object}
 */
@@ -214145,7 +214145,7 @@ function loadFile$5(path) {
 	return new Promise((resolve, reject) => Client.loadFile(path, resolve, reject));
 }
 /**
-* A title up to its '#' (TrimAt)
+* A title up to its '#'
 *
 * @param {string} title
 * @return {string}
@@ -214428,7 +214428,7 @@ var init_TipBoxManager = __esmMin((() => {
 		return this.results.length > 0;
 	};
 	/**
-	* Sub7ACF50: the image centred in cell 1-9 of a 3x3 grid over the image
+	* The image centred in cell 1-9 of a 3x3 grid over the image
 	* area, scaled by imageScalePercent. An interface bitmap is clipped at the
 	* area's left and top; a sprite is moved back inside its right and bottom.
 	*
@@ -214531,7 +214531,7 @@ function createTipTag(id) {
 	return `<ITEML>${TIP_TAG_HEAD}${tipTagNumber(id)}${TIP_TAG_TAIL}</ITEML>`;
 }
 /**
-* The tip a chat link names (ItemLinkMessageId), or null when it is not a
+* The tip a chat link names, or null when it is not a
 * tip tag
 *
 * @param {string} link - <ITEML>...</ITEML>
@@ -225300,7 +225300,7 @@ function directionAngle(direction) {
 	return Math.atan2(dy, dx) - Math.PI / 2;
 }
 /**
-* The cells DrawRoute marks: every second route point from the start, each with the direction of
+* The cells the route drawing marks: every second route point from the start, each with the direction of
 * the step that leaves it (the last point is the destination, drawn apart)
 *
 * @param {Array<{x:number, y:number, isWarp?:boolean}>} path route from the cell it was built from
@@ -225323,7 +225323,7 @@ function routeMarks(path) {
 	return marks;
 }
 /**
-* DrawRoute only draws what lies less than 10 cells from the player on both axes
+* The route is drawn only where it lies less than 10 cells from the player on both axes
 *
 * @param {{x:number, y:number}} cell
 * @param {{x:number, y:number}} player
@@ -225847,7 +225847,7 @@ var init_Navigation$2 = __esmMin((() => {
 // src/UI/Components/Navigation/Navigation.css?raw
 var Navigation_default$1;
 var init_Navigation$1 = __esmMin((() => {
-	Navigation_default$1 = "/*\r\n * The navigation window: 272x338, or 134x61 minimized.\r\n * Positions are those of the layouts with and without details,\r\n * drawing is the paint's, measured against Ragexe 2026-02-19.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 200px;\r\n	left: 200px;\r\n}\r\n\r\n.Navigation {\r\n	position: relative;\r\n	width: 272px;\r\n	height: 338px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	z-index: 50;\r\n}\r\n\r\n.Navigation > *,\r\n.Navigation .route-view > *,\r\n.Navigation .search-view > *,\r\n.Navigation .mini > * {\r\n	position: absolute;\r\n}\r\n\r\n/* ui-button and ui-image draw their bitmap at the top left */\r\n.Navigation ui-button {\r\n	display: block;\r\n	background-repeat: no-repeat;\r\n	background-color: transparent;\r\n	border: none;\r\n	padding: 0;\r\n}\r\n\r\n/* Title bar: titlebar_left, titlebar_mid tiled, titlebar_right, sys_base at (3, 3) */\r\n.Navigation .titlebar {\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 17px;\r\n}\r\n.Navigation .titlebar > * {\r\n	position: absolute;\r\n}\r\n.Navigation .titlebar .piece {\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n.Navigation .titlebar .left {\r\n	left: 0;\r\n}\r\n.Navigation .titlebar .mid {\r\n	left: 12px;\r\n	width: 248px;\r\n}\r\n.Navigation .titlebar .right {\r\n	left: 260px;\r\n}\r\n.Navigation .titlebar .base {\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n.Navigation .titlebar .title {\r\n	left: 18px;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* help (width - 42, 3), minimize (width - 28, 3), close (width - 14, 3) */\r\n.Navigation .titlebar .help {\r\n	left: 230px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.Navigation .titlebar .minimize {\r\n	left: 244px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.Navigation .titlebar .close {\r\n	left: 258px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n\r\n/* Panel background: white with a 0xCECECE rim */\r\n.Navigation .panel {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 272px;\r\n	height: 321px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n}\r\n/* FillRegion(0, 0x2b, 0x110, 1, 0xCCCCCC) */\r\n.Navigation .search-line {\r\n	left: 0;\r\n	top: 43px;\r\n	width: 272px;\r\n	height: 1px;\r\n	background-color: #cecece;\r\n}\r\n/* bg_down at (0, height - 0x18) */\r\n.Navigation .bottom {\r\n	left: 0;\r\n	top: 314px;\r\n	width: 272px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The search row */\r\n.Navigation .back-button {\r\n	left: 4px;\r\n	top: 21px;\r\n	width: 22px;\r\n	height: 18px;\r\n}\r\n.Navigation .search-edit {\r\n	left: 94px;\r\n	top: 21px;\r\n	width: 113px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .search-input {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 2px;\r\n	width: 106px;\r\n	height: 14px;\r\n	padding: 0;\r\n	margin: 0;\r\n	border: none;\r\n	outline: none;\r\n	background: transparent;\r\n	font: inherit;\r\n	color: black;\r\n}\r\n.Navigation .search-button {\r\n	left: 207px;\r\n	top: 21px;\r\n	width: 24px;\r\n	height: 18px;\r\n}\r\n.Navigation .data-button {\r\n	left: 236px;\r\n	top: 21px;\r\n	width: 30px;\r\n	height: 18px;\r\n}\r\n\r\n/* Bitmap combo box 61x18: bg_combo, the label at (2, 3), dropdown_on at the right */\r\n.Navigation .search-type {\r\n	left: 29px;\r\n	top: 21px;\r\n	width: 61px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .search-type > * {\r\n	position: absolute;\r\n}\r\n.Navigation .combo-label {\r\n	left: 2px;\r\n	top: 0;\r\n	width: 41px;\r\n	height: 18px;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .combo-button {\r\n	left: 43px;\r\n	top: 0;\r\n	width: 18px;\r\n	height: 18px;\r\n}\r\n/* The combo box: 61x67 under the box, 16px rows, the row under the mouse 0x739CEF */\r\n.Navigation .combo-list {\r\n	display: none;\r\n	left: 0;\r\n	top: 18px;\r\n	width: 61px;\r\n	height: 67px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #d6d6d6;\r\n	border-radius: 3px;\r\n	z-index: 2;\r\n}\r\n.Navigation .search-type.open .combo-list {\r\n	display: block;\r\n}\r\n.Navigation .combo-row {\r\n	position: absolute;\r\n	left: 2px;\r\n	width: 55px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	padding-left: 1px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n.Navigation .combo-row.hover {\r\n	background-color: #739cef;\r\n}\r\n\r\n/* Route view: FillRegion(1, 0x2c, 0x10e, 0x10e), the map at (3, 0x2e), 0x10a */\r\n.Navigation .route-view,\r\n.Navigation .search-view {\r\n	display: none;\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 338px;\r\n	pointer-events: none;\r\n}\r\n.Navigation .route-view > *,\r\n.Navigation .search-view > * {\r\n	pointer-events: auto;\r\n}\r\n.Navigation.route-mode .route-view,\r\n.Navigation.search-mode .search-view {\r\n	display: block;\r\n}\r\n.Navigation .map-frame {\r\n	left: 1px;\r\n	top: 44px;\r\n	width: 270px;\r\n	height: 270px;\r\n	background-color: #cecece;\r\n}\r\n.Navigation .map-display {\r\n	left: 3px;\r\n	top: 46px;\r\n	width: 266px;\r\n	height: 266px;\r\n	background-color: black;\r\n}\r\n/* The route's dots and the icons go over the texts */\r\n.Navigation .route-view .route-overlay {\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 338px;\r\n	pointer-events: none;\r\n}\r\n.Navigation .map-display canvas {\r\n	display: block;\r\n	width: 266px;\r\n	height: 266px;\r\n}\r\n/* Text at (10, 0x30 / 0x44 / height - 0x2a), 12, white, bold */\r\n.Navigation .route-label {\r\n	left: 10px;\r\n	width: 258px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	color: white;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n.Navigation .destination-title {\r\n	top: 48px;\r\n}\r\n.Navigation .destination-text {\r\n	top: 68px;\r\n}\r\n.Navigation .route-text {\r\n	top: 296px;\r\n}\r\n\r\n/* Search view: the lines at x 0x8a and y 0xf2, bg_dot at (5, 0x2e) */\r\n.Navigation .divider {\r\n	left: 138px;\r\n	top: 44px;\r\n	width: 1px;\r\n	height: 270px;\r\n	background-color: #cecece;\r\n}\r\n.Navigation .search-dot {\r\n	left: 5px;\r\n	top: 46px;\r\n	width: 14px;\r\n	height: 14px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* Text 100x20 at (20, 48) */\r\n.Navigation .summary {\r\n	left: 20px;\r\n	top: 48px;\r\n	width: 116px;\r\n	height: 20px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n}\r\n\r\n/*\r\n * The search list: 16px rows, the icon at (3, top) and the text 11px\r\n * right of it, the last column 0xDEDEEB, the chosen row 0xCEDEFF.\r\n */\r\n.Navigation .navi-list {\r\n	box-sizing: border-box;\r\n	border-right: 1px solid #dedeef;\r\n	overflow: hidden;\r\n}\r\n/* The scroll bar (NaviScrollBar.js), over the list's last 7 columns */\r\n.Navigation .navi-scrollbar {\r\n	z-index: 1;\r\n}\r\n.Navigation .road-list {\r\n	left: 1px;\r\n	top: 70px;\r\n	width: 138px;\r\n	height: 244px;\r\n	background-color: white;\r\n}\r\n.Navigation .search-list {\r\n	left: 139px;\r\n	top: 166px;\r\n	width: 132px;\r\n	height: 80px;\r\n	background-color: #f7f7ff;\r\n}\r\n.Navigation .navi-list .row {\r\n	position: relative;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	padding-left: 14px;\r\n	white-space: pre;\r\n	overflow: hidden;\r\n}\r\n.Navigation .navi-list .row.selected {\r\n	background: linear-gradient(to bottom, #cedeff 15px, transparent 15px);\r\n}\r\n.Navigation .navi-list .row .icon {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The chosen entry: its sprite on Anibackground at (0x93, 0x2d), its map, its lines */\r\n.Navigation .preview {\r\n	left: 139px;\r\n	top: 44px;\r\n	width: 132px;\r\n	height: 122px;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .preview > * {\r\n	position: absolute;\r\n}\r\n.Navigation .preview-sprite {\r\n	display: none;\r\n	left: 8px;\r\n	top: 1px;\r\n	width: 116px;\r\n	height: 116px;\r\n}\r\n.Navigation .preview-map {\r\n	display: none;\r\n}\r\n.Navigation .preview.object .preview-sprite,\r\n.Navigation .preview.has-map .preview-map {\r\n	display: block;\r\n}\r\n/* The text at (x + 1, y + 1) in its colour, under the text at (x, y) in the shadow colour */\r\n.Navigation .preview-line {\r\n	white-space: nowrap;\r\n	line-height: 16px;\r\n	color: #546bcb;\r\n	text-shadow: 1px 1px #dcdcdc;\r\n}\r\n.Navigation .preview-line.boss {\r\n	color: #ff0000;\r\n	text-shadow: 1px 1px #c8c8c8;\r\n}\r\n\r\n/* The check box: checkbox_1 / checkbox_0, the text right of it */\r\n.Navigation .check {\r\n	height: 12px;\r\n	width: 110px;\r\n	cursor: pointer;\r\n}\r\n.Navigation .check .box {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 1px;\r\n	width: 10px;\r\n	height: 10px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .check .label {\r\n	position: absolute;\r\n	left: 14px;\r\n	top: 0;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n}\r\n.Navigation .filter-check {\r\n	left: 146px;\r\n	top: 247px;\r\n}\r\n.Navigation .share-button {\r\n	left: 145px;\r\n	top: 263px;\r\n	width: 58px;\r\n	height: 20px;\r\n}\r\n.Navigation .find-button {\r\n	left: 207px;\r\n	top: 263px;\r\n	width: 58px;\r\n	height: 20px;\r\n}\r\n.Navigation .move-button {\r\n	left: 145px;\r\n	top: 288px;\r\n	width: 120px;\r\n	height: 20px;\r\n}\r\n\r\n/* The bottom row */\r\n.Navigation .minimize-check {\r\n	left: 9px;\r\n	top: 321px;\r\n}\r\n.Navigation .roadlist-button {\r\n	left: 203px;\r\n	top: 317px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n.Navigation .roadicon-button {\r\n	left: 237px;\r\n	top: 317px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n\r\n/*\r\n * Minimized (expandedMap): 134x61 at alpha 0xAA, DrawFilledRoundedOutline\r\n * (0, 0, 0x86, 0x3d, white) and (1, 0x11, 0x84, 0x2b, black), the title at\r\n * (3, 3), ico_destination at (2, 0x12), the texts at (5, 0x15) and (5, 0x28)\r\n * in white bold; maximize (width - 32, 2) and close (width - 15, 2).\r\n */\r\n.Navigation .mini {\r\n	display: none;\r\n	left: 0;\r\n	top: 0;\r\n	width: 134px;\r\n	height: 61px;\r\n}\r\n.Navigation.mini-mode {\r\n	width: 134px;\r\n	height: 61px;\r\n	opacity: 0.667;\r\n}\r\n.Navigation.mini-mode > * {\r\n	display: none;\r\n}\r\n.Navigation.mini-mode > .mini {\r\n	display: block;\r\n}\r\n.Navigation .mini-frame {\r\n	left: 0;\r\n	top: 0;\r\n	width: 134px;\r\n	height: 61px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #9c9c9c;\r\n	border-radius: 3px;\r\n}\r\n.Navigation .mini-box {\r\n	left: 1px;\r\n	top: 17px;\r\n	width: 132px;\r\n	height: 43px;\r\n	background-color: black;\r\n	border-radius: 3px;\r\n}\r\n.Navigation .mini-title {\r\n	left: 3px;\r\n	top: 0;\r\n	height: 17px;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n.Navigation .mini-icon {\r\n	display: none;\r\n	left: 2px;\r\n	top: 18px;\r\n	width: 16px;\r\n	height: 23px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .mini.has-route .mini-icon {\r\n	display: block;\r\n}\r\n.Navigation .mini-text {\r\n	left: 5px;\r\n	width: 126px;\r\n	line-height: 16px;\r\n	color: white;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .mini-current {\r\n	top: 21px;\r\n}\r\n.Navigation .mini-target {\r\n	top: 40px;\r\n}\r\n.Navigation .maximize-button {\r\n	left: 102px;\r\n	top: 2px;\r\n	width: 14px;\r\n	height: 14px;\r\n}\r\n.Navigation .mini-close {\r\n	left: 119px;\r\n	top: 2px;\r\n	width: 14px;\r\n	height: 14px;\r\n}\r\n.Navigation .move-button.disabled {\r\n	pointer-events: none;\r\n}\r\n";
+	Navigation_default$1 = "/*\r\n * The navigation window: 272x338, or 134x61 minimized.\r\n * Positions are those of the layouts with and without details,\r\n * drawing is the paint's, measured against Ragexe 2026-02-19.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 200px;\r\n	left: 200px;\r\n}\r\n\r\n.Navigation {\r\n	position: relative;\r\n	width: 272px;\r\n	height: 338px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	z-index: 50;\r\n}\r\n\r\n.Navigation > *,\r\n.Navigation .route-view > *,\r\n.Navigation .search-view > *,\r\n.Navigation .mini > * {\r\n	position: absolute;\r\n}\r\n\r\n/* ui-button and ui-image draw their bitmap at the top left */\r\n.Navigation ui-button {\r\n	display: block;\r\n	background-repeat: no-repeat;\r\n	background-color: transparent;\r\n	border: none;\r\n	padding: 0;\r\n}\r\n\r\n/* Title bar: titlebar_left, titlebar_mid tiled, titlebar_right, sys_base at (3, 3) */\r\n.Navigation .titlebar {\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 17px;\r\n}\r\n.Navigation .titlebar > * {\r\n	position: absolute;\r\n}\r\n.Navigation .titlebar .piece {\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n.Navigation .titlebar .left {\r\n	left: 0;\r\n}\r\n.Navigation .titlebar .mid {\r\n	left: 12px;\r\n	width: 248px;\r\n}\r\n.Navigation .titlebar .right {\r\n	left: 260px;\r\n}\r\n.Navigation .titlebar .base {\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n.Navigation .titlebar .title {\r\n	left: 18px;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* help (width - 42, 3), minimize (width - 28, 3), close (width - 14, 3) */\r\n.Navigation .titlebar .help {\r\n	left: 230px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.Navigation .titlebar .minimize {\r\n	left: 244px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.Navigation .titlebar .close {\r\n	left: 258px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n\r\n/* Panel background: white with a 0xCECECE rim */\r\n.Navigation .panel {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 272px;\r\n	height: 321px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n}\r\n/* a 0x110 by 1 line at (0, 0x2b), 0xCCCCCC */\r\n.Navigation .search-line {\r\n	left: 0;\r\n	top: 43px;\r\n	width: 272px;\r\n	height: 1px;\r\n	background-color: #cecece;\r\n}\r\n/* bg_down at (0, height - 0x18) */\r\n.Navigation .bottom {\r\n	left: 0;\r\n	top: 314px;\r\n	width: 272px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The search row */\r\n.Navigation .back-button {\r\n	left: 4px;\r\n	top: 21px;\r\n	width: 22px;\r\n	height: 18px;\r\n}\r\n.Navigation .search-edit {\r\n	left: 94px;\r\n	top: 21px;\r\n	width: 113px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .search-input {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 2px;\r\n	width: 106px;\r\n	height: 14px;\r\n	padding: 0;\r\n	margin: 0;\r\n	border: none;\r\n	outline: none;\r\n	background: transparent;\r\n	font: inherit;\r\n	color: black;\r\n}\r\n.Navigation .search-button {\r\n	left: 207px;\r\n	top: 21px;\r\n	width: 24px;\r\n	height: 18px;\r\n}\r\n.Navigation .data-button {\r\n	left: 236px;\r\n	top: 21px;\r\n	width: 30px;\r\n	height: 18px;\r\n}\r\n\r\n/* Bitmap combo box 61x18: bg_combo, the label at (2, 3), dropdown_on at the right */\r\n.Navigation .search-type {\r\n	left: 29px;\r\n	top: 21px;\r\n	width: 61px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .search-type > * {\r\n	position: absolute;\r\n}\r\n.Navigation .combo-label {\r\n	left: 2px;\r\n	top: 0;\r\n	width: 41px;\r\n	height: 18px;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .combo-button {\r\n	left: 43px;\r\n	top: 0;\r\n	width: 18px;\r\n	height: 18px;\r\n}\r\n/* The combo box: 61x67 under the box, 16px rows, the row under the mouse 0x739CEF */\r\n.Navigation .combo-list {\r\n	display: none;\r\n	left: 0;\r\n	top: 18px;\r\n	width: 61px;\r\n	height: 67px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #d6d6d6;\r\n	border-radius: 3px;\r\n	z-index: 2;\r\n}\r\n.Navigation .search-type.open .combo-list {\r\n	display: block;\r\n}\r\n.Navigation .combo-row {\r\n	position: absolute;\r\n	left: 2px;\r\n	width: 55px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	padding-left: 1px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n.Navigation .combo-row.hover {\r\n	background-color: #739cef;\r\n}\r\n\r\n/* Route view: a 0x10e by 0x10e fill at (1, 0x2c), the map at (3, 0x2e), 0x10a */\r\n.Navigation .route-view,\r\n.Navigation .search-view {\r\n	display: none;\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 338px;\r\n	pointer-events: none;\r\n}\r\n.Navigation .route-view > *,\r\n.Navigation .search-view > * {\r\n	pointer-events: auto;\r\n}\r\n.Navigation.route-mode .route-view,\r\n.Navigation.search-mode .search-view {\r\n	display: block;\r\n}\r\n.Navigation .map-frame {\r\n	left: 1px;\r\n	top: 44px;\r\n	width: 270px;\r\n	height: 270px;\r\n	background-color: #cecece;\r\n}\r\n.Navigation .map-display {\r\n	left: 3px;\r\n	top: 46px;\r\n	width: 266px;\r\n	height: 266px;\r\n	background-color: black;\r\n}\r\n/* The route's dots and the icons go over the texts */\r\n.Navigation .route-view .route-overlay {\r\n	left: 0;\r\n	top: 0;\r\n	width: 272px;\r\n	height: 338px;\r\n	pointer-events: none;\r\n}\r\n.Navigation .map-display canvas {\r\n	display: block;\r\n	width: 266px;\r\n	height: 266px;\r\n}\r\n/* Text at (10, 0x30 / 0x44 / height - 0x2a), 12, white, bold */\r\n.Navigation .route-label {\r\n	left: 10px;\r\n	width: 258px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	color: white;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n.Navigation .destination-title {\r\n	top: 48px;\r\n}\r\n.Navigation .destination-text {\r\n	top: 68px;\r\n}\r\n.Navigation .route-text {\r\n	top: 296px;\r\n}\r\n\r\n/* Search view: the lines at x 0x8a and y 0xf2, bg_dot at (5, 0x2e) */\r\n.Navigation .divider {\r\n	left: 138px;\r\n	top: 44px;\r\n	width: 1px;\r\n	height: 270px;\r\n	background-color: #cecece;\r\n}\r\n.Navigation .search-dot {\r\n	left: 5px;\r\n	top: 46px;\r\n	width: 14px;\r\n	height: 14px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* Text 100x20 at (20, 48) */\r\n.Navigation .summary {\r\n	left: 20px;\r\n	top: 48px;\r\n	width: 116px;\r\n	height: 20px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n}\r\n\r\n/*\r\n * The search list: 16px rows, the icon at (3, top) and the text 11px\r\n * right of it, the last column 0xDEDEEB, the chosen row 0xCEDEFF.\r\n */\r\n.Navigation .navi-list {\r\n	box-sizing: border-box;\r\n	border-right: 1px solid #dedeef;\r\n	overflow: hidden;\r\n}\r\n/* The scroll bar (NaviScrollBar.js), over the list's last 7 columns */\r\n.Navigation .navi-scrollbar {\r\n	z-index: 1;\r\n}\r\n.Navigation .road-list {\r\n	left: 1px;\r\n	top: 70px;\r\n	width: 138px;\r\n	height: 244px;\r\n	background-color: white;\r\n}\r\n.Navigation .search-list {\r\n	left: 139px;\r\n	top: 166px;\r\n	width: 132px;\r\n	height: 80px;\r\n	background-color: #f7f7ff;\r\n}\r\n.Navigation .navi-list .row {\r\n	position: relative;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	padding-left: 14px;\r\n	white-space: pre;\r\n	overflow: hidden;\r\n}\r\n.Navigation .navi-list .row.selected {\r\n	background: linear-gradient(to bottom, #cedeff 15px, transparent 15px);\r\n}\r\n.Navigation .navi-list .row .icon {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The chosen entry: its sprite on Anibackground at (0x93, 0x2d), its map, its lines */\r\n.Navigation .preview {\r\n	left: 139px;\r\n	top: 44px;\r\n	width: 132px;\r\n	height: 122px;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .preview > * {\r\n	position: absolute;\r\n}\r\n.Navigation .preview-sprite {\r\n	display: none;\r\n	left: 8px;\r\n	top: 1px;\r\n	width: 116px;\r\n	height: 116px;\r\n}\r\n.Navigation .preview-map {\r\n	display: none;\r\n}\r\n.Navigation .preview.object .preview-sprite,\r\n.Navigation .preview.has-map .preview-map {\r\n	display: block;\r\n}\r\n/* The text at (x + 1, y + 1) in its colour, under the text at (x, y) in the shadow colour */\r\n.Navigation .preview-line {\r\n	white-space: nowrap;\r\n	line-height: 16px;\r\n	color: #546bcb;\r\n	text-shadow: 1px 1px #dcdcdc;\r\n}\r\n.Navigation .preview-line.boss {\r\n	color: #ff0000;\r\n	text-shadow: 1px 1px #c8c8c8;\r\n}\r\n\r\n/* The check box: checkbox_1 / checkbox_0, the text right of it */\r\n.Navigation .check {\r\n	height: 12px;\r\n	width: 110px;\r\n	cursor: pointer;\r\n}\r\n.Navigation .check .box {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 1px;\r\n	width: 10px;\r\n	height: 10px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .check .label {\r\n	position: absolute;\r\n	left: 14px;\r\n	top: 0;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n}\r\n.Navigation .filter-check {\r\n	left: 146px;\r\n	top: 247px;\r\n}\r\n.Navigation .share-button {\r\n	left: 145px;\r\n	top: 263px;\r\n	width: 58px;\r\n	height: 20px;\r\n}\r\n.Navigation .find-button {\r\n	left: 207px;\r\n	top: 263px;\r\n	width: 58px;\r\n	height: 20px;\r\n}\r\n.Navigation .move-button {\r\n	left: 145px;\r\n	top: 288px;\r\n	width: 120px;\r\n	height: 20px;\r\n}\r\n\r\n/* The bottom row */\r\n.Navigation .minimize-check {\r\n	left: 9px;\r\n	top: 321px;\r\n}\r\n.Navigation .roadlist-button {\r\n	left: 203px;\r\n	top: 317px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n.Navigation .roadicon-button {\r\n	left: 237px;\r\n	top: 317px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n\r\n/*\r\n * Minimized (expandedMap): 134x61 at alpha 0xAA, filled rounded boxes\r\n * (0, 0, 0x86, 0x3d, white) and (1, 0x11, 0x84, 0x2b, black), the title at\r\n * (3, 3), ico_destination at (2, 0x12), the texts at (5, 0x15) and (5, 0x28)\r\n * in white bold; maximize (width - 32, 2) and close (width - 15, 2).\r\n */\r\n.Navigation .mini {\r\n	display: none;\r\n	left: 0;\r\n	top: 0;\r\n	width: 134px;\r\n	height: 61px;\r\n}\r\n.Navigation.mini-mode {\r\n	width: 134px;\r\n	height: 61px;\r\n	opacity: 0.667;\r\n}\r\n.Navigation.mini-mode > * {\r\n	display: none;\r\n}\r\n.Navigation.mini-mode > .mini {\r\n	display: block;\r\n}\r\n.Navigation .mini-frame {\r\n	left: 0;\r\n	top: 0;\r\n	width: 134px;\r\n	height: 61px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #9c9c9c;\r\n	border-radius: 3px;\r\n}\r\n.Navigation .mini-box {\r\n	left: 1px;\r\n	top: 17px;\r\n	width: 132px;\r\n	height: 43px;\r\n	background-color: black;\r\n	border-radius: 3px;\r\n}\r\n.Navigation .mini-title {\r\n	left: 3px;\r\n	top: 0;\r\n	height: 17px;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n.Navigation .mini-icon {\r\n	display: none;\r\n	left: 2px;\r\n	top: 18px;\r\n	width: 16px;\r\n	height: 23px;\r\n	background-repeat: no-repeat;\r\n}\r\n.Navigation .mini.has-route .mini-icon {\r\n	display: block;\r\n}\r\n.Navigation .mini-text {\r\n	left: 5px;\r\n	width: 126px;\r\n	line-height: 16px;\r\n	color: white;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n.Navigation .mini-current {\r\n	top: 21px;\r\n}\r\n.Navigation .mini-target {\r\n	top: 40px;\r\n}\r\n.Navigation .maximize-button {\r\n	left: 102px;\r\n	top: 2px;\r\n	width: 14px;\r\n	height: 14px;\r\n}\r\n.Navigation .mini-close {\r\n	left: 119px;\r\n	top: 2px;\r\n	width: 14px;\r\n	height: 14px;\r\n}\r\n.Navigation .move-button.disabled {\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/Navigation/MapPathFinder.js
 function normalizeMapName$1(mapName) {
@@ -226541,7 +226541,7 @@ var init_NavigationRouteState = __esmMin((() => {
 }));
 // src/UI/Components/Navigation/NavigationSubWindows.js
 /**
-* WrapRichText for text without colour codes or item tags: cut a line once it
+* The client's wrap, for text without colour codes or item tags: cut a line once it
 * reaches `width` characters, after the last run of spaces (which stays on
 * the line), or where it is when the line has no space. A bracketed group
 * that would reach the limit goes to the next line whole.
@@ -226611,7 +226611,7 @@ function helpLines(message) {
 * The route list's rows, as the window writes them:
 * every link of the route as "map (x y)", the first with the start icon,
 * then the destination, with its cell when it has one. A map (or a monster's map)
-* has none: its destination cell is -1 -1 (RouteToSavedTarget), whatever point
+* has none: its destination cell is -1 -1, whatever point
 * the route was drawn to (route.mapOnly).
 *
 * roBrowser's route (NavigationRouteState) lists the links to take, each on
@@ -226763,7 +226763,7 @@ var init_NavigationHelp$2 = __esmMin((() => {
 // src/UI/Components/NavigationHelp/NavigationHelp.css?raw
 var NavigationHelp_default$1;
 var init_NavigationHelp$1 = __esmMin((() => {
-	NavigationHelp_default$1 = "/*\r\n * The navigation help window: 310x200, panel background (white, a 0xCECECE rim)\r\n * under the title bar, and a text viewer at (5, 22), 300x173.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationHelp {\r\n	position: relative;\r\n	width: 310px;\r\n	height: 200px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationHelp .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 310px;\r\n	height: 17px;\r\n}\r\n/* Title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationHelp .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationHelp .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationHelp .titlebar .mid {\r\n	left: 12px;\r\n	width: 286px;\r\n}\r\n#NavigationHelp .titlebar .right {\r\n	left: 298px;\r\n}\r\n/* The title bar: sys_base at (3, 3) */\r\n#NavigationHelp .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* AddCloseButton at (width - 14, 3) */\r\n#NavigationHelp .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 296px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#NavigationHelp .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 270px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#NavigationHelp .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 310px;\r\n	height: 183px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n}\r\n\r\n/*\r\n * Text viewer paint: the lines at (3, row * 18 + 4), GDI cells whose\r\n * capitals start 3px lower; a CSS 18px line puts them 1px lower still.\r\n * It scrolls by rows and draws only the 9 whole rows that fit.\r\n */\r\n#NavigationHelp .viewer {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 22px;\r\n	width: 300px;\r\n	height: 173px;\r\n	box-sizing: border-box;\r\n	padding: 3px 0 0 3px;\r\n	scroll-padding-top: 3px;\r\n	scroll-snap-type: y mandatory;\r\n	background-color: #f7f7f7;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#NavigationHelp .viewer .line {\r\n	height: 18px;\r\n	line-height: 18px;\r\n	white-space: pre;\r\n	scroll-snap-align: start;\r\n}\r\n/* What is left under the 9th row, left of the scroll bar */\r\n#NavigationHelp .viewer-foot {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 187px;\r\n	width: 288px;\r\n	height: 8px;\r\n	background-color: #f7f7f7;\r\n	pointer-events: none;\r\n}\r\n";
+	NavigationHelp_default$1 = "/*\r\n * The navigation help window: 310x200, panel background (white, a 0xCECECE rim)\r\n * under the title bar, and a text viewer at (5, 22), 300x173.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationHelp {\r\n	position: relative;\r\n	width: 310px;\r\n	height: 200px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationHelp .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 310px;\r\n	height: 17px;\r\n}\r\n/* Title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationHelp .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationHelp .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationHelp .titlebar .mid {\r\n	left: 12px;\r\n	width: 286px;\r\n}\r\n#NavigationHelp .titlebar .right {\r\n	left: 298px;\r\n}\r\n/* The title bar: sys_base at (3, 3) */\r\n#NavigationHelp .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* the close button at (width - 14, 3) */\r\n#NavigationHelp .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 296px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#NavigationHelp .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 270px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#NavigationHelp .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 310px;\r\n	height: 183px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n}\r\n\r\n/*\r\n * Text viewer paint: the lines at (3, row * 18 + 4), GDI cells whose\r\n * capitals start 3px lower; a CSS 18px line puts them 1px lower still.\r\n * It scrolls by rows and draws only the 9 whole rows that fit.\r\n */\r\n#NavigationHelp .viewer {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 22px;\r\n	width: 300px;\r\n	height: 173px;\r\n	box-sizing: border-box;\r\n	padding: 3px 0 0 3px;\r\n	scroll-padding-top: 3px;\r\n	scroll-snap-type: y mandatory;\r\n	background-color: #f7f7f7;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#NavigationHelp .viewer .line {\r\n	height: 18px;\r\n	line-height: 18px;\r\n	white-space: pre;\r\n	scroll-snap-align: start;\r\n}\r\n/* What is left under the 9th row, left of the scroll bar */\r\n#NavigationHelp .viewer-foot {\r\n	position: absolute;\r\n	left: 5px;\r\n	top: 187px;\r\n	width: 288px;\r\n	height: 8px;\r\n	background-color: #f7f7f7;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/NavigationHelp/NavigationHelp.js
 var NavigationHelp, NavigationHelp_default;
@@ -226819,7 +226819,7 @@ var init_NavigationRoadIcon$2 = __esmMin((() => {
 // src/UI/Components/NavigationRoadIcon/NavigationRoadIcon.css?raw
 var NavigationRoadIcon_default$1;
 var init_NavigationRoadIcon$1 = __esmMin((() => {
-	NavigationRoadIcon_default$1 = "/*\r\n * The navigation road icon window: 158x102, the title bar and bg_roadIocn_select\r\n * under it; img_roadIocn_bg_select frames the chosen icon.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationRoadIcon {\r\n	position: relative;\r\n	width: 158px;\r\n	height: 102px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationRoadIcon .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 158px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationRoadIcon .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationRoadIcon .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationRoadIcon .titlebar .mid {\r\n	left: 12px;\r\n	width: 134px;\r\n}\r\n#NavigationRoadIcon .titlebar .right {\r\n	left: 146px;\r\n}\r\n/* Title bar: sys_base at (3, 3) */\r\n#NavigationRoadIcon .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* AddCloseButton at (width - 14, 3) */\r\n#NavigationRoadIcon .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 144px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4), cut at the close button */\r\n#NavigationRoadIcon .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 126px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Paint: bg_roadIocn_select under the title bar */\r\n#NavigationRoadIcon .slots {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 158px;\r\n	height: 85px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The bitmap the client places over the chosen slot */\r\n#NavigationRoadIcon .marker {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n";
+	NavigationRoadIcon_default$1 = "/*\r\n * The navigation road icon window: 158x102, the title bar and bg_roadIocn_select\r\n * under it; img_roadIocn_bg_select frames the chosen icon.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationRoadIcon {\r\n	position: relative;\r\n	width: 158px;\r\n	height: 102px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationRoadIcon .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 158px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationRoadIcon .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationRoadIcon .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationRoadIcon .titlebar .mid {\r\n	left: 12px;\r\n	width: 134px;\r\n}\r\n#NavigationRoadIcon .titlebar .right {\r\n	left: 146px;\r\n}\r\n/* Title bar: sys_base at (3, 3) */\r\n#NavigationRoadIcon .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* The close button at (width - 14, 3) */\r\n#NavigationRoadIcon .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 144px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4), cut at the close button */\r\n#NavigationRoadIcon .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 126px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Paint: bg_roadIocn_select under the title bar */\r\n#NavigationRoadIcon .slots {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 158px;\r\n	height: 85px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The bitmap the client places over the chosen slot */\r\n#NavigationRoadIcon .marker {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/NavigationRoadIcon/NavigationRoadIcon.js
 var NavigationRoadIcon, _current, _select, NavigationRoadIcon_default;
@@ -226903,7 +226903,7 @@ var init_NavigationRouteList$2 = __esmMin((() => {
 // src/UI/Components/NavigationRouteList/NavigationRouteList.css?raw
 var NavigationRouteList_default$1;
 var init_NavigationRouteList$1 = __esmMin((() => {
-	NavigationRouteList_default$1 = "/*\r\n * The route list window: 150x338, a panel background (white, a 0xCECECE rim)\r\n * under the title bar, a one-row button bar at the bottom, and the route in\r\n * a list box at (2, 20), 146x293.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationRouteList {\r\n	position: relative;\r\n	width: 150px;\r\n	height: 338px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationRouteList .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 150px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationRouteList .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationRouteList .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#NavigationRouteList .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationRouteList .titlebar .mid {\r\n	left: 12px;\r\n	width: 126px;\r\n}\r\n#NavigationRouteList .titlebar .right {\r\n	left: 138px;\r\n}\r\n/* The title bar: sys_base at (3, 3) */\r\n#NavigationRouteList .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* AddCloseButton at (width - 14, 3) */\r\n#NavigationRouteList .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 136px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#NavigationRouteList .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 114px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#NavigationRouteList .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 150px;\r\n	height: 321px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n}\r\n\r\n/* The button bar (0, 0, 1): btnbar_left, btnbar_mid tiled, btnbar_right, 21px high */\r\n#NavigationRouteList .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 317px;\r\n	width: 150px;\r\n	height: 21px;\r\n}\r\n#NavigationRouteList .btnbar .piece {\r\n	height: 21px;\r\n}\r\n#NavigationRouteList .btnbar .left {\r\n	left: 0;\r\n	width: 21px;\r\n}\r\n#NavigationRouteList .btnbar .mid {\r\n	left: 21px;\r\n	width: 108px;\r\n}\r\n#NavigationRouteList .btnbar .right {\r\n	left: 129px;\r\n	width: 21px;\r\n}\r\n\r\n/*\r\n * The route list: white, its last column 0xDEDEEB, 16px rows;\r\n * the icon at (3, top), the text 11px right of it.\r\n */\r\n#NavigationRouteList .list {\r\n	position: absolute;\r\n	left: 2px;\r\n	top: 20px;\r\n	width: 146px;\r\n	height: 293px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border-right: 1px solid #dedeeb;\r\n	overflow: hidden;\r\n}\r\n/* The client's scroll bar (NaviScrollBar.js), over the list's last 7 columns */\r\n#NavigationRouteList .navi-scrollbar {\r\n	z-index: 1;\r\n}\r\n#NavigationRouteList .row {\r\n	position: relative;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	padding-left: 14px;\r\n	white-space: pre;\r\n	overflow: hidden;\r\n}\r\n/* FillRegion(0, row, width, lineHeight - 1, selectionColor) */\r\n#NavigationRouteList .row.selected {\r\n	background: linear-gradient(to bottom, #cedeff 15px, transparent 15px);\r\n}\r\n#NavigationRouteList .row .icon {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n";
+	NavigationRouteList_default$1 = "/*\r\n * The route list window: 150x338, a panel background (white, a 0xCECECE rim)\r\n * under the title bar, a one-row button bar at the bottom, and the route in\r\n * a list box at (2, 20), 146x293.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#NavigationRouteList {\r\n	position: relative;\r\n	width: 150px;\r\n	height: 338px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#NavigationRouteList .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 150px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#NavigationRouteList .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#NavigationRouteList .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#NavigationRouteList .titlebar .left {\r\n	left: 0;\r\n}\r\n#NavigationRouteList .titlebar .mid {\r\n	left: 12px;\r\n	width: 126px;\r\n}\r\n#NavigationRouteList .titlebar .right {\r\n	left: 138px;\r\n}\r\n/* The title bar: sys_base at (3, 3) */\r\n#NavigationRouteList .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* the close button at (width - 14, 3) */\r\n#NavigationRouteList .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 136px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#NavigationRouteList .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 114px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#NavigationRouteList .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 150px;\r\n	height: 321px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border: 1px solid #cecece;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n}\r\n\r\n/* The button bar (0, 0, 1): btnbar_left, btnbar_mid tiled, btnbar_right, 21px high */\r\n#NavigationRouteList .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 317px;\r\n	width: 150px;\r\n	height: 21px;\r\n}\r\n#NavigationRouteList .btnbar .piece {\r\n	height: 21px;\r\n}\r\n#NavigationRouteList .btnbar .left {\r\n	left: 0;\r\n	width: 21px;\r\n}\r\n#NavigationRouteList .btnbar .mid {\r\n	left: 21px;\r\n	width: 108px;\r\n}\r\n#NavigationRouteList .btnbar .right {\r\n	left: 129px;\r\n	width: 21px;\r\n}\r\n\r\n/*\r\n * The route list: white, its last column 0xDEDEEB, 16px rows;\r\n * the icon at (3, top), the text 11px right of it.\r\n */\r\n#NavigationRouteList .list {\r\n	position: absolute;\r\n	left: 2px;\r\n	top: 20px;\r\n	width: 146px;\r\n	height: 293px;\r\n	box-sizing: border-box;\r\n	background-color: white;\r\n	border-right: 1px solid #dedeeb;\r\n	overflow: hidden;\r\n}\r\n/* The client's scroll bar (NaviScrollBar.js), over the list's last 7 columns */\r\n#NavigationRouteList .navi-scrollbar {\r\n	z-index: 1;\r\n}\r\n#NavigationRouteList .row {\r\n	position: relative;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	padding-left: 14px;\r\n	white-space: pre;\r\n	overflow: hidden;\r\n}\r\n/* the selection colour over the row: full width, lineHeight - 1 high */\r\n#NavigationRouteList .row.selected {\r\n	background: linear-gradient(to bottom, #cedeff 15px, transparent 15px);\r\n}\r\n#NavigationRouteList .row .icon {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n";
 }));
 // src/UI/Components/NavigationRouteList/NavigationRouteList.js
 var NavigationRouteList, _icons, _onRouteChanged, NavigationRouteList_default;
@@ -227086,7 +227086,7 @@ function routeDotPosition(cell) {
 	};
 }
 /**
-* Case-blind "contains" for every keyword (StrStrIW).
+* Case-blind "contains" for every keyword.
 */
 function matchesAll(text, keywords) {
 	const lower = String(text || "").toLowerCase();
@@ -227177,8 +227177,8 @@ function isSearchableMap(name) {
 }
 /**
 * The search over every map, and within each:
-* SearchMap (the map, then all its mobs as map monsters with cell -1000),
-* SearchMobs and SearchNpcs (by name). Sorted by name, last first
+* the map search (the map, then all its mobs as map monsters with cell -1000),
+* the mob and NPC searches (by name). Sorted by name, last first
 * (std::sort with std::greater: strcmp).
 *
 * @param {Array<Object>} infos from buildNaviInfos
@@ -227290,7 +227290,7 @@ function objectName(state) {
 	return state.object ? state.object.name : "";
 }
 /**
-* MobName / ObjectLabel's spawn grade: " (<NUM1..5>)" by how many spawn.
+* A mob's spawn grade, in its name and label: " (<NUM1..5>)" by how many spawn.
 *
 * @param {Object} mob
 * @param {function(number): string} getMessage
@@ -227564,8 +227564,8 @@ function isMapCentreRequest(x, y) {
 	return x === -1 && y === -1;
 }
 /**
-* A guide on the player's map, once its walk is known (RequestRoute's BuildRoute,
-* then RouteFromPlayer): no walk is NAVIGATION_RESULT_FAIL_ROUTE
+* A guide on the player's map, once its walk is known (the route is built,
+* then walked from the player): no walk is NAVIGATION_RESULT_FAIL_ROUTE
 *
 * @param {?Array} path - the walk the path finder returned
 * @param {boolean} isNpc
@@ -228337,7 +228337,7 @@ function renderTargetPreview(root) {
 	else stopAnimatedSpritePreview(preview);
 }
 /**
-* ID_SELECT_ITEM: a group is chosen, its first entry shown (SelectRoute, SelectNodeState)
+* ID_SELECT_ITEM: a group is chosen, its first entry shown
 */
 function selectRoute(index) {
 	_selectedPath = index;
@@ -228346,7 +228346,7 @@ function selectRoute(index) {
 	renderSearchView();
 }
 /**
-* NAVI_SEARCH_LIST: an entry of the group is chosen (SelectRouteNode)
+* NAVI_SEARCH_LIST: an entry of the group is chosen
 */
 function selectRouteNode(index) {
 	_selectedPathNode = index;
@@ -228759,7 +228759,7 @@ function spawnWorldFootsteps(currentMap) {
 }
 /**
 * Keep the floor route in step with the calculated one. When none of its marks is near the
-* player any more, build it again from the player's cell, as DrawRoute does.
+* player any more, build it again from the player's cell, as the client does when it draws the route.
 */
 function updateWorldFootsteps() {
 	const currentMap = getCurrentMap();
@@ -229282,7 +229282,7 @@ var init_Navigation = __esmMin((() => {
 	};
 	/**
 	* The Move button (the Private Airship), on the search view only
-	* (LayoutWithDetails), works on the entry shown there
+	* works on the entry shown there
 	*/
 	Navigation.updateAirshipButton = function updateAirshipButton() {
 		const root = Navigation.getRoot && Navigation.getRoot();
@@ -229638,7 +229638,7 @@ var init_Navigation = __esmMin((() => {
 		return null;
 	};
 	/**
-	* DrawActionSprite for another window: a Navi_Mob's sprite fitted in a
+	* The action sprite for another window: a Navi_Mob's sprite fitted in a
 	* size x size square of `canvas`, animated, without a background
 	*
 	* @param {HTMLCanvasElement} canvas
@@ -233955,7 +233955,7 @@ var init_AgencyService = __esmMin((() => {
 		};
 	};
 	/**
-	* RequestList / RequestSearch: one page of listings, all of them or those
+	* One page of listings, all of them or those
 	* matching the filter
 	*
 	* @param {number} page
@@ -234432,7 +234432,7 @@ var init_AgencyRegister$2 = __esmMin((() => {
 // src/UI/Components/AdventurerAgency/AgencyCommon.css?raw
 var AgencyCommon_default;
 var init_AgencyCommon = __esmMin((() => {
-	AgencyCommon_default = "/*\r\n * What the agency's windows share: their bitmap background (title bar and\r\n * button bar included), the title and close button DrawTitleBar and\r\n * AddBigCloseButton add, and the controls of AgencyWidgets.js.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n.agency {\r\n	position: relative;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The title bar: the title at (18, 0); the big close button: close at the right */\r\n.agency .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n.agency .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 16px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n.agency .titlebar .close {\r\n	position: absolute;\r\n	right: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n}\r\n\r\n/* The client's static text: text whose top is at y */\r\n.agency .text {\r\n	position: absolute;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n.agency .text.shadow {\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n\r\n/* The client's edit box: a plain box of colour, the text in black */\r\n.agency input.edit {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	padding: 0 0 0 2px;\r\n	border: none;\r\n	outline: none;\r\n	font: inherit;\r\n	color: black;\r\n	line-height: 14px;\r\n	user-select: text;\r\n}\r\n.agency input.edit::placeholder {\r\n	color: #646464;\r\n	opacity: 1;\r\n}\r\n\r\n/* A button drawn from a bitmap per state */\r\n.agency .bmp {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n.agency .bmp.disabled {\r\n	cursor: default;\r\n}\r\n\r\n/* The label of the client's buttons: centred, black over a lighter\r\n   copy one pixel down and right; white over black when hovered; grey when\r\n   disabled */\r\n.agency .label {\r\n	position: absolute;\r\n	left: 50%;\r\n	top: 0;\r\n	transform: translateX(-50%);\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n	pointer-events: none;\r\n}\r\n.agency .hover > .label {\r\n	text-shadow: -1px -1px white;\r\n	transform: translate(calc(1px - 50%), 1px);\r\n}\r\n.agency .down > .label {\r\n	text-shadow: 1px 1px #c7a796;\r\n}\r\n.agency .disabled > .label {\r\n	color: #6f6f6f;\r\n	text-shadow: 1px 1px #e2e2e2;\r\n}\r\n\r\n/* The client's basic button: btn_<state>_left, _mid tiled, _right, 20 high */\r\n.agency .basic {\r\n	position: absolute;\r\n	height: 20px;\r\n	cursor: pointer;\r\n}\r\n.agency .basic .face {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat, no-repeat, repeat-x;\r\n	background-position:\r\n		left top,\r\n		right top,\r\n		6px top;\r\n	background-size:\r\n		6px 20px,\r\n		6px 20px,\r\n		calc(100% - 12px) 20px;\r\n}\r\n.agency .basic .label {\r\n	height: 20px;\r\n	line-height: 20px;\r\n}\r\n.agency .basic.disabled {\r\n	cursor: default;\r\n}\r\n.agency .hidden {\r\n	display: none !important;\r\n}\r\n\r\n/* The client's job slot button: a role, 16x16 */\r\n.agency .role {\r\n	position: absolute;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The combo box: the choice at (2, 3), btn_dropdown at the right, the\r\n   list of 18px rows dropped under it */\r\n.agency .combo {\r\n	position: absolute;\r\n	height: 18px;\r\n}\r\n.agency .combo .label {\r\n	left: 2px;\r\n	top: 3px;\r\n	transform: none;\r\n	height: 12px;\r\n	line-height: 14px;\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n.agency .combo .arrow {\r\n	right: 0;\r\n	top: 0;\r\n	width: 18px;\r\n	height: 18px;\r\n}\r\n.agency .combo .options {\r\n	display: none;\r\n	position: absolute;\r\n	left: 0;\r\n	top: 18px;\r\n	right: 0;\r\n	z-index: 10;\r\n	border: 1px solid #7b9cd6;\r\n	background: white;\r\n}\r\n.agency .combo.open .options {\r\n	display: block;\r\n}\r\n.agency .combo .option {\r\n	height: 18px;\r\n	line-height: 19px;\r\n	padding-left: 2px;\r\n	white-space: nowrap;\r\n	cursor: pointer;\r\n}\r\n.agency .combo .option.selected,\r\n.agency .combo .option:hover {\r\n	background: #c6d6ff;\r\n}\r\n\r\n/* The warning under the forms: red, 11px, 12px apart */\r\n.agency .warning {\r\n	position: absolute;\r\n	left: 9px;\r\n	top: 136px;\r\n	width: 202px;\r\n	color: red;\r\n	font-size: 11px;\r\n	line-height: 12px;\r\n}\r\n\r\n/* SetTooltip */\r\n.agency .overlay {\r\n	position: absolute;\r\n	display: none;\r\n	white-space: nowrap;\r\n	z-index: 900;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	border-radius: 3px;\r\n	padding: 4px;\r\n	background: rgba(0, 0, 0, 0.7);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	pointer-events: none;\r\n}\r\n";
+	AgencyCommon_default = "/*\r\n * What the agency's windows share: their bitmap background (title bar and\r\n * button bar included), the title and the big close button the client adds,\r\n * and the controls of AgencyWidgets.js.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n.agency {\r\n	position: relative;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The title bar: the title at (18, 0); the big close button: close at the right */\r\n.agency .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n.agency .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 16px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n.agency .titlebar .close {\r\n	position: absolute;\r\n	right: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n}\r\n\r\n/* The client's static text: text whose top is at y */\r\n.agency .text {\r\n	position: absolute;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n.agency .text.shadow {\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n\r\n/* The client's edit box: a plain box of colour, the text in black */\r\n.agency input.edit {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	padding: 0 0 0 2px;\r\n	border: none;\r\n	outline: none;\r\n	font: inherit;\r\n	color: black;\r\n	line-height: 14px;\r\n	user-select: text;\r\n}\r\n.agency input.edit::placeholder {\r\n	color: #646464;\r\n	opacity: 1;\r\n}\r\n\r\n/* A button drawn from a bitmap per state */\r\n.agency .bmp {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n	cursor: pointer;\r\n}\r\n.agency .bmp.disabled {\r\n	cursor: default;\r\n}\r\n\r\n/* The label of the client's buttons: centred, black over a lighter\r\n   copy one pixel down and right; white over black when hovered; grey when\r\n   disabled */\r\n.agency .label {\r\n	position: absolute;\r\n	left: 50%;\r\n	top: 0;\r\n	transform: translateX(-50%);\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n	pointer-events: none;\r\n}\r\n.agency .hover > .label {\r\n	text-shadow: -1px -1px white;\r\n	transform: translate(calc(1px - 50%), 1px);\r\n}\r\n.agency .down > .label {\r\n	text-shadow: 1px 1px #c7a796;\r\n}\r\n.agency .disabled > .label {\r\n	color: #6f6f6f;\r\n	text-shadow: 1px 1px #e2e2e2;\r\n}\r\n\r\n/* The client's basic button: btn_<state>_left, _mid tiled, _right, 20 high */\r\n.agency .basic {\r\n	position: absolute;\r\n	height: 20px;\r\n	cursor: pointer;\r\n}\r\n.agency .basic .face {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat, no-repeat, repeat-x;\r\n	background-position:\r\n		left top,\r\n		right top,\r\n		6px top;\r\n	background-size:\r\n		6px 20px,\r\n		6px 20px,\r\n		calc(100% - 12px) 20px;\r\n}\r\n.agency .basic .label {\r\n	height: 20px;\r\n	line-height: 20px;\r\n}\r\n.agency .basic.disabled {\r\n	cursor: default;\r\n}\r\n.agency .hidden {\r\n	display: none !important;\r\n}\r\n\r\n/* The client's job slot button: a role, 16x16 */\r\n.agency .role {\r\n	position: absolute;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The combo box: the choice at (2, 3), btn_dropdown at the right, the\r\n   list of 18px rows dropped under it */\r\n.agency .combo {\r\n	position: absolute;\r\n	height: 18px;\r\n}\r\n.agency .combo .label {\r\n	left: 2px;\r\n	top: 3px;\r\n	transform: none;\r\n	height: 12px;\r\n	line-height: 14px;\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n.agency .combo .arrow {\r\n	right: 0;\r\n	top: 0;\r\n	width: 18px;\r\n	height: 18px;\r\n}\r\n.agency .combo .options {\r\n	display: none;\r\n	position: absolute;\r\n	left: 0;\r\n	top: 18px;\r\n	right: 0;\r\n	z-index: 10;\r\n	border: 1px solid #7b9cd6;\r\n	background: white;\r\n}\r\n.agency .combo.open .options {\r\n	display: block;\r\n}\r\n.agency .combo .option {\r\n	height: 18px;\r\n	line-height: 19px;\r\n	padding-left: 2px;\r\n	white-space: nowrap;\r\n	cursor: pointer;\r\n}\r\n.agency .combo .option.selected,\r\n.agency .combo .option:hover {\r\n	background: #c6d6ff;\r\n}\r\n\r\n/* The warning under the forms: red, 11px, 12px apart */\r\n.agency .warning {\r\n	position: absolute;\r\n	left: 9px;\r\n	top: 136px;\r\n	width: 202px;\r\n	color: red;\r\n	font-size: 11px;\r\n	line-height: 12px;\r\n}\r\n\r\n/* the tooltip */\r\n.agency .overlay {\r\n	position: absolute;\r\n	display: none;\r\n	white-space: nowrap;\r\n	z-index: 900;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	border-radius: 3px;\r\n	padding: 4px;\r\n	background: rgba(0, 0, 0, 0.7);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/AdventurerAgency/AgencyRegister.css?raw
 var AgencyRegister_default$1;
@@ -234719,7 +234719,6 @@ var init_AgencyApply = __esmMin((() => {
 	/**
 	* Ask to join (ID_APPLY): the listing is read again first, and the request
 	* goes to the leader only if it still stands and the player fits it
-	* (CompletePartyInfo)
 	*/
 	AgencyApply.join = function join() {
 		if (!_info) return;
@@ -235038,7 +235037,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		if (isLeader()) this.requestOwn();
 	};
 	/**
-	* RequestMyParty, and CompleteMyParty
+	* Asks for the player's own listing, then shows it and whether they are recruiting
 	*/
 	AdventurerAgency.requestOwn = function requestOwn() {
 		AgencyService.requestMyParty().then((info) => {
@@ -235091,7 +235090,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		AgencyService.requestList(_page$3, filter).then((pages) => this.onList(pages));
 	};
 	/**
-	* ResetSearch (ID_RESET): the bar as it opens
+	* ID_RESET: the bar as it opens
 	*/
 	AdventurerAgency.resetSearch = function resetSearch() {
 		const root = this.getRoot();
@@ -235103,7 +235102,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		_controls.roles.forEach((role) => role.setSelected(false));
 	};
 	/**
-	* The listings, then RefreshRows and UpdatePagination
+	* The listings arrived: fill the rows, then the page text and the arrows
 	*
 	* @param {number|null} pages - null when the request failed
 	*/
@@ -235204,7 +235203,7 @@ var init_AdventurerAgency = __esmMin((() => {
 		AgencyRegister_default.open(info);
 	};
 	/**
-	* RequestStop (Cancel Recruitment), and CompleteStopRecruiting
+	* Cancel Recruitment: asks the server to stop, then reports the result
 	*/
 	AdventurerAgency.stopRecruiting = function stopRecruiting() {
 		if (!AgencyService.registered) return;
@@ -236993,7 +236992,7 @@ function placeBeside(host, anchorElement, screenWidth, screenHeight) {
 /**
 * UI/GUI/Format.js
 *
-* Formatting the client's windows share (Utility/Text/StringUtil).
+* Formatting the client's windows share.
 */
 /**
 * Round to `precision` decimals and, with trimZeros, drop the
@@ -237041,7 +237040,7 @@ var init_SkillDelayInfo$2 = __esmMin((() => {
 // src/UI/Components/SkillDelayInfo/SkillDelayInfo.css?raw
 var SkillDelayInfo_default$1;
 var init_SkillDelayInfo$1 = __esmMin((() => {
-	SkillDelayInfo_default$1 = "/*\r\n * The skill delay info window: 345px wide, everything placed where the client's\r\n * OnCreate puts it. The fill (#dde7f9) and rim (#aab1d1) are colorchip.bmp\r\n * cells (0, 2) and (6, 2), read in its Paint.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#SkillDelayInfo {\r\n	position: relative;\r\n	width: 345px;\r\n	height: 114px;\r\n	background-color: white;\r\n	border-radius: 3px;\r\n	/* Every text here is set as \"Gulim\", which an English client draws in\r\n	   Arial (font family 0 -> 1). SCDream is only the\r\n	   client's font family 29, so the page font must not reach this window. */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	--fill: #dde7f9;\r\n	--rim: #aab1d1;\r\n}\r\n\r\n#SkillDelayInfo .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 345px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left (12x17) at 0, titlebar_mid tiled up to\r\n * titlebar_right at width - 12 */\r\n#SkillDelayInfo .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#SkillDelayInfo .titlebar .left {\r\n	left: 0;\r\n}\r\n#SkillDelayInfo .titlebar .mid {\r\n	left: 12px;\r\n	width: 321px;\r\n}\r\n#SkillDelayInfo .titlebar .right {\r\n	left: 333px;\r\n}\r\n#SkillDelayInfo .titlebar .base {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#SkillDelayInfo .titlebar .close {\r\n	left: 331px;\r\n}\r\n#SkillDelayInfo .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	/* The client's box is 100px, sized for the Korean title; translations\r\n	   outgrow it (\"Casting Informatio\"), so it runs up to the close button */\r\n	width: 311px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	font-size: 12px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n}\r\n\r\n/* The skill name's box: rim at (10, 27) 325x25, filled inside */\r\n#SkillDelayInfo .skill-name {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 27px;\r\n	width: 323px;\r\n	height: 23px;\r\n	border: 1px solid var(--rim);\r\n	background-color: var(--fill);\r\n	font-size: 13px;\r\n	font-weight: bold;\r\n	line-height: 25px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The table head: rim at (10, 58) 325x46 */\r\n#SkillDelayInfo .head {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 58px;\r\n	width: 323px;\r\n	height: 44px;\r\n	border: 1px solid var(--rim);\r\n	background-color: var(--fill);\r\n}\r\n#SkillDelayInfo .head .line {\r\n	position: absolute;\r\n	background-color: var(--rim);\r\n}\r\n/* (11, 81) 323x1 */\r\n#SkillDelayInfo .head .line.h {\r\n	left: 0;\r\n	top: 22px;\r\n	width: 323px;\r\n	height: 1px;\r\n}\r\n#SkillDelayInfo .head .line.v {\r\n	top: 0;\r\n	width: 1px;\r\n	height: 44px;\r\n}\r\n/* (124, 83) and (264, 83), 1x21: only under the column names */\r\n#SkillDelayInfo .head .line.v.short {\r\n	top: 24px;\r\n	height: 21px;\r\n}\r\n#SkillDelayInfo .head .x54 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .x124 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .head .x194 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .x264 {\r\n	left: 253px;\r\n}\r\n/* GDI centres a line 1px lower than CSS does: every line box here is 2px\r\n * taller than its cell, which moves the text down 1px (measured against\r\n * the exe, cell by cell) */\r\n#SkillDelayInfo .head .label,\r\n#SkillDelayInfo .head .column {\r\n	position: absolute;\r\n	height: 22px;\r\n	line-height: 24px;\r\n	text-align: center;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n#SkillDelayInfo .head .label {\r\n	top: -1px;\r\n	width: 140px;\r\n	font-size: 13px;\r\n}\r\n#SkillDelayInfo .head .casting {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .cooltime {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .column {\r\n	top: 23px;\r\n	width: 70px;\r\n	font-size: 12px;\r\n}\r\n#SkillDelayInfo .head .level {\r\n	left: -1px;\r\n	width: 44px;\r\n}\r\n#SkillDelayInfo .head .c0 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .c1 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .head .c2 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .c3 {\r\n	left: 253px;\r\n}\r\n\r\n/* The level rows from (10, 104), 22px apart */\r\n#SkillDelayInfo .rows {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 104px;\r\n	width: 325px;\r\n}\r\n/* The client outlines 325x22, then fills from y 0 for 21px, which\r\n * paints over the outline's top edge: a row keeps its sides and bottom only */\r\n#SkillDelayInfo .row {\r\n	position: relative;\r\n	width: 323px;\r\n	height: 21px;\r\n	border: 1px solid var(--rim);\r\n	border-top: none;\r\n	background-color: white;\r\n	font-size: 12px;\r\n	line-height: 23px;\r\n}\r\n#SkillDelayInfo .row .level-cell {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 43px;\r\n	height: 21px;\r\n	background-color: var(--fill);\r\n	text-align: center;\r\n}\r\n#SkillDelayInfo .row .time {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 69px;\r\n	height: 21px;\r\n	border-left: 1px solid var(--rim);\r\n	text-align: center;\r\n	white-space: nowrap;\r\n}\r\n#SkillDelayInfo .row .t0 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .row .t1 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .row .t2 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .row .t3 {\r\n	left: 253px;\r\n}\r\n\r\n/* The notes under the table: a text viewer 330px wide, 3px padding, 11px red\r\n * text with 6px between lines */\r\n#SkillDelayInfo .description {\r\n	position: absolute;\r\n	left: 11px;\r\n	width: 324px;\r\n	padding: 3px;\r\n	background-color: white;\r\n	color: #ff0000;\r\n	font-size: 11px;\r\n	line-height: 17px;\r\n	white-space: pre-wrap;\r\n	display: none;\r\n}\r\n";
+	SkillDelayInfo_default$1 = "/*\r\n * The skill delay info window: 345px wide, everything placed where the client\r\n * puts it. The fill (#dde7f9) and rim (#aab1d1) are colorchip.bmp\r\n * cells (0, 2) and (6, 2), read in its Paint.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#SkillDelayInfo {\r\n	position: relative;\r\n	width: 345px;\r\n	height: 114px;\r\n	background-color: white;\r\n	border-radius: 3px;\r\n	/* Every text here is set as \"Gulim\", which an English client draws in\r\n	   Arial (font family 0 -> 1). SCDream is only the\r\n	   client's font family 29, so the page font must not reach this window. */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	--fill: #dde7f9;\r\n	--rim: #aab1d1;\r\n}\r\n\r\n#SkillDelayInfo .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 345px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left (12x17) at 0, titlebar_mid tiled up to\r\n * titlebar_right at width - 12 */\r\n#SkillDelayInfo .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#SkillDelayInfo .titlebar .left {\r\n	left: 0;\r\n}\r\n#SkillDelayInfo .titlebar .mid {\r\n	left: 12px;\r\n	width: 321px;\r\n}\r\n#SkillDelayInfo .titlebar .right {\r\n	left: 333px;\r\n}\r\n#SkillDelayInfo .titlebar .base {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#SkillDelayInfo .titlebar .close {\r\n	left: 331px;\r\n}\r\n#SkillDelayInfo .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	/* The client's box is 100px, sized for the Korean title; translations\r\n	   outgrow it (\"Casting Informatio\"), so it runs up to the close button */\r\n	width: 311px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	font-size: 12px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n}\r\n\r\n/* The skill name's box: rim at (10, 27) 325x25, filled inside */\r\n#SkillDelayInfo .skill-name {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 27px;\r\n	width: 323px;\r\n	height: 23px;\r\n	border: 1px solid var(--rim);\r\n	background-color: var(--fill);\r\n	font-size: 13px;\r\n	font-weight: bold;\r\n	line-height: 25px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The table head: rim at (10, 58) 325x46 */\r\n#SkillDelayInfo .head {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 58px;\r\n	width: 323px;\r\n	height: 44px;\r\n	border: 1px solid var(--rim);\r\n	background-color: var(--fill);\r\n}\r\n#SkillDelayInfo .head .line {\r\n	position: absolute;\r\n	background-color: var(--rim);\r\n}\r\n/* (11, 81) 323x1 */\r\n#SkillDelayInfo .head .line.h {\r\n	left: 0;\r\n	top: 22px;\r\n	width: 323px;\r\n	height: 1px;\r\n}\r\n#SkillDelayInfo .head .line.v {\r\n	top: 0;\r\n	width: 1px;\r\n	height: 44px;\r\n}\r\n/* (124, 83) and (264, 83), 1x21: only under the column names */\r\n#SkillDelayInfo .head .line.v.short {\r\n	top: 24px;\r\n	height: 21px;\r\n}\r\n#SkillDelayInfo .head .x54 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .x124 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .head .x194 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .x264 {\r\n	left: 253px;\r\n}\r\n/* GDI centres a line 1px lower than CSS does: every line box here is 2px\r\n * taller than its cell, which moves the text down 1px (measured against\r\n * the exe, cell by cell) */\r\n#SkillDelayInfo .head .label,\r\n#SkillDelayInfo .head .column {\r\n	position: absolute;\r\n	height: 22px;\r\n	line-height: 24px;\r\n	text-align: center;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n#SkillDelayInfo .head .label {\r\n	top: -1px;\r\n	width: 140px;\r\n	font-size: 13px;\r\n}\r\n#SkillDelayInfo .head .casting {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .cooltime {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .column {\r\n	top: 23px;\r\n	width: 70px;\r\n	font-size: 12px;\r\n}\r\n#SkillDelayInfo .head .level {\r\n	left: -1px;\r\n	width: 44px;\r\n}\r\n#SkillDelayInfo .head .c0 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .head .c1 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .head .c2 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .head .c3 {\r\n	left: 253px;\r\n}\r\n\r\n/* The level rows from (10, 104), 22px apart */\r\n#SkillDelayInfo .rows {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 104px;\r\n	width: 325px;\r\n}\r\n/* The client outlines 325x22, then fills from y 0 for 21px, which\r\n * paints over the outline's top edge: a row keeps its sides and bottom only */\r\n#SkillDelayInfo .row {\r\n	position: relative;\r\n	width: 323px;\r\n	height: 21px;\r\n	border: 1px solid var(--rim);\r\n	border-top: none;\r\n	background-color: white;\r\n	font-size: 12px;\r\n	line-height: 23px;\r\n}\r\n#SkillDelayInfo .row .level-cell {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 43px;\r\n	height: 21px;\r\n	background-color: var(--fill);\r\n	text-align: center;\r\n}\r\n#SkillDelayInfo .row .time {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 69px;\r\n	height: 21px;\r\n	border-left: 1px solid var(--rim);\r\n	text-align: center;\r\n	white-space: nowrap;\r\n}\r\n#SkillDelayInfo .row .t0 {\r\n	left: 43px;\r\n}\r\n#SkillDelayInfo .row .t1 {\r\n	left: 113px;\r\n}\r\n#SkillDelayInfo .row .t2 {\r\n	left: 183px;\r\n}\r\n#SkillDelayInfo .row .t3 {\r\n	left: 253px;\r\n}\r\n\r\n/* The notes under the table: a text viewer 330px wide, 3px padding, 11px red\r\n * text with 6px between lines */\r\n#SkillDelayInfo .description {\r\n	position: absolute;\r\n	left: 11px;\r\n	width: 324px;\r\n	padding: 3px;\r\n	background-color: white;\r\n	color: #ff0000;\r\n	font-size: 11px;\r\n	line-height: 17px;\r\n	white-space: pre-wrap;\r\n	display: none;\r\n}\r\n";
 }));
 // src/UI/Components/SkillDelayInfo/SkillDelayInfo.js
 /**
@@ -237055,8 +237054,8 @@ function msg$5([name, id], defaultText) {
 	return DB.getClientMessage(name, id, defaultText);
 }
 /**
-* The time format: seconds to three decimals, trailing zeros dropped
-* (FormatDecimal(ms / 1000, 3, true)), then the "seconds" word.
+* The time format: seconds to three decimals, trailing zeros dropped,
+* then the "seconds" word.
 *
 * @param {number} ms
 * @return {string}
@@ -237394,7 +237393,7 @@ function _formatROText(value, jobId = null) {
 }
 /**
 * The casting info button: shown for clients that have the window
-* (2025-07-16), off for passive skills (IsPassiveSkill)
+* (2025-07-16), off for passive skills
 *
 * @param {number} id - skill id
 */
@@ -242185,7 +242184,7 @@ var init_HotkeyGuide$2 = __esmMin((() => {
 // src/UI/Components/HotkeyGuide/HotkeyGuide.css?raw
 var HotkeyGuide_default$1;
 var init_HotkeyGuide$1 = __esmMin((() => {
-	HotkeyGuide_default$1 = "/*\r\n * The hotkey guide: a 934x498 window over bg_shortcuts.bmp, with its\r\n * buttons placed on creation and its texts painted over it.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#HotkeyGuide {\r\n	position: relative;\r\n	width: 934px;\r\n	height: 498px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	/* GDI puts a 12px capital 3px under the text's y; a 16px line does too */\r\n	line-height: 16px;\r\n	color: #25262b;\r\n	user-select: none;\r\n}\r\n\r\n#HotkeyGuide .bg {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 934px;\r\n	height: 498px;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#HotkeyGuide .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#HotkeyGuide .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#HotkeyGuide .titlebar .left {\r\n	left: 0;\r\n}\r\n#HotkeyGuide .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#HotkeyGuide .titlebar .right {\r\n	right: 0;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#HotkeyGuide .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 20px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	color: black;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* AddBaseButton at (3, 3), AddCloseButton at (width - 14, 3) */\r\n#HotkeyGuide .sys {\r\n	position: absolute;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#HotkeyGuide .sys.base {\r\n	left: 3px;\r\n}\r\n#HotkeyGuide .sys.close {\r\n	left: 920px;\r\n}\r\n\r\n/* The lit keys, under the labels */\r\n#HotkeyGuide .lit .piece {\r\n	position: absolute;\r\n	background-repeat: repeat-x;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The key label: 12px, 0x2B2625, centred unless the key says otherwise */\r\n#HotkeyGuide .label {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Paint's captions: DrawCenteredText at (x, y) across a width */\r\n#HotkeyGuide .caption {\r\n	position: absolute;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n#HotkeyGuide .caption.option {\r\n	left: 4px;\r\n	top: 32px;\r\n	width: 75px;\r\n}\r\n#HotkeyGuide .caption.skills {\r\n	left: 207px;\r\n	top: 34px;\r\n	width: 159px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	color: #242c5b;\r\n}\r\n#HotkeyGuide .caption.capture {\r\n	left: 604px;\r\n	top: 32px;\r\n	width: 75px;\r\n}\r\n#HotkeyGuide .caption.zoom {\r\n	left: 791px;\r\n	top: 313px;\r\n	width: 102px;\r\n}\r\n#HotkeyGuide .caption.move {\r\n	left: 770px;\r\n	top: 346px;\r\n	width: 55px;\r\n}\r\n#HotkeyGuide .caption.rotate {\r\n	left: 859px;\r\n	top: 346px;\r\n	width: 55px;\r\n}\r\n\r\n/* The client's basic button (118x20): btn_*_left, btn_*_mid tiled, btn_*_right; the\r\n   text centred, with a shadow at (+1, +1) */\r\n#HotkeyGuide .tab {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	width: 118px;\r\n	height: 20px;\r\n	padding: 0 6px;\r\n	line-height: 20px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	touch-action: none;\r\n	color: black;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n	background-image: var(--out-mid);\r\n	background-repeat: repeat-x;\r\n	background-clip: content-box;\r\n	background-origin: content-box;\r\n}\r\n#HotkeyGuide .tab::before,\r\n#HotkeyGuide .tab::after {\r\n	content: '';\r\n	position: absolute;\r\n	top: 0;\r\n	width: 6px;\r\n	height: 20px;\r\n}\r\n#HotkeyGuide .tab::before {\r\n	left: 0;\r\n	background-image: var(--out-left);\r\n}\r\n#HotkeyGuide .tab::after {\r\n	right: 0;\r\n	background-image: var(--out-right);\r\n}\r\n#HotkeyGuide .tab:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n	background-image: var(--over-mid);\r\n}\r\n#HotkeyGuide .tab:hover::before {\r\n	background-image: var(--over-left);\r\n}\r\n#HotkeyGuide .tab:hover::after {\r\n	background-image: var(--over-right);\r\n}\r\n/* Pressed: white at (x, y) under black at (x + 1, y + 1) */\r\n#HotkeyGuide .tab.pressed {\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	background-image: var(--press-mid);\r\n}\r\n#HotkeyGuide .tab.pressed::before {\r\n	background-image: var(--press-left);\r\n}\r\n#HotkeyGuide .tab.pressed::after {\r\n	background-image: var(--press-right);\r\n}\r\n\r\n/* Each action's key: bold, 0x3951A5, centred in 100px at (156, 315) */\r\n#HotkeyGuide .entries .key {\r\n	position: absolute;\r\n	width: 100px;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	font-weight: bold;\r\n	color: #3951a5;\r\n	pointer-events: none;\r\n}\r\n\r\n/* ID_HOTKEY_SETTINGS at (763, 462) */\r\n#HotkeyGuide .settings {\r\n	position: absolute;\r\n	left: 763px;\r\n	top: 462px;\r\n	width: 156px;\r\n	height: 25px;\r\n	line-height: 26px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	color: black;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#HotkeyGuide .settings:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n}\r\n#HotkeyGuide .settings:active {\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n}\r\n";
+	HotkeyGuide_default$1 = "/*\r\n * The hotkey guide: a 934x498 window over bg_shortcuts.bmp, with its\r\n * buttons placed on creation and its texts painted over it.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#HotkeyGuide {\r\n	position: relative;\r\n	width: 934px;\r\n	height: 498px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	/* GDI puts a 12px capital 3px under the text's y; a 16px line does too */\r\n	line-height: 16px;\r\n	color: #25262b;\r\n	user-select: none;\r\n}\r\n\r\n#HotkeyGuide .bg {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 934px;\r\n	height: 498px;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#HotkeyGuide .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#HotkeyGuide .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#HotkeyGuide .titlebar .left {\r\n	left: 0;\r\n}\r\n#HotkeyGuide .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#HotkeyGuide .titlebar .right {\r\n	right: 0;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#HotkeyGuide .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 20px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	color: black;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* the base button at (3, 3), the close button at (width - 14, 3) */\r\n#HotkeyGuide .sys {\r\n	position: absolute;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#HotkeyGuide .sys.base {\r\n	left: 3px;\r\n}\r\n#HotkeyGuide .sys.close {\r\n	left: 920px;\r\n}\r\n\r\n/* The lit keys, under the labels */\r\n#HotkeyGuide .lit .piece {\r\n	position: absolute;\r\n	background-repeat: repeat-x;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The key label: 12px, 0x2B2625, centred unless the key says otherwise */\r\n#HotkeyGuide .label {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n\r\n/* the captions: centred text at (x, y) across a width */\r\n#HotkeyGuide .caption {\r\n	position: absolute;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	pointer-events: none;\r\n}\r\n#HotkeyGuide .caption.option {\r\n	left: 4px;\r\n	top: 32px;\r\n	width: 75px;\r\n}\r\n#HotkeyGuide .caption.skills {\r\n	left: 207px;\r\n	top: 34px;\r\n	width: 159px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	color: #242c5b;\r\n}\r\n#HotkeyGuide .caption.capture {\r\n	left: 604px;\r\n	top: 32px;\r\n	width: 75px;\r\n}\r\n#HotkeyGuide .caption.zoom {\r\n	left: 791px;\r\n	top: 313px;\r\n	width: 102px;\r\n}\r\n#HotkeyGuide .caption.move {\r\n	left: 770px;\r\n	top: 346px;\r\n	width: 55px;\r\n}\r\n#HotkeyGuide .caption.rotate {\r\n	left: 859px;\r\n	top: 346px;\r\n	width: 55px;\r\n}\r\n\r\n/* The client's basic button (118x20): btn_*_left, btn_*_mid tiled, btn_*_right; the\r\n   text centred, with a shadow at (+1, +1) */\r\n#HotkeyGuide .tab {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n	width: 118px;\r\n	height: 20px;\r\n	padding: 0 6px;\r\n	line-height: 20px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	touch-action: none;\r\n	color: black;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n	background-image: var(--out-mid);\r\n	background-repeat: repeat-x;\r\n	background-clip: content-box;\r\n	background-origin: content-box;\r\n}\r\n#HotkeyGuide .tab::before,\r\n#HotkeyGuide .tab::after {\r\n	content: '';\r\n	position: absolute;\r\n	top: 0;\r\n	width: 6px;\r\n	height: 20px;\r\n}\r\n#HotkeyGuide .tab::before {\r\n	left: 0;\r\n	background-image: var(--out-left);\r\n}\r\n#HotkeyGuide .tab::after {\r\n	right: 0;\r\n	background-image: var(--out-right);\r\n}\r\n#HotkeyGuide .tab:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n	background-image: var(--over-mid);\r\n}\r\n#HotkeyGuide .tab:hover::before {\r\n	background-image: var(--over-left);\r\n}\r\n#HotkeyGuide .tab:hover::after {\r\n	background-image: var(--over-right);\r\n}\r\n/* Pressed: white at (x, y) under black at (x + 1, y + 1) */\r\n#HotkeyGuide .tab.pressed {\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	background-image: var(--press-mid);\r\n}\r\n#HotkeyGuide .tab.pressed::before {\r\n	background-image: var(--press-left);\r\n}\r\n#HotkeyGuide .tab.pressed::after {\r\n	background-image: var(--press-right);\r\n}\r\n\r\n/* Each action's key: bold, 0x3951A5, centred in 100px at (156, 315) */\r\n#HotkeyGuide .entries .key {\r\n	position: absolute;\r\n	width: 100px;\r\n	height: 16px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	font-weight: bold;\r\n	color: #3951a5;\r\n	pointer-events: none;\r\n}\r\n\r\n/* ID_HOTKEY_SETTINGS at (763, 462) */\r\n#HotkeyGuide .settings {\r\n	position: absolute;\r\n	left: 763px;\r\n	top: 462px;\r\n	width: 156px;\r\n	height: 25px;\r\n	line-height: 26px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	color: black;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#HotkeyGuide .settings:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n}\r\n#HotkeyGuide .settings:active {\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n}\r\n";
 }));
 // src/UI/Components/HotkeyGuide/HotkeyGuide.js
 /**
@@ -248334,7 +248333,7 @@ var init_TextWrap = __esmMin((() => {
 }));
 // src/UI/Components/Achievement/AchievementData.js
 /**
-* The client's AchievementInfo, from one achievement_tbl row
+* An achievement's info, from one achievement_tbl row
 *
 * @param {number} id
 * @param {object} row
@@ -248379,7 +248378,7 @@ function achievementInfo(id, row) {
 		}
 	};
 }
-/** HasReward */
+/** Whether the achievement gives a buff, a title or an item */
 function hasReward(info) {
 	return !!info && (info.reward.buffId > 0 || info.reward.titleId > 0 || info.reward.itemId > 0);
 }
@@ -248608,11 +248607,11 @@ var init_AchievementData = __esmMin((() => {
 			if (group === 0) return this.achievements.size;
 			return this._keys(group, sub).reduce((count, key) => count + this.groups.get(key).length, 0);
 		}
-		/** GetCompletedCount */
+		/** How many achievements of the group (all for group 0) are completed */
 		completedCount(group, sub, records) {
 			return (group === 0 ? [...this.achievements.keys()] : this.groupAchievements(group, sub)).filter((id) => findRecord(records, id).completed === 1).length;
 		}
-		/** FindTab */
+		/** The group and sub group an achievement is listed under */
 		findTab(id) {
 			for (const [key, ids] of this.groups) if (ids.includes(Number(id))) {
 				const [group, sub] = key.split(":").map(Number);
@@ -248922,7 +248921,7 @@ var init_Achievement$3 = __esmMin((() => {
 // src/UI/Components/Achievement/Achievement.css?raw
 var Achievement_default$1;
 var init_Achievement$2 = __esmMin((() => {
-	Achievement_default$1 = "/*\r\n * The achievement window (WID_ACHIEVEMENTWND): 750 x 468, a white surface with\r\n * its title bar and five children drawn by their own Paint.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#Achievement {\r\n	position: relative;\r\n	width: 750px;\r\n	height: 468px;\r\n	background: white;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#Achievement .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#Achievement .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#Achievement .titlebar .left {\r\n	left: 0;\r\n}\r\n#Achievement .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#Achievement .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); AddCloseButton at (width - 14, 3) */\r\n#Achievement .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#Achievement .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#Achievement .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#Achievement .upper,\r\n#Achievement .tab,\r\n#Achievement .list,\r\n#Achievement .view,\r\n#Achievement .summary {\r\n	position: absolute;\r\n	overflow: hidden;\r\n}\r\n/* The window's controls */\r\n#Achievement .upper {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 750px;\r\n	height: 46px;\r\n}\r\n#Achievement .tab {\r\n	left: 0;\r\n	top: 63px;\r\n	width: 102px;\r\n	height: 405px;\r\n}\r\n#Achievement .list {\r\n	left: 102px;\r\n	top: 63px;\r\n	width: 320px;\r\n	height: 405px;\r\n}\r\n#Achievement .view {\r\n	left: 422px;\r\n	top: 63px;\r\n	width: 328px;\r\n	height: 405px;\r\n}\r\n#Achievement .summary {\r\n	left: 102px;\r\n	top: 63px;\r\n	width: 648px;\r\n	height: 404px;\r\n}\r\n\r\n#Achievement .bmp {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Text drawing and friends: GDI text whose cell starts at y */\r\n#Achievement .t {\r\n	position: absolute;\r\n	white-space: pre;\r\n	line-height: 14px;\r\n	pointer-events: none;\r\n}\r\n#Achievement .t.bold {\r\n	font-weight: bold;\r\n}\r\n#Achievement .t.s11 {\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n}\r\n#Achievement .t.s10 {\r\n	font-size: 10px;\r\n	line-height: 12px;\r\n}\r\n/* Outlined text: the outline colour one pixel left, right, up and down */\r\n#Achievement .t.outlined {\r\n	text-shadow:\r\n		-1px 0 white,\r\n		1px 0 white,\r\n		0 -1px white,\r\n		0 1px white;\r\n}\r\n#Achievement .t.underline {\r\n	text-decoration: underline;\r\n	text-underline-offset: 1px;\r\n}\r\n\r\n/* The custom gauge bar */\r\n#Achievement .gauge {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n}\r\n#Achievement .gauge .inner {\r\n	position: absolute;\r\n	left: 1px;\r\n	top: 1px;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	box-sizing: border-box;\r\n}\r\n#Achievement .gauge .fill {\r\n	position: absolute;\r\n	left: 2px;\r\n	top: 2px;\r\n}\r\n\r\n/* The radio button: radiobtn_off / radiobtn_on, 12 x 12 */\r\n#Achievement .radio {\r\n	position: absolute;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The invisible 30 x 30 button over each list row's icon */\r\n#Achievement .pin-button {\r\n	position: absolute;\r\n	width: 30px;\r\n	height: 30px;\r\n}\r\n\r\n#Achievement .hit {\r\n	position: absolute;\r\n}\r\n\r\n/* The text button: the text at (1, 1), outlined */\r\n#Achievement .text-button {\r\n	position: absolute;\r\n	white-space: pre;\r\n	line-height: 14px;\r\n	font-weight: bold;\r\n	padding: 1px 0 0 1px;\r\n	text-shadow:\r\n		-1px 0 white,\r\n		1px 0 white,\r\n		0 -1px white,\r\n		0 1px white;\r\n}\r\n\r\n#Achievement .ach-scrollbar {\r\n	z-index: 1;\r\n}\r\n";
+	Achievement_default$1 = "/*\r\n * The achievement window (WID_ACHIEVEMENTWND): 750 x 468, a white surface with\r\n * its title bar and five children drawn by their own Paint.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#Achievement {\r\n	position: relative;\r\n	width: 750px;\r\n	height: 468px;\r\n	background: white;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#Achievement .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#Achievement .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#Achievement .titlebar .left {\r\n	left: 0;\r\n}\r\n#Achievement .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#Achievement .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); the close button at (width - 14, 3) */\r\n#Achievement .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#Achievement .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#Achievement .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#Achievement .upper,\r\n#Achievement .tab,\r\n#Achievement .list,\r\n#Achievement .view,\r\n#Achievement .summary {\r\n	position: absolute;\r\n	overflow: hidden;\r\n}\r\n/* The window's controls */\r\n#Achievement .upper {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 750px;\r\n	height: 46px;\r\n}\r\n#Achievement .tab {\r\n	left: 0;\r\n	top: 63px;\r\n	width: 102px;\r\n	height: 405px;\r\n}\r\n#Achievement .list {\r\n	left: 102px;\r\n	top: 63px;\r\n	width: 320px;\r\n	height: 405px;\r\n}\r\n#Achievement .view {\r\n	left: 422px;\r\n	top: 63px;\r\n	width: 328px;\r\n	height: 405px;\r\n}\r\n#Achievement .summary {\r\n	left: 102px;\r\n	top: 63px;\r\n	width: 648px;\r\n	height: 404px;\r\n}\r\n\r\n#Achievement .bmp {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Text drawing and friends: GDI text whose cell starts at y */\r\n#Achievement .t {\r\n	position: absolute;\r\n	white-space: pre;\r\n	line-height: 14px;\r\n	pointer-events: none;\r\n}\r\n#Achievement .t.bold {\r\n	font-weight: bold;\r\n}\r\n#Achievement .t.s11 {\r\n	font-size: 11px;\r\n	line-height: 13px;\r\n}\r\n#Achievement .t.s10 {\r\n	font-size: 10px;\r\n	line-height: 12px;\r\n}\r\n/* Outlined text: the outline colour one pixel left, right, up and down */\r\n#Achievement .t.outlined {\r\n	text-shadow:\r\n		-1px 0 white,\r\n		1px 0 white,\r\n		0 -1px white,\r\n		0 1px white;\r\n}\r\n#Achievement .t.underline {\r\n	text-decoration: underline;\r\n	text-underline-offset: 1px;\r\n}\r\n\r\n/* The custom gauge bar */\r\n#Achievement .gauge {\r\n	position: absolute;\r\n	box-sizing: border-box;\r\n}\r\n#Achievement .gauge .inner {\r\n	position: absolute;\r\n	left: 1px;\r\n	top: 1px;\r\n	right: 1px;\r\n	bottom: 1px;\r\n	box-sizing: border-box;\r\n}\r\n#Achievement .gauge .fill {\r\n	position: absolute;\r\n	left: 2px;\r\n	top: 2px;\r\n}\r\n\r\n/* The radio button: radiobtn_off / radiobtn_on, 12 x 12 */\r\n#Achievement .radio {\r\n	position: absolute;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The invisible 30 x 30 button over each list row's icon */\r\n#Achievement .pin-button {\r\n	position: absolute;\r\n	width: 30px;\r\n	height: 30px;\r\n}\r\n\r\n#Achievement .hit {\r\n	position: absolute;\r\n}\r\n\r\n/* The text button: the text at (1, 1), outlined */\r\n#Achievement .text-button {\r\n	position: absolute;\r\n	white-space: pre;\r\n	line-height: 14px;\r\n	font-weight: bold;\r\n	padding: 1px 0 0 1px;\r\n	text-shadow:\r\n		-1px 0 white,\r\n		1px 0 white,\r\n		0 -1px white,\r\n		0 1px white;\r\n}\r\n\r\n#Achievement .ach-scrollbar {\r\n	z-index: 1;\r\n}\r\n";
 }));
 // src/UI/Components/Achievement/Achievement.js
 /**
@@ -248982,7 +248981,7 @@ function bitmap(parent, path, x, y) {
 * @param {number} [style.size] font height, 12 by default
 * @param {boolean} [style.bold]
 * @param {string} [style.color]
-* @param {boolean} [style.outlined] DrawOutlinedText with a white outline
+* @param {boolean} [style.outlined] drawn with a white outline
 * @param {'left'|'center'|'right'} [style.align] center: within `width` from x; right: ending at x
 * @param {number} [style.width]
 */
@@ -249231,7 +249230,7 @@ var init_Achievement$1 = __esmMin((() => {
 			if (this.__active && this.group !== 0) this.reorderAchievements();
 			this.refresh();
 		}
-		/** SetAchievements again, without moving the view or the scroll bar */
+		/** setAchievements again, without moving the view or the scroll bar */
 		reorderAchievements() {
 			const table = this.getTable();
 			this.ids = listOrder(table.groupAchievements(this.group, this.sub), table, this.records(), this.mode);
@@ -252506,10 +252505,10 @@ function format$1(id, ...values) {
 	return DB.getMessage(id).replace(/%[ds]/g, () => String(values[index++] ?? ""));
 }
 /**
-* EntryQueueList's fields, under the names AddEntryQueue gives them in
-* EntryQueueInfo: AllianceNum and EnemyNum go to minLevel and maxLevel and
-* the rewards and victory condition to description, rulesText, rewardText
-* and extraText. The names here say what the fields hold.
+* EntryQueueList's fields. The client keeps AllianceNum and EnemyNum as a
+* minimum and maximum level, and the rewards and victory condition as a
+* description, rules, reward and extra text; the names here say what the
+* fields hold.
 *
 * @param {number} id - the table's key
 * @param {object} row - its fields
@@ -252620,7 +252619,7 @@ function resetQueues() {
 }
 /**
 * Run the client's EntryQueueList and read its table field by field (Lua to
-* JS calls with many arguments break in wasmoon, so not through AddEntryQueue)
+* JS calls with many arguments break in wasmoon, so not a row per call)
 *
 * @param {string} filename
 * @return {Promise<object>}
@@ -252734,12 +252733,12 @@ var init_EntryQueueData = __esmMin((() => {
 // src/UI/Components/EntryQueue/EntryQueueCommon.css?raw
 var EntryQueueCommon_default;
 var init_EntryQueueCommon = __esmMin((() => {
-	EntryQueueCommon_default = "/*\r\n * What the four battleground queue windows draw alike: the title bar\r\n * the panel under it and\r\n * their text boxes.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n.window {\r\n	position: relative;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The panel background: palette (2, 2) inside a palette (14, 6) outline */\r\n.window .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n	border: 1px solid #c8c8c8;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n	box-sizing: border-box;\r\n}\r\n\r\n/* titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n.window .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n.window .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n.window .titlebar .left {\r\n	left: 0;\r\n}\r\n.window .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n.window .titlebar .mid ui-image {\r\n	width: 100%;\r\n}\r\n.window .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off at (3, 3); AddCloseButton at (width - 14, 3) */\r\n.window .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.window .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n.window .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The text box: lines 18px apart, each drawn at (3, row * 18 + 4) */\r\n.window .viewer {\r\n	position: absolute;\r\n	background: white;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n	padding: 4px 0 0 3px;\r\n	box-sizing: border-box;\r\n	/* The client draws whole lines only: --rows is the height of the ones that\r\n	   fit, and the scroll bar on the right stays whole */\r\n	mask:\r\n		linear-gradient(#000, #000) 0 0 / 100% var(--rows, 100%) no-repeat,\r\n		linear-gradient(#000, #000) 100% 0 / 14px 100% no-repeat;\r\n}\r\n.window .viewer .line {\r\n	height: 18px;\r\n	line-height: 16px;\r\n	white-space: pre;\r\n}\r\n\r\n.window ui-button {\r\n	position: absolute;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n";
+	EntryQueueCommon_default = "/*\r\n * What the four battleground queue windows draw alike: the title bar\r\n * the panel under it and\r\n * their text boxes.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n.window {\r\n	position: relative;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The panel background: palette (2, 2) inside a palette (14, 6) outline */\r\n.window .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n	border: 1px solid #c8c8c8;\r\n	border-top: none;\r\n	border-radius: 0 0 3px 3px;\r\n	box-sizing: border-box;\r\n}\r\n\r\n/* titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n.window .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n.window .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n.window .titlebar .left {\r\n	left: 0;\r\n}\r\n.window .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n.window .titlebar .mid ui-image {\r\n	width: 100%;\r\n}\r\n.window .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off at (3, 3); the close button at (width - 14, 3) */\r\n.window .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n.window .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n.window .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The text box: lines 18px apart, each drawn at (3, row * 18 + 4) */\r\n.window .viewer {\r\n	position: absolute;\r\n	background: white;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n	padding: 4px 0 0 3px;\r\n	box-sizing: border-box;\r\n	/* The client draws whole lines only: --rows is the height of the ones that\r\n	   fit, and the scroll bar on the right stays whole */\r\n	mask:\r\n		linear-gradient(#000, #000) 0 0 / 100% var(--rows, 100%) no-repeat,\r\n		linear-gradient(#000, #000) 100% 0 / 14px 100% no-repeat;\r\n}\r\n.window .viewer .line {\r\n	height: 18px;\r\n	line-height: 16px;\r\n	white-space: pre;\r\n}\r\n\r\n.window ui-button {\r\n	position: absolute;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n";
 }));
 // src/UI/Components/EntryQueue/EntryQueueFrame.js
 /**
 * @param {string} id - the window's element id
-* @param {object} options - width, height, closeButton (AddCloseButton)
+* @param {object} options - width, height, closeButton (the title bar's close button)
 * @param {string} inner - the window's own children
 * @return {string} html
 */
@@ -253140,7 +253139,7 @@ var init_TipBox$2 = __esmMin((() => {
 // src/UI/Components/TipBox/TipBox.css?raw
 var TipBox_default$1;
 var init_TipBox$1 = __esmMin((() => {
-	TipBox_default$1 = "/*\r\n * The tip box: 480x365, everything placed where\r\n * the client puts it and drawn in the client's order: the title bar,\r\n * TipboxBG, the tip's image, its effects, bg_tipbox, btnbar_bottom.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#TipBox {\r\n	position: relative;\r\n	width: 480px;\r\n	height: 365px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n}\r\n\r\n#TipBox > div,\r\n#TipBox > input,\r\n#TipBox > button,\r\n#TipBox > ui-button {\r\n	position: absolute;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#TipBox .titlebar {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 17px;\r\n}\r\n#TipBox .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#TipBox .titlebar .left {\r\n	left: 0;\r\n}\r\n#TipBox .titlebar .mid {\r\n	left: 12px;\r\n	width: 456px;\r\n}\r\n#TipBox .titlebar .right {\r\n	left: 468px;\r\n}\r\n/* sys_base_off at (3, 3), a picture, not a button */\r\n#TipBox .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#TipBox .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 440px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* AddCloseButton, moved to (width - 15, 3) */\r\n#TipBox .titlebar .close {\r\n	position: absolute;\r\n	left: 465px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n#TipBox .background {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 241px;\r\n	height: 320px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .picture,\r\n#TipBox .effects {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 365px;\r\n	pointer-events: none;\r\n}\r\n#TipBox .picture img,\r\n#TipBox .effects img,\r\n#TipBox .picture .clip {\r\n	position: absolute;\r\n	display: block;\r\n}\r\n#TipBox .picture .clip {\r\n	overflow: hidden;\r\n}\r\n#TipBox .side {\r\n	left: 241px;\r\n	top: 17px;\r\n	width: 239px;\r\n	height: 320px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .bottom {\r\n	left: 0;\r\n	top: 337px;\r\n	width: 480px;\r\n	height: 28px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The client's edit box 193x15 at (253, 22), white, its placeholder 0xB1B1B1, the text drawn at x 3 */\r\n#TipBox .search {\r\n	left: 253px;\r\n	top: 22px;\r\n	width: 193px;\r\n	height: 15px;\r\n	margin: 0;\r\n	padding: 4px 0 0 3px;\r\n	box-sizing: border-box;\r\n	border: none;\r\n	outline: none;\r\n	background: white;\r\n	font: inherit;\r\n	color: black;\r\n}\r\n#TipBox .search::placeholder {\r\n	color: #b1b1b1;\r\n}\r\n#TipBox .find {\r\n	left: 448px;\r\n	top: 21px;\r\n	width: 26px;\r\n	height: 18px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The title: two 220x18 static texts at (254, 50) and (254, 70), bold 13px, (44, 77, 160) */\r\n#TipBox .tip-title {\r\n	left: 254px;\r\n	width: 220px;\r\n	height: 18px;\r\n	line-height: 18px;\r\n	font-size: 13px;\r\n	font-weight: bold;\r\n	color: #2c4da0;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n#TipBox .tip-title.first {\r\n	top: 50px;\r\n}\r\n#TipBox .tip-title.second {\r\n	top: 70px;\r\n}\r\n\r\n/*\r\n * The client's tagged text view: colorchip (2, 2) behind, its lines 188px wide from\r\n * (3, 4), 6px apart, a scroll bar when they overflow\r\n */\r\n#TipBox .viewer {\r\n	left: 250px;\r\n	top: 70px;\r\n	width: 226px;\r\n	height: 245px;\r\n	background: white;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#TipBox .viewer .text {\r\n	width: 188px;\r\n	padding: 4px 0 0 3px;\r\n	line-height: 18px;\r\n	overflow-wrap: anywhere;\r\n}\r\n#TipBox .viewer .line {\r\n	min-height: 18px;\r\n}\r\n\r\n/* The client's list at (250, 50) 216x266, (240, 240, 240), 16px rows */\r\n#TipBox .results {\r\n	left: 250px;\r\n	top: 50px;\r\n	width: 216px;\r\n	height: 266px;\r\n	background: #f0f0f0;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n	display: none;\r\n}\r\n#TipBox .results .row {\r\n	height: 15px;\r\n	margin-bottom: 1px;\r\n	padding-left: 3px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n	cursor: default;\r\n}\r\n/* the selection: colorchip cell (3, 2) */\r\n#TipBox .results .row.selected {\r\n	background: #cadffb;\r\n}\r\n\r\n#TipBox .tag {\r\n	left: 450px;\r\n	top: 47px;\r\n	width: 24px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The page text: \"n\" bold and \"/total\" centred together across x 426-462, at y 320 */\r\n#TipBox .page {\r\n	left: 426px;\r\n	top: 320px;\r\n	width: 36px;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	color: #2c4da0;\r\n	pointer-events: none;\r\n}\r\n#TipBox .page .current {\r\n	font-weight: bold;\r\n}\r\n#TipBox .arrow {\r\n	top: 319px;\r\n	width: 11px;\r\n	height: 12px;\r\n	margin: 0;\r\n	padding: 0;\r\n	border: 0;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .arrow:focus {\r\n	outline: none;\r\n}\r\n#TipBox .arrow:focus-visible {\r\n	outline: 1px dotted #000;\r\n}\r\n#TipBox .arrow.prev {\r\n	left: 415px;\r\n}\r\n#TipBox .arrow.next {\r\n	left: 462px;\r\n}\r\n\r\n/* The client's check box at (9, 347), its 10x10 box centred in 14px, the text 3px after it */\r\n#TipBox .startup {\r\n	left: 9px;\r\n	top: 347px;\r\n	display: flex;\r\n	height: 14px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	cursor: default;\r\n}\r\n#TipBox .startup .box {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .startup .label {\r\n	padding-left: 13px;\r\n}\r\n\r\n/* The client's button 60x20 at (415, 341): MSI_BOOK_CLOSE centred, a shadow 1px down-right */\r\n#TipBox .close-button {\r\n	left: 415px;\r\n	top: 341px;\r\n	width: 60px;\r\n	height: 20px;\r\n	border: none;\r\n	padding: 0;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	text-align: center;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#TipBox .close-button:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n}\r\n";
+	TipBox_default$1 = "/*\r\n * The tip box: 480x365, everything placed where\r\n * the client puts it and drawn in the client's order: the title bar,\r\n * TipboxBG, the tip's image, its effects, bg_tipbox, btnbar_bottom.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#TipBox {\r\n	position: relative;\r\n	width: 480px;\r\n	height: 365px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n}\r\n\r\n#TipBox > div,\r\n#TipBox > input,\r\n#TipBox > button,\r\n#TipBox > ui-button {\r\n	position: absolute;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#TipBox .titlebar {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 17px;\r\n}\r\n#TipBox .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#TipBox .titlebar .left {\r\n	left: 0;\r\n}\r\n#TipBox .titlebar .mid {\r\n	left: 12px;\r\n	width: 456px;\r\n}\r\n#TipBox .titlebar .right {\r\n	left: 468px;\r\n}\r\n/* sys_base_off at (3, 3), a picture, not a button */\r\n#TipBox .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#TipBox .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 440px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* The close button, moved to (width - 15, 3) */\r\n#TipBox .titlebar .close {\r\n	position: absolute;\r\n	left: 465px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n#TipBox .background {\r\n	left: 0;\r\n	top: 17px;\r\n	width: 241px;\r\n	height: 320px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .picture,\r\n#TipBox .effects {\r\n	left: 0;\r\n	top: 0;\r\n	width: 480px;\r\n	height: 365px;\r\n	pointer-events: none;\r\n}\r\n#TipBox .picture img,\r\n#TipBox .effects img,\r\n#TipBox .picture .clip {\r\n	position: absolute;\r\n	display: block;\r\n}\r\n#TipBox .picture .clip {\r\n	overflow: hidden;\r\n}\r\n#TipBox .side {\r\n	left: 241px;\r\n	top: 17px;\r\n	width: 239px;\r\n	height: 320px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .bottom {\r\n	left: 0;\r\n	top: 337px;\r\n	width: 480px;\r\n	height: 28px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The client's edit box 193x15 at (253, 22), white, its placeholder 0xB1B1B1, the text drawn at x 3 */\r\n#TipBox .search {\r\n	left: 253px;\r\n	top: 22px;\r\n	width: 193px;\r\n	height: 15px;\r\n	margin: 0;\r\n	padding: 4px 0 0 3px;\r\n	box-sizing: border-box;\r\n	border: none;\r\n	outline: none;\r\n	background: white;\r\n	font: inherit;\r\n	color: black;\r\n}\r\n#TipBox .search::placeholder {\r\n	color: #b1b1b1;\r\n}\r\n#TipBox .find {\r\n	left: 448px;\r\n	top: 21px;\r\n	width: 26px;\r\n	height: 18px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The title: two 220x18 static texts at (254, 50) and (254, 70), bold 13px, (44, 77, 160) */\r\n#TipBox .tip-title {\r\n	left: 254px;\r\n	width: 220px;\r\n	height: 18px;\r\n	line-height: 18px;\r\n	font-size: 13px;\r\n	font-weight: bold;\r\n	color: #2c4da0;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	pointer-events: none;\r\n}\r\n#TipBox .tip-title.first {\r\n	top: 50px;\r\n}\r\n#TipBox .tip-title.second {\r\n	top: 70px;\r\n}\r\n\r\n/*\r\n * The client's tagged text view: colorchip (2, 2) behind, its lines 188px wide from\r\n * (3, 4), 6px apart, a scroll bar when they overflow\r\n */\r\n#TipBox .viewer {\r\n	left: 250px;\r\n	top: 70px;\r\n	width: 226px;\r\n	height: 245px;\r\n	background: white;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#TipBox .viewer .text {\r\n	width: 188px;\r\n	padding: 4px 0 0 3px;\r\n	line-height: 18px;\r\n	overflow-wrap: anywhere;\r\n}\r\n#TipBox .viewer .line {\r\n	min-height: 18px;\r\n}\r\n\r\n/* The client's list at (250, 50) 216x266, (240, 240, 240), 16px rows */\r\n#TipBox .results {\r\n	left: 250px;\r\n	top: 50px;\r\n	width: 216px;\r\n	height: 266px;\r\n	background: #f0f0f0;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n	display: none;\r\n}\r\n#TipBox .results .row {\r\n	height: 15px;\r\n	margin-bottom: 1px;\r\n	padding-left: 3px;\r\n	line-height: 15px;\r\n	white-space: nowrap;\r\n	cursor: default;\r\n}\r\n/* the selection: colorchip cell (3, 2) */\r\n#TipBox .results .row.selected {\r\n	background: #cadffb;\r\n}\r\n\r\n#TipBox .tag {\r\n	left: 450px;\r\n	top: 47px;\r\n	width: 24px;\r\n	height: 18px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The page text: \"n\" bold and \"/total\" centred together across x 426-462, at y 320 */\r\n#TipBox .page {\r\n	left: 426px;\r\n	top: 320px;\r\n	width: 36px;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	color: #2c4da0;\r\n	pointer-events: none;\r\n}\r\n#TipBox .page .current {\r\n	font-weight: bold;\r\n}\r\n#TipBox .arrow {\r\n	top: 319px;\r\n	width: 11px;\r\n	height: 12px;\r\n	margin: 0;\r\n	padding: 0;\r\n	border: 0;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .arrow:focus {\r\n	outline: none;\r\n}\r\n#TipBox .arrow:focus-visible {\r\n	outline: 1px dotted #000;\r\n}\r\n#TipBox .arrow.prev {\r\n	left: 415px;\r\n}\r\n#TipBox .arrow.next {\r\n	left: 462px;\r\n}\r\n\r\n/* The client's check box at (9, 347), its 10x10 box centred in 14px, the text 3px after it */\r\n#TipBox .startup {\r\n	left: 9px;\r\n	top: 347px;\r\n	display: flex;\r\n	height: 14px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	cursor: default;\r\n}\r\n#TipBox .startup .box {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 2px;\r\n	width: 10px;\r\n	height: 10px;\r\n	background-repeat: no-repeat;\r\n}\r\n#TipBox .startup .label {\r\n	padding-left: 13px;\r\n}\r\n\r\n/* The client's button 60x20 at (415, 341): MSI_BOOK_CLOSE centred, a shadow 1px down-right */\r\n#TipBox .close-button {\r\n	left: 415px;\r\n	top: 341px;\r\n	width: 60px;\r\n	height: 20px;\r\n	border: none;\r\n	padding: 0;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n	text-align: center;\r\n	line-height: 20px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#TipBox .close-button:hover {\r\n	text-shadow: 1px 1px #96a7c7;\r\n}\r\n";
 }));
 // src/UI/Components/TipBox/TipBox.js
 function msg$4([id, defaultText]) {
@@ -253212,7 +253211,7 @@ function loadTips() {
 	return TipBoxManager.load(void 0, { charset: DB.userCharpage || null });
 }
 /**
-* WrapPlainText, for a title: a line after `width` characters, broken after
+* Wraps plain text, for a title: a line after `width` characters, broken after
 * the last spaces before that when there are some
 *
 * @param {string} text
@@ -253246,7 +253245,7 @@ function wrapPlainText(text, width) {
 	return lines;
 }
 /**
-* Sub7ACF50 needs the picture's size: load it, then lay it out and draw it
+* The picture's layout needs its size: load it, then lay it out and draw it
 */
 function loadPicture() {
 	const tip = TipBoxManager.currentEntry;
@@ -253668,7 +253667,7 @@ var init_TipBox = __esmMin((() => {
 		if (_preferences$31.showAtStartup) this.ensure();
 	};
 	/**
-	* ID_REFRESH_TIP: back to page 1, then RefreshTip
+	* ID_REFRESH_TIP: back to page 1, then refreshTip
 	*/
 	TipBox.refreshPageButtons = function refreshPageButtons() {
 		setPageButtons(false, !TipBoxManager.isLastPage());
@@ -255799,7 +255798,7 @@ function newTables$1() {
 	return {
 		/** the tabs, by type */
 		intros: /* @__PURE__ */ new Map(),
-		/** introPage: NewsImage and the intro's rows */
+		/** introPage: the intro page's picture and its rows */
 		introPage: {
 			title: "",
 			texts: /* @__PURE__ */ new Map()
@@ -256382,13 +256381,13 @@ var init_GuideScrollBar = __esmMin((() => {
 			/** set while a viewer must not scroll (the quest info's status line) */
 			this.dragging = false;
 		}
-		/** SetTotal */
+		/** The total to scroll through: clamps the visible part and sets the maximum */
 		setTotal(value) {
 			this.total = Math.max(1, value);
 			this.visible = Math.min(this.visible, this.total);
 			this.maximum = this.total - this.visible;
 		}
-		/** SetVisible */
+		/** The part on view, at most the total: sets the maximum */
 		setVisible(value) {
 			this.visible = Math.min(value, this.total);
 			this.maximum = this.total - this.visible;
@@ -256511,7 +256510,7 @@ function itemDescriptionLines(description) {
 	return lines;
 }
 /**
-* RequestNavigation's target: "map,x,y,..." (Mapinfo); x or y -1 for the map
+* The Find button's target: "map,x,y,..." (Mapinfo); x or y -1 for the map
 *
 * @param {string} target
 * @return {?{map: string, x: number, y: number, mapOnly: boolean}}
@@ -256535,7 +256534,7 @@ function parseNavigationTarget(target) {
 	};
 }
 /**
-* SearchNavigation's text: the target up to its first comma, none without one
+* The Move button's search text: the target up to its first comma, none without one
 *
 * @param {string} target
 * @return {?string}
@@ -256547,7 +256546,7 @@ function navigationSearchText(target) {
 /**
 * A text viewer line: colour codes, links and ^i[id] item pictures,
 * which `itemIcon` makes. The spaces
-* after a picture are not drawn: ParseChar adds them to the picture's
+* after a picture are not drawn: the client adds them to the picture's
 * segment, and the picture's regex leaves them out.
 *
 * @param {string} text
@@ -256773,7 +256772,7 @@ function createList$1(list, { images, rowHeight, itemWidth, bar, bind, onSelect,
 	});
 	return {
 		scroll,
-		/** ClearData, the data pushed, UpdateScrollBar */
+		/** The rows cleared, the data set, the scroll bar updated */
 		setData(data) {
 			Array.from(state.elements.keys()).forEach(removeRow);
 			state.data = data;
@@ -256862,7 +256861,7 @@ function bindIntroRow(row, contents) {
 	const desc = el(row, "text desc");
 	desc.textContent = contents.second;
 }
-/** BindQuestInfo */
+/** A quest row filled: its stamp, titles, lines and status */
 function bindQuestRow(row, data) {
 	const stamp = el(row, "stamp");
 	paint$1(stamp, "AdventureGuide/stamp_completed.bmp");
@@ -256947,7 +256946,7 @@ function showItem(data) {
 	});
 }
 /**
-* RequestNavigation (Find): the navigation to "map,x,y", to the map when
+* The Find button: the navigation to "map,x,y", to the map when
 * x or y is -1
 *
 * @param {string} target
@@ -256970,7 +256969,7 @@ function requestNavigation(target) {
 	});
 }
 /**
-* SearchNavigation (Move): the map searched in the navigation window, then
+* The Move button: the map searched in the navigation window, then
 * the Private Airship to it. A quest whose map is not found (an indoor map)
 * is guided to instead.
 *
@@ -257150,7 +257149,7 @@ function selectSubTab(tab, sub) {
 	loadPage(tab, sub.id);
 }
 /**
-* The pages' LoadPage
+* A page's rows loaded for its tab and id
 */
 function loadPage(tab, id) {
 	switch (tab.page) {
@@ -257359,7 +257358,7 @@ var init_AdventureGuide = __esmMin((() => {
 		_selectedTab = null;
 	};
 	/**
-	* MENUICON_ADVENTURE_GUIDE: ToggleWindow
+	* MENUICON_ADVENTURE_GUIDE: the window opened or closed
 	*/
 	AdventureGuide.toggle = function toggle() {
 		if (this.__active) this.close();
@@ -262335,7 +262334,7 @@ function clone(property) {
 	};
 	return { ...property };
 }
-/** Accumulate (CM:154-156, 5657-5693, 200-247) */
+/** Add a property's value to another of the same property, by its mode */
 function accumulate(target, source) {
 	if (target.shape !== source.shape) return;
 	const mode = target.definition.mode;
@@ -262456,7 +262455,7 @@ function format(text, ...args) {
 	return text.replace(/\{(\d)\}/g, (match, n) => Number(n) < args.length ? String(args[Number(n)]) : match);
 }
 /**
-* The number of a value (CM:1036-1064): clamped, divided, floored to the
+* The number of a value: clamped, divided, floored to the
 * decimals; null when it rounds to 0
 *
 * @return {?{number: string, labelIndex: number}}
@@ -262482,7 +262481,7 @@ function formatNumber(definition, value, { detailed = false, negative = false } 
 	};
 }
 /**
-* The text of a property, its lines joined by "\n" (CM:1026-1220)
+* The text of a property, its lines joined by "\n"
 *
 * @param {object} property
 * @param {{skillName: function(number): string, skillGroups: Map<number, number[]>, addDamageSkills: Map<number, number>}} names
@@ -264477,7 +264476,7 @@ end
 		_tempValues: /* @__PURE__ */ new Map()
 	};
 	/**
-	* InitializeLua, once: true when the equipment properties can be shown
+	* The Lua loaded once: true when the equipment properties can be shown
 	*
 	* @return {Promise<boolean>}
 	*/
@@ -264582,7 +264581,7 @@ end
 		});
 		for (const [name, fn] of Object.entries(this._getters())) lua.global.set(name, fn);
 	};
-	/** ApplyProperty (CM:3887-3917): the last `count` arguments make the text key */
+	/** A property line: the last `count` arguments make the text key */
 	EquipmentPropertiesManager._applyProperty = function _applyProperty(name, args, count, valuePosition, indexPosition, keyPosition) {
 		let value = NO_VALUE;
 		let index = -1;
@@ -264599,7 +264598,7 @@ end
 		}
 		if (this._current) addProperty(this._definitions.byName, this._current.store, text, name, index, value, key);
 	};
-	/** The getters item scripts call (CM:4645-6012) */
+	/** The getters item scripts call */
 	EquipmentPropertiesManager._getters = function _getters() {
 		const self = this;
 		const withLocation = (fn) => function(...args) {
@@ -264659,7 +264658,7 @@ end
 		const entity = SessionStorage_default.Entity;
 		return entity ? entity._job | 0 : 0;
 	};
-	/** get(id) (CM:4761-4841) */
+	/** get(id): a value of the player, for item scripts */
 	EquipmentPropertiesManager._playerValue = function _playerValue(id) {
 		const entity = SessionStorage_default.Entity;
 		switch (id) {
@@ -264689,7 +264688,7 @@ end
 		if (!wearable) return 0;
 		return wearable.info && wearable.info.kind ? wearable.info.values[slot] | 0 : -1;
 	};
-	/** Item[id] as LoadItems keeps it, or null when it is no table */
+	/** Item[id] as the client keeps it once the items are loaded, or null when it is no table */
 	EquipmentPropertiesManager._itemInfo = function _itemInfo(id) {
 		if (!this._itemCache.has(id)) {
 			const json = lua.doStringSync(`return __eqp_item(${id | 0})`);
@@ -264763,7 +264762,7 @@ end
 		const fields = byGrade && byGrade[GRADES[grade]];
 		return fields ? Number(fields[field]) || 0 : 0;
 	};
-	/** The ExtParam line of a stat */
+	/** The AddExtParam line of a stat */
 	EquipmentPropertiesManager._addStat = function _addStat(store, variable, value) {
 		addProperty(this._definitions.byName, store, `AddExtParam arg1:0 arg2:${variable}`, "AddExtParam", -1, value, -1);
 	};
@@ -264834,7 +264833,7 @@ end
 		});
 		removeDuplicateNames(equipment.store);
 	};
-	/** EquipItem (CM:3921-3952): an item in, maybe completing combos */
+	/** An item equipped, maybe completing combos */
 	EquipmentPropertiesManager._equipItem = function _equipItem(id) {
 		this._activeItems.set(id, (this._activeItems.get(id) || 0) + 1);
 		const info = this._itemInfo(id);
@@ -264851,7 +264850,7 @@ end
 			}
 		}
 	};
-	/** UnequipItem (CM:3956-3988) */
+	/** An item taken off: the combos it completed end */
 	EquipmentPropertiesManager._unequipItem = function _unequipItem(id) {
 		const count = (this._activeItems.get(id) || 0) - 1;
 		if (count > 0) this._activeItems.set(id, count);
@@ -264867,7 +264866,7 @@ end
 		254,
 		65280
 	]);
-	/** EquipWearable (CM:6616-6642); every item is active (no map item list on rAthena) */
+	/** A piece of equipment put on; every item is active (no map item list on rAthena) */
 	EquipmentPropertiesManager._equipWearable = function _equipWearable(item, mask) {
 		const wearable = wearableOf(item, mask);
 		this._wearables.delete(wearable.location);
@@ -264877,7 +264876,7 @@ end
 		for (const card of wearable.cards) this._equipItem(card);
 		this._dirty = true;
 	};
-	/** UnequipWearable (CM:6188-6204) */
+	/** The equipment at a wear location taken off */
 	EquipmentPropertiesManager._unequipWearable = function _unequipWearable(mask) {
 		const location = locationIndex(mask);
 		const wearable = this._wearables.get(location);
@@ -264888,7 +264887,7 @@ end
 		}
 		this._dirty = true;
 	};
-	/** Add/RemoveExpansion (CM:4044-4100), the pet egg */
+	/** The pet egg's expansion, set or cleared */
 	EquipmentPropertiesManager._setPetExpansion = function _setPetExpansion(eggId) {
 		const old = this._expansions.get(0);
 		if (old) {
@@ -264906,7 +264905,7 @@ end
 		}
 		this._dirty = true;
 	};
-	/** Add/RemoveExpansion(EQUIP_EXPANSION_RUNE): the equipped rune set's Item script, under its own key */
+	/** The equipped rune set's Item script, an expansion under its own key */
 	EquipmentPropertiesManager._setRuneExpansion = function _setRuneExpansion(setId) {
 		const old = this._expansions.get(RUNE_EXPANSION);
 		if (old) {
@@ -265016,7 +265015,7 @@ end
 			this._notify();
 		}
 	};
-	/** RefreshPretend (CM:4191-4205): scripts that read the player run again */
+	/** Scripts that read the player run again */
 	EquipmentPropertiesManager.refreshPretend = function refreshPretend() {
 		if (!this._isLoaded()) return;
 		if (this._reloadPretend()) {
@@ -265024,7 +265023,7 @@ end
 			this._notify();
 		}
 	};
-	/** The scripts of RefreshPretend run again: true when there was any */
+	/** The scripts that read the player run again: true when there was any */
 	EquipmentPropertiesManager._reloadPretend = function _reloadPretend() {
 		let changed = false;
 		for (const wearable of this._wearables.values()) if (wearable.pretend) {
@@ -265089,7 +265088,7 @@ end
 		this._itemCache.clear();
 		this._comboCache.clear();
 	};
-	/** Rebuild (CM:4165-4180) */
+	/** Every equipment's lines merged into one store, duplicate names removed */
 	EquipmentPropertiesManager._rebuild = function _rebuild() {
 		const store = createStore();
 		for (const list of [
@@ -269026,7 +269025,7 @@ function resolvePackageId(itemId, packageIdOf) {
 * selectable boxes among them hold
 *
 * @param {Array<number>} sold
-* @param {function(number): ?Map} findPackage - FindPackage
+* @param {function(number): ?Map} findPackage - a package box's groups, or null
 * @param {function(number): ?Array<Array<number>>} selectPackageItems - a select box's items, per tab, or null
 * @return {Set<number>}
 */
@@ -269052,7 +269051,7 @@ function paidItems(sold, findPackage, selectPackageItems) {
 * stable sort, from the lightest), the group colours alternating. Group 0 is
 * always given; the others hold weight / total, rounded to four decimals.
 *
-* @param {?Map} groups - FindPackage's
+* @param {?Map} groups - a package box's, from findPackage
 * @return {Array<{name: string, value: number, color: string}>} value: the odds in 1/10000 of a percent
 */
 function packageRows(groups) {
@@ -269183,7 +269182,7 @@ function packageIdOf(itemId) {
 	return info && Number(info.PackageID) || 0;
 }
 /**
-* FindPackage
+* The groups of the package an item opens
 *
 * @param {number} itemId
 * @return {?Map} the package's groups
@@ -272147,7 +272146,7 @@ var init_TalkType_gen = __esmMin((() => {
 	};
 }));
 // src/Renderer/Effects/RagEffect/ServiceOptions.js
-/** the client's defaults for its listed options (on and off), as LoadGameSettings stores them */
+/** the client's defaults for its listed options (on and off), as it stores them on loading the file */
 function clientDefaults() {
 	const out = /* @__PURE__ */ new Map();
 	for (const name of [
@@ -272840,7 +272839,7 @@ function addPartyMemberEffect(aid) {
 	if (inPkZone()) launchPartyEffect(aid);
 }
 /**
-* AM_DELETE_EFFECT EF_PARTY on the members (ClearPartyMembers, a member leaving)
+* AM_DELETE_EFFECT EF_PARTY on the members (the party list cleared, a member leaving)
 *
 * @param {Array<number>} aids
 */
@@ -282627,7 +282626,7 @@ function submitOverUI(callback) {
 }
 /**
 * The sort key the client's renderer gives: the first vertex's rhw, or the mean of
-* the first two (DepthPrimitive; std::sort puts the smallest rhw, the
+* the first two (for depth-sorted primitives; std::sort puts the smallest rhw, the
 * farthest, first)
 */
 function rhwKey(v, average) {
@@ -282995,7 +282994,7 @@ function flush(gl, screen, fog, twoPass = false, part = "all") {
 	gl.disableVertexAttribArray(attribute.aColor);
 }
 /**
-* What lies over roBrowser's windows (submitOverUI): drawn in DrawQueues order into a framebuffer of its
+* What lies over roBrowser's windows (submitOverUI): drawn in the client's queue order into a framebuffer of its
 * own, with no depth test (the client draws these last, on top), then shown over the windows by
 * UiOverlay. Nothing there: the overlay is hidden.
 *
@@ -283218,11 +283217,11 @@ function drawOutline(gl, lines) {
 	gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STREAM_DRAW);
 	gl.drawArrays(gl.LINES, 0, lines.length / 10);
 }
-/** std::sort of a DepthPrimitive queue: smallest rhw (farthest) first, ties in submission order */
+/** std::sort of a depth-sorted queue: smallest rhw (farthest) first, ties in submission order */
 function sortQueue(queue) {
 	queue.entries.sort((a, b) => a.depth - b.depth);
 }
-/** DepthTest and commandMode both set */
+/** depthTest and commandMode both set */
 function writesDepth(entry) {
 	return (entry.depthFlags & 255) !== 0 && (entry.depthFlags & 65280) !== 0;
 }
@@ -283230,7 +283229,7 @@ function writesDepth(entry) {
 * @param {object} gl
 * @param {Queue} queue
 * @param {object} mode fog; sorted; custom (the triangle's blend) or src / dst;
-*   write (depth writes) or perCommandWrite (WritesDepth); ref and less (alpha
+*   write (depth writes) or perCommandWrite (writesDepth); ref and less (alpha
 *   test, ref 1 by default) or perCommandRef (1 if it writes depth, else ref);
 *   nearAlpha (queue_0234: alpha blend from depth 0.99); keep (draw it again);
 *   wrap (D3DTADDRESS_WRAP; the client's default is clamp)
@@ -285507,7 +285506,7 @@ function bindEngine(hooks) {
 }
 /**
 * The engine's class for a client class the converted code creates with `new`
-* (the effect primitive -> EffectPrimitive)
+* (by the client's class name, the effect primitive's for one)
 */
 function registerClass(name, cls) {
 	_classes.set(name, cls);
@@ -285670,7 +285669,7 @@ function cameraYaw() {
 /**
 * An angle read back from the float matrix is the camera's to within a few
 * millionths of a degree; whole degrees (the client's camera keeps its default
-* 0 and -45 exact) are made whole again, so the int16 casts of FaceCamera
+* 0 and -45 exact) are made whole again, so the int16 casts of facing the camera
 * truncate as the client's do (-44.99998 would give -44).
 *
 * @param {number} degrees
@@ -285699,7 +285698,7 @@ function uiScaleY() {
 	return Math.fround(_viewport.height / 480);
 }
 /**
-* The camera tangent as the client sets it each frame: tan(-pitch) * projection scale / UiScaleY
+* The camera tangent as the client sets it each frame: tan(-pitch) * projection scale / uiScaleY()
 * (0.1 for the default -45 at 768 rows). Sprites lean their depth by it (quad.topRhw).
 *
 * @return {number}
@@ -285709,7 +285708,7 @@ function cameraTangent() {
 	const tangent = Math.fround(clientSine(pitch) / clientCosine(pitch));
 	return Math.fround(Math.fround(tangent * PROJECTION_SCALE) / uiScaleY());
 }
-/** The camera cotangent as the client sets it: cot(-pitch) * projection scale / UiScaleY */
+/** The camera cotangent as the client sets it: cot(-pitch) * projection scale / uiScaleY() */
 function cameraCotangent() {
 	const pitch = Math.trunc(-cameraPitch$2());
 	const cotangent = Math.fround(Math.fround(clientCosine(pitch) / clientSine(pitch)) * PROJECTION_SCALE);
@@ -286273,7 +286272,7 @@ Visible() {
 		RenderTriangle(triangle) {
 			for (const vertex of triangle.vertices) vertex.specular = 0xff000000;
 		},
-		/** RenderTriangleVertex() on its own (RenderTeiRect's local vertex, copied whole into the triangle) */
+		/** RenderTriangleVertex() on its own (teiRect's local vertex, copied whole into the triangle) */
 		RenderTriangleVertex(vertex) {
 			vertex.specular = 0xff000000;
 		},
@@ -286644,7 +286643,7 @@ AcquireLocal() {
 		}
 		/**
 		* the client's texture: the image in its top-left corner, its size rounded up to a power
-		* of two (AdjustTextureDimensions)
+		* of two
 		*/
 		TextureWidth() {
 			return powerOfTwo(this.width);
@@ -286711,8 +286710,8 @@ AcquireLocal() {
 		PlaySkillEffect() {},
 		/**
 		* The target effects SkillEffectInfoList.lub lists
-		* (SkillEffectInfo.js): its wave, then each effect on the target, an EffectLists one where it has a class.
-		* @return {boolean} the list has the skill (HaveSkillEffectInfo): PlaySkillEffect stops there
+		* (SkillEffectInfo.js): its wave, then each effect on the target, an effect-class one where it has a class.
+		* @return {boolean} the list has the skill: PlaySkillEffect stops there
 		*/
 		PlaySkillTargetEffect(skillId, level, source, target) {
 			const info = SKILL_EFFECT_INFO[skillId];
@@ -286726,9 +286725,9 @@ AcquireLocal() {
 		GetSkillActionInfo2() {},
 		/**
 		* The ground effects SkillEffectInfoList.lub lists
-		* (SkillEffectInfo.js) at the cell: its wave, then each effect, an EffectLists one where it has a class, else a
+		* (SkillEffectInfo.js) at the cell: its wave, then each effect, an effect-class one where it has a class, else a
 		* dummy effect for its lifetime and 10 frames.
-		* @return {boolean} the list has the skill (HaveSkillEffectInfo): PlayGroundSkillEffect stops there
+		* @return {boolean} the list has the skill: PlayGroundSkillEffect stops there
 		*/
 		PlaySkillGroundEffect(skillId, position) {
 			const info = SKILL_EFFECT_INFO[skillId];
@@ -286742,7 +286741,7 @@ AcquireLocal() {
 		* The source effects of a skill use's default case: the source effects
 		* SkillEffectInfoList.lub lists (SkillEffectInfo.js `effect`, Espa's EF_SMA_BLACK). Its wave, then each effect, an
 		* effect-class one where it has a class (toward the target when it is another actor), else a primitive effect on the
-		* source, moved onto the target when the row says so (IsOnTarget: AM_SETPOS).
+		* source, moved onto the target when the row says so (onTarget: AM_SETPOS).
 		* @return {boolean} the list has the skill
 		*/
 		LaunchLuaSkillEffect(skillId, level, source, target) {
@@ -286787,7 +286786,7 @@ AcquireLocal() {
 		BaseJob(job) {
 			return job;
 		},
-		/** status icons the status column (StatusIconColumn) placed this pass */
+		/** status icons the status column placed this pass */
 		m_statusIconIds: new Array(100).fill(-1),
 		/** the icon texture of a status effect for a priority row, or null */
 		GetEFSTImgFileName(id, type) {
@@ -286828,7 +286827,7 @@ AcquireLocal() {
 		* it does not answer leaves the boxes as they are
 		*/
 		m_hotkeyScript: {
-			/** whether TableKeys("hatEffectTable") has the id (the client's hat effects) */
+			/** whether the id is a key of hatEffectTable (the client's hat effects) */
 			HasHatEffectKey(id) {
 				return !!(_hatEffectKey && _hatEffectKey(id));
 			},
@@ -286953,7 +286952,7 @@ AcquireLocal() {
 	_nobody = Object.assign(Object.create(RenderObjectDefaults), { render: makeStruct("RenderObjectState") });
 	_cellRectangle = /* @__PURE__ */ new Float32Array(12);
 	_scene = {
-		/** The world's ground: decals laid on the ground's cells (RenderMagicTarget's grid) */
+		/** The world's ground: decals laid on the ground's cells (the grid ground-target marks are drawn on) */
 		ground: {
 			/** Draws a grid decal */
 			DrawGridDecal(matrix, column, row, color, texture, uv) {
@@ -292648,7 +292647,7 @@ function registerRagEffect(id, Class) {
 * new client effect for an id, of the class written for it; an id with none (EF_STATUS_STATE: roBrowser shows the status
 * icons in its own UI) gets a plain Effect, which draws nothing and ends on its first tick
 *
-* @param {object} parent EffectActor
+* @param {object} parent the actor the effect follows
 * @param {number} id EF_*
 * @param {object} [deltaPos] vec3
 * @return {Effect}
@@ -292747,7 +292746,7 @@ var init_Effect = __esmMin((() => {
 		/**
 		* new effect, then its Init
 		*
-		* @param {object} parent EffectActor: { render: RenderObjectState }, position in client units
+		* @param {object} parent the actor followed: { render: RenderObjectState }, position in client units
 		* @param {number} id EF_*
 		* @param {object} [deltaPos] vec3
 		*/
@@ -293789,7 +293788,7 @@ var init_MapStrEffect = __esmMin((() => {
 function random$73(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** a point turned and moved by a client matrix, as the client's MatrixMult */
+/** a point turned and moved by a client matrix */
 function transform$6(point, values) {
 	const along = (row) => f$157(f$157(f$157(f$157(point.y * values[3 + row]) + f$157(point.x * values[row])) + f$157(point.z * values[6 + row])) + values[9 + row]);
 	return vec3$3(along(0), along(1), along(2));
@@ -294179,7 +294178,7 @@ var init_StatusChange$1 = __esmMin((() => {
 	for (const id of STATUS_CHANGES.keys()) registerRagEffect(id, StatusChangeEffect);
 }));
 // src/Renderer/Effects/Rag/SkillAura.js
-/** a point turned by the sheet's matrix (the client's TransformPrimitiveVertex) */
+/** a point turned by the sheet's matrix */
 function transform$5(m, point) {
 	return vec3$3(f$156(f$156(f$156(point.z * m[6]) + f$156(f$156(point.y * m[3]) + f$156(point.x * m[0]))) + m[9]), f$156(f$156(f$156(point.z * m[7]) + f$156(f$156(point.y * m[4]) + f$156(point.x * m[1]))) + m[10]), f$156(f$156(f$156(point.z * m[8]) + f$156(f$156(point.y * m[5]) + f$156(point.x * m[2]))) + m[11]));
 }
@@ -294411,7 +294410,7 @@ function sine$90(degrees) {
 function cosine$95(degrees) {
 	return g_angleTables[1508 + degrees];
 }
-/** the turn that faces the camera as it stands now (the client's FaceCamera): yaw and pitch, in degrees */
+/** the turn that faces the camera as it stands now: yaw and pitch, in degrees */
 function cameraTurn() {
 	const camera = g_modeMgr.GetGameMode().camera.camera;
 	const yaw = toInt16(360 - toInt16(camera.yaw));
@@ -295115,7 +295114,7 @@ function facing$1(actor) {
 	return toInt(f$153(180 - actor.render.angle));
 }
 /** per id, what the effect does at a tick: the bands it launches and its sounds */
-/** the Fire Pillar's rings (RingStack): three bands one in another, turning */
+/** the Fire Pillar's rings: three bands one in another, turning */
 function ringStack(effect, texture) {
 	for (let index = 0; index < 3; index++) effect.band({
 		texture,
@@ -295141,7 +295140,7 @@ function ringStack(effect, texture) {
 }
 /** the master: the bands of its id, at its ticks */
 /**
-* the client's PotionPillar: a faint pillar round its effect's spot, fading in and growing (fast at first)
+* EF_POTIONPILLAR's pillar: a faint pillar round its effect's spot, fading in and growing (fast at first)
 *
 * @param {RagEffect} effect
 * @param {number} growth how much taller it grows at first, a tick
@@ -295513,7 +295512,7 @@ var init_Cylinder = __esmMin((() => {
 			return band;
 		}
 		/**
-		* the client's PotionPillar
+		* EF_POTIONPILLAR's pillar (raisePillar)
 		*
 		* @param {number} growth how much taller it grows at first, a tick
 		* @param {number} duration
@@ -296386,7 +296385,7 @@ var init_TextureSheet = __esmMin((() => {
 function random$70(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** a point through a matrix's rotation and translation (the client's MatrixMult) */
+/** a point through a matrix's rotation and translation */
 function transform$3(point, m) {
 	return vec3$3(f$150(f$150(f$150(f$150(point.x * m[0]) + f$150(point.y * m[3])) + f$150(point.z * m[6])) + m[9]), f$150(f$150(f$150(f$150(point.x * m[1]) + f$150(point.y * m[4])) + f$150(point.z * m[7])) + m[10]), f$150(f$150(f$150(f$150(point.x * m[2]) + f$150(point.y * m[5])) + f$150(point.z * m[8])) + m[11]));
 }
@@ -297981,7 +297980,7 @@ var init_ScreenHit = __esmMin((() => {
 }));
 // src/Renderer/Effects/Rag/TeiRect.js
 /**
-* @param {EffectPrimitive} primitive with triangles, a texture and a master
+* @param {Primitive} primitive with triangles, a texture and a master
 * @param {Array} corners [one, two, three, four]: one (u 0, v 1), two (1, 1), three (1, 0), four (0, 0) of the
 *   texture's window
 * @param {number} alpha
@@ -298697,7 +298696,7 @@ var init_CastRing$1 = __esmMin((() => {
 			}));
 		}
 		/**
-		* Severe Rainstorm's notes (SevereRainstormCylinder): four bands of a third of a turn, a quarter turn apart, 20
+		* Severe Rainstorm's notes: four bands of a third of a turn, a quarter turn apart, 20
 		* tall, leaning 55 to 70 degrees, of its 9 frames (a frame a tick), white and blended
 		* @param {string} texture the frames' names, numbered from 1
 		* @param {number} distance how far out
@@ -298744,7 +298743,7 @@ var init_CastRing$1 = __esmMin((() => {
 			}));
 		}
 		/**
-		* a bubble ring (BubbleSpiralKind's PP_GROUND_ARC_STEP; BubbleSpiral's PP_GROUND_ARC, arc): a casting circle's
+		* a bubble ring (PP_GROUND_ARC_STEP; the arc's PP_GROUND_ARC): a casting circle's
 		* bands, of the 27 frames of effect\W_bubble01 to 27.tga, a frame a tick; kind 1 pale blue and added, 0 blended.
 		* The arc's bands stand nearer in (3.5), start over whenever they fade out, ripple half as much and stand 5 lower,
 		* (the client would start them apart in casts of up to 60 ticks, but makes each cast at least 100)
@@ -298772,7 +298771,7 @@ var init_CastRing$1 = __esmMin((() => {
 			}));
 		}
 		/**
-		* a stacked circle's ring (QuadRingStackSized)
+		* a stacked circle's ring
 		* @param {string} texture
 		* @param {number} kind its tint (33: the wall kind, tint 0)
 		*/
@@ -298816,7 +298815,7 @@ var init_CastRing$1 = __esmMin((() => {
 			];
 		}
 		/**
-		* the level 99 aura's ring (TripleRingStack): three fainter, lower bands, tint 4 (7 when large)
+		* the level 99 aura's ring: three fainter, lower bands, tint 4 (7 when large)
 		* @param {string} texture
 		* @param {number} large 1 for the large one
 		*/
@@ -298896,7 +298895,7 @@ var init_CastRing$1 = __esmMin((() => {
 			this.textures = [g_texMgr.Load(texture, 0, 0, 1, 0)];
 		}
 		/**
-		* a swirling cast's ring (BeginSpellSwirl): four bands of animated bubbles (fire for kind 10), each with a
+		* a swirling cast's ring: four bands of animated bubbles (fire for kind 10), each with a
 		* tinted glow over it, leaning from 75 to 40 degrees
 		* @param {number} kind
 		*/
@@ -298918,7 +298917,7 @@ var init_CastRing$1 = __esmMin((() => {
 			}));
 		}
 		/**
-		* a white ripple's rings (WhiteRingRipple, WhiteRingRippleSized): three low bands, 10 ticks apart, spreading from
+		* a white ripple's rings: three low bands, 10 ticks apart, spreading from
 		* the middle and fading, again and again
 		* @param {number} tint
 		* @param {number} pace how fast they fade (4: slowest and faintest; 5; else fastest), and so when they stop
@@ -299002,7 +299001,7 @@ var init_CastRing$1 = __esmMin((() => {
 			});
 		}
 		/**
-		* Grand Cross's walls (PP_GI_3, GrandCrossRings): four bands a quarter round each, 19.9 out from four points 23 off
+		* Grand Cross's walls (PP_GI_3): four bands a quarter round each, 19.9 out from four points 23 off
 		* the middle (CROSS_WALLS), upright, standing up and down (stand), staying where they began
 		* @param {string} texture
 		* @param {number} tint
@@ -300068,7 +300067,7 @@ var init_CastRing$1 = __esmMin((() => {
 			if ((actor.render.flags & 8) === 0) actor.render.flags = actor.render.flags + 8 >>> 0;
 			if (color) actor.SetColor(-1, ...color);
 		}
-		/** the BeginSpell sound from the caster, relative to the player, so far up */
+		/** the casting sound from the caster, relative to the player, so far up */
 		playSound(height) {
 			if (height === AT_PLAYER$1) {
 				g_soundMgr.PlayWave(BEGIN_SPELL, 0, 0, 0, 250, 40, 1, 0);
@@ -301229,7 +301228,7 @@ function random$63(range) {
 	return Math.max(rand$3() % range, 0);
 }
 /**
-* Glass Wall's rising columns (GlassWallRising, with its .str): bands standing straight up, each at a random turn
+* Glass Wall's rising columns (with their .str): bands standing straight up, each at a random turn
 * @param {RagEffect} effect
 * @param {{ tint: number, texture: string, bands: Array<[number, number, number]> }} columns each band's height,
 *   distance and the tick it starts to fade
@@ -302686,7 +302685,7 @@ var init_SpriteEffect = __esmMin((() => {
 			render.curMotion = toUint32(render.curMotion % (frames | 0)) | 0;
 			return true;
 		}
-		/** shrinks it with its actor as the actor fades in or out (the client's ScaleByMaster) */
+		/** shrinks it with its actor as the actor fades in or out */
 		fade(distance) {
 			const actor = this.state.master && this.state.master.state.parent;
 			if (actor) actor.ScaleByFadePulse(distance);
@@ -303590,7 +303589,7 @@ function sound$4(effect, name) {
 	const player = g_modeMgr.GetGameMode().scene.player.render.position;
 	g_soundMgr.PlayWave(name, f$133(at.x - player.x), 0, f$133(at.z - player.z), 250, 40, 1, 0);
 }
-/** sparkles rising round the character as from a heal (Exit's and HealSP's), fading over their last third */
+/** sparkles rising round the character as from a heal (EF_EXIT's and EF_HEALSP's), fading over their last third */
 function rising(effect, sprite, duration) {
 	rand$3();
 	const heading = random$59(360);
@@ -303614,7 +303613,7 @@ function rising(effect, sprite, duration) {
 		fadeOutCnt: duration - toInt(duration / 3)
 	});
 }
-/** a pale blue pillar, in three bands each taller and fainter outside (Exit's and HealSP's) */
+/** a pale blue pillar, in three bands each taller and fainter outside (EF_EXIT's and EF_HEALSP's) */
 function pillar(effect, bands, color) {
 	for (const [size, height, alpha] of bands) effect.band({
 		texture: "effect\\alpha_down.tga",
@@ -304736,7 +304735,7 @@ function blast(texture, duration, fadeOutCnt) {
 	};
 }
 /**
-* Cart Revolution's blast (the client's CartRevolution, at its 7th and 20th ticks): Magnum Break's, smaller
+* Cart Revolution's blast (at its 7th and 20th ticks): Magnum Break's, smaller
 * @param {RagEffect} effect
 */
 function cartBlast(effect) {
@@ -310855,7 +310854,7 @@ var init_LineStreak = __esmMin((() => {
 			});
 		}
 		/**
-		* the layered streaks (the client's LineStreakLayered): their own sizes, speeds and colours by kind, and the
+		* the layered streaks: their own sizes, speeds and colours by kind, and the
 		* picture line3 (or, from kind 10, line3y)
 		* @param {number} kind the client's: 0, 10 or 20 (on one side of the caster) and 1, 11 or 21 (the other)
 		* @param {number} angle their heading
@@ -313220,7 +313219,7 @@ var init_FloorColumns = __esmMin((() => {
 			++this.state.stateCnt;
 			return this.state.stateCnt <= this.state.duration;
 		}
-		/** a wall's (or light's) height: up over 90 ticks, down when it sinks (the client's FadeColumnHeight) */
+		/** a wall's (or light's) height: up over 90 ticks, down when it sinks */
 		rise(part) {
 			const kind = this.kind;
 			const at = this.render.position;
@@ -319210,7 +319209,7 @@ function cosine$51(degrees) {
 function random$32(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** the client's SafeRandom: random(range), or 0 for none */
+/** random(range), or 0 for a range of 0, as the client does */
 function randomOrNone$4(range) {
 	return range === 0 ? 0 : random$32(range);
 }
@@ -320106,7 +320105,7 @@ var init_Mavka = __esmMin((() => {
 			this.quad(offset, edges, 0, f$72(1e-4), color, COPY);
 			this.quad(offset, edges, 2, f$72(2e-4), edges.glow, GLOW$1);
 		}
-		/** the client's DrawTrailSpriteQuad */
+		/** a trail sprite's quad: its edges out by border, its depth nudged by bias */
 		quad(offset, edges, border, bias, color, flags) {
 			const { top, left, bottom, right, y, depth, angle, image, palette } = edges;
 			const quad = makeStruct("SpriteQuad");
@@ -320479,7 +320478,7 @@ function cosine$46(degrees) {
 function random$29(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** the client's SafeRandom: random(range), or 0 for none */
+/** random(range), or 0 for a range of 0 */
 function randomOrNone$2(range) {
 	return range === 0 ? 0 : random$29(range);
 }
@@ -322271,7 +322270,7 @@ var init_MapWaterBelow = __esmMin((() => {
 			this.swell = 0;
 			this.ticks = 0;
 			this.frame = 0;
-			/** whether it turns (6 degrees a tick, its swell 3), and what it is drawn over (TorchDustRing's dust: added) */
+			/** whether it turns (6 degrees a tick, its swell 3), and what it is drawn over (the torch's dust ring: added) */
 			this.spins = false;
 			this.blend = DESTINATION_BLEND$8;
 			this.triangles = Array.from({ length: 2 }, () => makeStruct("RenderTriangle"));
@@ -324279,7 +324278,7 @@ var init_Rainbow = __esmMin((() => {
 				}
 			});
 		}
-		/** two triangles: the piece's outer and inner edge at its far end, then at its near one (RenderTeiRect$13) */
+		/** two triangles: the piece's outer and inner edge at its far end, then at its near one */
 		strip(corners, [top, bottom], color, out) {
 			const channels = this.state.master.state.colorChannels;
 			const [red, green, blue] = color.map((value, channel) => channels[channel] !== -1 ? toUint8(channels[channel]) : value);
@@ -324485,7 +324484,7 @@ var init_DriftParticle = __esmMin((() => {
 			++s.stateCnt;
 			return s.stateCnt <= s.duration;
 		}
-		/** the client's ProcessAlpha and LimitAlpha */
+		/** its alpha a tick: pulsing, ending with its master if it would outlive it, fading out from its fade-out tick */
 		fade() {
 			const s = this.state;
 			const master = s.master.state;
@@ -324509,7 +324508,7 @@ var init_DriftParticle = __esmMin((() => {
 			const { alpha, red, green, blue } = cell.colorChannels;
 			return toUint32((alpha << 24) + (red << 16) + (green << 8) + blue);
 		}
-		/** its size on the screen follows its character's pulse (not a snowflake's: ScaleByMaster's PP_3DPARTICLE only) */
+		/** its size on the screen follows its character's pulse (not a snowflake's: PP_3DPARTICLE only) */
 		distance(d) {
 			const distance = { v: d };
 			const actor = this.state.master && this.state.master.state.parent;
@@ -325443,7 +325442,7 @@ function cosine$24(degrees) {
 function random$15(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** the client's SafeRandom: none drawn for a range of 0 */
+/** a random number below range, as the client draws it: none drawn for a range of 0 */
 function safeRandom$3(range) {
 	return range === 0 ? 0 : random$15(range);
 }
@@ -325717,7 +325716,7 @@ function cosine$23(degrees) {
 function random$13(range) {
 	return Math.max(rand$3() % range, 0);
 }
-/** the client's SafeRandom: none drawn for a range of 0 */
+/** random(range), as the client draws it: none drawn for a range of 0 */
 function randomOrNone$1(range) {
 	return range === 0 ? 0 : random$13(range);
 }
@@ -331696,7 +331695,7 @@ var init_SkillMessage = __esmMin((() => {
 		* The skill message, on the caster
 		*
 		* @param {object} sender
-		* @param {object} info ActorSkillInfo: type, hitCount, skillId, level, damage, targetAid, cellX, cellY,
+		* @param {object} info the skill message: type, hitCount, skillId, level, damage, targetAid, cellX, cellY,
 		*   attackSpeed, motionSpeed
 		*/
 		ProcessSkillMessage(sender, info, argument2, argument3) {
@@ -331899,7 +331898,7 @@ function numberDrift(entity) {
 	return [drift[0] * cos + drift[1] * sin, -drift[0] * sin + drift[1] * cos];
 }
 /**
-* MsgEffectDriftStepped / MsgEffectDriftHeight: where a damage number (or its critical burst) is,
+* Where a damage number (or its critical burst) is,
 * `frames` frames after it appeared, in roBrowser units (a cell is 5 client units)
 *
 * @param {Damage} damage
@@ -332759,7 +332758,7 @@ function bindTint(actor, entity) {
 	});
 }
 /**
-* The EffectActor an effect follows (its parent), standing in for the
+* The actor an effect follows (its parent), standing in for the
 * roBrowser entity: a RenderObjectState and the few actor methods effects ask.
 *
 * @return {object}
@@ -332787,7 +332786,7 @@ function createEffectActor() {
 	});
 }
 /**
-* The EffectActor standing in for a roBrowser entity, at its current position
+* The effect actor standing in for a roBrowser entity, at its current position
 *
 * @param {Entity} entity
 * @return {object}
@@ -333383,7 +333382,7 @@ var init_RagEffectRenderer = __esmMin((() => {
 		/**
 		* A converted effect launched from inside another
 		*
-		* @param {object} owner EffectActor
+		* @param {object} owner the actor that launches it
 		* @param {number} effectId
 		* @param {object} [deltaPos] vec3
 		* @return {RagEffectRenderer} with its EffectManager parameters in .params
@@ -335053,7 +335052,7 @@ function findActor$1(aid) {
 	return g_modeMgr.GetGameMode().scene.GetGameActorByAidIncludeMe(aid);
 }
 /**
-* EffectLists' allocator of an id: the registered classes, then hatEffectTable's ids (CEZ2STRScreenEffect,
+* The client's effect allocator for an id: the registered classes, then hatEffectTable's ids (CEZ2STRScreenEffect,
 * id + EF_HAT_EFFECT_BASE), then the named effects (CEZ2STREffectEx)
 */
 function allocatorOf(id) {
@@ -335318,7 +335317,7 @@ var init_ClientEffect = __esmMin((() => {
 		SetRenderFlag(value) {
 			this.primitive.depthFlags = value;
 		}
-		/** ResetParticle */
+		/** back to a new particle's values */
 		Reset() {
 			this.red = 255;
 			this.green = 255;
@@ -351808,7 +351807,7 @@ function hatOffsetY(id, actor) {
 	if (id >= EF.EF_HAT_EFFECT_BASE) offset += askHat("GetHatEfPos", "d>d", id - EF.EF_HAT_EFFECT_BASE, 0);
 	return offset - 7;
 }
-/** a point through a 4x3 matrix (TransformToView, MatrixMult), rounded to a float at each step */
+/** a point through a 4x3 matrix, rounded to a float at each step */
 function transform$1(v, m) {
 	const row = (a, b, c, d) => f32$14(f32$14(f32$14(f32$14(v.y * m[b]) + f32$14(v.x * m[a])) + f32$14(v.z * m[c])) + m[d]);
 	return {
@@ -354789,7 +354788,7 @@ function driveFromRender(entity, step, before) {
 /**
 * An effect changed the actor's colour: step it back to white as the client does
 *
-* @param {object} actor EffectActor of a roBrowser entity
+* @param {object} actor the effect actor of a roBrowser entity
 */
 function fadeTint(actor) {
 	const entity = actor.entity;
@@ -356199,7 +356198,7 @@ function renderSecondBody(entity, layers, spr, pal, files, type, _position, opti
 * @param {boolean} is_main - true if it's the main element (body)
 */
 /**
-* The view SpriteLayerRenderer gives OffsetItemPos_GetOffsetForDoram for a Doram player's layer: its three
+* The view the client's layer renderer gives OffsetItemPos_GetOffsetForDoram for a Doram player's layer: its three
 * headgears' and its robe's (layerViews 2, 3, 4 and 8), none for the other layers
 *
 * @return {number} the view, 0 for none
@@ -357319,7 +357318,7 @@ var init_SkillActionCommon = __esmMin((() => {
 		OnEfstBegin(efstId, value, value2, value3, actor, flag) {}
 		OnEfstEnd(efstId, value, value2, value3, actor) {}
 		OnEfstUpdate(efstId, value, value2, value3, actor) {}
-		/** EfstActionMessage { text, color } */
+		/** the begin message: { text, color } */
 		GetEfstBeginMessage() {
 			return {
 				text: null,
@@ -363270,7 +363269,7 @@ var init_SkillUseEffect = __esmMin((() => {
 	SKILL_USE_EFFECT_IDS = [...CASE_BY_SKILL.keys()].sort((a, b) => a - b);
 	SkillUseEffectMethods = {
 		/**
-		* ReceiveSkillUse's effect switch
+		* The effect switch of ZC_USE_SKILL
 		*
 		* @param {number} skillId
 		* @param {number} level the packet's level (a heal's amount)
@@ -364029,7 +364028,7 @@ function onGroundSkillEffect(skillId, x, y, height, level, srcEntity) {
 	return true;
 }
 /**
-* The skill action's ground skill cast, which LaunchSkillCastEffect calls first for every cast (ZC_USESKILL_ACK)
+* The skill action's ground skill cast, which the cast effects start with, for every cast (ZC_USESKILL_ACK)
 * with the cast's target actor (none for a cell) and the cell's point (CellWorldPosition): Glacier Shard's mark
 * on its target for the cast time
 *
@@ -364195,7 +364194,7 @@ function classSkillCast(skillId, delay, actor, entity) {
 	return true;
 }
 /**
-* LaunchSkillCastEffect for a cast on an actor other than the caster: its effects on the target for the
+* The cast effects of a cast on an actor other than the caster: its effects on the target for the
 * cast time, and the effect it makes the target's magic target (AM_MAKE_MAGIC_TARGET, 0 for none)
 *
 * @param {number} skillId
@@ -364233,7 +364232,7 @@ function onTargetSkillCast(skillId, delay, srcEntity, dstEntity) {
 	}
 }
 /**
-* The skill's cast effects are LaunchSkillActorEffect's, drawn during the cast (onSkillCast): its rows'
+* The skill's cast effects are drawn on the caster during the cast (onSkillCast): its rows'
 * "_cast" effects on use and its beginCastEffectId are left out, while its first effect can be spawned
 *
 * @param {number} skillId
@@ -372133,7 +372132,7 @@ function randomBelow$3(range) {
 	const value = rand$3() % range;
 	return value >= 0 ? value : 0;
 }
-/** the client's SafeRandom: none drawn for a range of 0 */
+/** a random number below range: none drawn for a range of 0 */
 function safeRandom$2(range) {
 	return range === 0 ? 0 : randomBelow$3(range);
 }
@@ -373183,7 +373182,7 @@ function randomBelow$2(range) {
 	const value = rand$3() % range;
 	return value >= 0 ? value : 0;
 }
-/** the client's SafeRandom: none drawn for a range of 0 */
+/** a random number below range, as the client draws it: none drawn for a range of 0 */
 function safeRandom$1(range) {
 	return range === 0 ? 0 : randomBelow$2(range);
 }
@@ -373206,7 +373205,7 @@ function place$1(point, x, y, z, scale, turn) {
 	point.x = f$4(f$4(cosine$4(turn) * across) - f$4(sine$78(turn) * depth));
 	point.z = f$4(f$4(sine$78(turn) * across) + f$4(cosine$4(turn) * depth));
 }
-/** a drop starts again below the spot (the client's RespawnRotatedPoint) */
+/** a drop starts again below the spot */
 function restart(point, scale, narrow, turn) {
 	place$1(point, narrow ? randomBelow$2(NARROW_ACROSS) - NARROW_ACROSS_HALF : randomBelow$2(ACROSS) - ACROSS_HALF, randomBelow$2(BELOW), randomBelow$2(DEPTH) - DEPTH_HALF, scale, turn);
 }
@@ -373470,7 +373469,7 @@ function corner$3(point, view, color, u, v) {
 * A quad as the client draws it: two triangles (bottom left, bottom right, top right; then
 * top left, top right, bottom left), each submitted when it is in front of the camera
 *
-* @param {EffectPrimitive} primitive its triangles, render flag, position and master's colour channels
+* @param {object} primitive its triangles, render flag, position and master's colour channels
 * @param {Array} quad [bottomLeft, bottomRight, topRight, topLeft] around the primitive (vec3)
 * @param {object} look { alpha, color: [r, g, b], blend, texture, top, bottom } (the v of its top and bottom edges)
 */
@@ -373502,7 +373501,7 @@ function drawQuad(primitive, quad, { alpha, color, blend, texture, top, bottom }
 }
 /**
 * An angle wandering a degree a tick toward the angle after it, which moves on, at random, each time it is
-* reached (the client's DriftSlotAngles, for one pair)
+* reached (as the client's slot angles drift, for one pair)
 */
 function wander(angles, index) {
 	const angle = angles[index];
@@ -373876,7 +373875,7 @@ function randomBelow$1(range) {
 	const value = rand$3() % range;
 	return value >= 0 ? value : 0;
 }
-/** the client's SafeRandom: none drawn for a range of 0 */
+/** a random number below range, none drawn for a range of 0, as the client does */
 function safeRandom(range) {
 	return range === 0 ? 0 : randomBelow$1(range);
 }
@@ -383463,7 +383462,7 @@ function createSystemDatabase(DB, getUserCharpage) {
 		}
 		/**
 		* A client message by name, as the client finds msgstringtable.csv
-		* rows (InsertMessageRow -> FindMessageId); by id for a client with
+		* rows by name; by id for a client with
 		* msgstringtable.txt, which has no names
 		*
 		* @param {string} name - e.g. 'MSI_MEMORIAL_DUN'
@@ -442432,7 +442431,7 @@ var init_LuaTableLoader = __esmMin((() => {
 }));
 // src/DB/CashEmotion/CashEmotionManager.js
 /**
-* wasmoon gives Lua strings as bytes; the client reads them as UTF-8 (FromUtf8)
+* wasmoon gives Lua strings as bytes; the client reads them as UTF-8
 *
 * @param {*} value
 * @return {string}
@@ -442488,7 +442487,7 @@ function isPackAvailable(pack, now) {
 	if (startTime === 0 && now < endTime) return true;
 	return now >= startTime && now < endTime;
 }
-/** _mktime32 of a yyyymmdd date at local midnight, as InsertPackInfo reads it */
+/** _mktime32 of a yyyymmdd date at local midnight, as c_InsertPackInfo reads it */
 function dateToTime(value) {
 	if (!value) return 0;
 	const year = Math.trunc(value / 1e4);
@@ -442504,13 +442503,13 @@ function compareTitles(a, b) {
 }
 function newTables() {
 	return {
-		/** packs: id -> CashEmotionPack */
+		/** packs: id -> the pack's info */
 		packs: /* @__PURE__ */ new Map(),
-		/** packOrder: the packs in InsertPackInfo order */
+		/** packOrder: the packs in c_InsertPackInfo order */
 		packOrder: [],
-		/** pack -> emotion -> CashEmotionData */
+		/** pack -> emotion id -> the emotion */
 		emotionsByPack: /* @__PURE__ */ new Map(),
-		/** emotionOrder: pack -> emotion ids in InsertOrderList order */
+		/** emotionOrder: pack -> emotion ids in c_InsertOrderList order */
 		emotionOrder: /* @__PURE__ */ new Map(),
 		/** name -> [pack, emotion], the first one stays */
 		searchIndex: /* @__PURE__ */ new Map(),
@@ -442537,12 +442536,12 @@ function addEmotion(tables, packId, emotionId, name, actionIndex, frameIndex, ac
 	});
 	return true;
 }
-/** AddSearchKey */
+/** Adding a search name: the first one stays */
 function addSearchKey(tables, key, packId, emotionId) {
 	if (key && !tables.searchIndex.has(key)) tables.searchIndex.set(key, [packId, emotionId]);
 }
 /**
-* The c_* functions LoadScripts registers. Chat shortcuts (AddShortcut) are
+* The c_* functions the client registers for the scripts. Chat shortcuts are
 * not kept: roBrowser's chat commands do not use them.
 *
 * @param {object} tables
@@ -442690,7 +442689,7 @@ var init_CashEmotionManager = __esmMin((() => {
 	};
 	/**
 	* A text of msg_emotion.csv, unescaped, or of
-	* msgstringtable (LookupMessage(FindMessageId(key)))
+	* msgstringtable, by the key's MSI_* name
 	*
 	* @param {string} key - e.g. EMSG_PURCHASE_PRICE
 	* @param {?object} [emotion] - the emotion it names
@@ -442754,7 +442753,7 @@ var init_CashEmotionManager = __esmMin((() => {
 		this.intendedDelay = 0;
 		this.clearOwnedPacks();
 	};
-	/** ClearOwnedPacks (and the per-login state) */
+	/** Forget the owned packs (and the per-login state) */
 	CashEmotionManager.clearOwnedPacks = function clearOwnedPacks() {
 		this.ownedPacks = [];
 		this.unownedPacks = [];
@@ -442769,7 +442768,7 @@ var init_CashEmotionManager = __esmMin((() => {
 	CashEmotionManager.getServerTime = function getServerTime(now = Math.trunc(Date.now() / 1e3)) {
 		return now - this.serverTimeOffset - this.intendedDelay;
 	};
-	/** SetServerTime */
+	/** The server's clock: its offset from the local one */
 	CashEmotionManager.setServerTime = function setServerTime(serverTime, now = Math.trunc(Date.now() / 1e3)) {
 		this.serverTimeOffset = now - serverTime;
 	};
@@ -442788,16 +442787,16 @@ var init_CashEmotionManager = __esmMin((() => {
 			if (pack.originalEndTime) pack.endTime = pack.originalEndTime - shift(pack.originalEndTime);
 		});
 	};
-	/** GetEmotionData */
+	/** An emotion of a pack, or null */
 	CashEmotionManager.getEmotion = function getEmotion(packId, emotionId) {
 		if (packId < 0 || emotionId < 0) return null;
 		return this.tables.emotionsByPack.get(packId)?.get(emotionId) || null;
 	};
-	/** GetPack */
+	/** A pack, or null */
 	CashEmotionManager.getPack = function getPack(packId) {
 		return this.tables.packs.get(packId) || null;
 	};
-	/** GetPackTitle */
+	/** A pack's title, or null */
 	CashEmotionManager.getPackTitle = function getPackTitle(packId) {
 		return this.tables.packs.get(packId)?.name ?? null;
 	};
@@ -442813,7 +442812,7 @@ var init_CashEmotionManager = __esmMin((() => {
 	CashEmotionManager.getPackEmotions = function getPackEmotions(packId) {
 		return (this.tables.emotionOrder.get(packId) || []).slice();
 	};
-	/** GetPackEmotionTable */
+	/** Whether the pack has emotions */
 	CashEmotionManager.hasPackEmotions = function hasPackEmotions(packId) {
 		return this.tables.emotionsByPack.has(packId);
 	};
@@ -442837,11 +442836,11 @@ var init_CashEmotionManager = __esmMin((() => {
 		});
 		return matched.concat(others);
 	};
-	/** IsOwnedPack */
+	/** Whether the character owns the pack */
 	CashEmotionManager.isOwnedPack = function isOwnedPack(packId) {
 		return this.ownedPacks.includes(packId);
 	};
-	/** IsPackAvailable */
+	/** Whether the pack is available at `now` */
 	CashEmotionManager.isPackAvailable = function isPackAvailableNow(now, packId) {
 		const pack = this.getPack(packId);
 		return pack ? isPackAvailable(pack, now) : false;
@@ -442870,11 +442869,11 @@ var init_CashEmotionManager = __esmMin((() => {
 		});
 		return matched.sort(byTitle).concat(others.sort(byTitle));
 	};
-	/** SortOwnedPacks */
+	/** The owned packs, sorted by title */
 	CashEmotionManager.sortOwnedPacks = function sortOwnedPacks(filter) {
 		return this.sortPacks(this.ownedPacks, filter);
 	};
-	/** SortUnownedPacks */
+	/** The packs not owned, sorted by title */
 	CashEmotionManager.sortUnownedPacks = function sortUnownedPacks(filter) {
 		return this.sortPacks(this.unownedPacks, filter);
 	};
@@ -442904,7 +442903,7 @@ var init_CashEmotionManager = __esmMin((() => {
 		return result;
 	};
 	/**
-	* SetOwnedPack
+	* Mark a pack owned, with its expiry
 	*
 	* @param {number} packId
 	* @param {number} expiry - server seconds, 0 for no end
@@ -443002,7 +443001,7 @@ function luaInt(value) {
 	return Number.isFinite(number) ? Math.trunc(number) : 0;
 }
 /**
-* A rune (kind 1) or, with the RuneSetData members, a set (kind 0)
+* A rune (kind 1) or, with the set's own members, a set (kind 0)
 *
 * @param {number} type - RUNE_TYPE
 * @param {number} tagId
@@ -443199,7 +443198,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		requestPending: false,
 		ownedDecomItems: [],
 		/**
-		* LookupClientItem(itemId).quantity, set by the map engine
+		* How many of the item the inventory holds, set by the map engine
 		*
 		* @param {number} itemId
 		* @return {number}
@@ -443223,7 +443222,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		const tag = this.getTag(tagId);
 		if (tag) tag.runes[type].push(createRune(type, tagId, id, resName, activeType));
 	};
-	/** InsertTag */
+	/** Adds a tag, unlocked and empty */
 	RuneSystemManager.insertTag = function insertTag(tagId, name) {
 		this.tables.tags.push({
 			id: tagId,
@@ -443234,7 +443233,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		});
 	};
 	/**
-	* The Lua functions LoadScripts registers (AddTag, AddRune...), each
+	* The Lua functions the client registers for the rune scripts (AddTag, AddRune...), each
 	* answering (true, "good") as the client's do
 	*
 	* @return {object}
@@ -443412,8 +443411,8 @@ var init_RuneSystemManager = __esmMin((() => {
 	};
 	/**
 	* The client's check before a disassembly: weight up to 70%, and the inventory (the equipped
-	* arrows are in it) with every equipped item but the arrows (CountDistinctEquippedItems and
-	* CountDistinctCostumeItems, as the inventory window's count) leaving room for eight more. The
+	* arrows are in it) with every equipped item but the arrows (the distinct equipped and costume items, as the
+	* inventory window counts them) leaving room for eight more. The
 	* client compares with >=: exactly eight free slots is refused too.
 	*
 	* @param {object} entity - weight, max_weight
@@ -443473,7 +443472,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		this.selectTag = this.getTag(tagId) ? tagId : tags[0].id;
 	};
 	/**
-	* FindRune
+	* A rune of a tag, by kind and id
 	*
 	* @param {number} tagId - -1 for the selected one
 	* @param {number} type - RUNE_TYPE
@@ -443485,7 +443484,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		if (!tag || type !== 0 && type !== 1) return null;
 		return tag.runes[type].find((rune) => rune.id === id) || null;
 	};
-	/** FindRune with its index (the client's out parameter) */
+	/** The rune's index in its tag (the client's out parameter), or -1 */
 	RuneSystemManager.findRuneIndex = function findRuneIndex(tagId, type, id) {
 		const tag = this.getTag(tagId);
 		if (!tag || type !== 0 && type !== 1) return -1;
@@ -443583,7 +443582,7 @@ var init_RuneSystemManager = __esmMin((() => {
 		}
 		return GRADE_UPDATE.NO_INCREASE;
 	};
-	/** SetRewardStep */
+	/** Sets a rune set's reward step; false when there is no such set */
 	RuneSystemManager.setRewardStep = function setRewardStep(tagId, id, step) {
 		const set = this.getRuneSet(tagId, id);
 		if (!set) return false;
@@ -457076,7 +457075,7 @@ function defaultPosition(bar, screenWidth) {
 	};
 }
 /**
-* The items DragAndDrop takes: identified, and usable, ammunition or
+* The items a drag and drop takes: identified, and usable, ammunition or
 * equipment that has a place to be worn
 *
 * @param {object} item - inventory item
@@ -457159,7 +457158,7 @@ var init_QuickSlot$2 = __esmMin((() => {
 // src/UI/Components/QuickSlot/QuickSlot.css?raw
 var QuickSlot_default$1;
 var init_QuickSlot$1 = __esmMin((() => {
-	QuickSlot_default$1 = "/*\r\n * The quick slot window: quickslot.bmp, 77x34, two 24x24 slots at x 5 and 34\r\n * (SlotX), y 5; the rest moves the bar.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 900px;\r\n	width: 77px;\r\n	height: 34px;\r\n}\r\n\r\n#QuickSlot {\r\n	position: relative;\r\n	width: 77px;\r\n	height: 34px;\r\n	background-repeat: no-repeat;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 11px;\r\n	user-select: none;\r\n}\r\n\r\n#QuickSlot .slot {\r\n	position: absolute;\r\n	top: 5px;\r\n	width: 24px;\r\n	height: 24px;\r\n}\r\n/* Paint: the slot under the mouse, in the skin's \"selected\" colour */\r\n#QuickSlot .slot:hover {\r\n	background-color: #b5ffb5;\r\n}\r\n#QuickSlot .slot.dragging .icon,\r\n#QuickSlot .slot.dragging .count {\r\n	visibility: hidden;\r\n}\r\n\r\n#QuickSlot .icon,\r\n#QuickSlot .cooldown {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* grade_icon%d.bmp at (x, 17) */\r\n#QuickSlot .grade {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n\r\n#QuickSlot .count {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	line-height: 14px;\r\n	color: black;\r\n	pointer-events: none;\r\n}\r\n/* A skill's level: black at (x + 14, 20) over white copies one pixel around */\r\n#QuickSlot .count.level {\r\n	left: 14px;\r\n	top: 15px;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n/* The count (plain): black at (x + 16, y + 20) */\r\n#QuickSlot .count.quantity {\r\n	left: 16px;\r\n	top: 20px;\r\n}\r\n\r\n/* A left click at x > 59 moves the bar */\r\n#QuickSlot .handle {\r\n	position: absolute;\r\n	left: 60px;\r\n	top: 0;\r\n	width: 17px;\r\n	height: 34px;\r\n}\r\n";
+	QuickSlot_default$1 = "/*\r\n * The quick slot window: quickslot.bmp, 77x34, two 24x24 slots at x 5 and 34\r\n * (slotX), y 5; the rest moves the bar.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 900px;\r\n	width: 77px;\r\n	height: 34px;\r\n}\r\n\r\n#QuickSlot {\r\n	position: relative;\r\n	width: 77px;\r\n	height: 34px;\r\n	background-repeat: no-repeat;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 11px;\r\n	user-select: none;\r\n}\r\n\r\n#QuickSlot .slot {\r\n	position: absolute;\r\n	top: 5px;\r\n	width: 24px;\r\n	height: 24px;\r\n}\r\n/* Paint: the slot under the mouse, in the skin's \"selected\" colour */\r\n#QuickSlot .slot:hover {\r\n	background-color: #b5ffb5;\r\n}\r\n#QuickSlot .slot.dragging .icon,\r\n#QuickSlot .slot.dragging .count {\r\n	visibility: hidden;\r\n}\r\n\r\n#QuickSlot .icon,\r\n#QuickSlot .cooldown {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n/* grade_icon%d.bmp at (x, 17) */\r\n#QuickSlot .grade {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n	pointer-events: none;\r\n}\r\n\r\n#QuickSlot .count {\r\n	position: absolute;\r\n	white-space: nowrap;\r\n	line-height: 14px;\r\n	color: black;\r\n	pointer-events: none;\r\n}\r\n/* A skill's level: black at (x + 14, 20) over white copies one pixel around */\r\n#QuickSlot .count.level {\r\n	left: 14px;\r\n	top: 15px;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n/* The count (plain): black at (x + 16, y + 20) */\r\n#QuickSlot .count.quantity {\r\n	left: 16px;\r\n	top: 20px;\r\n}\r\n\r\n/* A left click at x > 59 moves the bar */\r\n#QuickSlot .handle {\r\n	position: absolute;\r\n	left: 60px;\r\n	top: 0;\r\n	width: 17px;\r\n	height: 34px;\r\n}\r\n";
 }));
 // src/UI/Components/QuickSlot/QuickSlot.js
 function clearEntries() {
@@ -457319,7 +457318,7 @@ function onDragStart$2(event, index) {
 	}));
 }
 /**
-* OnLBtnDblClk / UM_USE_SHORTEN_ITEM: cast the skill, or use or wear the item
+* A double click or UM_USE_SHORTEN_ITEM: cast the skill, or use or wear the item
 *
 * @param {number} index
 */
@@ -457386,7 +457385,7 @@ function showTooltip$1(index) {
 	showButtonTooltip(text, rect.left + slotX(index) - 1, rect.top - 17);
 }
 /**
-* The cooldown drawn over a slot (PaintCooldowns)
+* The cooldown drawn over a slot
 *
 * @param {number} index
 * @param {number} delay - in ms, 0 to clear
@@ -464445,7 +464444,7 @@ var init_SelectPackageItemBox$2 = __esmMin((() => {
 // src/UI/Components/SelectPackageItemBox/SelectPackageItemBox.css?raw
 var SelectPackageItemBox_default$1;
 var init_SelectPackageItemBox$1 = __esmMin((() => {
-	SelectPackageItemBox_default$1 = "/*\r\n * The package item box: a 387x283 frame, its lists and buttons placed by the client's create step.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#SelectPackageItemBox {\r\n	position: relative;\r\n	width: 387px;\r\n	height: 283px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#SelectPackageItemBox .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* Title bar: titlebar_left, titlebar_mid tiled, titlebar_right; the system\r\n   button at (3, 3), the box's name at (18, 0), close at (373, 3) */\r\n#SelectPackageItemBox .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#SelectPackageItemBox .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#SelectPackageItemBox .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#SelectPackageItemBox .titlebar .left {\r\n	left: 0;\r\n}\r\n#SelectPackageItemBox .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#SelectPackageItemBox .titlebar .right {\r\n	right: 0;\r\n}\r\n#SelectPackageItemBox .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#SelectPackageItemBox .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 250px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n#SelectPackageItemBox .titlebar .close {\r\n	position: absolute;\r\n	left: 373px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n}\r\n\r\n/* Two list boxes, rows 34 high: the tabs at (1, 17), 172x238, their\r\n   scroll bar on the left; the items at (173, 17), 213x238, the scroll bar\r\n   on the right */\r\n#SelectPackageItemBox .list {\r\n	position: absolute;\r\n	top: 17px;\r\n	height: 238px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#SelectPackageItemBox .list.tabs {\r\n	left: 1px;\r\n	width: 172px;\r\n	/* the tabs stay at x 13, with or without the bar */\r\n	padding-right: 0 !important;\r\n}\r\n#SelectPackageItemBox .list.tabs > .ro-custom-scrollbar {\r\n	left: 0;\r\n	right: auto;\r\n}\r\n#SelectPackageItemBox .list.items {\r\n	left: 173px;\r\n	width: 213px;\r\n}\r\n\r\n/* A tab: btn_set_list, or btn_set_press when chosen or under the mouse; its\r\n   name at (11, 0) in 148x34, centred on the row */\r\n#SelectPackageItemBox .tab {\r\n	position: relative;\r\n	width: 159px;\r\n	height: 34px;\r\n	margin-left: 13px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .tab .name {\r\n	position: absolute;\r\n	left: 11px;\r\n	top: 0;\r\n	width: 148px;\r\n	height: 34px;\r\n	line-height: 36px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n\r\n/* An item: item_list (_time, _ranop, _timeran), the item at (6, 5), its\r\n   name at (45, 5) in 148x24, centred and cut to fit */\r\n#SelectPackageItemBox .item {\r\n	position: relative;\r\n	width: 200px;\r\n	height: 34px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .icon {\r\n	position: absolute;\r\n	left: 6px;\r\n	top: 5px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .grade {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .count {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	font-size: 11px;\r\n	line-height: 11px;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#SelectPackageItemBox .item .name {\r\n	position: absolute;\r\n	left: 45px;\r\n	top: 5px;\r\n	width: 148px;\r\n	height: 24px;\r\n	line-height: 26px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n\r\n/* The button bar 2: btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#SelectPackageItemBox .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#SelectPackageItemBox .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#SelectPackageItemBox .btnbar .left {\r\n	left: 0;\r\n}\r\n#SelectPackageItemBox .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n#SelectPackageItemBox .btnbar .right {\r\n	right: 0;\r\n}\r\n\r\n/* Basic button: btn_<state>_left, _mid tiled, _right, 42x20 (SetAutoWidth\r\n   widens it only past the width of its label in Gulim, so \"Confirm\" in Arial\r\n   runs over its edges); the label centred, in black over a lighter copy one\r\n   pixel down and right (white under black when hovered) */\r\n#SelectPackageItemBox .button {\r\n	position: absolute;\r\n	top: 259px;\r\n	width: 42px;\r\n	height: 20px;\r\n	cursor: pointer;\r\n}\r\n#SelectPackageItemBox .button.ok {\r\n	left: 279px;\r\n}\r\n#SelectPackageItemBox .button.cancel {\r\n	left: 331px;\r\n}\r\n#SelectPackageItemBox .button .face {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat, no-repeat, repeat-x;\r\n	background-position:\r\n		left top,\r\n		right top,\r\n		6px top;\r\n	background-size:\r\n		6px 20px,\r\n		6px 20px,\r\n		calc(100% - 12px) 20px;\r\n}\r\n#SelectPackageItemBox .button .label {\r\n	position: absolute;\r\n	left: 50%;\r\n	top: 0;\r\n	transform: translateX(-50%);\r\n	height: 20px;\r\n	line-height: 20px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#SelectPackageItemBox .button.hover .label {\r\n	text-shadow: -1px -1px white;\r\n	transform: translate(calc(1px - 50%), 1px);\r\n}\r\n#SelectPackageItemBox .button.down .label {\r\n	text-shadow: 1px 1px #c7a796;\r\n}\r\n#SelectPackageItemBox .button.disabled {\r\n	cursor: default;\r\n}\r\n#SelectPackageItemBox .button.disabled .label {\r\n	color: #6f6f6f;\r\n	text-shadow: 1px 1px #e2e2e2;\r\n}\r\n\r\n/* The item's name under the mouse */\r\n#SelectPackageItemBox .overlay {\r\n	position: absolute;\r\n	display: none;\r\n	white-space: nowrap;\r\n	z-index: 900;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	border-radius: 3px;\r\n	padding: 4px;\r\n	background: rgba(0, 0, 0, 0.7);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	pointer-events: none;\r\n}\r\n";
+	SelectPackageItemBox_default$1 = "/*\r\n * The package item box: a 387x283 frame, its lists and buttons placed by the client's create step.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#SelectPackageItemBox {\r\n	position: relative;\r\n	width: 387px;\r\n	height: 283px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#SelectPackageItemBox .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 0;\r\n	bottom: 0;\r\n	background: white;\r\n}\r\n\r\n/* Title bar: titlebar_left, titlebar_mid tiled, titlebar_right; the system\r\n   button at (3, 3), the box's name at (18, 0), close at (373, 3) */\r\n#SelectPackageItemBox .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#SelectPackageItemBox .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#SelectPackageItemBox .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#SelectPackageItemBox .titlebar .left {\r\n	left: 0;\r\n}\r\n#SelectPackageItemBox .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#SelectPackageItemBox .titlebar .right {\r\n	right: 0;\r\n}\r\n#SelectPackageItemBox .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#SelectPackageItemBox .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 250px;\r\n	height: 17px;\r\n	line-height: 19px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n#SelectPackageItemBox .titlebar .close {\r\n	position: absolute;\r\n	left: 373px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n}\r\n\r\n/* Two list boxes, rows 34 high: the tabs at (1, 17), 172x238, their\r\n   scroll bar on the left; the items at (173, 17), 213x238, the scroll bar\r\n   on the right */\r\n#SelectPackageItemBox .list {\r\n	position: absolute;\r\n	top: 17px;\r\n	height: 238px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#SelectPackageItemBox .list.tabs {\r\n	left: 1px;\r\n	width: 172px;\r\n	/* the tabs stay at x 13, with or without the bar */\r\n	padding-right: 0 !important;\r\n}\r\n#SelectPackageItemBox .list.tabs > .ro-custom-scrollbar {\r\n	left: 0;\r\n	right: auto;\r\n}\r\n#SelectPackageItemBox .list.items {\r\n	left: 173px;\r\n	width: 213px;\r\n}\r\n\r\n/* A tab: btn_set_list, or btn_set_press when chosen or under the mouse; its\r\n   name at (11, 0) in 148x34, centred on the row */\r\n#SelectPackageItemBox .tab {\r\n	position: relative;\r\n	width: 159px;\r\n	height: 34px;\r\n	margin-left: 13px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .tab .name {\r\n	position: absolute;\r\n	left: 11px;\r\n	top: 0;\r\n	width: 148px;\r\n	height: 34px;\r\n	line-height: 36px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n}\r\n\r\n/* An item: item_list (_time, _ranop, _timeran), the item at (6, 5), its\r\n   name at (45, 5) in 148x24, centred and cut to fit */\r\n#SelectPackageItemBox .item {\r\n	position: relative;\r\n	width: 200px;\r\n	height: 34px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .icon {\r\n	position: absolute;\r\n	left: 6px;\r\n	top: 5px;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .grade {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	width: 12px;\r\n	height: 12px;\r\n	background-repeat: no-repeat;\r\n}\r\n#SelectPackageItemBox .item .count {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	font-size: 11px;\r\n	line-height: 11px;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n}\r\n#SelectPackageItemBox .item .name {\r\n	position: absolute;\r\n	left: 45px;\r\n	top: 5px;\r\n	width: 148px;\r\n	height: 24px;\r\n	line-height: 26px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n	text-shadow: 1px 1px #e7e7e7;\r\n}\r\n\r\n/* The button bar 2: btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#SelectPackageItemBox .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#SelectPackageItemBox .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#SelectPackageItemBox .btnbar .left {\r\n	left: 0;\r\n}\r\n#SelectPackageItemBox .btnbar .mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n#SelectPackageItemBox .btnbar .right {\r\n	right: 0;\r\n}\r\n\r\n/* Basic button: btn_<state>_left, _mid tiled, _right, 42x20 (the auto width\r\n   widens it only past the width of its label in Gulim, so \"Confirm\" in Arial\r\n   runs over its edges); the label centred, in black over a lighter copy one\r\n   pixel down and right (white under black when hovered) */\r\n#SelectPackageItemBox .button {\r\n	position: absolute;\r\n	top: 259px;\r\n	width: 42px;\r\n	height: 20px;\r\n	cursor: pointer;\r\n}\r\n#SelectPackageItemBox .button.ok {\r\n	left: 279px;\r\n}\r\n#SelectPackageItemBox .button.cancel {\r\n	left: 331px;\r\n}\r\n#SelectPackageItemBox .button .face {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat, no-repeat, repeat-x;\r\n	background-position:\r\n		left top,\r\n		right top,\r\n		6px top;\r\n	background-size:\r\n		6px 20px,\r\n		6px 20px,\r\n		calc(100% - 12px) 20px;\r\n}\r\n#SelectPackageItemBox .button .label {\r\n	position: absolute;\r\n	left: 50%;\r\n	top: 0;\r\n	transform: translateX(-50%);\r\n	height: 20px;\r\n	line-height: 20px;\r\n	text-align: center;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #d7d7d7;\r\n}\r\n#SelectPackageItemBox .button.hover .label {\r\n	text-shadow: -1px -1px white;\r\n	transform: translate(calc(1px - 50%), 1px);\r\n}\r\n#SelectPackageItemBox .button.down .label {\r\n	text-shadow: 1px 1px #c7a796;\r\n}\r\n#SelectPackageItemBox .button.disabled {\r\n	cursor: default;\r\n}\r\n#SelectPackageItemBox .button.disabled .label {\r\n	color: #6f6f6f;\r\n	text-shadow: 1px 1px #e2e2e2;\r\n}\r\n\r\n/* The item's name under the mouse */\r\n#SelectPackageItemBox .overlay {\r\n	position: absolute;\r\n	display: none;\r\n	white-space: nowrap;\r\n	z-index: 900;\r\n	height: 15px;\r\n	line-height: 15px;\r\n	border-radius: 3px;\r\n	padding: 4px;\r\n	background: rgba(0, 0, 0, 0.7);\r\n	color: white;\r\n	text-shadow: 1px 1px black;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/SelectPackageItemBox/SelectPackageItemBox.js
 /**
@@ -467988,8 +467987,8 @@ function onStatusParameterUpdateAnswer(pkt) {
 	}
 }
 /**
-* What equipment property scripts read: ReceiveStatusBonus and ReceiveParChange
-* run them again (RefreshPretend)
+* What equipment property scripts read: a stat bonus or a parameter change
+* runs them again
 *
 * @param {number} type - status property
 * @param {number} value
@@ -471253,7 +471252,7 @@ function deleteLaunched(actor, id) {
 function twoDigits(value) {
 	return String(value).padStart(2, "0");
 }
-/** EfstActionMessage { text, color } */
+/** A status chat message: { text, color } */
 function message$1(id, color) {
 	return {
 		text: lookupMessage$1(id),
@@ -474856,7 +474855,7 @@ GetSkillActionInfo2(skillId, effectId, motion) {
 // src/Renderer/Effects/RagEffect/SkillDamage.js
 /**
 * The attackMotion SetState(state) leaves on a player: -1 for a state that calls SetAction, 6 for ST_SKILL and
-* the six-frame states, null for an attack (its AttackMotionLength), undefined for a state that only sets a frame
+* the six-frame states, null for an attack (its attack motion length), undefined for a state that only sets a frame
 * sequence (Thundering Cannon's 57, the Shinkiro casts' 55), which keeps the one before
 *
 * @param {number} state
@@ -474868,7 +474867,7 @@ function stateAttackMotion(state) {
 	return SET_ACTION_STATES.has(state) ? -1 : void 0;
 }
 /**
-* The state a cast (ZC_USESKILL_ACK) sets on its caster: GetSkillActionInfo's motion (CAST_MOTION) or, for
+* The state a cast (ZC_USESKILL_ACK) sets on its caster: the skill's motion (CAST_MOTION) or, for
 * a skill its switches do not name, the skill action class's cast motion (ST_BEGIN_SKILL, 8, without one).
 * -1 leaves the caster's state as it is.
 *
@@ -474933,11 +474932,11 @@ function skillUseMotion(skillId, srcEntity) {
 /**
 * SetState(motion) inside ProcessSkillMessage, motion being GetSkillActionInfo2's. The hit lands
 * attackMotion × render.speed × 24 ms later (an unsigned delay):
-* - ST_SKILL: the player plays its skill action (JobActionBase: the attack-wait or attack action for some jobs) at that action's
+* - ST_SKILL: the player plays its skill action (the job's: attack-wait or attack for some jobs) at that action's
 *   speed, attackMotion 6, scaled by SetModifyFactorOfmotionSpeed's attackMT / 432. rAthena sends attackMT 0
 *   for some skills' hits (Fire Dance, Hasty Fire in the Hole), which SetAction skips: those land a full attack motion
 *   later. Solar Burst at 200 AGI (attackMT 70) lands its hits ~180 ms after the packet, plus its 300 (2026-12-07).
-*   ST_ATTACK/ST_ATTACK2 (Savage Impact, Eternal Slash…) are timed the same way: the attack's AttackMotionLength
+*   ST_ATTACK/ST_ATTACK2 (Savage Impact, Eternal Slash…) are timed the same way: the attack's motion length
 *   is 6 frames for nearly every job.
 * - the skill classes' states that set 6 with a frame sequence (SIX_FRAME_STATES: Ice Totem, Cruel Bite...): no
 *   SetAction, so the speed is the actor's own action's, not scaled by attackMT (Ragexe 2026-12-15).
@@ -475038,8 +475037,8 @@ function playerSkillMotion(source, entity) {
 }
 /**
 * @param {number} skillId
-* @return {boolean} the skill's effects are the client's own code (ReceiveSkillUse's cases, ProcessSkillMessage,
-* PlayGroundSkillEffect, ReceiveNotifySkill's switches, the skill action classes), not the SkillEffect rows: every
+* @return {boolean} the skill's effects are the client's own code (ZC_USE_SKILL's cases, ProcessSkillMessage,
+* PlayGroundSkillEffect, ZC_NOTIFY_SKILL's switches, the skill action classes), not the SkillEffect rows: every
 * skill
 */
 function handlesSkill(skillId) {
@@ -475143,12 +475142,12 @@ function processSkillMessage(pkt, srcEntity, dstEntity, schedule) {
 }
 /**
 * ZC_NOTIFY_GROUNDSKILL as the client plays it: the caster's AM_GROUNDSKILL (PlayGroundSkillEffect),
-* then, for a caster that is not a monster, ReceiveNotifyGroundSkill's effect switch (its default the skill's
+* then, for a caster that is not a monster, the client's effect switch for the packet (its default the skill's
 * skill action's ground skill effect)
 *
 * @param {object} pkt ZC_NOTIFY_GROUNDSKILL (SKID, AID, level, xPos, yPos, startTime)
 * @param {Entity|null} srcEntity
-* @param {boolean} monster the caster is a monster (the client's IsMonsterActor)
+* @param {boolean} monster the caster is a monster
 * @return {boolean} it ran
 */
 function groundSkill(pkt, srcEntity, monster) {
@@ -479926,7 +479925,7 @@ function wornAt(item) {
 /**
 * The ATK and DEF before and after, and which way each goes
 *
-* SumEquippedStats adds the worn items' values once each; the item chosen
+* The worn items' values are added once each; the item chosen
 * (UM_PARAM) displaces every distinct worn item in its slots, or only the
 * first matching item when its slot mask represents alternative slots (such
 * as either accessory slot).
@@ -481594,7 +481593,7 @@ function getSkillScale(skillInfo, skillId, level) {
 	return [Math.trunc(Number(x)) || 0, Math.trunc(Number(y)) || 0];
 }
 /**
-* SpawnSkillWarningPlanes' cells: width x height from (x - width / 2, y - height / 2), by column then row
+* The cells of a skill's warning planes: width x height from (x - width / 2, y - height / 2), by column then row
 *
 * @param {number} x - the packet's cell
 * @param {number} y
@@ -483832,7 +483831,7 @@ var init_MemorialDungeon$3 = __esmMin((() => {
 // src/UI/Components/MemorialDungeon/MemorialDungeon.css?raw
 var MemorialDungeon_default$1;
 var init_MemorialDungeon$2 = __esmMin((() => {
-	MemorialDungeon_default$1 = "/*\r\n * The memorial dungeon window: 200x150, white below the\r\n * title bar and a 0x8E8E8E rim with cut corners, drawn over the title bar.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#MemorialDungeon {\r\n	position: relative;\r\n	width: 200px;\r\n	height: 150px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n}\r\n\r\n#MemorialDungeon .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#MemorialDungeon .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#MemorialDungeon .titlebar .left {\r\n	left: 0;\r\n}\r\n#MemorialDungeon .titlebar .mid {\r\n	left: 12px;\r\n	width: 176px;\r\n}\r\n#MemorialDungeon .titlebar .right {\r\n	left: 188px;\r\n}\r\n/* AddBaseButton at (3, 3), AddCloseButton at (width - 14, 3) */\r\n#MemorialDungeon .titlebar .base {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#MemorialDungeon .titlebar .close {\r\n	left: 186px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4): its capitals\r\n   from y 6 to 14, as Ragexe draws them */\r\n#MemorialDungeon .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 168px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#MemorialDungeon .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 200px;\r\n	height: 133px;\r\n	background-color: white;\r\n	border-radius: 0 0 2px 2px;\r\n}\r\n\r\n#MemorialDungeon .frame {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 150px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #8e8e8e;\r\n	border-radius: 2px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Text at (x, y): the GDI cell's top at y, its\r\n   capitals from y + 3, as Ragexe draws them */\r\n#MemorialDungeon .line {\r\n	position: absolute;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	white-space: pre;\r\n}\r\n";
+	MemorialDungeon_default$1 = "/*\r\n * The memorial dungeon window: 200x150, white below the\r\n * title bar and a 0x8E8E8E rim with cut corners, drawn over the title bar.\r\n */\r\n:host {\r\n	position: absolute;\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#MemorialDungeon {\r\n	position: relative;\r\n	width: 200px;\r\n	height: 150px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n}\r\n\r\n#MemorialDungeon .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 17px;\r\n}\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#MemorialDungeon .titlebar .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	width: 12px;\r\n	height: 17px;\r\n	background-repeat: repeat-x;\r\n}\r\n#MemorialDungeon .titlebar .left {\r\n	left: 0;\r\n}\r\n#MemorialDungeon .titlebar .mid {\r\n	left: 12px;\r\n	width: 176px;\r\n}\r\n#MemorialDungeon .titlebar .right {\r\n	left: 188px;\r\n}\r\n/* the base button at (3, 3), the close button at (width - 14, 3) */\r\n#MemorialDungeon .titlebar .base {\r\n	position: absolute;\r\n	top: 3px;\r\n	left: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#MemorialDungeon .titlebar .close {\r\n	left: 186px;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4): its capitals\r\n   from y 6 to 14, as Ragexe draws them */\r\n#MemorialDungeon .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	width: 168px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n#MemorialDungeon .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	width: 200px;\r\n	height: 133px;\r\n	background-color: white;\r\n	border-radius: 0 0 2px 2px;\r\n}\r\n\r\n#MemorialDungeon .frame {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 200px;\r\n	height: 150px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #8e8e8e;\r\n	border-radius: 2px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Text at (x, y): the GDI cell's top at y, its\r\n   capitals from y + 3, as Ragexe draws them */\r\n#MemorialDungeon .line {\r\n	position: absolute;\r\n	height: 16px;\r\n	line-height: 16px;\r\n	white-space: pre;\r\n}\r\n";
 }));
 // src/UI/Components/MemorialDungeon/MemorialDungeon.js
 /**
@@ -483987,7 +483986,7 @@ var init_MemorialDungeon$1 = __esmMin((() => {
 	};
 	/**
 	* CloseWindow(WID_MEMORIALDUNWND): destroyed, its dungeon forgotten
-	* (ResetDungeonInfo), and not made again on the next map
+	* and not made again on the next map
 	*/
 	MemorialDungeon.close = function close() {
 		this.windowOpen = false;
@@ -484572,7 +484571,7 @@ function prettyZeny(val, useStyle) {
 	return str;
 }
 /**
-* The item's name, wrapped to two lines as DrawWrappedItemName does
+* The item's name, wrapped to two lines as the client wraps it
 *
 * @param {Item} item
 * @param {number} width
@@ -485568,7 +485567,7 @@ var init_VendingConfirm = __esmMin((() => {
 }));
 // src/UI/Components/NpcStore/ExpandedBarterCart.js
 /**
-* Items the window takes one at a time: equipment (IsEquipItemType) or a cash item
+* Items the window takes one at a time: equipment or a cash item
 *
 * @param {number} type
 * @return {boolean}
@@ -485644,7 +485643,7 @@ var init_ExpandedBarterCart = __esmMin((() => {
 			const entry = this.findEntry(id);
 			return entry ? entry.value : 0;
 		}
-		/** GetWeightedTotal */
+		/** The cart's weight: each count times its weight factor */
 		weight() {
 			return this.entries.reduce((sum, entry) => sum + entry.value * entry.factor, 0);
 		}
@@ -485844,7 +485843,7 @@ var init_ExpandedBarter$2 = __esmMin((() => {
 // src/UI/Components/NpcStore/ExpandedBarter.css?raw
 var ExpandedBarter_default$1;
 var init_ExpandedBarter$1 = __esmMin((() => {
-	ExpandedBarter_default$1 = "/*\r\n * The expanded barter market and item purchase windows: two 366x366\r\n * frames, rows 64px tall from y 17\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n	width: 0;\r\n	height: 0;\r\n}\r\n\r\n#ExpandedBarter {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#ExpandedBarter .win {\r\n	position: absolute;\r\n	width: 366px;\r\n	height: 366px;\r\n}\r\n\r\n/* FillRegion(20, 17, width - 40, height - 46) in the skin's list colour */\r\n#ExpandedBarter .body {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 17px;\r\n	right: 20px;\r\n	bottom: 29px;\r\n	background: white;\r\n}\r\n\r\n/* itemwin_left at x 0 and itemwin_right at width - its width, tiled every 8px from y 17 */\r\n#ExpandedBarter .side {\r\n	position: absolute;\r\n	top: 17px;\r\n	bottom: 29px;\r\n	width: 20px;\r\n	background-repeat: repeat-y;\r\n}\r\n#ExpandedBarter .side.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .side.right {\r\n	right: 0;\r\n}\r\n\r\n/* The title bar: titlebar_left, titlebar_mid tiled, titlebar_right */\r\n#ExpandedBarter .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n	cursor: default;\r\n}\r\n#ExpandedBarter .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#ExpandedBarter .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#ExpandedBarter .piece.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .piece.right {\r\n	right: 0;\r\n}\r\n#ExpandedBarter .piece.mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n	background-repeat: repeat-x;\r\n}\r\n#ExpandedBarter .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title at (18, 3), with a white copy at (19, 4) */\r\n#ExpandedBarter .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Button bar (2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#ExpandedBarter .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece.mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* The client's resize handle at (width - 15, height - 15) */\r\n#ExpandedBarter .resize {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n#ExpandedBarter .cart .resize {\r\n	cursor: ns-resize;\r\n}\r\n\r\n/* buy at (width - 105, height - 24), cancel at (width - 60, height - 24) */\r\n#ExpandedBarter .btn {\r\n	position: absolute;\r\n	bottom: 4px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#ExpandedBarter .btn.buy {\r\n	right: 63px;\r\n}\r\n#ExpandedBarter .btn.cancel {\r\n	right: 18px;\r\n}\r\n\r\n/* The rows; the scroll bar sits at width - 15 */\r\n#ExpandedBarter .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 2px;\r\n	height: 320px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#ExpandedBarter .row {\r\n	position: relative;\r\n	height: 64px;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The item slot frame: the item at (40, row + 17), its costs at (72 + 42 * i, row + 49) */\r\n#ExpandedBarter .slot {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The row last clicked: palette colour (6, 2) at (72, row + 19), width - 90 by 60 */\r\n#ExpandedBarter .row .selection {\r\n	position: absolute;\r\n	left: 72px;\r\n	top: 2px;\r\n	height: 60px;\r\n	background: #739cef;\r\n	display: none;\r\n	z-index: 1;\r\n}\r\n#ExpandedBarter .row.selected .selection {\r\n	display: block;\r\n}\r\n\r\n#ExpandedBarter .icon {\r\n	position: absolute;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* A sold-out item is drawn grey */\r\n#ExpandedBarter .row.soldout .icon {\r\n	filter: grayscale(1) opacity(0.6);\r\n}\r\n\r\n/* The count at icon + (14, 15) in 11px with a white outline,\r\n   from the icon's x once it reaches 1000 */\r\n#ExpandedBarter .count {\r\n	position: absolute;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* \"+N\" refine in bold white with a red outline */\r\n#ExpandedBarter .refine {\r\n	position: absolute;\r\n	font-weight: bold;\r\n	line-height: 16px;\r\n	color: white;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 #c80000,\r\n		-1px 0 #c80000,\r\n		0 1px #c80000,\r\n		0 -1px #c80000;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawWrappedItemName at (76, row + 29), 100 wide; two lines start 6px higher, 13px apart */\r\n#ExpandedBarter .name {\r\n	position: absolute;\r\n	left: 76px;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #e0e0e0;\r\n	pointer-events: none;\r\n}\r\n#ExpandedBarter .name.wrapped {\r\n	top: 6px;\r\n}\r\n#ExpandedBarter .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n\r\n/* \"%d z\" right-aligned at (width - 20, row + 60) */\r\n#ExpandedBarter .price {\r\n	position: absolute;\r\n	top: 43px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The selection covers the cost frames, not the icons and text (the client's paint order) */\r\n#ExpandedBarter .icon,\r\n#ExpandedBarter .count,\r\n#ExpandedBarter .refine,\r\n#ExpandedBarter .name,\r\n#ExpandedBarter .price {\r\n	z-index: 2;\r\n}\r\n";
+	ExpandedBarter_default$1 = "/*\r\n * The expanded barter market and item purchase windows: two 366x366\r\n * frames, rows 64px tall from y 17\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n	width: 0;\r\n	height: 0;\r\n}\r\n\r\n#ExpandedBarter {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#ExpandedBarter .win {\r\n	position: absolute;\r\n	width: 366px;\r\n	height: 366px;\r\n}\r\n\r\n/* a (width - 40)x(height - 46) fill at (20, 17) in the skin's list colour */\r\n#ExpandedBarter .body {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 17px;\r\n	right: 20px;\r\n	bottom: 29px;\r\n	background: white;\r\n}\r\n\r\n/* itemwin_left at x 0 and itemwin_right at width - its width, tiled every 8px from y 17 */\r\n#ExpandedBarter .side {\r\n	position: absolute;\r\n	top: 17px;\r\n	bottom: 29px;\r\n	width: 20px;\r\n	background-repeat: repeat-y;\r\n}\r\n#ExpandedBarter .side.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .side.right {\r\n	right: 0;\r\n}\r\n\r\n/* The title bar: titlebar_left, titlebar_mid tiled, titlebar_right */\r\n#ExpandedBarter .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n	cursor: default;\r\n}\r\n#ExpandedBarter .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#ExpandedBarter .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#ExpandedBarter .piece.left {\r\n	left: 0;\r\n}\r\n#ExpandedBarter .piece.right {\r\n	right: 0;\r\n}\r\n#ExpandedBarter .piece.mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n	background-repeat: repeat-x;\r\n}\r\n#ExpandedBarter .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title at (18, 3), with a white copy at (19, 4) */\r\n#ExpandedBarter .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* Button bar (2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#ExpandedBarter .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#ExpandedBarter .btnbar .piece.mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* The client's resize handle at (width - 15, height - 15) */\r\n#ExpandedBarter .resize {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n#ExpandedBarter .cart .resize {\r\n	cursor: ns-resize;\r\n}\r\n\r\n/* buy at (width - 105, height - 24), cancel at (width - 60, height - 24) */\r\n#ExpandedBarter .btn {\r\n	position: absolute;\r\n	bottom: 4px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#ExpandedBarter .btn.buy {\r\n	right: 63px;\r\n}\r\n#ExpandedBarter .btn.cancel {\r\n	right: 18px;\r\n}\r\n\r\n/* The rows; the scroll bar sits at width - 15 */\r\n#ExpandedBarter .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 17px;\r\n	right: 2px;\r\n	height: 320px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n#ExpandedBarter .row {\r\n	position: relative;\r\n	height: 64px;\r\n	overflow: hidden;\r\n}\r\n\r\n/* The item slot frame: the item at (40, row + 17), its costs at (72 + 42 * i, row + 49) */\r\n#ExpandedBarter .slot {\r\n	position: absolute;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The row last clicked: palette colour (6, 2) at (72, row + 19), width - 90 by 60 */\r\n#ExpandedBarter .row .selection {\r\n	position: absolute;\r\n	left: 72px;\r\n	top: 2px;\r\n	height: 60px;\r\n	background: #739cef;\r\n	display: none;\r\n	z-index: 1;\r\n}\r\n#ExpandedBarter .row.selected .selection {\r\n	display: block;\r\n}\r\n\r\n#ExpandedBarter .icon {\r\n	position: absolute;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n/* A sold-out item is drawn grey */\r\n#ExpandedBarter .row.soldout .icon {\r\n	filter: grayscale(1) opacity(0.6);\r\n}\r\n\r\n/* The count at icon + (14, 15) in 11px with a white outline,\r\n   from the icon's x once it reaches 1000 */\r\n#ExpandedBarter .count {\r\n	position: absolute;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* \"+N\" refine in bold white with a red outline */\r\n#ExpandedBarter .refine {\r\n	position: absolute;\r\n	font-weight: bold;\r\n	line-height: 16px;\r\n	color: white;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 #c80000,\r\n		-1px 0 #c80000,\r\n		0 1px #c80000,\r\n		0 -1px #c80000;\r\n	pointer-events: none;\r\n}\r\n\r\n/* the item name, wrapped, at (76, row + 29), 100 wide; two lines start 6px higher, 13px apart */\r\n#ExpandedBarter .name {\r\n	position: absolute;\r\n	left: 76px;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #e0e0e0;\r\n	pointer-events: none;\r\n}\r\n#ExpandedBarter .name.wrapped {\r\n	top: 6px;\r\n}\r\n#ExpandedBarter .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n\r\n/* \"%d z\" right-aligned at (width - 20, row + 60) */\r\n#ExpandedBarter .price {\r\n	position: absolute;\r\n	top: 43px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	pointer-events: none;\r\n}\r\n\r\n/* The selection covers the cost frames, not the icons and text (the client's paint order) */\r\n#ExpandedBarter .icon,\r\n#ExpandedBarter .count,\r\n#ExpandedBarter .refine,\r\n#ExpandedBarter .name,\r\n#ExpandedBarter .price {\r\n	z-index: 2;\r\n}\r\n";
 }));
 // src/UI/Components/NpcStore/ExpandedBarter.js
 /**
@@ -486055,7 +486054,7 @@ function setRows(rows, html) {
 	}
 }
 /**
-* DrawItemAndQuantity's count: none for -1 or 0, outlined at icon + (14, 15),
+* The count drawn with an item: none for -1 or 0, outlined at icon + (14, 15),
 * or from the icon's x from 1000 on
 */
 function countHTML(count, left, top) {
@@ -489667,7 +489666,7 @@ function hoverOption(index) {
 	DressRoom.getRoot().querySelectorAll(".combo .option").forEach((option) => option.classList.toggle("hover", Number(option.dataset.index) === index));
 }
 /**
-* UM_COMBOBOX_SELECTED and RefreshList
+* UM_COMBOBOX_SELECTED, and the list refreshed
 *
 * @param {number} tab
 */
@@ -491733,7 +491732,7 @@ function onStatus(pkt) {
 	if (EntryQueue_default.__active) EntryQueue_default.remove();
 }
 /**
-* OnCancelResult
+* The answer to leaving the queue
 *
 * @param {object} pkt - PACKET.ZC.ACK_ENTRY_QUEUE_CANCEL
 */
@@ -491759,7 +491758,7 @@ function onCancelResult(pkt) {
 	if (!queueState.ready) forgetApplication();
 }
 /**
-* OnResultNotice
+* The admission answer: a wrong name or an unranked player gets a message box
 *
 * @param {object} pkt - PACKET.ZC.REPLY_ACK_ENTRY_QUEUE_ADMISSION
 */
@@ -491811,7 +491810,7 @@ function onReset() {
 	forgetApplication();
 }
 /**
-* SendApply
+* Apply to a queue
 *
 * @param {number} type - 1 alone, 2 party, 4 guild
 * @param {string} name - BattleFieldName
@@ -492126,7 +492125,7 @@ var init_CashEmotionList$2 = __esmMin((() => {
 // src/UI/Components/CashEmotionList/CashEmotionList.css?raw
 var CashEmotionList_default$1;
 var init_CashEmotionList$1 = __esmMin((() => {
-	CashEmotionList_default$1 = "/*\r\n * The cash emotion list: 298x380, the tabs hang in\r\n * the transparent 29px on the left; everything else starts at x 29.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#CashEmotionList {\r\n	position: relative;\r\n	width: 298px;\r\n	height: 380px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#CashEmotionList .bmp,\r\n#CashEmotionList .piece,\r\n#CashEmotionList .button,\r\n#CashEmotionList .tab {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* Panel background at (29, 17, 268): white, its sides in palette (14, 6) */\r\n#CashEmotionList .panel {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 17px;\r\n	width: 268px;\r\n	height: 363px;\r\n	box-sizing: border-box;\r\n	background: #ffffff;\r\n	border-left: 1px solid #c8c8c8;\r\n	border-right: 1px solid #c8c8c8;\r\n}\r\n\r\n/* FillRegion(29, 46, 268, 1) under the search row */\r\n#CashEmotionList .line {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 46px;\r\n	width: 268px;\r\n	height: 1px;\r\n	background: #cecece;\r\n}\r\n\r\n/* Button bar (2, 29, 268, 1): btnbar_left2, btnbar_right2, then the\r\n   btnbar_mid2 tiles over the right one's first 5px */\r\n#CashEmotionList .btnbar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 351px;\r\n	width: 268px;\r\n	height: 29px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .btnbar .piece {\r\n	top: 0;\r\n	height: 29px;\r\n}\r\n#CashEmotionList .btnbar .left {\r\n	left: 0;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .right {\r\n	left: 247px;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .mid {\r\n	left: 21px;\r\n	width: 231px;\r\n	background-repeat: repeat-x;\r\n}\r\n\r\n/* Title bar at (29, 268): the same, titlebar_mid over titlebar_right's first 8px */\r\n#CashEmotionList .titlebar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 0;\r\n	width: 268px;\r\n	height: 17px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .titlebar .piece {\r\n	top: 0;\r\n	height: 17px;\r\n}\r\n#CashEmotionList .titlebar .left {\r\n	left: 0;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .right {\r\n	left: 256px;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .mid {\r\n	left: 12px;\r\n	width: 252px;\r\n	background-repeat: repeat-x;\r\n}\r\n/* the title at (18, 3) with a white shadow 1px under and right */\r\n#CashEmotionList .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* AddBaseButton at (32, 3), AddCloseButton at width - 14 */\r\n#CashEmotionList .base {\r\n	position: absolute;\r\n	left: 32px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#CashEmotionList .sys-close {\r\n	position: absolute;\r\n	left: 284px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The tab buttons: 30x66 at (0, 46 + 66 n) */\r\n#CashEmotionList .tab {\r\n	left: 0;\r\n	width: 30px;\r\n	height: 66px;\r\n}\r\n#CashEmotionList .tab[data-tab='1'] {\r\n	top: 46px;\r\n}\r\n#CashEmotionList .tab[data-tab='2'] {\r\n	top: 112px;\r\n}\r\n#CashEmotionList .tab[data-tab='3'] {\r\n	top: 178px;\r\n}\r\n#CashEmotionList .tab[data-tab='4'] {\r\n	top: 244px;\r\n}\r\n\r\n/* Rectangle outline (60, 22, 161, 18) round the edit */\r\n#CashEmotionList .edit-outline {\r\n	position: absolute;\r\n	left: 60px;\r\n	top: 22px;\r\n	width: 161px;\r\n	height: 18px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #b5b5b5;\r\n}\r\n/* The search box: 160x16 at (61, 23), 20 characters; greyed (255 - 30) when off */\r\n#CashEmotionList .search-edit {\r\n	position: absolute;\r\n	left: 61px;\r\n	top: 23px;\r\n	width: 159px;\r\n	height: 16px;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	/* the client's text starts 3px in and sits 2px lower than a centred line */\r\n	padding: 4px 0 0 3px;\r\n	border: none;\r\n	outline: none;\r\n	background: #ffffff;\r\n	font: inherit;\r\n	line-height: 12px;\r\n	color: black;\r\n}\r\n#CashEmotionList .search-edit:disabled {\r\n	background: #e1e1e1;\r\n}\r\n\r\n#CashEmotionList .button.back {\r\n	left: 36px;\r\n	top: 22px;\r\n	width: 20px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.search {\r\n	left: 221px;\r\n	top: 22px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.shortcut {\r\n	left: 252px;\r\n	top: 22px;\r\n	width: 37px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.buy {\r\n	left: 247px;\r\n	top: 355px;\r\n	width: 42px;\r\n	height: 20px;\r\n}\r\n\r\n/* The period: 200x14 at (39, 359) in red, cut with \"...\" */\r\n#CashEmotionList .period {\r\n	position: absolute;\r\n	left: 39px;\r\n	top: 359px;\r\n	width: 200px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	color: rgb(214, 24, 16);\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n}\r\n\r\n/* The lists: 271x303 at (28, 47) */\r\n#CashEmotionList .list {\r\n	position: absolute;\r\n	left: 28px;\r\n	top: 47px;\r\n	width: 271px;\r\n	height: 303px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .list .content {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 258px;\r\n}\r\n\r\n/* A piece: a 40x40 sprite button, a rounded outline in palette\r\n   (14, 6) under the mouse when hoverable */\r\n#CashEmotionList .piece {\r\n	width: 40px;\r\n	height: 40px;\r\n}\r\n#CashEmotionList .piece canvas {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n}\r\n#CashEmotionList .piece.hoverable:hover::after {\r\n	content: '';\r\n	position: absolute;\r\n	inset: 0;\r\n	border: 1px solid #c8c8c8;\r\n	border-radius: 2px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* A pack: 243x159 (the search ones 243 wide, as tall as their rows) */\r\n#CashEmotionList .pack {\r\n	position: absolute;\r\n	width: 243px;\r\n	height: 159px;\r\n}\r\n#CashEmotionList .pack .bg {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .pack.search .bg {\r\n	bottom: auto;\r\n	height: 33px;\r\n}\r\n#CashEmotionList .pack .badge {\r\n	position: absolute;\r\n	left: 171px;\r\n	top: 12px;\r\n	width: 72px;\r\n	height: 16px;\r\n}\r\n#CashEmotionList .pack .limited {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 33px;\r\n	height: 33px;\r\n}\r\n/* the title: 145x14 at (33, 14) with a white shadow */\r\n#CashEmotionList .pack-title {\r\n	position: absolute;\r\n	left: 33px;\r\n	top: 14px;\r\n	width: 145px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n}\r\n/* the expiry or sale end: 145x14 at (10, 42), 11px, red */\r\n#CashEmotionList .pack-red {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 42px;\r\n	width: 145px;\r\n	height: 14px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	color: rgb(214, 24, 16);\r\n}\r\n#CashEmotionList .pack-title.cut,\r\n#CashEmotionList .pack-red.cut {\r\n	text-overflow: ellipsis;\r\n}\r\n/* Right aligned text at (233, 42), bold, 0xE68C5A */\r\n#CashEmotionList .pack .price {\r\n	position: absolute;\r\n	right: 10px;\r\n	top: 42px;\r\n	line-height: 16px;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	color: #5a8ce6;\r\n}\r\n\r\n/* The scroll bar: 11 wide at x 258, an outline, 11x13 arrows and a\r\n   thumb of 3px pieces */\r\n#CashEmotionList .scrollbar {\r\n	position: absolute;\r\n	left: 258px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 303px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #bdcede;\r\n}\r\n#CashEmotionList .scrollbar .arrow {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n	height: 13px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .scrollbar .arrow.up {\r\n	top: -2px;\r\n}\r\n#CashEmotionList .scrollbar .arrow.down {\r\n	top: 290px;\r\n}\r\n#CashEmotionList .scrollbar .thumb {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n}\r\n#CashEmotionList .thumb > div {\r\n	position: absolute;\r\n	left: 0;\r\n	width: 11px;\r\n	height: 3px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .thumb .thumb-top {\r\n	top: 0;\r\n}\r\n#CashEmotionList .thumb .thumb-mid {\r\n	top: 3px;\r\n	background-repeat: repeat-y;\r\n}\r\n";
+	CashEmotionList_default$1 = "/*\r\n * The cash emotion list: 298x380, the tabs hang in\r\n * the transparent 29px on the left; everything else starts at x 29.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#CashEmotionList {\r\n	position: relative;\r\n	width: 298px;\r\n	height: 380px;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#CashEmotionList .bmp,\r\n#CashEmotionList .piece,\r\n#CashEmotionList .button,\r\n#CashEmotionList .tab {\r\n	position: absolute;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* Panel background at (29, 17, 268): white, its sides in palette (14, 6) */\r\n#CashEmotionList .panel {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 17px;\r\n	width: 268px;\r\n	height: 363px;\r\n	box-sizing: border-box;\r\n	background: #ffffff;\r\n	border-left: 1px solid #c8c8c8;\r\n	border-right: 1px solid #c8c8c8;\r\n}\r\n\r\n/* a 268x1 line at (29, 46) under the search row */\r\n#CashEmotionList .line {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 46px;\r\n	width: 268px;\r\n	height: 1px;\r\n	background: #cecece;\r\n}\r\n\r\n/* Button bar (2, 29, 268, 1): btnbar_left2, btnbar_right2, then the\r\n   btnbar_mid2 tiles over the right one's first 5px */\r\n#CashEmotionList .btnbar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 351px;\r\n	width: 268px;\r\n	height: 29px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .btnbar .piece {\r\n	top: 0;\r\n	height: 29px;\r\n}\r\n#CashEmotionList .btnbar .left {\r\n	left: 0;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .right {\r\n	left: 247px;\r\n	width: 21px;\r\n}\r\n#CashEmotionList .btnbar .mid {\r\n	left: 21px;\r\n	width: 231px;\r\n	background-repeat: repeat-x;\r\n}\r\n\r\n/* Title bar at (29, 268): the same, titlebar_mid over titlebar_right's first 8px */\r\n#CashEmotionList .titlebar {\r\n	position: absolute;\r\n	left: 29px;\r\n	top: 0;\r\n	width: 268px;\r\n	height: 17px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .titlebar .piece {\r\n	top: 0;\r\n	height: 17px;\r\n}\r\n#CashEmotionList .titlebar .left {\r\n	left: 0;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .right {\r\n	left: 256px;\r\n	width: 12px;\r\n}\r\n#CashEmotionList .titlebar .mid {\r\n	left: 12px;\r\n	width: 252px;\r\n	background-repeat: repeat-x;\r\n}\r\n/* the title at (18, 3) with a white shadow 1px under and right */\r\n#CashEmotionList .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n/* the base button at (32, 3), the close button at width - 14 */\r\n#CashEmotionList .base {\r\n	position: absolute;\r\n	left: 32px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#CashEmotionList .sys-close {\r\n	position: absolute;\r\n	left: 284px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The tab buttons: 30x66 at (0, 46 + 66 n) */\r\n#CashEmotionList .tab {\r\n	left: 0;\r\n	width: 30px;\r\n	height: 66px;\r\n}\r\n#CashEmotionList .tab[data-tab='1'] {\r\n	top: 46px;\r\n}\r\n#CashEmotionList .tab[data-tab='2'] {\r\n	top: 112px;\r\n}\r\n#CashEmotionList .tab[data-tab='3'] {\r\n	top: 178px;\r\n}\r\n#CashEmotionList .tab[data-tab='4'] {\r\n	top: 244px;\r\n}\r\n\r\n/* Rectangle outline (60, 22, 161, 18) round the edit */\r\n#CashEmotionList .edit-outline {\r\n	position: absolute;\r\n	left: 60px;\r\n	top: 22px;\r\n	width: 161px;\r\n	height: 18px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #b5b5b5;\r\n}\r\n/* The search box: 160x16 at (61, 23), 20 characters; greyed (255 - 30) when off */\r\n#CashEmotionList .search-edit {\r\n	position: absolute;\r\n	left: 61px;\r\n	top: 23px;\r\n	width: 159px;\r\n	height: 16px;\r\n	box-sizing: border-box;\r\n	margin: 0;\r\n	/* the client's text starts 3px in and sits 2px lower than a centred line */\r\n	padding: 4px 0 0 3px;\r\n	border: none;\r\n	outline: none;\r\n	background: #ffffff;\r\n	font: inherit;\r\n	line-height: 12px;\r\n	color: black;\r\n}\r\n#CashEmotionList .search-edit:disabled {\r\n	background: #e1e1e1;\r\n}\r\n\r\n#CashEmotionList .button.back {\r\n	left: 36px;\r\n	top: 22px;\r\n	width: 20px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.search {\r\n	left: 221px;\r\n	top: 22px;\r\n	width: 26px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.shortcut {\r\n	left: 252px;\r\n	top: 22px;\r\n	width: 37px;\r\n	height: 18px;\r\n}\r\n#CashEmotionList .button.buy {\r\n	left: 247px;\r\n	top: 355px;\r\n	width: 42px;\r\n	height: 20px;\r\n}\r\n\r\n/* The period: 200x14 at (39, 359) in red, cut with \"...\" */\r\n#CashEmotionList .period {\r\n	position: absolute;\r\n	left: 39px;\r\n	top: 359px;\r\n	width: 200px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	color: rgb(214, 24, 16);\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-overflow: ellipsis;\r\n}\r\n\r\n/* The lists: 271x303 at (28, 47) */\r\n#CashEmotionList .list {\r\n	position: absolute;\r\n	left: 28px;\r\n	top: 47px;\r\n	width: 271px;\r\n	height: 303px;\r\n	overflow: hidden;\r\n}\r\n#CashEmotionList .list .content {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 258px;\r\n}\r\n\r\n/* A piece: a 40x40 sprite button, a rounded outline in palette\r\n   (14, 6) under the mouse when hoverable */\r\n#CashEmotionList .piece {\r\n	width: 40px;\r\n	height: 40px;\r\n}\r\n#CashEmotionList .piece canvas {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n}\r\n#CashEmotionList .piece.hoverable:hover::after {\r\n	content: '';\r\n	position: absolute;\r\n	inset: 0;\r\n	border: 1px solid #c8c8c8;\r\n	border-radius: 2px;\r\n	pointer-events: none;\r\n}\r\n\r\n/* A pack: 243x159 (the search ones 243 wide, as tall as their rows) */\r\n#CashEmotionList .pack {\r\n	position: absolute;\r\n	width: 243px;\r\n	height: 159px;\r\n}\r\n#CashEmotionList .pack .bg {\r\n	position: absolute;\r\n	inset: 0;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .pack.search .bg {\r\n	bottom: auto;\r\n	height: 33px;\r\n}\r\n#CashEmotionList .pack .badge {\r\n	position: absolute;\r\n	left: 171px;\r\n	top: 12px;\r\n	width: 72px;\r\n	height: 16px;\r\n}\r\n#CashEmotionList .pack .limited {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 33px;\r\n	height: 33px;\r\n}\r\n/* the title: 145x14 at (33, 14) with a white shadow */\r\n#CashEmotionList .pack-title {\r\n	position: absolute;\r\n	left: 33px;\r\n	top: 14px;\r\n	width: 145px;\r\n	height: 14px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n}\r\n/* the expiry or sale end: 145x14 at (10, 42), 11px, red */\r\n#CashEmotionList .pack-red {\r\n	position: absolute;\r\n	left: 10px;\r\n	top: 42px;\r\n	width: 145px;\r\n	height: 14px;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	color: rgb(214, 24, 16);\r\n}\r\n#CashEmotionList .pack-title.cut,\r\n#CashEmotionList .pack-red.cut {\r\n	text-overflow: ellipsis;\r\n}\r\n/* Right aligned text at (233, 42), bold, 0xE68C5A */\r\n#CashEmotionList .pack .price {\r\n	position: absolute;\r\n	right: 10px;\r\n	top: 42px;\r\n	line-height: 16px;\r\n	font-weight: bold;\r\n	white-space: nowrap;\r\n	color: #5a8ce6;\r\n}\r\n\r\n/* The scroll bar: 11 wide at x 258, an outline, 11x13 arrows and a\r\n   thumb of 3px pieces */\r\n#CashEmotionList .scrollbar {\r\n	position: absolute;\r\n	left: 258px;\r\n	top: 0;\r\n	width: 11px;\r\n	height: 303px;\r\n	box-sizing: border-box;\r\n	border: 1px solid #bdcede;\r\n}\r\n#CashEmotionList .scrollbar .arrow {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n	height: 13px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .scrollbar .arrow.up {\r\n	top: -2px;\r\n}\r\n#CashEmotionList .scrollbar .arrow.down {\r\n	top: 290px;\r\n}\r\n#CashEmotionList .scrollbar .thumb {\r\n	position: absolute;\r\n	left: -1px;\r\n	width: 11px;\r\n}\r\n#CashEmotionList .thumb > div {\r\n	position: absolute;\r\n	left: 0;\r\n	width: 11px;\r\n	height: 3px;\r\n	background-repeat: no-repeat;\r\n}\r\n#CashEmotionList .thumb .thumb-top {\r\n	top: 0;\r\n}\r\n#CashEmotionList .thumb .thumb-mid {\r\n	top: 3px;\r\n	background-repeat: repeat-y;\r\n}\r\n";
 }));
 // src/UI/Components/CashEmotionList/CashEmotionList.js
 /**
@@ -493129,7 +493128,7 @@ function isSupported() {
 function hasRewards() {
 	return PacketVerManager_default.value >= REWARD_PACKETVER;
 }
-/** LookupClientItem(itemId).quantity: the first stack's */
+/** How many of the item the inventory holds: the first stack's count */
 function countItem(itemId) {
 	const item = InventoryController.getItemById ? InventoryController.getItemById(itemId) : null;
 	return item ? item.count || 1 : 0;
@@ -493807,7 +493806,7 @@ var init_RuneSystem$3 = __esmMin((() => {
 // src/UI/Components/RuneSystem/RuneSystem.css?raw
 var RuneSystem_default$1;
 var init_RuneSystem$2 = __esmMin((() => {
-	RuneSystem_default$1 = "/*\r\n * The rune system window: 910x539. Its children draw on its surface,\r\n * so the body is one canvas painted as the client's Paint calls do; the\r\n * title bar is the common one.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#RuneSystem {\r\n	position: relative;\r\n	width: 910px;\r\n	height: 539px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#RuneSystem .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 910px;\r\n	height: 539px;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#RuneSystem .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#RuneSystem .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#RuneSystem .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#RuneSystem .titlebar .left {\r\n	left: 0;\r\n}\r\n#RuneSystem .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#RuneSystem .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); AddCloseButton at (width - 14, 3) */\r\n#RuneSystem .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#RuneSystem .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#RuneSystem .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n";
+	RuneSystem_default$1 = "/*\r\n * The rune system window: 910x539. Its children draw on its surface,\r\n * so the body is one canvas painted as the client's Paint calls do; the\r\n * title bar is the common one.\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n}\r\n\r\n#RuneSystem {\r\n	position: relative;\r\n	width: 910px;\r\n	height: 539px;\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#RuneSystem .body {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	width: 910px;\r\n	height: 539px;\r\n}\r\n\r\n/* The title bar: titlebar_left at 0, titlebar_mid tiled, titlebar_right at width - 12 */\r\n#RuneSystem .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n}\r\n#RuneSystem .piece {\r\n	position: absolute;\r\n	top: 0;\r\n	background-repeat: repeat-x;\r\n}\r\n#RuneSystem .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#RuneSystem .titlebar .left {\r\n	left: 0;\r\n}\r\n#RuneSystem .titlebar .mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n}\r\n#RuneSystem .titlebar .right {\r\n	right: 0;\r\n}\r\n/* sys_base_off drawn at (3, 3); the close button at (width - 14, 3) */\r\n#RuneSystem .titlebar .base {\r\n	position: absolute;\r\n	left: 3px;\r\n	top: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n}\r\n#RuneSystem .titlebar .close {\r\n	position: absolute;\r\n	top: 3px;\r\n	right: 3px;\r\n	width: 11px;\r\n	height: 11px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n/* The title at (18, 3) in black over a white copy at (19, 4) */\r\n#RuneSystem .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 0;\r\n	right: 18px;\r\n	height: 17px;\r\n	line-height: 23px;\r\n	white-space: nowrap;\r\n	overflow: hidden;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/RuneSystem/RuneSystem.js
 /**
@@ -495432,7 +495431,7 @@ function playDecomposeEffect() {
 	playWindowEffect(EF.EF_RUNE_BROKEN, 598, 219);
 }
 /**
-* ReceiveRuneGradeResult
+* The window effect of a rune grade result
 *
 * @param {number} state - GRADE_UPDATE from setRuneGrade
 * @param {number} type - RUNE_TYPE
@@ -495485,7 +495484,7 @@ function handleResult(result) {
 	return result;
 }
 /**
-* The equipment attributes window's rune set (SetCurRuneSet's Remove/AddExpansion, RefreshExpansion): the
+* The equipment attributes window's rune set (its rows removed, added and refreshed): the
 * equipped set, its active slots and grade
 *
 * @param {boolean} [refresh] - the active slots changed
@@ -495576,7 +495575,7 @@ function applyCurrent(pkt, withGrade) {
 	});
 }
 /**
-* ZC_RUNESET_EQUIP_RESULT (ApplyRuneSetResult)
+* ZC_RUNESET_EQUIP_RESULT
 *
 * @param {object} pkt
 */
@@ -495616,7 +495615,7 @@ function onToggle(pkt) {
 	else RuneSystem_default.close();
 }
 /**
-* ZC_RUNE_UI_OPEN_REQUEST (RequestWindow169): the client asks back with CZ_RUNE_UI_OPEN 0
+* ZC_RUNE_UI_OPEN_REQUEST: the client asks back with CZ_RUNE_UI_OPEN 0
 *
 * @param {object} pkt
 */
