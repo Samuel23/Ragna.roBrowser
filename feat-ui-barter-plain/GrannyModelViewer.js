@@ -485693,12 +485693,12 @@ var init_BarterCart = __esmMin((() => {
 			return Math.min(requested, inCart);
 		}
 		/**
-		* UIBarterItemPurchaseWnd UM_DROP, in the client's order
+		* Dropping an item in the cart: the client's checks, in its order
 		*
 		* @param {number} id
 		* @param {number} count
 		* @param {object} player
-		* @param {function(number): boolean} player.isEquipped - CSession::HasItemId
+		* @param {function(number): boolean} player.isEquipped - whether the item is worn
 		* @param {number} player.weight
 		* @param {number} player.maxWeight
 		* @return {{ok: boolean, message?: object}}
@@ -485771,11 +485771,11 @@ var init_Barter$2 = __esmMin((() => {
 // src/UI/Components/NpcStore/Barter.css?raw
 var Barter_default$1;
 var init_Barter$1 = __esmMin((() => {
-	Barter_default$1 = "/*\r\n * UIBartermarketWnd and UIBarterItemPurchaseWnd: frames 280 wide, rows 32px\r\n * tall from y 17 (::Paint)\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n	width: 0;\r\n	height: 0;\r\n}\r\n\r\n#Barter {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#Barter .win {\r\n	position: absolute;\r\n	width: 280px;\r\n	height: 312px;\r\n}\r\n\r\n/* FillRegion in the skin's list colour, between the sides and above the button bar */\r\n#Barter .body {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 17px;\r\n	right: 20px;\r\n	bottom: 29px;\r\n	background: white;\r\n}\r\n\r\n/* itemwin_left at x 0 and itemwin_right at width - its width, tiled every 8px from y 17 */\r\n#Barter .side {\r\n	position: absolute;\r\n	top: 17px;\r\n	bottom: 29px;\r\n	width: 20px;\r\n	background-repeat: repeat-y;\r\n}\r\n#Barter .side.left {\r\n	left: 0;\r\n}\r\n#Barter .side.right {\r\n	right: 0;\r\n}\r\n\r\n/* UIWindow::DrawTitleBar: titlebar_left, titlebar_mid tiled, titlebar_right */\r\n#Barter .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n	cursor: default;\r\n	/* over the rows scrolled up, under their scroll bar */\r\n	z-index: 60;\r\n}\r\n#Barter .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#Barter .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#Barter .piece.left {\r\n	left: 0;\r\n}\r\n#Barter .piece.right {\r\n	right: 0;\r\n}\r\n#Barter .piece.mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n	background-repeat: repeat-x;\r\n}\r\n#Barter .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title at (18, 3), with a white copy at (19, 4) */\r\n#Barter .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#Barter .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#Barter .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#Barter .btnbar .piece.mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* UIResizer at (width - 15, height - 15) */\r\n#Barter .resize {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n\r\n/* buy at (width - 106, height - 24), cancel at (width - 61, height - 24) */\r\n#Barter .btn {\r\n	position: absolute;\r\n	bottom: 4px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#Barter .btn.buy {\r\n	right: 64px;\r\n}\r\n#Barter .btn.cancel {\r\n	right: 19px;\r\n}\r\n\r\n/* The rows from y 17, in a box as tall as the scroll bar, which sits at (width - 15, 14) */\r\n#Barter .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 14px;\r\n	right: 2px;\r\n	height: 266px;\r\n	box-sizing: border-box;\r\n	padding-top: 3px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n/* Under the last whole row the list stays white (the scroll bar, z-index 100, stays on top) */\r\n#Barter .rest {\r\n	position: absolute;\r\n	left: 20px;\r\n	right: 20px;\r\n	background: white;\r\n	z-index: 50;\r\n}\r\n#Barter .row {\r\n	position: relative;\r\n	height: 32px;\r\n	overflow: hidden;\r\n}\r\n\r\n/* DrawItemSlotFrame at (40, row + 17) */\r\n#Barter .slot {\r\n	position: absolute;\r\n	left: 40px;\r\n	top: 0;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The row last clicked: palette colour (6, 2) at (72, row + 19), 28 high */\r\n#Barter .row .selection {\r\n	position: absolute;\r\n	left: 72px;\r\n	top: 2px;\r\n	height: 28px;\r\n	background: #739cef;\r\n	display: none;\r\n}\r\n#Barter .row.selected .selection {\r\n	display: block;\r\n}\r\n\r\n#Barter .icon {\r\n	position: absolute;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* DrawItemAndQuantity: the count at icon + (14, 15) in 11px with a white outline,\r\n   from the icon's x once it reaches 1000 */\r\n#Barter .count {\r\n	position: absolute;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawWrappedItemName at (76, row + 29); two lines start 6px higher, 13px apart */\r\n#Barter .name {\r\n	position: absolute;\r\n	left: 76px;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #e0e0e0;\r\n	pointer-events: none;\r\n}\r\n#Barter .name.wrapped {\r\n	top: 6px;\r\n}\r\n#Barter .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n\r\n/* The currency's amount, right-aligned at (width - 25, row + 29) */\r\n#Barter .amount {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	pointer-events: none;\r\n}\r\n";
+	Barter_default$1 = "/*\r\n * The client's barter windows: frames 280 wide, rows 32px tall from y 17\r\n */\r\n:host {\r\n	top: 0;\r\n	left: 0;\r\n	width: 0;\r\n	height: 0;\r\n}\r\n\r\n#Barter {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	/* \"Gulim\" text, which an English client draws in Arial */\r\n	font-family: Arial, 'Liberation Sans', Arimo, sans-serif;\r\n	font-size: 12px;\r\n	color: black;\r\n	user-select: none;\r\n}\r\n\r\n#Barter .win {\r\n	position: absolute;\r\n	width: 280px;\r\n	height: 312px;\r\n}\r\n\r\n/* FillRegion in the skin's list colour, between the sides and above the button bar */\r\n#Barter .body {\r\n	position: absolute;\r\n	left: 20px;\r\n	top: 17px;\r\n	right: 20px;\r\n	bottom: 29px;\r\n	background: white;\r\n}\r\n\r\n/* itemwin_left at x 0 and itemwin_right at width - its width, tiled every 8px from y 17 */\r\n#Barter .side {\r\n	position: absolute;\r\n	top: 17px;\r\n	bottom: 29px;\r\n	width: 20px;\r\n	background-repeat: repeat-y;\r\n}\r\n#Barter .side.left {\r\n	left: 0;\r\n}\r\n#Barter .side.right {\r\n	right: 0;\r\n}\r\n\r\n/* The client's title bar: titlebar_left, titlebar_mid tiled, titlebar_right */\r\n#Barter .titlebar {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 0;\r\n	right: 0;\r\n	height: 17px;\r\n	cursor: default;\r\n	/* over the rows scrolled up, under their scroll bar */\r\n	z-index: 60;\r\n}\r\n#Barter .piece {\r\n	position: absolute;\r\n	top: 0;\r\n}\r\n#Barter .titlebar .piece {\r\n	width: 12px;\r\n	height: 17px;\r\n}\r\n#Barter .piece.left {\r\n	left: 0;\r\n}\r\n#Barter .piece.right {\r\n	right: 0;\r\n}\r\n#Barter .piece.mid {\r\n	left: 12px;\r\n	right: 12px;\r\n	width: auto;\r\n	background-repeat: repeat-x;\r\n}\r\n#Barter .mid ui-image {\r\n	width: 100%;\r\n}\r\n/* The title at (18, 3), with a white copy at (19, 4) */\r\n#Barter .titlebar .title {\r\n	position: absolute;\r\n	left: 18px;\r\n	top: 3px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawButtonBar(2): btnbar_left2, btnbar_mid2 tiled, btnbar_right2, 29px high */\r\n#Barter .btnbar {\r\n	position: absolute;\r\n	left: 0;\r\n	right: 0;\r\n	bottom: 0;\r\n	height: 29px;\r\n}\r\n#Barter .btnbar .piece {\r\n	width: 21px;\r\n	height: 29px;\r\n}\r\n#Barter .btnbar .piece.mid {\r\n	left: 21px;\r\n	right: 21px;\r\n	width: auto;\r\n}\r\n\r\n/* The resize handle at (width - 15, height - 15) */\r\n#Barter .resize {\r\n	position: absolute;\r\n	right: -1px;\r\n	bottom: -1px;\r\n	width: 16px;\r\n	height: 16px;\r\n	background-repeat: no-repeat;\r\n	cursor: nwse-resize;\r\n}\r\n\r\n/* buy at (width - 106, height - 24), cancel at (width - 61, height - 24) */\r\n#Barter .btn {\r\n	position: absolute;\r\n	bottom: 4px;\r\n	width: 42px;\r\n	height: 20px;\r\n	border: none;\r\n	background-color: transparent;\r\n	background-repeat: no-repeat;\r\n}\r\n#Barter .btn.buy {\r\n	right: 64px;\r\n}\r\n#Barter .btn.cancel {\r\n	right: 19px;\r\n}\r\n\r\n/* The rows from y 17, in a box as tall as the scroll bar, which sits at (width - 15, 14) */\r\n#Barter .rows {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 14px;\r\n	right: 2px;\r\n	height: 266px;\r\n	box-sizing: border-box;\r\n	padding-top: 3px;\r\n	overflow-x: hidden;\r\n	overflow-y: auto;\r\n}\r\n/* Under the last whole row the list stays white (the scroll bar, z-index 100, stays on top) */\r\n#Barter .rest {\r\n	position: absolute;\r\n	left: 20px;\r\n	right: 20px;\r\n	background: white;\r\n	z-index: 50;\r\n}\r\n#Barter .row {\r\n	position: relative;\r\n	height: 32px;\r\n	overflow: hidden;\r\n}\r\n\r\n/* DrawItemSlotFrame at (40, row + 17) */\r\n#Barter .slot {\r\n	position: absolute;\r\n	left: 40px;\r\n	top: 0;\r\n	width: 32px;\r\n	height: 32px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* The row last clicked: palette colour (6, 2) at (72, row + 19), 28 high */\r\n#Barter .row .selection {\r\n	position: absolute;\r\n	left: 72px;\r\n	top: 2px;\r\n	height: 28px;\r\n	background: #739cef;\r\n	display: none;\r\n}\r\n#Barter .row.selected .selection {\r\n	display: block;\r\n}\r\n\r\n#Barter .icon {\r\n	position: absolute;\r\n	width: 24px;\r\n	height: 24px;\r\n	background-repeat: no-repeat;\r\n}\r\n\r\n/* DrawItemAndQuantity: the count at icon + (14, 15) in 11px with a white outline,\r\n   from the icon's x once it reaches 1000 */\r\n#Barter .count {\r\n	position: absolute;\r\n	font-size: 11px;\r\n	line-height: 14px;\r\n	white-space: nowrap;\r\n	text-shadow:\r\n		1px 0 white,\r\n		-1px 0 white,\r\n		0 1px white,\r\n		0 -1px white;\r\n	pointer-events: none;\r\n}\r\n\r\n/* DrawWrappedItemName at (76, row + 29); two lines start 6px higher, 13px apart */\r\n#Barter .name {\r\n	position: absolute;\r\n	left: 76px;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-shadow: 1px 1px #e0e0e0;\r\n	pointer-events: none;\r\n}\r\n#Barter .name.wrapped {\r\n	top: 6px;\r\n}\r\n#Barter .name.wrapped > div {\r\n	height: 13px;\r\n}\r\n\r\n/* The currency's amount, right-aligned at (width - 25, row + 29) */\r\n#Barter .amount {\r\n	position: absolute;\r\n	left: 0;\r\n	top: 12px;\r\n	line-height: 16px;\r\n	white-space: nowrap;\r\n	text-align: right;\r\n	pointer-events: none;\r\n}\r\n";
 }));
 // src/UI/Components/NpcStore/Barter.js
 /**
-* List -> cart (UIBarterItemPurchaseWnd::DragAndDrop): equipment and cash items
+* List -> cart, as the client drops it: equipment and cash items
 * go in one at a time, anything else asks a quantity
 *
 * @param {number} id
@@ -485794,7 +485794,7 @@ function dropOnCart(id) {
 	});
 }
 /**
-* Cart -> list (UIBartermarketWnd::DragAndDrop): one goes back at once, more asks how many
+* Cart -> list, as the client drops it: one goes back at once, more asks how many
 *
 * @param {number} id
 */
@@ -485826,7 +485826,7 @@ function addToCart(id, count) {
 	refresh$1();
 }
 /**
-* CSession::HasItemId: the item is worn, as gear, costume or the arrows
+* Whether the item is worn, as gear, costume or the arrows, as the client checks it
 *
 * @param {number} ITID
 * @return {boolean}
@@ -485836,7 +485836,7 @@ function isEquipped(ITID) {
 	return (InventoryController.list || []).some((item) => item.ITID === ITID && item.WearState > 0);
 }
 /**
-* UIItemDropCntWnd, starting at 1
+* The client's item count window, starting at 1
 *
 * @param {function(number)} onCount
 */
@@ -486036,7 +486036,7 @@ function showTooltip(text, x, y) {
 	}
 }
 /**
-* UIPurchaseButton::OnMouseHover: what the cart costs per currency; the 30th
+* The buy button's hover text: what the cart costs per currency; the 30th
 * line is "..." and the list stops there
 */
 function showBuyTooltip(button) {
@@ -486086,7 +486086,7 @@ function makeDraggable(win, handle) {
 	}, { passive: false });
 }
 /**
-* UIResizer: both windows resize both ways, in 32px steps
+* Both windows resize both ways, in 32px steps
 */
 function startResize(event, side) {
 	event.preventDefault();
