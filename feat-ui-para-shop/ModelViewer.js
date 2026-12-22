@@ -484346,7 +484346,11 @@ var init_NpcStore = __esmMin((() => {
 	*/
 	NpcStore.onRemove = function onRemove() {
 		ItemParamChange_default.remove();
-		if (_type === NpcStore.Type.BUY || _type === NpcStore.Type.SELL) {
+		if ([
+			NpcStore.Type.BUY,
+			NpcStore.Type.SELL,
+			NpcStore.Type.MARKETSHOP
+		].includes(_type)) {
 			ItemInfo_default.remove();
 			document.getElementById("cutin")?.remove();
 		}
@@ -484355,6 +484359,10 @@ var init_NpcStore = __esmMin((() => {
 		const OutputWindow = root.querySelector(".OutputWindow");
 		const AvailableItemsWindow = root.querySelector(".AvailableItemsWindow");
 		const PurchaseResult = root.querySelector(".PurchaseResult");
+		if (_type === NpcStore.Type.MARKETSHOP) {
+			InputWindow.style.display = "";
+			OutputWindow.style.display = "";
+		}
 		_input.length = 0;
 		_output.length = 0;
 		const currentPref = getCurrentPref();
@@ -484701,19 +484709,14 @@ var init_NpcStore = __esmMin((() => {
 	* Handles packet to close store based on the store type
 	*/
 	NpcStore.StoreClosePacket = function(type) {
-		const root = NpcStore.getRoot();
-		const inputWindow = root.querySelector(".InputWindow");
-		const outputWindow = root.querySelector(".OutputWindow");
 		InputBox_default.remove();
 		let pkt;
-		if (PacketVerManager_default.value < 20131223) {
+		if (type !== NpcStore.Type.MARKETSHOP && PacketVerManager_default.value < 20131223) {
 			if (type === NpcStore.Type.SELL) pkt = new PACKET.CZ.PC_SELL_ITEMLIST();
 			else pkt = new PACKET.CZ.PC_PURCHASE_ITEMLIST();
 		} else switch (type) {
 			case NpcStore.Type.MARKETSHOP:
 				pkt = new PACKET.CZ.NPC_MARKET_CLOSE();
-				inputWindow.style.display = "";
-				outputWindow.style.display = "";
 				break;
 			case NpcStore.Type.BARTER_MARKET:
 				pkt = new PACKET.CZ.NPC_BARTER_MARKET_CLOSE();
@@ -485689,6 +485692,7 @@ var init_ExpandedBarter = __esmMin((() => {
 	ExpandedBarter.onRemove = function onRemove() {
 		hideButtonTooltip();
 		InputBox_default.remove();
+		ItemInfo_default.remove();
 		_cart$1 = null;
 		_onBuy$1 = null;
 		ExpandedBarter.onClose();
@@ -485840,9 +485844,10 @@ var init_BarterCart = __esmMin((() => {
 			});
 		}
 		/**
-		* ITEM_DROP_COUNT_BARTER_PURCHASE: more than 30000 adds nothing (MSI 807);
-		* otherwise the count is cut to the stock, with an unlimited one counting as
-		* 30000 and an empty one not cutting
+		* How many of a typed count go in the cart: more than 30000 adds nothing
+		* (MSI 807); otherwise the count is cut to the stock, with an unlimited one
+		* counting as 30000. A sold-out offer adds one whatever is typed, as in the
+		* client, and the server answers for the stock
 		*
 		* @param {number} id
 		* @param {number} requested
@@ -485861,12 +485866,12 @@ var init_BarterCart = __esmMin((() => {
 			let limit = item ? item.value : 0;
 			if (limit === -1) limit = MAX_EXCHANGE_COUNT;
 			return {
-				count: limit !== 0 ? Math.min(requested, limit) : requested,
+				count: limit !== 0 ? Math.min(requested, limit) : 1,
 				message: null
 			};
 		}
 		/**
-		* ITEM_DROP_COUNT_BARTER_MARKET: at most what the cart holds
+		* Taking back from the cart: at most what it holds
 		*
 		* @param {number} id
 		* @param {number} requested
@@ -485919,7 +485924,7 @@ var init_BarterCart = __esmMin((() => {
 			return { ok: true };
 		}
 		/**
-		* ::Purchase: inventory room, the currency items, and 30000 of an item
+		* The client's checks before the cart is sent: inventory room, the currency items, and 30000 of an item
 		*
 		* @param {object} player
 		* @param {number} player.slots - inventory items, plus the worn ones
@@ -486075,7 +486080,7 @@ function rowCount(side) {
 	return Math.floor(scrollHeight(side) / ROW_HEIGHT$1);
 }
 /**
-* UM_RESIZE: width 232 to 320 and height 120 to 336, snapped to 32 from 280 and 120
+* The client's sizes: width 232 to 320 and height 120 to 336, snapped to 32 from 280 and 120
 */
 function snapSize(width, height) {
 	const w = Math.min(Math.max(width, 232), 320);
@@ -486109,7 +486114,7 @@ function scrollHeight(side) {
 	return _size[side].height - (side === "cart" ? 38 : 46);
 }
 /**
-* Redraw both windows (UM_REFRESHITEM)
+* Redraw both windows
 */
 function refresh$1() {
 	if (!_cart) return;
@@ -486118,7 +486123,7 @@ function refresh$1() {
 	drawRows(root.querySelector(".win.cart .rows"), "cart", _cart.entries);
 }
 /**
-* ::Paint: one row per entry, and empty frames to fill the window
+* One row per entry, and empty frames to fill the window
 *
 * @param {Element} rows
 * @param {string} side
@@ -486499,7 +486504,7 @@ var init_Barter = __esmMin((() => {
 		refresh$1();
 	};
 	/**
-	* Buy (ID_OK): the checks of ::Purchase, then the cart is sent and the shop closes.
+	* Buy: the client's checks, then the cart is sent and the shop closes.
 	* A failed check closes the shop too.
 	*/
 	Barter.buy = function buy() {
@@ -486522,6 +486527,7 @@ var init_Barter = __esmMin((() => {
 	Barter.onRemove = function onRemove() {
 		hideButtonTooltip();
 		InputBox_default.remove();
+		ItemInfo_default.remove();
 		const root = this.getRoot();
 		["list", "cart"].forEach((side) => {
 			const win = root.querySelector(`.win.${side}`);
@@ -486541,7 +486547,7 @@ var init_Barter = __esmMin((() => {
 		Barter.onClose();
 	};
 	/**
-	* Sends the close packet (closing the purchase window sends MM_NPC_BARTER_MARKET_CLOSE)
+	* Sends the close packet
 	*/
 	Barter.onClose = function onClose() {};
 	Barter.onKeyDown = function onKeyDown(event) {
